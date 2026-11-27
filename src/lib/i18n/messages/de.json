@@ -652,5 +652,19 @@
   "toast.region": "Benachrichtigungen",
   "ui.footerMotto": "Möge diese Reise uns zu den Sternen führen",
   "vor.invasionLevel": "Korruptionsstufe {n}",
-  "vor.stageCount": "{n} Stufe | {n} Stufen"
+  "vor.stageCount": "{n} Stufe | {n} Stufen",
+  "settings.styleTitle": "Katalogstil",
+  "settings.styleDesc": "Darstellung der Charakterliste. Betrifft nur den Charakterkatalog; Änderungen gelten sofort und werden automatisch gespeichert.",
+  "settings.styleCard": "Kartenraster",
+  "settings.styleRoster": "Katalog · Siebenfarben-Bühne",
+  "catalog.roster.filter": "Filter",
+  "catalog.roster.railLabel": "Filter für den Charakterkatalog",
+  "catalog.roster.search": "Charaktere suchen",
+  "catalog.roster.tabElement": "Element",
+  "catalog.roster.tabPath": "Pfad",
+  "catalog.roster.allPaths": "Alle Pfade",
+  "catalog.roster.countUnit": "Charaktere",
+  "catalog.roster.elemNavAria": "Nach Element springen",
+  "catalog.roster.deckLabel": "Charakterkatalog nach Element",
+  "catalog.roster.empty": "Keine passenden Charaktere"
 }

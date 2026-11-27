@@ -652,5 +652,19 @@
   "toast.region": "通知",
   "ui.footerMotto": "愿此行，终抵群星",
   "vor.invasionLevel": "污染等级 {n}",
-  "vor.stageCount": "{n} 关"
+  "vor.stageCount": "{n} 关",
+  "settings.styleTitle": "图鉴样式",
+  "settings.styleDesc": "角色列表页的呈现方式，仅影响角色图鉴，选择即时生效并自动保存。",
+  "settings.styleCard": "卡片列表",
+  "settings.styleRoster": "图签 · 七色舞台",
+  "catalog.roster.filter": "筛选",
+  "catalog.roster.railLabel": "角色图鉴筛选",
+  "catalog.roster.search": "搜索角色",
+  "catalog.roster.tabElement": "属性",
+  "catalog.roster.tabPath": "命途",
+  "catalog.roster.allPaths": "全部命途",
+  "catalog.roster.countUnit": "名",
+  "catalog.roster.elemNavAria": "属性跳转",
+  "catalog.roster.deckLabel": "属性角色图鉴",
+  "catalog.roster.empty": "没有符合条件的角色"
 }

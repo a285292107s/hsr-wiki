@@ -652,5 +652,19 @@
   "toast.region": "알림",
   "ui.footerMotto": "여정의 끝이 뭇별에 닿길",
   "vor.invasionLevel": "오염 등급 {n}",
-  "vor.stageCount": "{n}개 스테이지"
+  "vor.stageCount": "{n}개 스테이지",
+  "settings.styleTitle": "도감 스타일",
+  "settings.styleDesc": "캐릭터 목록 페이지의 표시 방식. 캐릭터 도감에만 적용되며, 선택 즉시 적용되고 자동 저장됩니다.",
+  "settings.styleCard": "카드 목록",
+  "settings.styleRoster": "도감 · 칠색 무대",
+  "catalog.roster.filter": "필터",
+  "catalog.roster.railLabel": "캐릭터 도감 필터",
+  "catalog.roster.search": "캐릭터 검색",
+  "catalog.roster.tabElement": "속성",
+  "catalog.roster.tabPath": "운명의 길",
+  "catalog.roster.allPaths": "모든 운명의 길",
+  "catalog.roster.countUnit": "명",
+  "catalog.roster.elemNavAria": "속성 이동",
+  "catalog.roster.deckLabel": "속성별 캐릭터 도감",
+  "catalog.roster.empty": "조건에 맞는 캐릭터가 없습니다"
 }

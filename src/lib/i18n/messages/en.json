@@ -652,5 +652,19 @@
   "toast.region": "Notifications",
   "ui.footerMotto": "May This Journey Lead Us Starward",
   "vor.invasionLevel": "Corruption Level {n}",
-  "vor.stageCount": "{n} stage | {n} stages"
+  "vor.stageCount": "{n} stage | {n} stages",
+  "settings.styleTitle": "Catalog Style",
+  "settings.styleDesc": "How the character roster page is presented. Affects the character catalog only; changes apply instantly and are saved automatically.",
+  "settings.styleCard": "Card Grid",
+  "settings.styleRoster": "Roster · Seven-Color Stage",
+  "catalog.roster.filter": "Filter",
+  "catalog.roster.railLabel": "Character catalog filters",
+  "catalog.roster.search": "Search characters",
+  "catalog.roster.tabElement": "Element",
+  "catalog.roster.tabPath": "Path",
+  "catalog.roster.allPaths": "All paths",
+  "catalog.roster.countUnit": "characters",
+  "catalog.roster.elemNavAria": "Jump by element",
+  "catalog.roster.deckLabel": "Character catalog by element",
+  "catalog.roster.empty": "No characters match"
 }

@@ -11,6 +11,9 @@ import { LOCALES, localizedPath } from '../../lib/i18n/locales';
 import { getSavedCwSeason, setSavedCwSeason } from '../../lib/cw-season';
 import { loadLocalCurrencyRoles } from '../../services/api';
 import { activeLocale } from '../../lib/i18n/active';
+import {
+  CHARACTER_STYLE_OPTIONS, getSavedCharacterStyle, setCharacterStyle, type CharacterCatalogStyle,
+} from '../../lib/catalog-style';
 
 const route = useRoute();
 const { t } = useI18n();
@@ -77,6 +80,13 @@ void loadLocalCurrencyRoles()
 function chooseSeason(s: number | null): void {
   setSavedCwSeason(s);
   currentSeason.value = s;
+}
+
+const currentStyle = ref<CharacterCatalogStyle>(getSavedCharacterStyle());
+
+function chooseStyle(style: CharacterCatalogStyle): void {
+  setCharacterStyle(style);
+  currentStyle.value = style;
 }
 
 const activeProfile = computed(() => {
@@ -218,6 +228,31 @@ const CHECK_PATH = 'M5 12.5l4.5 4.5L19 7.5';
         </button>
       </div>
       <p class="nk-settings__hint">{{ t('settings.seasonHint') }}</p>
+    </section>
+
+    <section class="nk-settings__section" aria-labelledby="style-title">
+      <h2 id="style-title" class="nk-title">
+        <span class="nk-title__idx">05</span>
+        {{ t('settings.styleTitle') }}
+      </h2>
+      <div class="nk-seg" role="listbox" :aria-label="t('settings.styleTitle')">
+        <button
+          v-for="opt in CHARACTER_STYLE_OPTIONS"
+          :key="opt.key"
+          type="button"
+          class="nk-seg__opt"
+          :class="{ 'nk-seg__opt--on': currentStyle === opt.key }"
+          :aria-pressed="currentStyle === opt.key"
+          @click="chooseStyle(opt.key)"
+        >
+          <span class="nk-seg__copy">
+            <span class="nk-seg__cn">{{ t(opt.labelKey) }}</span>
+            <span class="nk-seg__en">{{ opt.key.toUpperCase() }}</span>
+          </span>
+          <span class="nk-seg__mark" aria-hidden="true"></span>
+        </button>
+      </div>
+      <p class="nk-settings__hint">{{ t('settings.styleDesc') }}</p>
     </section>
   </div>
 </template>

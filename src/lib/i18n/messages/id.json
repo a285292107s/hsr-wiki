@@ -652,5 +652,19 @@
   "toast.region": "Notifikasi",
   "ui.footerMotto": "Semoga Perjalanan Ini Membawa Kita Menuju Bintang-Bintang",
   "vor.invasionLevel": "Tingkat korupsi {n}",
-  "vor.stageCount": "{n} stage"
+  "vor.stageCount": "{n} stage",
+  "settings.styleTitle": "Gaya katalog",
+  "settings.styleDesc": "Cara daftar karakter ditampilkan. Hanya memengaruhi katalog karakter; berlaku seketika dan tersimpan otomatis.",
+  "settings.styleCard": "Grid kartu",
+  "settings.styleRoster": "Katalog · Panggung Tujuh Warna",
+  "catalog.roster.filter": "Filter",
+  "catalog.roster.railLabel": "Filter katalog karakter",
+  "catalog.roster.search": "Cari karakter",
+  "catalog.roster.tabElement": "Elemen",
+  "catalog.roster.tabPath": "Path",
+  "catalog.roster.allPaths": "Semua Path",
+  "catalog.roster.countUnit": "karakter",
+  "catalog.roster.elemNavAria": "Lompat ke elemen",
+  "catalog.roster.deckLabel": "Katalog karakter per elemen",
+  "catalog.roster.empty": "Tidak ada karakter yang cocok"
 }

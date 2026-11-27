@@ -652,5 +652,19 @@
   "toast.region": "Notificaciones",
   "ui.footerMotto": "Que esta travesía nos lleve hasta las estrellas",
   "vor.invasionLevel": "Nivel de corrupción {n}",
-  "vor.stageCount": "{n} etapa | {n} etapas"
+  "vor.stageCount": "{n} etapa | {n} etapas",
+  "settings.styleTitle": "Estilo del catálogo",
+  "settings.styleDesc": "Cómo se muestra la lista de personajes. Solo afecta al catálogo de personajes; se aplica al instante y se guarda automáticamente.",
+  "settings.styleCard": "Cuadrícula de tarjetas",
+  "settings.styleRoster": "Catálogo · Escenario de siete colores",
+  "catalog.roster.filter": "Filtrar",
+  "catalog.roster.railLabel": "Filtros del catálogo de personajes",
+  "catalog.roster.search": "Buscar personajes",
+  "catalog.roster.tabElement": "Elemento",
+  "catalog.roster.tabPath": "Senda",
+  "catalog.roster.allPaths": "Todas las sendas",
+  "catalog.roster.countUnit": "personajes",
+  "catalog.roster.elemNavAria": "Saltar por elemento",
+  "catalog.roster.deckLabel": "Catálogo de personajes por elemento",
+  "catalog.roster.empty": "Ningún personaje coincide"
 }

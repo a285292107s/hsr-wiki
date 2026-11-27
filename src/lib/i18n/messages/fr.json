@@ -652,5 +652,19 @@
   "toast.region": "Notifications",
   "ui.footerMotto": "Que ce voyage nous mène vers les étoiles",
   "vor.invasionLevel": "Niveau de corruption {n}",
-  "vor.stageCount": "{n} étape | {n} étapes"
+  "vor.stageCount": "{n} étape | {n} étapes",
+  "settings.styleTitle": "Style du catalogue",
+  "settings.styleDesc": "Mode d'affichage de la liste des personnages. Concerne uniquement le catalogue des personnages ; appliqué immédiatement et enregistré automatiquement.",
+  "settings.styleCard": "Grille de cartes",
+  "settings.styleRoster": "Catalogue · Scène aux sept couleurs",
+  "catalog.roster.filter": "Filtrer",
+  "catalog.roster.railLabel": "Filtres du catalogue des personnages",
+  "catalog.roster.search": "Rechercher des personnages",
+  "catalog.roster.tabElement": "Élément",
+  "catalog.roster.tabPath": "Voie",
+  "catalog.roster.allPaths": "Toutes les voies",
+  "catalog.roster.countUnit": "personnages",
+  "catalog.roster.elemNavAria": "Aller à l'élément",
+  "catalog.roster.deckLabel": "Catalogue des personnages par élément",
+  "catalog.roster.empty": "Aucun personnage ne correspond"
 }

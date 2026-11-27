@@ -34,6 +34,7 @@
 - **catalog 配置 `styles` 数组的多个 loader 是并行执行的，顺序不保**：多块 CSS 有级联覆写关系时必须串成一个 async loader 依序 `await`，否则同特异性覆写顺序随机。`src/app/router/index.ts`
 - **筛选选项的取值域固定写死，不按当批数据现取**：从数据派生选项会在「本批恰好没有该类条目」时让选项消失、筛选栏跳位（如弱点元素恒取 7 项）；数据驱动只用于「有多少种就列多少种」的枚举（阵营 / 系列 / 命途），且须有单测兜「每个非空选项至少命中一条」。`src/app/catalog/pages/monster.ts`
 - **带专属样式的目录在 config `styles` 字段声明，不新增视图**：这条是规则；其盲区是**非列表页的两类例外**（枢纽页与专题页）不适用该断言——专题页无条目级快照，用目录页的断言去框它会得出假失败。`src/app/catalog/pages/shared.ts`
+- **同一目录的可替换样式：偏好存 localStorage、在 `CatalogPage` 内按 `config.id` 分支渲染独立组件，不要在 config 上开 `variant` 字段**：`character` 的「卡片 / 图签舞台」二选一即此形态——`getSavedCharacterStyle()` 在 `props.config.id === 'character'` 时决定渲染 `CharacterRosterStage.vue` 还是旧卡片网格，旧路径零改动。新组件必须**自己 import 其 CSS**（`import '../../styles/roster-stage.css'`）：`CatalogPage` 是动态 `import()` 组件，`<style scoped>` 之外的非 scoped 页面 CSS 不随组件自动注入，只靠 `config.styles` loader 会漏；漏了就是「逻辑对、整页裸奔」且构建不报错。`src/app/catalog/CharacterRosterStage.vue`
 - **删掉 DOM 后钉住它的断言要「搬家」而不是删除**：先问断言锁的是元素还是关系——锁相对序的改成相对序断言、锁身份的改 `aria-labelledby`，直接删干净等于丢掉契约。
 - **删除类任务的任务描述必须附「必须存活的同名资产清单 + 验证命令」**：仓库存在同名不同物的概念（两个 season），只写「注意别删错」无效；给清单加 `git grep -c` 实测比形容词有效。
 

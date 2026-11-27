@@ -652,5 +652,19 @@
   "toast.region": "通知",
   "ui.footerMotto": "この旅が、いつか群星に辿り着かんことを。",
   "vor.invasionLevel": "汚染レベル {n}",
-  "vor.stageCount": "{n} ステージ"
+  "vor.stageCount": "{n} ステージ",
+  "settings.styleTitle": "図鑑スタイル",
+  "settings.styleDesc": "キャラクター一覧ページの表示形式。キャラクター図鑑にのみ適用され、選択は即時反映・自動保存されます。",
+  "settings.styleCard": "カード一覧",
+  "settings.styleRoster": "図鑑 · 七色ステージ",
+  "catalog.roster.filter": "絞り込み",
+  "catalog.roster.railLabel": "キャラクター図鑑の絞り込み",
+  "catalog.roster.search": "キャラクター検索",
+  "catalog.roster.tabElement": "属性",
+  "catalog.roster.tabPath": "運命",
+  "catalog.roster.allPaths": "全運命",
+  "catalog.roster.countUnit": "名",
+  "catalog.roster.elemNavAria": "属性ジャンプ",
+  "catalog.roster.deckLabel": "属性別キャラクター図鑑",
+  "catalog.roster.empty": "条件に合うキャラクターがいません"
 }

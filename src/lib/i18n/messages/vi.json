@@ -652,5 +652,19 @@
   "toast.region": "Thông báo",
   "ui.footerMotto": "Mong cuộc hành trình này, sẽ đưa chúng ta đến những vì sao.",
   "vor.invasionLevel": "Cấp ăn mòn {n}",
-  "vor.stageCount": "{n} màn"
+  "vor.stageCount": "{n} màn",
+  "settings.styleTitle": "Kiểu danh mục",
+  "settings.styleDesc": "Cách hiển thị danh sách nhân vật. Chỉ ảnh hưởng danh mục nhân vật; áp dụng ngay và tự động lưu.",
+  "settings.styleCard": "Lưới thẻ",
+  "settings.styleRoster": "Danh mục · Sân khấu Bảy Sắc",
+  "catalog.roster.filter": "Lọc",
+  "catalog.roster.railLabel": "Bộ lọc danh mục nhân vật",
+  "catalog.roster.search": "Tìm nhân vật",
+  "catalog.roster.tabElement": "Nguyên tố",
+  "catalog.roster.tabPath": "Vận mệnh",
+  "catalog.roster.allPaths": "Tất cả vận mệnh",
+  "catalog.roster.countUnit": "nhân vật",
+  "catalog.roster.elemNavAria": "Nhảy tới nguyên tố",
+  "catalog.roster.deckLabel": "Danh mục nhân vật theo nguyên tố",
+  "catalog.roster.empty": "Không có nhân vật phù hợp"
 }

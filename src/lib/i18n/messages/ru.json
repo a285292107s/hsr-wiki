@@ -652,5 +652,19 @@
   "toast.region": "Уведомления",
   "ui.footerMotto": "Пусть это путешествие приведёт нас к звёздам!",
   "vor.invasionLevel": "Уровень заражения {n}",
-  "vor.stageCount": "{n} этап | {n} этапов"
+  "vor.stageCount": "{n} этап | {n} этапов",
+  "settings.styleTitle": "Стиль каталога",
+  "settings.styleDesc": "Способ отображения списка персонажей. Влияет только на каталог персонажей; применяется сразу и сохраняется автоматически.",
+  "settings.styleCard": "Сетка карточек",
+  "settings.styleRoster": "Каталог · Семицветная сцена",
+  "catalog.roster.filter": "Фильтр",
+  "catalog.roster.railLabel": "Фильтры каталога персонажей",
+  "catalog.roster.search": "Поиск персонажей",
+  "catalog.roster.tabElement": "Элемент",
+  "catalog.roster.tabPath": "Путь",
+  "catalog.roster.allPaths": "Все пути",
+  "catalog.roster.countUnit": "персонажей",
+  "catalog.roster.elemNavAria": "Перейти к элементу",
+  "catalog.roster.deckLabel": "Каталог персонажей по элементам",
+  "catalog.roster.empty": "Нет подходящих персонажей"
 }

@@ -652,5 +652,19 @@
   "toast.region": "Notificações",
   "ui.footerMotto": "Que nesta jornada, possamos chegar até as estrelas!",
   "vor.invasionLevel": "Nível de corrupção {n}",
-  "vor.stageCount": "{n} estágio | {n} estágios"
+  "vor.stageCount": "{n} estágio | {n} estágios",
+  "settings.styleTitle": "Estilo do catálogo",
+  "settings.styleDesc": "Como a lista de personagens é exibida. Afeta apenas o catálogo de personagens; aplicado na hora e salvo automaticamente.",
+  "settings.styleCard": "Grade de cartões",
+  "settings.styleRoster": "Catálogo · Palco de Sete Cores",
+  "catalog.roster.filter": "Filtrar",
+  "catalog.roster.railLabel": "Filtros do catálogo de personagens",
+  "catalog.roster.search": "Buscar personagens",
+  "catalog.roster.tabElement": "Elemento",
+  "catalog.roster.tabPath": "Caminho",
+  "catalog.roster.allPaths": "Todos os caminhos",
+  "catalog.roster.countUnit": "personagens",
+  "catalog.roster.elemNavAria": "Ir para o elemento",
+  "catalog.roster.deckLabel": "Catálogo de personagens por elemento",
+  "catalog.roster.empty": "Nenhum personagem corresponde"
 }

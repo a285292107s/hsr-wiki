@@ -652,5 +652,19 @@
   "toast.region": "การแจ้งเตือน",
   "ui.footerMotto": "ขอให้การเดินทางครั้งนี้ พาเรามุ่งไปสู่ดวงดาว",
   "vor.invasionLevel": "ระดับกัดกร่อน {n}",
-  "vor.stageCount": "{n} ด่าน"
+  "vor.stageCount": "{n} ด่าน",
+  "settings.styleTitle": "สไตล์แคตตาล็อก",
+  "settings.styleDesc": "รูปแบบการแสดงรายชื่อตัวละคร มีผลเฉพาะแคตตาล็อกตัวละคร ใช้ทันทีและบันทึกอัตโนมัติ",
+  "settings.styleCard": "ตารางการ์ด",
+  "settings.styleRoster": "แคตตาล็อก · เวทีเจ็ดสี",
+  "catalog.roster.filter": "ตัวกรอง",
+  "catalog.roster.railLabel": "ตัวกรองแคตตาล็อกตัวละคร",
+  "catalog.roster.search": "ค้นหาตัวละคร",
+  "catalog.roster.tabElement": "ธาตุ",
+  "catalog.roster.tabPath": "เส้นทาง",
+  "catalog.roster.allPaths": "ทุกเส้นทาง",
+  "catalog.roster.countUnit": "ตัว",
+  "catalog.roster.elemNavAria": "ไปยังธาตุ",
+  "catalog.roster.deckLabel": "แคตตาล็อกตัวละครตามธาตุ",
+  "catalog.roster.empty": "ไม่มีตัวละครที่ตรงกัน"
 }
