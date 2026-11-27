@@ -1,5 +1,6 @@
 import { test, expect, type Page } from '@playwright/test';
-import { collectConsoleIssues } from './helpers';
+import AxeBuilder from '@axe-core/playwright';
+import { collectConsoleIssues, waitForSettled } from './helpers';
 
 const ROSTER_KEY = 'HSR_WIKI_CHARACTER_STYLE';
 
@@ -40,26 +41,70 @@ test.describe('布局验收：角色图鉴 · 图签舞台样式', () => {
     assertNoErrors();
   });
 
-  test('图签样式：抽屉可开合并按命途筛选', async ({ page }) => {
+  test('图签样式：属性条常驻可直跳分幕，命途可一键重置', async ({ page }) => {
     const { assertNoErrors } = collectConsoleIssues(page);
     await gotoRoster(page);
-    await page.locator('.nk-roster-toggle').click();
-    await expect(page.locator('.nk-roster-rail')).toHaveClass(/is-open/);
-    await page.locator('.nk-roster-tab').nth(1).click();
+    await expect(page.locator('.nk-roster-bar')).toBeVisible();
+    await expect(page.locator('.nk-roster-toggle')).toHaveCount(0);
+    await expect(page.locator('.nk-roster-elem')).toHaveCount(7);
+
+    await page.locator('.nk-roster-elem').nth(1).click();
+    await expect(page.locator('.nk-roster-elem').nth(1)).toHaveClass(/is-on/);
+
     const before = await page.locator('.nk-roster-band').count();
     await page.locator('.nk-roster-chip').nth(1).click();
-    await expect(page.locator('.nk-roster-band').first()).toBeVisible();
+    await expect(page.locator('.nk-roster-bar__reset')).toBeVisible();
     const after = await page.locator('.nk-roster-band').count();
     expect(after, '按单一命途筛选后分屏数不应增加').toBeLessThanOrEqual(before);
+
+    await page.locator('.nk-roster-bar__reset').click();
+    await expect(page.locator('.nk-roster-bar__reset')).toHaveCount(0);
+    await expect(page.locator('.nk-roster-band')).toHaveCount(7);
     assertNoErrors();
   });
-
-  test('图签样式移动端：筛选按钮在屏内且无页面横向溢出', async ({ page }) => {
+  test('图签样式移动端：属性条横置在顶栏下且无页面横向溢出', async ({ page }) => {
     const { assertNoErrors } = collectConsoleIssues(page);
     await page.setViewportSize({ width: 390, height: 844 });
     await gotoRoster(page);
-    await expect(page.locator('.nk-roster-toggle')).toBeInViewport();
+    await expect(page.locator('.nk-roster-bar')).toBeInViewport();
+    await expect(page.locator('.nk-roster-elem').first()).toBeInViewport();
     await expectNoPageOverflow(page);
+    assertNoErrors();
+  });
+
+  test('图签样式：属性条与舞台分屏 WCAG 2.2 AA 零 serious/critical 违规且圆角走刻度', async ({ page }) => {
+    const { assertNoErrors } = collectConsoleIssues(page);
+    await gotoRoster(page);
+    await waitForSettled(page);
+
+    const results = await new AxeBuilder({ page })
+      .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22a', 'wcag22aa'])
+      .analyze();
+    const violations = results.violations.filter((v) => v.impact === 'critical' || v.impact === 'serious');
+    expect(
+      violations.map((v) => ({
+        id: v.id,
+        impact: v.impact,
+        nodes: v.nodes.map((n) => ({ target: n.target, summary: n.failureSummary })),
+      })),
+      '图签样式（属性条常驻态）WCAG 2.2 AA 不得有 serious/critical 违规',
+    ).toEqual([]);
+
+    const badRadius = await page.evaluate(() => {
+      const allowed = new Set(['0px', '2px', '6px', '12px', '50%', '999px']);
+      const bad = new Set<string>();
+      const root = document.querySelector('.nk-roster');
+      if (!root) return ['missing .nk-roster'];
+      for (const el of root.querySelectorAll('*')) {
+        const cs = getComputedStyle(el);
+        if (cs.display === 'none' || cs.visibility === 'hidden') continue;
+        for (const part of cs.borderRadius.split(/\s+/)) {
+          if (part && !allowed.has(part)) bad.add(part);
+        }
+      }
+      return [...bad];
+    });
+    expect(badRadius, '图签舞台圆角必须全部落在三档刻度或胶囊/圆形形态内').toEqual([]);
     assertNoErrors();
   });
 

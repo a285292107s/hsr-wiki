@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue';
+import { useRouter } from 'vue-router';
 import { useI18n } from 'vue-i18n';
 import {
   loadLocalCharacterList,
@@ -7,13 +8,17 @@ import {
   loadLocalPaths,
 } from '../../services/api';
 import { activeHref } from '../../lib/i18n/active';
+import { stripLocalePrefix } from '../../lib/i18n/locales';
+import { userErrorDetail } from '../../lib/errors';
 import { getSavedTrailblazerGender, isTrailblazerId, trailblazerGenderOfId } from '../../lib/trailblazer';
 import { elemLabel, pathLabel } from '../../lib/enum-labels';
 import { avatarDrawCardUrl, avatarShopIconUrl, elementIconUrl, pathIconUrl } from '../../lib/icons';
+import { useDelayedSkeleton } from '../composables/use-delayed-skeleton';
 import CdnImage from '../components/CdnImage.vue';
 import '../../styles/roster-stage.css';
 
 const { t } = useI18n();
+const router = useRouter();
 
 const ELEMENT_ORDER = ['Physical', 'Fire', 'Ice', 'Thunder', 'Wind', 'Quantum', 'Imaginary'];
 const PATH_ORDER = ['Warrior', 'Rogue', 'Mage', 'Shaman', 'Warlock', 'Knight', 'Priest', 'Memory', 'Elation'];
@@ -44,24 +49,46 @@ interface PathChip {
   id: string;
   name: string;
   icon: string;
+  count: number;
 }
 
 type Phase = 'loading' | 'ready' | 'error';
 
 const phase = ref<Phase>('loading');
+const showSkeleton = useDelayedSkeleton(() => phase.value === 'loading');
 const errorMsg = ref('');
 const bands = ref<RosterBand[]>([]);
-const pathChips = ref<PathChip[]>([]);
+const pathMeta = ref<Array<{ id: string; name: string; icon: string }>>([]);
 
 const query = ref('');
 const pathFilter = ref('');
-const railOpen = ref(false);
-const railTab = ref<'element' | 'path'>('element');
 const activeEl = ref('');
 const selected = ref<Record<string, string>>({});
 
 const deckRef = ref<HTMLElement | null>(null);
 const searchRef = ref<HTMLInputElement | null>(null);
+
+const queryFilteredChars = computed<RosterChar[]>(() => {
+  const q = query.value.trim().toLocaleLowerCase();
+  const out: RosterChar[] = [];
+  for (const band of bands.value) {
+    for (const c of band.chars) {
+      if (!q || c.name.toLocaleLowerCase().includes(q)) out.push(c);
+    }
+  }
+  return out;
+});
+
+const pathChips = computed<PathChip[]>(() => {
+  const counts = new Map<string, number>();
+  for (const c of queryFilteredChars.value) {
+    counts.set(c.path, (counts.get(c.path) ?? 0) + 1);
+  }
+  return pathMeta.value.map((p) => ({
+    ...p,
+    count: counts.get(p.id) ?? 0,
+  }));
+});
 
 const visibleBands = computed<RosterBand[]>(() => {
   const q = query.value.trim().toLocaleLowerCase();
@@ -78,9 +105,14 @@ const visibleBands = computed<RosterBand[]>(() => {
   return out;
 });
 
-const total = computed(() => visibleBands.value.reduce((n, b) => n + b.chars.length, 0));
-const hasFilter = computed(() => query.value.trim().length > 0 || pathFilter.value.length > 0);
-const activeBand = computed(() => bands.value.find((b) => b.id === activeEl.value) || bands.value[0]);
+const hasQuery = computed(() => query.value.trim().length > 0);
+const hasFilter = computed(() => hasQuery.value || pathFilter.value.length > 0);
+const activeBand = computed(
+  () => visibleBands.value.find((b) => b.id === activeEl.value)
+    || visibleBands.value[0]
+    || bands.value.find((b) => b.id === activeEl.value)
+    || bands.value[0],
+);
 
 function leadOf(band: RosterBand): RosterChar {
   return band.chars.find((c) => c.rarity === 5 && Number(c.id) < 8000) || band.chars[0];
@@ -94,6 +126,13 @@ function selectedOf(band: RosterBand): RosterChar {
 function showChar(bandId: string, char: RosterChar): void {
   if (selected.value[bandId] === char.id) return;
   selected.value = { ...selected.value, [bandId]: char.id };
+}
+
+function onTileClick(e: MouseEvent, bandId: string, char: RosterChar): void {
+  showChar(bandId, char);
+  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+  e.preventDefault();
+  void router.push(stripLocalePrefix(activeHref(`/character/${char.id}`)));
 }
 
 function elementName(id: string): string {
@@ -155,7 +194,7 @@ async function load(): Promise<void> {
     bands.value = built;
 
     const pathPresent = new Set(chars.map((c) => c.path));
-    pathChips.value = PATH_ORDER.filter((p) => pathPresent.has(p)).map((p) => ({
+    pathMeta.value = PATH_ORDER.filter((p) => pathPresent.has(p)).map((p) => ({
       id: p,
       name: pathNameOf.get(p) || pathLabel(p),
       icon: pathIconOf.get(p) || pathIconUrl(p.toLowerCase()),
@@ -166,7 +205,7 @@ async function load(): Promise<void> {
     await nextTick();
     scrollToBand(built[0]?.id, false);
   } catch (e) {
-    errorMsg.value = e instanceof Error ? e.message : String(e);
+    errorMsg.value = userErrorDetail(e);
     phase.value = 'error';
   }
 }
@@ -180,6 +219,7 @@ function scrollToBand(el: string | undefined, animate = true): void {
   if (!deck || !el) return;
   const target = deck.querySelector<HTMLElement>(`.nk-roster-band[data-el="${el}"]`);
   if (!target) return;
+  markBand(el);
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   deck.scrollTo({
     top: deck.scrollTop + target.getBoundingClientRect().top - deck.getBoundingClientRect().top,
@@ -193,14 +233,16 @@ function markBand(el: string): void {
 }
 
 function onAnchorClick(el: string): void {
-  railTab.value = 'element';
   scrollToBand(el);
-  closeRail();
 }
 
 function choosePath(id: string): void {
   pathFilter.value = id;
-  railTab.value = 'path';
+}
+
+function clearSearch(): void {
+  query.value = '';
+  searchRef.value?.focus({ preventScroll: true });
 }
 
 function filteredFirstEl(): string {
@@ -215,19 +257,6 @@ watch([query, pathFilter], () => {
 function resetFilters(): void {
   query.value = '';
   pathFilter.value = '';
-}
-
-function openRail(): void {
-  railOpen.value = true;
-  void nextTick(() => searchRef.value?.focus({ preventScroll: true }));
-}
-
-function closeRail(): void {
-  railOpen.value = false;
-}
-
-function onRailKeydown(e: KeyboardEvent): void {
-  if (e.key === 'Escape') closeRail();
 }
 
 let snapObserver: ((e: Event) => void) | null = null;
@@ -261,7 +290,7 @@ function stepVisible(dir: number): void {
 
 function onDeckWheel(e: WheelEvent): void {
   if (e.ctrlKey || e.shiftKey || !e.deltaY || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
-  if (window.matchMedia('(max-width: 860px)').matches) return;
+  if (window.matchMedia('(max-width: 767px)').matches) return;
   e.preventDefault();
   const now = performance.now();
   if (now - lastWheel > 160) { wheelDistance = 0; wheelConsumed = false; }
@@ -324,102 +353,114 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div class="nk-roster">
-    <button
-      class="nk-roster-toggle"
-      type="button"
-      :aria-expanded="railOpen"
-      aria-controls="nk-roster-rail"
-      @click="openRail"
-    >
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-        <path d="M4 6h16M4 12h10M4 18h13" stroke-linecap="round" />
-      </svg>
-      {{ t('catalog.roster.filter') }}
-    </button>
-    <div class="nk-roster-scrim" :class="{ 'is-on': railOpen }" @click="closeRail"></div>
-
+  <main class="nk-roster" :aria-busy="phase === 'loading'">
     <aside
-      id="nk-roster-rail"
-      class="nk-roster-rail"
-      :class="{ 'is-open': railOpen }"
+      v-if="phase === 'ready'"
+      class="nk-roster-bar"
+      :style="activeBand ? { '--c': activeBand.color } : undefined"
       :aria-label="t('catalog.roster.railLabel')"
-      @keydown="onRailKeydown"
     >
-      <header class="nk-roster-rail__head">
-        <h1 class="nk-roster-rail__title">{{ t('catalog.character.title') }}</h1>
-        <span class="nk-roster-rail__count">{{ total }} {{ t('catalog.roster.countUnit') }}</span>
-      </header>
-      <label class="nk-roster-search">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-          <circle cx="11" cy="11" r="6.5" /><path d="m16 16 4 4" stroke-linecap="round" />
-        </svg>
-        <span class="nk-sr-only">{{ t('catalog.roster.search') }}</span>
-        <input ref="searchRef" v-model="query" type="text" :placeholder="t('catalog.character.search')" />
-      </label>
-      <div class="nk-roster-tabs" role="tablist" :aria-label="t('catalog.roster.railLabel')">
-        <button
-          type="button"
-          role="tab"
-          class="nk-roster-tab"
-          :class="{ 'is-on': railTab === 'element' }"
-          :aria-selected="railTab === 'element'"
-          @click="railTab = 'element'"
-        >{{ t('catalog.roster.tabElement') }}</button>
-        <button
-          type="button"
-          role="tab"
-          class="nk-roster-tab"
-          :class="{ 'is-on': railTab === 'path' }"
-          :aria-selected="railTab === 'path'"
-          @click="railTab = 'path'"
-        >{{ t('catalog.roster.tabPath') }}</button>
+      <div class="nk-roster-bar__search">
+        <label class="nk-roster-search">
+          <svg class="nk-roster-search__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <circle cx="11" cy="11" r="6.5" /><path d="m16 16 4 4" stroke-linecap="round" />
+          </svg>
+          <span class="nk-sr-only">{{ t('catalog.roster.search') }}</span>
+          <input ref="searchRef" v-model="query" type="text" :placeholder="t('catalog.character.search')" />
+          <button
+            v-if="hasQuery"
+            type="button"
+            class="nk-roster-search__clear"
+            :aria-label="t('toast.close')"
+            @click.prevent="clearSearch"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+              <path d="M18 6 6 18M6 6l12 12" />
+            </svg>
+          </button>
+        </label>
       </div>
 
-      <nav v-show="railTab === 'element'" class="nk-roster-elems" :aria-label="t('catalog.roster.elemNavAria')">
+      <nav class="nk-roster-elems" :aria-label="t('catalog.roster.elemNavAria')">
         <a
           v-for="band in visibleBands"
           :key="band.id"
           class="nk-roster-elem"
           :class="{ 'is-on': band.id === activeBand?.id }"
+          :aria-current="band.id === activeBand?.id ? 'location' : undefined"
           :href="`#band-${band.id}`"
           :style="{ '--c': band.color }"
           @click.prevent="onAnchorClick(band.id)"
         >
           <CdnImage :src="elementIconUrl(band.id)" alt="" />
-          {{ band.name }}
+          <span class="nk-roster-elem__name">{{ band.name }}</span>
           <b>{{ band.chars.length }}</b>
         </a>
       </nav>
 
-      <div v-show="railTab === 'path'" class="nk-roster-chips">
-        <button
-          type="button"
-          class="nk-roster-chip"
-          :class="{ 'is-on': pathFilter === '' }"
-          @click="choosePath('')"
-        >{{ t('catalog.roster.allPaths') }}</button>
-        <button
-          v-for="p in pathChips"
-          :key="p.id"
-          type="button"
-          class="nk-roster-chip"
-          :class="{ 'is-on': pathFilter === p.id }"
-          @click="choosePath(p.id)"
-        >
-          <CdnImage :src="p.icon" alt="" />{{ p.name }}
+      <div class="nk-roster-paths">
+        <p class="nk-roster-paths__label">{{ t('catalog.roster.tabPath') }}</p>
+        <div class="nk-roster-chips">
+          <button
+            type="button"
+            class="nk-roster-chip"
+            :class="{ 'is-on': pathFilter === '' }"
+            :aria-pressed="pathFilter === ''"
+            @click="choosePath('')"
+          >
+            <span class="nk-roster-chip__name">{{ t('catalog.roster.allPaths') }}</span>
+            <b>{{ queryFilteredChars.length }}</b>
+          </button>
+          <button
+            v-for="p in pathChips"
+            :key="p.id"
+            type="button"
+            class="nk-roster-chip"
+            :class="{ 'is-on': pathFilter === p.id }"
+            :aria-pressed="pathFilter === p.id"
+            @click="choosePath(p.id)"
+          >
+            <CdnImage :src="p.icon" alt="" />
+            <span class="nk-roster-chip__name">{{ p.name }}</span>
+            <b>{{ p.count }}</b>
+          </button>
+        </div>
+        <button v-if="hasFilter" type="button" class="nk-roster-bar__reset" @click="resetFilters">
+          {{ t('catalog.clearFilters') }}
         </button>
       </div>
     </aside>
-
     <div
       v-if="phase === 'error'"
-      class="nk-roster-error"
+      class="nk-error-state nk-roster-error"
       role="status"
     >
-      <p class="nk-roster-error__title">{{ t('catalog.loadError') }}</p>
-      <p v-if="errorMsg" class="nk-roster-error__detail">{{ errorMsg }}</p>
-      <button type="button" class="nk-roster-error__retry" @click="load">RETRY</button>
+      <div class="nk-error-state__icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+          <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+          <path d="M12 9v4" /><path d="M12 17h.01" />
+        </svg>
+      </div>
+      <p class="nk-error-state__title">{{ t('catalog.loadError') }}</p>
+      <p v-if="errorMsg" class="nk-error-state__detail">{{ errorMsg }}</p>
+      <button type="button" class="nk-error-state__retry" @click="load">RETRY</button>
+    </div>
+
+    <div
+      v-else-if="phase === 'loading' && showSkeleton"
+      class="nk-roster-skeleton"
+      role="status"
+      aria-live="polite"
+      :aria-label="t('catalog.loadingAria', { title: t('catalog.character.title') })"
+    >
+      <div class="nk-roster-skeleton__stage">
+        <div class="nk-sk nk-sk--shimmer nk-roster-skeleton__head"></div>
+        <div class="nk-sk nk-sk--shimmer nk-roster-skeleton__art"></div>
+        <div class="nk-sk nk-sk--shimmer nk-roster-skeleton__cap"></div>
+      </div>
+      <div class="nk-roster-skeleton__tiles">
+        <div v-for="i in 15" :key="i" class="nk-sk nk-sk--shimmer nk-roster-skeleton__tile"></div>
+      </div>
     </div>
 
     <div
@@ -437,13 +478,14 @@ onBeforeUnmount(() => {
         class="nk-roster-band"
         :id="`band-${band.id}`"
         :data-el="band.id"
+        :aria-labelledby="`nk-roster-el-${band.id}`"
         :style="{ '--c': band.color, '--p': `${band.tint}%` }"
       >
         <span class="nk-roster-ghost" aria-hidden="true">{{ band.name }}</span>
         <div class="nk-roster-stage">
           <div class="nk-roster-stage__top">
             <CdnImage class="nk-roster-stage__glyph" :src="elementIconUrl(band.id)" alt="" />
-            <h2 class="nk-roster-stage__el">{{ band.name }}</h2>
+            <h2 :id="`nk-roster-el-${band.id}`" class="nk-roster-stage__el">{{ band.name }}</h2>
             <span class="nk-roster-stage__n">{{ band.chars.length }} {{ t('catalog.roster.countUnit') }}</span>
           </div>
           <div class="nk-roster-stage__art">
@@ -457,11 +499,15 @@ onBeforeUnmount(() => {
             </Transition>
           </div>
           <div class="nk-roster-stage__cap">
-            <div class="nk-roster-stage__name">{{ selectedOf(band).name }}</div>
+            <a
+              class="nk-roster-stage__name"
+              :href="activeHref(`/character/${selectedOf(band).id}`)"
+              @click="(e) => onTileClick(e, band.id, selectedOf(band))"
+            >{{ selectedOf(band).name }}</a>
             <div class="nk-roster-stage__meta">
               <CdnImage :src="pathIconUrl(selectedOf(band).path.toLowerCase())" alt="" />
               <span>{{ pathLabel(selectedOf(band).path) }}</span>
-              <span class="nk-roster-stars" :class="{ 'nk-roster-stars--4': selectedOf(band).rarity === 4 }">{{ selectedOf(band).stars }}</span>
+              <span class="nk-roster-stars" :class="{ 'nk-roster-stars--4': selectedOf(band).rarity === 4 }" aria-hidden="true">{{ selectedOf(band).stars }}</span>
             </div>
           </div>
         </div>
@@ -472,15 +518,16 @@ onBeforeUnmount(() => {
             class="nk-roster-tile"
             :class="{ 'is-hot': selectedOf(band).id === c.id }"
             :href="activeHref(`/character/${c.id}`)"
-            :aria-pressed="selectedOf(band).id === c.id"
+            :title="c.name"
+            :aria-current="selectedOf(band).id === c.id ? 'true' : undefined"
             @mouseenter="showChar(band.id, c)"
             @focus="showChar(band.id, c)"
-            @click="showChar(band.id, c)"
+            @click="(e) => onTileClick(e, band.id, c)"
           >
             <span class="nk-roster-tile__fig">
               <CdnImage :src="c.avatar" alt="" loading="lazy" />
             </span>
-            <span class="nk-roster-tile__r" :class="{ 'nk-roster-tile__r--4': c.rarity === 4 }">★{{ c.rarity }}</span>
+            <span class="nk-roster-tile__r" :class="{ 'nk-roster-tile__r--4': c.rarity === 4 }" aria-hidden="true">★{{ c.rarity }}</span>
             <span class="nk-roster-tile__bar">
               <span class="nk-roster-tile__name">{{ c.name }}</span>
               <CdnImage :src="pathIconUrl(c.path.toLowerCase())" alt="" />
@@ -490,11 +537,18 @@ onBeforeUnmount(() => {
       </section>
 
       <div v-if="phase === 'ready' && !visibleBands.length" class="nk-roster-empty" role="status">
+        <span class="nk-cat-empty__mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
+            <rect x="9" y="12" width="30" height="24" rx="3" />
+            <path d="M15 20h18M15 26h12" opacity="0.55" />
+            <path d="M33 33l6 6" />
+          </svg>
+        </span>
         <p class="nk-roster-empty__text">{{ t('catalog.roster.empty') }}</p>
-        <button v-if="hasFilter" type="button" class="nk-roster-empty__reset" @click="resetFilters">
+        <button v-if="hasFilter" type="button" class="nk-cat-empty__reset nk-roster-empty__reset" @click="resetFilters">
           {{ t('catalog.clearFilters') }}
         </button>
       </div>
     </div>
-  </div>
+  </main>
 </template>
