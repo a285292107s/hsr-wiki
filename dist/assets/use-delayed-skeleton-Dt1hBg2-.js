@@ -1,0 +1,1 @@
+import{H as e,X as t,Y as n}from"./vendor-CicpzKQY.js";function r(r,i=150){let a=t(!1),o=null;return e(typeof r==`function`?r:()=>r.value,e=>{e?(o!==null&&clearTimeout(o),o=setTimeout(()=>{a.value=!0},i)):(o!==null&&(clearTimeout(o),o=null),a.value=!1)},{immediate:!0}),n(()=>{o!==null&&(clearTimeout(o),o=null)}),a}export{r as t};

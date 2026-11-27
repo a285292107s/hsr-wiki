@@ -1,0 +1,1 @@
+import{D as e,L as t,S as n,k as r,tt as i,v as a}from"./vendor-CicpzKQY.js";import{r as o}from"./image-B2jbzCgS.js";var s=e({__name:`CdnImage`,props:{src:{},alt:{default:``},loading:{},fetchpriority:{}},setup(e){let s=e,c=a(()=>o(s.src,s.alt,{loading:s.loading,fetchpriority:s.fetchpriority}));return(e,a)=>(t(),n(`img`,i(r(c.value)),null,16))}});export{s as t};

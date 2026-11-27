@@ -1,0 +1,1 @@
+var e=`HSR_WIKI_CHARACTER_STYLE`,t=`card`,n=[{key:`card`,labelKey:`settings.styleCard`},{key:`roster`,labelKey:`settings.styleRoster`}];function r(e){return e===`card`||e===`roster`}function i(){try{let n=localStorage.getItem(e);return r(n)?n:t}catch{return t}}function a(t){try{localStorage.setItem(e,t)}catch{}}export{i as n,a as r,n as t};
