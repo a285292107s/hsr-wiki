@@ -1,0 +1,1 @@
+var e={Physical:16,Fire:30,Ice:24,Thunder:32,Wind:20,Quantum:46,Imaginary:28};function t(t){return t&&e[t]||24}export{t};
