@@ -6,6 +6,7 @@ import { useDetailView } from '../composables/use-detail-view';
 import { useScrollSpy } from '../composables/use-scroll-spy';
 import { useEnhancedForm } from '../composables/use-enhanced-form';
 import CharHero from '../character/CharHero.vue';
+import CharacterDeck from '../character/CharacterDeck.vue';
 import StatsPanel from '../character/StatsPanel.vue';
 import OverviewPanel from '../character/OverviewPanel.vue';
 import SkillsPanel from '../character/SkillsPanel.vue';
@@ -14,9 +15,9 @@ import BuildsPanel from '../character/BuildsPanel.vue';
 import ComparePanel from '../character/ComparePanel.vue';
 import EnhFormCards from '../character/EnhFormCards.vue';
 import { visibleSections, SECTION_IDX } from '../character/sections';
-import { loadSkillAnimations } from '../../services/api';
+import { loadLocalElements, loadSkillAnimations } from '../../services/api';
 import type { CharacterData, SkillAnimationsDb } from '../../services/types';
-import type { FormCard } from '../composables/use-enhanced-form';
+import type { FormCard, FormMode } from '../composables/use-enhanced-form';
 import '../../styles/skill-card.css';
 import '../../styles/character-hero.css';
 import '../../styles/character-skills.css';
@@ -24,9 +25,14 @@ import '../../styles/character-builds.css';
 import '../../styles/character-enhance.css';
 import '../../styles/character-compare.css';
 import '../../styles/character-skeleton.css';
+import '../../styles/character-deck.css';
+import { getSavedCharacterStyle } from '../../lib/catalog-style';
+import { elementTint } from '../../lib/element-tint';
 import { translate } from '../i18n';
 
 const t = translate;
+const stageStyle = getSavedCharacterStyle() === 'roster';
+const elementColor = ref('');
 
 const app = useAppStore();
 const char = useCharacterStore();
@@ -35,6 +41,13 @@ const formCards = computed<FormCard[]>(() => form.forms.value);
 const formMode = computed(() => form.mode.value);
 const formNotes = computed(() => form.notes.value);
 const formChanged = computed(() => form.changedCount.value);
+const deckForms = computed(() => formCards.value
+  .filter((f) => f.mode !== 'compare')
+  .map((f) => ({ mode: f.mode, key: f.key ?? '', label: f.label })));
+
+function onPickForm(mode: string, key: string): void {
+  form.pick(mode as FormMode, key || null);
+}
 const enhanceable = computed(() => char.enhKeys.length > 0);
 
 const { phase, showSkeleton, retry } = useDetailView({
@@ -47,6 +60,19 @@ const { phase, showSkeleton, retry } = useDetailView({
   },
 });
 const d = computed<CharacterData | null>(() => char.renderData);
+const stageVars = computed(() => (stageStyle
+  ? { '--c': elementColor.value || 'var(--primary)', '--p': `${elementTint(d.value?.damage_type)}%` }
+  : undefined));
+
+watch(d, async (dd) => {
+  if (!stageStyle || !dd) return;
+  try {
+    const els = await loadLocalElements() as Array<{ id: string; color?: string }>;
+    elementColor.value = els.find((e) => e.id === dd.damage_type)?.color ?? '';
+  } catch {
+    elementColor.value = '';
+  }
+}, { immediate: true });
 
 const animDb = ref<SkillAnimationsDb | null>(null);
 
@@ -179,7 +205,13 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div ref="pageRef" class="nk-page--detail nk-char-page" :aria-busy="phase === 'loading'">
+  <div
+    ref="pageRef"
+    class="nk-page--detail nk-char-page"
+    :data-style="stageStyle ? 'roster' : undefined"
+    :style="stageVars"
+    :aria-busy="phase === 'loading'"
+  >
     <main class="nk-char-main">
     <div
       v-if="phase === 'loading' && showSkeleton"
@@ -251,6 +283,18 @@ onBeforeUnmount(() => {
     </div>
 
     <template v-else-if="d">
+      <CharacterDeck
+        v-if="stageStyle"
+        :d="d"
+        :char-id="char.charId"
+        :name-cache="app.nameCache"
+        :item-db="app.itemDb"
+        :forms="deckForms"
+        :form-mode="formMode"
+        @pick-form="onPickForm"
+      />
+
+      <template v-else>
       <div ref="enhBarRef" class="nk-enh-bar" :data-nav-fade="navFade">
         <div class="nk-enh-bar__inner">
           <nav class="nk-secnav" :aria-label="t('cwRole.navAria')">
@@ -370,6 +414,7 @@ onBeforeUnmount(() => {
           <OverviewPanel :d="d" :sections="['profile']" />
         </section>
       </div>
+      </template>
     </template>
     </main>
   </div>

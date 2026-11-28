@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue';
+import { computed, ref } from 'vue';
 import { elemLabel, pathLabel } from '../../lib/enum-labels';
 import { useParallax } from '../composables/use-parallax';
-import { initSpineViewer } from './spine';
+import { useHeroSpine } from './use-hero-spine';
 import { avatarDrawCardUrl, elementIconUrl, escHtml, pathIconUrl } from '../../lib/format';
 import { bgStyle, imgAttrsWith } from '../../lib/image';
 import { characterBlurb } from '../../lib/character-blurb';
@@ -31,52 +31,16 @@ const heroDesc = computed(() => escHtml(characterBlurb(props.d.chara_info?.stori
 
 const heroRef = ref<HTMLElement | null>(null);
 const heroBgRef = ref<HTMLElement | null>(null);
-const spineVisible = ref(false);
+const { spineReady, spineVisible, toggle, setSpineEl } = useHeroSpine(() => props.charId);
 const { onMove: onHeroMove, onLeave: onHeroLeave, reset: resetParallax } = useParallax(
   heroRef, heroBgRef, { enabled: () => !spineVisible.value },
 );
 
-
-const spineRef = ref<HTMLElement | null>(null);
-const spineReady = ref(false);
-let spineCleanup: (() => void) | null = null;
-
-function startSpine(id: string): void {
-  if (spineCleanup) {
-    spineCleanup();
-    spineCleanup = null;
-  }
-  spineReady.value = false;
-  spineVisible.value = false;
-  if (!id || !spineRef.value) return;
-  spineRef.value.innerHTML = '';
-  spineCleanup = initSpineViewer(spineRef.value, id, () => {
-    spineReady.value = true;
-    spineVisible.value = true;
-  });
-}
-
-onMounted(async () => {
-  await nextTick();
-  startSpine(props.charId);
-});
-watch(() => props.charId, async (id) => {
-  await nextTick();
-  startSpine(id);
-});
-
 function toggleSpine(): void {
-  if (!spineReady.value) return;
-  spineVisible.value = !spineVisible.value;
+  toggle();
   if (spineVisible.value) resetParallax();
 }
 
-onBeforeUnmount(() => {
-  if (spineCleanup) {
-    spineCleanup();
-    spineCleanup = null;
-  }
-});
 </script>
 
 <template>
@@ -88,7 +52,7 @@ onBeforeUnmount(() => {
         :class="{ 'nk-dim': spineVisible }"
         :style="bgStyle(heroBg)"
       ></div>
-      <div ref="spineRef" class="nk-hero__spine" :class="{ 'nk-ready': spineVisible }"></div>
+      <div :ref="setSpineEl" class="nk-hero__spine" :class="{ 'nk-ready': spineVisible }"></div>
       <button
         class="nk-hero__toggle"
         :class="{ off: !spineVisible, 'has-anim': spineReady }"

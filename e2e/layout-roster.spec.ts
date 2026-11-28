@@ -113,4 +113,29 @@ test.describe('布局验收：角色图鉴 · 图签舞台样式', () => {
     await expect(page.locator('.nk-idx-card').first()).toBeVisible();
     await expect(page.locator('.nk-roster')).toHaveCount(0);
   });
+
+  test('图签样式：角色详情页沿用舞台头、章节条与图签版心', async ({ page }) => {
+    const { assertNoErrors } = collectConsoleIssues(page);
+    await page.addInitScript((key) => {
+      try { localStorage.setItem(key, 'roster'); } catch { /* storage 不可用即走默认 */ }
+    }, ROSTER_KEY);
+    await page.goto('/character/1005');
+
+    await expect(page.locator('.nk-char-page')).toHaveAttribute('data-style', 'roster');
+    await expect(page.locator('.nk-deck')).toBeVisible();
+    await expect(page.locator('.nk-deck__scr')).toHaveCount(5);
+    await expect(page.locator('.nk-deck__chip')).toHaveCount(5);
+    const wide = (page.viewportSize()?.width ?? 1440) >= 1024;
+    await expect(page.locator('.nk-char-page')).toHaveCSS('scroll-snap-type', wide ? 'y mandatory' : 'none');
+    if (wide) await expect(page.locator('.nk-deck__scr').first()).toHaveCSS('scroll-snap-align', 'start');
+    await expectNoPageOverflow(page);
+    assertNoErrors();
+  });
+
+  test('未设置偏好时角色详情页仍走卡片式 hero', async ({ page }) => {
+    await page.goto('/character/1005');
+    await expect(page.locator('.nk-hero--char')).toBeVisible();
+    await expect(page.locator('.nk-cstage')).toHaveCount(0);
+    await expect(page.locator('.nk-char-page')).not.toHaveAttribute('data-style', 'roster');
+  });
 });

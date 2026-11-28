@@ -12,6 +12,7 @@ import { stripLocalePrefix } from '../../lib/i18n/locales';
 import { userErrorDetail } from '../../lib/errors';
 import { getSavedTrailblazerGender, isTrailblazerId, trailblazerGenderOfId } from '../../lib/trailblazer';
 import { elemLabel, pathLabel } from '../../lib/enum-labels';
+import { elementTint } from '../../lib/element-tint';
 import { avatarDrawCardUrl, avatarShopIconUrl, elementIconUrl, pathIconUrl } from '../../lib/icons';
 import { useDelayedSkeleton } from '../composables/use-delayed-skeleton';
 import CdnImage from '../components/CdnImage.vue';
@@ -22,9 +23,6 @@ const router = useRouter();
 
 const ELEMENT_ORDER = ['Physical', 'Fire', 'Ice', 'Thunder', 'Wind', 'Quantum', 'Imaginary'];
 const PATH_ORDER = ['Warrior', 'Rogue', 'Mage', 'Shaman', 'Warlock', 'Knight', 'Priest', 'Memory', 'Elation'];
-const ELEMENT_TINT: Record<string, number> = {
-  Physical: 16, Fire: 30, Ice: 24, Thunder: 32, Wind: 20, Quantum: 46, Imaginary: 28,
-};
 
 interface RosterChar {
   id: string;
@@ -187,7 +185,7 @@ async function load(): Promise<void> {
         id: el,
         name: elementName(el),
         color: colorOf.get(el) || 'var(--text2)',
-        tint: ELEMENT_TINT[el] ?? 24,
+        tint: elementTint(el),
         chars: chars.filter((c) => c.element === el),
       });
     }

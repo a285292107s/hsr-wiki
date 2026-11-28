@@ -35,6 +35,7 @@
 - **筛选选项的取值域固定写死，不按当批数据现取**：从数据派生选项会在「本批恰好没有该类条目」时让选项消失、筛选栏跳位（如弱点元素恒取 7 项）；数据驱动只用于「有多少种就列多少种」的枚举（阵营 / 系列 / 命途），且须有单测兜「每个非空选项至少命中一条」。`src/app/catalog/pages/monster.ts`
 - **带专属样式的目录在 config `styles` 字段声明，不新增视图**：这条是规则；其盲区是**非列表页的两类例外**（枢纽页与专题页）不适用该断言——专题页无条目级快照，用目录页的断言去框它会得出假失败。`src/app/catalog/pages/shared.ts`
 - **同一目录的可替换样式：偏好存 localStorage、在 `CatalogPage` 内按 `config.id` 分支渲染独立组件，不要在 config 上开 `variant` 字段**：`character` 的「卡片 / 图签舞台」二选一即此形态——`getSavedCharacterStyle()` 在 `props.config.id === 'character'` 时决定渲染 `CharacterRosterStage.vue` 还是旧卡片网格，旧路径零改动。新组件必须**自己 import 其 CSS**（`import '../../styles/roster-stage.css'`）：`CatalogPage` 是动态 `import()` 组件，`<style scoped>` 之外的非 scoped 页面 CSS 不随组件自动注入，只靠 `config.styles` loader 会漏；漏了就是「逻辑对、整页裸奔」且构建不报错。`src/app/catalog/CharacterRosterStage.vue`
+  - **同一偏好也决定角色详情页形态**：舞台偏好下 `CharacterView` 不渲染面板流，而是挂 `CharacterDeck.vue`（五屏 + `scroll-snap-type: y mandatory`）。两个坑：①**snap 容器就是页面滚动容器本人**（`.nk-page--detail`），不是新开的 div——否则滚轮在屏内滚动、页面不响；②屏高必须写成 `calc(100dvh - var(--nk-nav-bar-size) - 39px)` 并配 `scroll-padding-top: 39px`，因为章节条是 `position: sticky` 而不是 fixed，漏任一条都会切到“半屏”。**≤1023 关闭 snap**（`scroll-snap-type: none` + 屏高 auto）：固定屏高在窄屏会截断内容，而截断数据比失去单屏体验更糟。覆盖规则一律写成 `.nk-char-page…` 靠特异度取胜，**不靠两份 CSS 的 import 顺序**。
 - **删掉 DOM 后钉住它的断言要「搬家」而不是删除**：先问断言锁的是元素还是关系——锁相对序的改成相对序断言、锁身份的改 `aria-labelledby`，直接删干净等于丢掉契约。
 - **删除类任务的任务描述必须附「必须存活的同名资产清单 + 验证命令」**：仓库存在同名不同物的概念（两个 season），只写「注意别删错」无效；给清单加 `git grep -c` 实测比形容词有效。
 
@@ -77,6 +78,10 @@
 - **跨文件的媒体查询归属只能靠读包围块或探针确认**：靠「我记得某文件有这条」推断会导向一个不存在的缺陷，进而为一个不存在的 bug 重排版面。`src/styles/character-skeleton.css`
 - **页面 CSS 绝不复制粘贴，共享部分下沉到已声明原语层**：同一批行样式让四个常青页共用 `renderCard`、列改多列时行样式仍全部来自 `endgame.css`，才是「不复制」的正确落法。
 - **改一个 fixed 层的高度前，先找谁按它的高度写死了避让值**：详情页 `padding-top` 是按吸顶条高度定的，导航抬升后条变长即盖住首屏，页面级截图上不易察觉。`src/styles/character-hero.css`
+- **舞台剧四屏按屏拆成「组件 + 样式」两文件，外壳与舞台屏留在原处**：`src/app/character/deck/Deck{Skills,Eidolons,Build,Archive}.vue` 各 import `src/styles/character-deck-{skills,eidolons,build,archive}.css`，`character-deck.css` 只留页面 / 章节条 / `nk-dside`·`nk-dwall` / 舞台屏。e2e 契约是「`.nk-deck__scr` 恰 5 个 + `data-style=roster`」，子组件根节点必须继续带这两个类；拆样式按原物理顺序切割，用规则数（247）与拆前截图逐字节比对兜底。03 屏由「成长」改为「星魂」（章节标签复用 `char.sec.eidolons`，与卡片式详情页同名），行迹/加成并入 02 屏第三个 tab（文案键 `char.deck.trace`，13 语言包同批补齐）。
+- **舞台屏「角色介绍」必须渲染角色档案首段的全部行，不能取首行**：`heroDesc` 曾 `escHtml(...).split('\\n')[0]`，而 90 个角色里 87 个档案首段是多行（3–4 行、最长 146 字），舞台屏因此只显示一句，用户会读成「文字丢失」。判据：渲染全文（`\\n → <br>`），并在 ≤700px 视口高度用 fs-6 / 1.55 压缩，避免 1024×600 档把口径注脚挤出屏。档案屏本身按 `stories` 0–4 全量渲染，逐篇比对「渲染长度（去空白，减页脚）= 数据长度（去空白）」可证无损——首段短是数据事实，不是截断。`src/app/character/CharacterDeck.vue`
+- **分屏吸附的让位只能有一处**：`.nk-char-page` 的 `scroll-padding-top: 39px` 已经把吸顶章节条让出来了，屏项再写 `scroll-margin-top: 39px` 会在部分视口（实测 1920×1080 吸附后 scrollTop 少 39、上一屏露出 39px）双倍让位；`goTo()` 是手算滚动位置，必须自己减 `railHeight()`，否则在 `scroll-snap-type:none` 的 ≤1023 档会把目标屏顶部藏到吸顶条下。判据：任意档「目标屏 top == 吸顶条 bottom」且上一屏 bottom 不大于它。`src/app/character/CharacterDeck.vue` `src/styles/character-deck.css`
+- **`scroll` 不冒泡但可捕获，分屏章节感知把监听挂 `window` capture**：只在 mount 时对当时算出的 scroller 绑一次，手机档屏高 auto、容器是否已溢出取决于数据/字体时序，漏绑时章节条与 `01/05` 计数会停在第一屏且控制台无错。回调里再取当前 scroller，并按 `event.target` 过滤，避免同页其它滚动容器串扰。`src/app/character/CharacterDeck.vue`
 
 ## 路由与外壳交互
 
