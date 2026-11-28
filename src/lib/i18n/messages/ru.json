@@ -663,7 +663,7 @@
   "settings.styleTitle": "Стиль каталога",
   "settings.styleDesc": "Отображение каталога и страницы персонажа. Применяется сразу и сохраняется автоматически.",
   "settings.styleCard": "Сетка карточек",
-  "settings.styleRoster": "Каталог · Семицветная сцена",
+  "settings.styleRoster": "Персонажи · Спектакль",
   "catalog.roster.railLabel": "Фильтры каталога персонажей",
   "catalog.roster.search": "Поиск персонажей",
   "catalog.roster.tabPath": "Путь",

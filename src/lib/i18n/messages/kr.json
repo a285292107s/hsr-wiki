@@ -663,7 +663,7 @@
   "settings.styleTitle": "도감 스타일",
   "settings.styleDesc": "캐릭터 도감과 캐릭터 상세 페이지의 표시 방식. 선택 즉시 적용되고 자동 저장됩니다.",
   "settings.styleCard": "카드 목록",
-  "settings.styleRoster": "도감 · 칠색 무대",
+  "settings.styleRoster": "캐릭터 도감 · 무대극",
   "catalog.roster.railLabel": "캐릭터 도감 필터",
   "catalog.roster.search": "캐릭터 검색",
   "catalog.roster.tabPath": "운명의 길",

@@ -91,6 +91,7 @@
 - **`router.options.history.state` ≠ `window.history.state`**：前者是 vue-router 自己维护的内存 ref，手动 `history.replaceState` 只改后者、绕不过前者 ⇒ 用它做「篡改内部状态再观察行为」的 A/B 探针会得到**假绿**（两条臂都走原分支）。要造这个条件只能重新加载文档（内部状态清零）。
 - **终局玩法页的「当期赛季」要同时拿到 id 与条目，两者不同源**：id 只能从目录卡 href（`/endgame/<mode>/<id>`）解析（卡片条目本身不带 id），条目另从详情数据取，可能单边缺失。只按 id 渲染时 `:to` 会退化成 `/endgame/<mode>/`，而 vue-router 非 strict 模式会**静默解析成自链接**（页面把自己标成当前页），文案里的赛季名也同时变空——渲染前提必须是两者都在。`src/app/views/EndgameModeView.vue`
 - **`scrollBehavior` 不要写 `behavior: 'instant'`**：目录页是内部容器滚动（window 不滚），显式 instant 会在卡片初渲染的关键路径上强制同步回流；缺省（auto）让浏览器自己挑。`src/app/router/index.ts`
+- **`/settings` 的「图鉴样式」分段控件是 560px 单行两等分网格，选项文字 `white-space: nowrap` 且列宽由内容撑开**：任一侧标签超 ~220px，另一侧就被挤窄（不报错，只是两半宽度不等，看着像两个不对称按钮）。选项文案属 UI 文案而非数据文本，改一处要整批核长度。判据：14px 半粗实测宽度 ≤220px；改后在 `/<locale>/settings` 取两侧 `.nk-seg__opt` 的 `getBoundingClientRect().width`，两值须相等。`src/app/views/SettingsView.vue`
 
 ## Store 与详情数据编排
 

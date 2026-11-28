@@ -663,7 +663,7 @@
   "settings.styleTitle": "図鑑スタイル",
   "settings.styleDesc": "キャラクター図鑑とキャラクター詳細ページの表示形式。選択は即時反映・自動保存されます。",
   "settings.styleCard": "カード一覧",
-  "settings.styleRoster": "図鑑 · 七色ステージ",
+  "settings.styleRoster": "キャラクター図鑑 · 舞台劇",
   "catalog.roster.railLabel": "キャラクター図鑑の絞り込み",
   "catalog.roster.search": "キャラクター検索",
   "catalog.roster.tabPath": "運命",

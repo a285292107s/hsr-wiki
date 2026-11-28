@@ -663,7 +663,7 @@
   "settings.styleTitle": "Catalog Style",
   "settings.styleDesc": "How the character catalog and character detail pages are presented. Changes apply instantly and are saved automatically.",
   "settings.styleCard": "Card Grid",
-  "settings.styleRoster": "Roster · Seven-Color Stage",
+  "settings.styleRoster": "Character Roster · Stage Play",
   "catalog.roster.railLabel": "Character catalog filters",
   "catalog.roster.search": "Search characters",
   "catalog.roster.tabPath": "Path",

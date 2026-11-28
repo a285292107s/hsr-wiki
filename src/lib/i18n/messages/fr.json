@@ -663,7 +663,7 @@
   "settings.styleTitle": "Style du catalogue",
   "settings.styleDesc": "Mode d'affichage du catalogue et de la fiche des personnages. Appliqué immédiatement et enregistré automatiquement.",
   "settings.styleCard": "Grille de cartes",
-  "settings.styleRoster": "Catalogue · Scène aux sept couleurs",
+  "settings.styleRoster": "Personnages · Pièce de théâtre",
   "catalog.roster.railLabel": "Filtres du catalogue des personnages",
   "catalog.roster.search": "Rechercher des personnages",
   "catalog.roster.tabPath": "Voie",

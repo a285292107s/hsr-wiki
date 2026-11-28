@@ -663,7 +663,7 @@
   "settings.styleTitle": "Estilo do catálogo",
   "settings.styleDesc": "Como o catálogo e a página de detalhe do personagem são exibidos. Aplicado na hora e salvo automaticamente.",
   "settings.styleCard": "Grade de cartões",
-  "settings.styleRoster": "Catálogo · Palco de Sete Cores",
+  "settings.styleRoster": "Personagens · Peça de teatro",
   "catalog.roster.railLabel": "Filtros do catálogo de personagens",
   "catalog.roster.search": "Buscar personagens",
   "catalog.roster.tabPath": "Caminho",

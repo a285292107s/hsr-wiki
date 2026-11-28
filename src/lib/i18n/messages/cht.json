@@ -663,7 +663,7 @@
   "settings.styleTitle": "圖鑑樣式",
   "settings.styleDesc": "角色圖鑑與角色詳情頁的呈現方式，選擇即時生效並自動儲存。",
   "settings.styleCard": "卡片列表",
-  "settings.styleRoster": "圖籤 · 七色舞台",
+  "settings.styleRoster": "角色圖籤 · 舞台劇",
   "catalog.roster.railLabel": "角色圖鑑篩選",
   "catalog.roster.search": "搜尋角色",
   "catalog.roster.tabPath": "命途",

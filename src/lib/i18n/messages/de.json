@@ -663,7 +663,7 @@
   "settings.styleTitle": "Katalogstil",
   "settings.styleDesc": "Darstellung von Charakterkatalog und Charakterdetailseite. Änderungen gelten sofort und werden automatisch gespeichert.",
   "settings.styleCard": "Kartenraster",
-  "settings.styleRoster": "Katalog · Siebenfarben-Bühne",
+  "settings.styleRoster": "Charaktere · Bühnenstück",
   "catalog.roster.railLabel": "Filter für den Charakterkatalog",
   "catalog.roster.search": "Charaktere suchen",
   "catalog.roster.tabPath": "Pfad",

@@ -663,7 +663,7 @@
   "settings.styleTitle": "สไตล์แคตตาล็อก",
   "settings.styleDesc": "รูปแบบการแสดงแคตตาล็อกและหน้ารายละเอียดตัวละคร ใช้ทันทีและบันทึกอัตโนมัติ",
   "settings.styleCard": "ตารางการ์ด",
-  "settings.styleRoster": "แคตตาล็อก · เวทีเจ็ดสี",
+  "settings.styleRoster": "แคตตาล็อกตัวละคร · ละครเวที",
   "catalog.roster.railLabel": "ตัวกรองแคตตาล็อกตัวละคร",
   "catalog.roster.search": "ค้นหาตัวละคร",
   "catalog.roster.tabPath": "เส้นทาง",

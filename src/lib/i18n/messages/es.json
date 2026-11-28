@@ -663,7 +663,7 @@
   "settings.styleTitle": "Estilo del catálogo",
   "settings.styleDesc": "Cómo se muestran el catálogo y la página de detalle de personajes. Se aplica al instante y se guarda automáticamente.",
   "settings.styleCard": "Cuadrícula de tarjetas",
-  "settings.styleRoster": "Catálogo · Escenario de siete colores",
+  "settings.styleRoster": "Personajes · Obra de teatro",
   "catalog.roster.railLabel": "Filtros del catálogo de personajes",
   "catalog.roster.search": "Buscar personajes",
   "catalog.roster.tabPath": "Senda",

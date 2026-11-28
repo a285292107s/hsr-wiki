@@ -663,7 +663,7 @@
   "settings.styleTitle": "Kiểu danh mục",
   "settings.styleDesc": "Cách hiển thị danh mục và trang chi tiết nhân vật. Áp dụng ngay và tự động lưu.",
   "settings.styleCard": "Lưới thẻ",
-  "settings.styleRoster": "Danh mục · Sân khấu Bảy Sắc",
+  "settings.styleRoster": "Nhân vật · Kịch sân khấu",
   "catalog.roster.railLabel": "Bộ lọc danh mục nhân vật",
   "catalog.roster.search": "Tìm nhân vật",
   "catalog.roster.tabPath": "Vận mệnh",
