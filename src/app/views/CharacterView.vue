@@ -291,6 +291,7 @@ onBeforeUnmount(() => {
         :item-db="app.itemDb"
         :forms="deckForms"
         :form-mode="formMode"
+        :anim-db="animDb"
         @pick-form="onPickForm"
       />
 

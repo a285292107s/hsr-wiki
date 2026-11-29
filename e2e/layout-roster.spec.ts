@@ -138,4 +138,72 @@ test.describe('布局验收：角色图鉴 · 图签舞台样式', () => {
     await expect(page.locator('.nk-cstage')).toHaveCount(0);
     await expect(page.locator('.nk-char-page')).not.toHaveAttribute('data-style', 'roster');
   });
+
+  test('图签样式：技能屏不再放大立绘，改出等级滑条与技能数据表', async ({ page }) => {
+    const { assertNoErrors } = collectConsoleIssues(page);
+    await page.addInitScript((key) => {
+      try { localStorage.setItem(key, 'roster'); } catch { /* storage 不可用即走默认 */ }
+    }, ROSTER_KEY);
+    await page.goto('/character/1005');
+    await page.locator('.nk-deck__chip').nth(1).click();
+
+    const skills = page.locator('.nk-deck__scr--skills');
+    await expect(skills.locator('.nk-dsk__plate')).toHaveCount(0);
+    const dataTab = (label: string) => skills.locator('.nk-dsk__dtab', { hasText: label });
+    const tableTab = dataTab('技能数据');
+    await expect(tableTab).toBeEnabled();
+
+    const level = skills.locator('.nk-dsk__lvval');
+    const prose = skills.locator('.nk-dsk__prose');
+    await expect(level).toHaveText('Lv.6/10');
+    const atSix = await prose.textContent();
+
+    await skills.locator('.nk-dsk__lvrange').focus();
+    await page.keyboard.press('ArrowLeft');
+    await expect(level).toHaveText('Lv.5/10');
+    await tableTab.click();
+    await expect(skills.locator('.nk-dsk__tbl tbody tr')).toHaveCount(10);
+    await expect(skills.locator('.nk-dsk__tbl tbody tr.is-on th')).toHaveText('Lv.5');
+    expect(await prose.textContent(), '调级后技能描述里的倍率必须跟着变').not.toBe(atSix);
+
+    await skills.locator('.nk-dsk__row').nth(3).click();
+    const srcTab = dataTab('强化来源');
+    await srcTab.click();
+    await expect(srcTab).toHaveClass(/is-on/);
+    await expect(skills.locator('.nk-dsk__src-item')).not.toHaveCount(0);
+
+    const animTab = dataTab('技能预览');
+    await expect(animTab).toBeEnabled();
+    await animTab.click();
+    await expect(skills.locator('.nk-dsk__anim-img')).toHaveAttribute('src', /.+/);
+
+    await expectNoPageOverflow(page);
+    assertNoErrors();
+  });
+
+  test('图签样式：技能屏左栏平铺子技能，等级随主技能', async ({ page }) => {
+    await page.addInitScript((key) => {
+      try { localStorage.setItem(key, 'roster'); } catch { /* storage 不可用即走默认 */ }
+    }, ROSTER_KEY);
+    await page.goto('/character/1213');
+    await page.locator('.nk-deck__chip').nth(1).click();
+
+    const skills = page.locator('.nk-deck__scr--skills');
+    await expect(skills.locator('.nk-dsk__row')).toHaveCount(8);
+    await expect(skills.locator('.nk-dsk__row--child')).toHaveCount(3);
+
+    const mainName = skills.locator('.nk-dsk__row:not(.nk-dsk__row--child) .nk-dsk__rowname').first();
+    const parentName = await mainName.textContent();
+    await skills.locator('.nk-dsk__row--child').first().click();
+    await expect(skills.locator('.nk-dsk__name')).not.toHaveText(parentName ?? '');
+
+    const slider = skills.locator('.nk-dsk__lvrange');
+    await expect(slider).toHaveAttribute('max', '10');
+    await expect(skills.locator('.nk-dsk__lvval')).toHaveText('Lv.6/10');
+    await slider.focus();
+    await page.keyboard.press('ArrowLeft');
+    await expect(skills.locator('.nk-dsk__lvval')).toHaveText('Lv.5/10');
+
+    await expectNoPageOverflow(page);
+  });
 });

@@ -3,12 +3,12 @@ import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { activeHref } from '../../lib/i18n/active';
 import { groupSkillsByFamily } from '../../lib/skill-family';
 import {
-  avatarDrawCardUrl, avatarRoundIconUrl, elementIconUrl, escHtml,
+  avatarDrawCardUrl, avatarRoundIconUrl, charStageForLevel, elementIconUrl, escHtml,
   fmtStatValue, itemName, levelStatValue, maxLevelStat, pathIconUrl,
 } from '../../lib/format';
 import { bgStyle, cdnSrc } from '../../lib/image';
 import { elemLabel, pathLabel, propLabel, relicSlotLabel } from '../../lib/enum-labels';
-import { MAX_CHAR_LEVEL, SLOT_ICONS } from '../../lib/constants';
+import { CHAR_STAGE_LEVEL_CAPS, MAX_CHAR_LEVEL, SLOT_ICONS } from '../../lib/constants';
 import { loadLocalLightCones, loadLocalRelicSet } from '../../services/api';
 import CdnImage from '../components/CdnImage.vue';
 import DeckSkills from './deck/DeckSkills.vue';
@@ -17,7 +17,7 @@ import DeckBuild from './deck/DeckBuild.vue';
 import DeckArchive from './deck/DeckArchive.vue';
 import { charAbilities, charAttrBonuses, charStories, charVoices } from './sections-data';
 import { translate } from '../i18n';
-import type { CharacterData, ItemDb, NameCache, RelicSetData, Skill } from '../../services/types';
+import type { CharacterData, ItemDb, NameCache, RelicSetData, Skill, SkillAnimationsDb } from '../../services/types';
 
 const t = translate;
 
@@ -34,6 +34,7 @@ const props = defineProps<{
   itemDb: ItemDb;
   forms?: DeckForm[];
   formMode?: string;
+  animDb: SkillAnimationsDb | null;
 }>();
 
 const emit = defineEmits<{ pickForm: [mode: string, key: string] }>();
@@ -143,14 +144,27 @@ const ranks = computed(() => Object.entries(props.d.ranks || {}));
 
 const pct = (n: number): string => `${Math.round(n * 1000) / 10}%`;
 
+const level = ref(MAX_CHAR_LEVEL);
+const stageCount = computed(() => Object.keys(props.d.stats ?? {}).length);
+const sliderEnabled = computed(() => stageCount.value === CHAR_STAGE_LEVEL_CAPS.length + 1);
+const stage = computed(() => charStageForLevel(level.value, stageCount.value));
+const fillPct = computed(() => ((level.value - 1) / Math.max(MAX_CHAR_LEVEL - 1, 1)) * 100);
+
+function onSlider(e: Event): void {
+  level.value = Number((e.target as HTMLInputElement).value);
+}
+
 const specs = computed(() => {
   const max = maxLevelStat(props.d.stats);
   if (!max) return [];
-  const grow = (base: number, add: number): string => fmtStatValue(Math.round(levelStatValue(base, add, MAX_CHAR_LEVEL)));
+  const stats = props.d.stats!;
+  const cur = (sliderEnabled.value && stats[String(stage.value)]) || max;
+  const lv = sliderEnabled.value ? level.value : MAX_CHAR_LEVEL;
+  const grow = (base: number, add: number): string => fmtStatValue(Math.round(levelStatValue(base, add, lv)));
   return [
-    { k: 'hp', l: t('common.stat.hp'), v: grow(max.hp_base, max.hp_add) },
-    { k: 'atk', l: t('common.stat.atk'), v: grow(max.attack_base, max.attack_add) },
-    { k: 'def', l: t('common.stat.def'), v: grow(max.defence_base, max.defence_add) },
+    { k: 'hp', l: t('common.stat.hp'), v: grow(cur.hp_base, cur.hp_add) },
+    { k: 'atk', l: t('common.stat.atk'), v: grow(cur.attack_base, cur.attack_add) },
+    { k: 'def', l: t('common.stat.def'), v: grow(cur.defence_base, cur.defence_add) },
     { k: 'spd', l: t('catalog.charge.speed'), v: fmtStatValue(max.speed_base) },
     { k: 'cr', l: t('prop.CriticalChanceBase'), v: pct(max.critical_chance) },
     { k: 'cd', l: t('prop.CriticalDamageBase'), v: pct(max.critical_damage) },
@@ -301,7 +315,6 @@ const stars = computed(() => '★'.repeat(parseInt(props.d.rarity.replace(/\D/g,
           <div class="nk-dstage__top">
             <CdnImage class="nk-dstage__glyph" :src="elementIconUrl(d.damage_type)" alt="" />
             <h2 id="nk-deck-t-stage" class="nk-dstage__el">{{ elementName }}</h2>
-            <span class="nk-dstage__no">NO.{{ charId }}<template v-if="d.chara_info && d.chara_info.camp"> · {{ d.chara_info.camp }}</template></span>
           </div>
           <div class="nk-dstage__mark" aria-hidden="true">{{ elementName }}</div>
           <div class="nk-dstage__art">
@@ -318,19 +331,41 @@ const stars = computed(() => '★'.repeat(parseInt(props.d.rarity.replace(/\D/g,
         </div>
 
         <div class="nk-dstage__side">
-          <div class="nk-dstage__tags">
-            <span v-if="d.chara_info && d.chara_info.camp" class="nk-dtag">{{ t('catalog.filter.camp') }} <b>{{ d.chara_info.camp }}</b></span>
-            <span v-if="d.sp_need" class="nk-dtag">{{ t('stat.energyCap') }} <b>{{ d.sp_need }}</b></span>
-            <span class="nk-dtag">{{ t('char.sec.stories') }} <b>{{ charId }}</b></span>
-          </div>
-          <p v-if="heroDesc" class="nk-dstage__lead" v-html="heroDesc"></p>
-          <dl class="nk-dspecs">
-            <div v-for="s in specs" :key="s.k" class="nk-dspec">
-              <dt>{{ s.l }}</dt>
-              <dd>{{ s.v }}</dd>
+          <div class="nk-dcard nk-dcard--id">
+            <div class="nk-dstage__tags">
+              <span v-if="d.chara_info && d.chara_info.camp" class="nk-dtag">{{ t('catalog.filter.camp') }} <b>{{ d.chara_info.camp }}</b></span>
+              <span class="nk-dtag">{{ t('char.sec.stories') }} <b>{{ charId }}</b></span>
             </div>
-          </dl>
-          <p class="nk-dstage__note">{{ t('stat.note') }}</p>
+          </div>
+          <div v-if="heroDesc" class="nk-dcard nk-dcard--lead">
+            <p class="nk-dstage__lead" v-html="heroDesc"></p>
+          </div>
+          <div class="nk-dcard nk-dcard--stats">
+            <div class="nk-dstage__statsh">
+              <h3 class="nk-dcard__h">{{ t('char.sec.stats') }}</h3>
+              <span v-if="sliderEnabled" class="nk-dstage__lvval">Lv.{{ level }}<i>/{{ MAX_CHAR_LEVEL }}</i></span>
+            </div>
+            <input
+              v-if="sliderEnabled"
+              class="nk-dstage__lvrange"
+              type="range"
+              min="1"
+              :max="MAX_CHAR_LEVEL"
+              :value="level"
+              :aria-label="t('stat.levelAria')"
+              :aria-valuetext="t('stat.levelValue', { level, stage })"
+              :style="{ '--fill': fillPct + '%' }"
+              @input="onSlider"
+            >
+            <dl class="nk-dspecs">
+              <div v-for="s in specs" :key="s.k" class="nk-dspec">
+                <dt>{{ s.l }}</dt>
+                <dd>{{ s.v }}</dd>
+              </div>
+              <div class="nk-dspec nk-dspec--empty" aria-hidden="true"></div>
+            </dl>
+            <p class="nk-dstage__note">{{ t('stat.note') }}</p>
+          </div>
         </div>
       </section>
 
@@ -338,7 +373,8 @@ const stars = computed(() => '★'.repeat(parseInt(props.d.rarity.replace(/\D/g,
         :skills="skills"
         :memo-skills="memoSkills"
         :memo-name="memoName"
-        :sp-need="d.sp_need"
+        :char-data="d"
+        :anim-db="animDb"
         :char-id="charId"
         :abilities="abilities"
         :bonuses="bonuses"
@@ -360,6 +396,5 @@ const stars = computed(() => '★'.repeat(parseInt(props.d.rarity.replace(/\D/g,
     </div>
   </div>
 </template>
-
 
 

@@ -70,8 +70,11 @@ function isCite(html: string): boolean {
 
 <template>
   <section class="nk-deck__scr nk-deck__scr--archive">
-    <aside class="nk-dside">
-      <div class="nk-dside__h"><h2>{{ t('char.sec.stories') }}</h2><span>05</span></div>
+    <aside class="nk-dside nk-darc__aside">
+      <header class="nk-darc__aside-h">
+        <h2>{{ t('char.sec.stories') }}</h2>
+        <span>{{ pad(stories.length) }}</span>
+      </header>
 
       <div class="nk-darc">
         <div class="nk-darc__list" role="group" :aria-label="t('char.sec.stories')">
@@ -91,7 +94,7 @@ function isCite(html: string): boolean {
         </div>
 
         <div v-if="voices.length" class="nk-darc__cv">
-          <div class="nk-dsub">{{ t('char.sec.profile') }}</div>
+          <div class="nk-darc__cv-h">{{ t('char.sec.profile') }}</div>
           <div class="nk-dvoices">
             <div v-for="v in voices" :key="v.lang">
               <span>{{ cvLabel(v.lang) }}</span>
@@ -107,10 +110,9 @@ function isCite(html: string): boolean {
         {{ pad(activeStory.idx) }}
       </div>
       <template v-if="activeStory">
-        <div class="nk-dsub nk-darc__kick">
-          <span>{{ pad(activeStory.idx) }}</span>
-          <h3>{{ t('char.storyLabel', { idx: activeStory.idx }) }}</h3>
-          <em>{{ pad(stories.length) }}</em>
+        <div class="nk-darc__kick">
+          <span class="nk-darc__kick-no">{{ pad(activeStory.idx) }}</span>
+          <h3 class="nk-darc__kick-t">{{ t('char.storyLabel', { idx: activeStory.idx }) }}</h3>
         </div>
         <div :key="activeStory.key" class="nk-darc__body">
           <article class="nk-darc__prose">

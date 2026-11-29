@@ -6,6 +6,7 @@ import { imgAttrs } from '../../lib/image';
 import { fmtDesc, fmtToughness, skillIconUrl, iconUrl } from '../../lib/format';
 
 import { extraTerms } from './utils';
+import { skillDefaultLevel, skillLevelTable, skillMaxLevel, skillSourceLinks } from './sections-data';
 
 import { translate } from '../i18n';
 
@@ -23,11 +24,8 @@ const props = defineProps<{
   animEntries?: SkillAnimEntry[] | null;
 }>();
 
-const maxLv = computed(() => (props.sk.level ? Object.keys(props.sk.level).length : 1));
-const defaultLv = computed(() =>
-  props.sk.type === 'Normal' ? Math.min(6, maxLv.value) : Math.min(10, maxLv.value),
-);
-const lv = ref(defaultLv.value);
+const maxLv = computed(() => skillMaxLevel(props.sk));
+const lv = ref(skillDefaultLevel(props.sk));
 
 function onSlider(e: Event): void {
   lv.value = Number((e.target as HTMLInputElement).value);
@@ -98,57 +96,7 @@ const needHtml = computed(() => {
   return fmtDesc(raw, (lvData && lvData.param_list) || []);
 });
 
-interface RatedLink {
-  kind: 'rank' | 'tree';
-  num: string;
-  name: string;
-  icon: string;
-  descHtml: string;
-}
-const ratedLinks = computed<RatedLink[]>(() => {
-  const links: RatedLink[] = [];
-  const data = props.charData;
-  if (!data) return links;
-  const rankIds = props.sk.rated_rank_id || [];
-  if (rankIds.length && data.ranks) {
-    for (const [num, rk] of Object.entries(data.ranks)) {
-      if (rankIds.includes(rk.id)) {
-        links.push({
-          kind: 'rank', num: 'E' + num, name: rk.name,
-          icon: rk.icon,
-          descHtml: fmtDesc(rk.desc, rk.param_list),
-        });
-      }
-    }
-  }
-  const treeIds = props.sk.rated_skill_tree_id || [];
-  if (treeIds.length && data.skill_trees) {
-    const byId = new Map<number, { name: string; desc: string; params: number[]; icon: string }>();
-    for (const tree of Object.values(data.skill_trees)) {
-      for (const node of Object.values(tree)) {
-        if (node.point_id && node.point_name) {
-          byId.set(node.point_id, {
-            name: node.point_name,
-            desc: node.point_desc || '',
-            params: node.param_list || [],
-            icon: node.icon || '',
-          });
-        }
-      }
-    }
-    for (const pid of treeIds) {
-      const hit = byId.get(pid) ?? byId.get(Number('1' + String(pid)));
-      if (hit) {
-        links.push({
-          kind: 'tree', num: String(pid), name: hit.name,
-          icon: hit.icon,
-          descHtml: fmtDesc(hit.desc, hit.params),
-        });
-      }
-    }
-  }
-  return links;
-});
+const ratedLinks = computed(() => skillSourceLinks(props.sk, props.charData));
 
 const linksOpen = ref(false);
 const linksEverOpened = ref(false);
@@ -167,24 +115,7 @@ const typeKey = computed(() => props.sk.type || '');
 
 const terms = computed(() => extraTerms(props.sk));
 
-interface TableRow {
-  lv: number;
-  cells: (number | string)[];
-}
-const table = computed<{ cols: string[]; rows: TableRow[] } | null>(() => {
-  const lvl = props.sk.level;
-  if (!lvl) return null;
-  const levels = Object.keys(lvl).map(Number).sort((a, b) => a - b);
-  if (levels.length <= 1) return null;
-  const maxParams = Math.max(...levels.map((l) => (lvl[l].param_list || []).length));
-  if (maxParams === 0) return null;
-  const cols = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.slice(0, maxParams).split('');
-  const rows = levels.map((l) => {
-    const pl = lvl[l].param_list || [];
-    return { lv: l, cells: cols.map((_, i) => (pl[i] != null ? pl[i] : '')) };
-  });
-  return { cols, rows };
-});
+const table = computed(() => skillLevelTable(props.sk));
 const tableOpen = ref(false);
 const tableEverOpened = ref(false);
 function toggleTable(): void {
