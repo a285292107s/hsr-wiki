@@ -323,21 +323,43 @@
 
 .nk-dsk__brief .nk-dcard + .nk-dcard { margin-top: 0; }
 
-.nk-dsk__brief .nk-dcard--hero { padding: var(--deck-sp-2) var(--deck-sp-4);
-  background: var(--nk-deck-card-hi); }
+.nk-dsk__brief .nk-dcard--head { padding: var(--deck-sp-2) 0;
+  background: transparent; }
 
-.nk-dsk__brief .nk-dcard--desc { padding: var(--deck-sp-2) var(--deck-sp-4); }
+.nk-dsk__brief .nk-dcard--desc { padding: var(--deck-sp-3) var(--deck-sp-4);
+  background: var(--nk-deck-card-hi); }
 
 .nk-dsk__brief .nk-dcard--metrics { padding: var(--deck-sp-2) var(--deck-sp-4);
   background: var(--nk-deck-card); }
 
 .nk-dsk__hd { display: flex;
-  align-items: flex-end;
+  align-items: center;
   justify-content: space-between;
-  gap: var(--deck-sp-4);
+  flex-wrap: wrap;
+  gap: var(--deck-sp-2) var(--deck-sp-4);
   flex: none;
   padding: 0;
   border: 0; }
+
+.nk-dsk__titles { display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: var(--deck-sp-2);
+  min-width: 0;
+  flex: 1; }
+
+.nk-dsk__meta { display: inline-flex;
+  align-items: baseline;
+  gap: var(--deck-sp-1);
+  flex: none; }
+
+.nk-dsk__meta .nk-dsk__ktype { font-size: var(--nk-fs-5);
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--nk-deck-body); }
+
+.nk-dsk__meta .nk-dsk__ktag { font-size: var(--nk-fs-5);
+  color: var(--nk-deck-label); }
 
 .nk-dsk__name { flex: none;
   margin: 0;
@@ -350,20 +372,21 @@
   color: var(--text-bright);
   overflow-wrap: anywhere; }
 
-.nk-dsk__titles { display: flex;
-  flex-direction: column;
-  gap: var(--deck-sp-1);
-  min-width: 0;
-  flex: 1; }
-
-.nk-dsk__hd .nk-dsk__name { min-width: 0; }
+.nk-dsk__hd .nk-dsk__name { min-width: 0;
+  font-size: var(--nk-fs-title-2); }
 
 .nk-dsk__lv { display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: var(--deck-sp-1);
-  flex: none;
-  width: 148px; }
+  align-items: center;
+  gap: var(--deck-sp-2);
+  flex: none; }
+
+.nk-dsk__ord { font-family: var(--font-body);
+  font-size: var(--nk-fs-4);
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--nk-deck-label);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap; }
 
 .nk-dsk__lvval { font-family: var(--font-body);
   font-size: var(--nk-fs-7);
@@ -379,7 +402,7 @@
 
 .nk-dsk__lvrange { -webkit-appearance: none;
   appearance: none;
-  width: 100%;
+  width: 148px;
   height: 14px;
   margin: 0;
   background: transparent;
@@ -429,8 +452,8 @@
 
 .nk-dsk__prose { margin: 0;
   max-width: var(--nk-prose-max);
-  font-size: var(--nk-fs-6);
-  line-height: 1.85;
+  font-size: var(--nk-fs-7);
+  line-height: 1.75;
   color: var(--text); }
 
 .nk-dsk__prose :where(.hl) { color: var(--gold); font-weight: 700; }
@@ -487,7 +510,7 @@
 
 .nk-dsk__cell dd { margin: var(--deck-sp-1) 0 0;
   font-family: var(--font-body);
-  font-size: var(--nk-fs-title-1);
+  font-size: var(--nk-fs-8);
   font-weight: 700;
   line-height: 1;
   letter-spacing: -0.02em;
@@ -826,6 +849,7 @@
 
 @media (max-width: 1279px) {
   .nk-dsk__name { font-size: var(--nk-fs-title-3); }
+  .nk-dsk__hd .nk-dsk__name { font-size: var(--nk-fs-title-1); }
   .nk-dsk__art { width: 220px; height: 220px; }
   .nk-dsk__artno { font-size: var(--nk-fs-title-1); }
   .nk-dsk__cell dd { font-size: var(--nk-fs-8); }
@@ -834,8 +858,8 @@
 /* 矮桌面（1366×768 / 1280×720 等）：压缩脚本页使其仍收进一屏，不出现整屏滚动 */
 @media (min-width: 1024px) and (max-height: 820px) {
   .nk-dsk__name { font-size: var(--nk-fs-title-3); }
-  .nk-dsk__brief .nk-dcard--hero,
-  .nk-dsk__brief .nk-dcard--desc { padding: var(--deck-sp-1) var(--deck-sp-4); }
+  .nk-dsk__hd .nk-dsk__name { font-size: var(--nk-fs-title-1); }
+  .nk-dsk__brief .nk-dcard--desc { padding: var(--deck-sp-2) var(--deck-sp-4); }
   .nk-dsk__cell { padding: 2px var(--deck-sp-2); }
   .nk-dsk__cell dd { font-size: var(--nk-fs-8); }
   .nk-dsk__tbl th,
@@ -892,17 +916,16 @@
   .nk-dsk__row { width: 262px; min-height: 72px; gap: var(--deck-sp-1); }
   .nk-dsk__rowic { display: none; }
   .nk-dsk__row--child { padding-left: var(--deck-sp-3); }
-  .nk-dsk__brief .nk-dcard--hero,
+  .nk-dsk__brief .nk-dcard--head { padding: var(--deck-sp-2) 0; }
   .nk-dsk__brief .nk-dcard--desc,
   .nk-dsk__data { padding: var(--deck-sp-3); }
   .nk-dsk__brief .nk-dcard--metrics { padding: var(--deck-sp-2) var(--deck-sp-3); }
   .nk-dsk__hd { flex-wrap: wrap;
     align-items: flex-start;
     gap: var(--deck-sp-2); }
-  .nk-dsk__name { font-size: var(--nk-fs-title-2); }
-  .nk-dsk__lv { align-items: stretch;
-    width: 100%; }
-  .nk-dsk__lvval { text-align: right; }
+  .nk-dsk__hd .nk-dsk__name { font-size: var(--nk-fs-title-2); }
+  .nk-dsk__lv { width: 100%; }
+  .nk-dsk__lvrange { flex: 1; width: auto; }
   .nk-dsk__prose { font-size: var(--nk-fs-6); line-height: 1.8; }
   .nk-dsk__cell { flex: 1 1 44%; padding: var(--deck-sp-2) var(--deck-sp-2); }
   .nk-dsk__cell:first-child { padding-left: var(--deck-sp-2); }

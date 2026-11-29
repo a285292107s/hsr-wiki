@@ -331,19 +331,18 @@ function levelOf(r: DeckSkillRow): string {
       </template>
 
       <template v-else-if="picked">
-        <div class="nk-dsub nk-dsk__kick">
-          <span class="nk-dsk__ktype">{{ typeOf(picked) }}</span>
-          <span v-if="picked.tag" class="nk-dsk__ktag">{{ picked.tag }}</span>
-          <em>{{ ordinal }} / {{ totalNo }}</em>
-        </div>
-
         <div class="nk-dsk__desk">
           <div class="nk-dsk__brief">
-            <div class="nk-dcard nk-dcard--hero nk-dsk__hd">
+            <div class="nk-dcard nk-dcard--head nk-dsk__hd">
               <div class="nk-dsk__titles">
+                <div class="nk-dsk__meta">
+                  <span class="nk-dsk__ktype">{{ typeOf(picked) }}</span>
+                  <span v-if="picked.tag" class="nk-dsk__ktag">{{ picked.tag }}</span>
+                </div>
                 <h3 class="nk-dsk__name">{{ picked.name }}</h3>
               </div>
               <div class="nk-dsk__lv">
+                <span class="nk-dsk__ord">{{ ordinal }} / {{ totalNo }}</span>
                 <span class="nk-dsk__lvval">Lv.{{ effLv }}<template v-if="officialMaxLv > 1"><i>/{{ officialMaxLv }}</i></template></span>
                 <input
                   v-if="maxLv > 1"
