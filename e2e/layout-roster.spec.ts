@@ -181,6 +181,48 @@ test.describe('布局验收：角色图鉴 · 图签舞台样式', () => {
     assertNoErrors();
   });
 
+  test('图签样式：档案屏滚轮上滑不被内层滚动区吞掉、可回到上一屏 @viewport-pinned', async ({ page }) => {
+    const { assertNoErrors } = collectConsoleIssues(page);
+    await page.setViewportSize({ width: 1440, height: 620 });
+    await page.addInitScript((key) => {
+      try { localStorage.setItem(key, 'roster'); } catch { /* storage 不可用即走默认 */ }
+    }, ROSTER_KEY);
+    await page.goto('/character/1308');
+    await expect(page.locator('.nk-deck__scr')).toHaveCount(5);
+
+    const scrollerTop = () => page.evaluate(() => {
+      let sc: HTMLElement | null = document.querySelector('.nk-deck');
+      while (sc && !(sc.scrollHeight > sc.clientHeight + 8)) sc = sc.parentElement;
+      return sc ? sc.scrollTop : -1;
+    });
+
+    await page.locator('.nk-deck__chip').last().click();
+    let before = -1;
+    for (let i = 0; i < 60; i++) {
+      before = await scrollerTop();
+      if (before > 400) break;
+      await page.waitForTimeout(100);
+    }
+    await page.waitForTimeout(300);
+    before = await scrollerTop();
+
+    expect(before, '应停靠在最后一屏（档案屏）。').toBeGreaterThan(page.viewportSize()!.height - 40);
+
+    const well = await page.evaluate(() => {
+      const body = document.querySelector('.nk-darc__body') as HTMLElement;
+      if (body) body.scrollTop = 0;
+      const r = body.getBoundingClientRect();
+      return { x: r.left + r.width / 2, y: r.top + Math.min(40, r.height / 2) };
+    });
+    await page.mouse.move(well.x, well.y);
+    await page.mouse.wheel(0, -900);
+    await page.waitForTimeout(700);
+
+    const after = await scrollerTop();
+    expect(after, '鼠标悬于整页档案正文上、滚轮上滑必须能离开本屏（回到上一屏），不得被内层滚动区的 overscroll 边界吞掉').toBeLessThan(before - 50);
+    assertNoErrors();
+  });
+
   test('图签样式：技能屏左栏平铺子技能，等级随主技能', async ({ page }) => {
     await page.addInitScript((key) => {
       try { localStorage.setItem(key, 'roster'); } catch { /* storage 不可用即走默认 */ }
