@@ -25,6 +25,7 @@ import '../../styles/character-builds.css';
 import '../../styles/character-enhance.css';
 import '../../styles/character-compare.css';
 import '../../styles/character-skeleton.css';
+import '../../styles/character-stage-grid.css';
 import '../../styles/character-deck.css';
 import { getSavedCharacterStyle } from '../../lib/catalog-style';
 import { elementTint } from '../../lib/element-tint';

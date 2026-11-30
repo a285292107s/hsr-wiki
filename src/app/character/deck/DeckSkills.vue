@@ -285,6 +285,19 @@ function levelOf(r: DeckSkillRow): string {
             </span>
           </button>
         </div>
+
+        <div v-if="tab === 'trace' && bonuses.length" class="nk-dbonus nk-dbonus--trace">
+          <div class="nk-dbonus__h">{{ t('char.sec.bonuses') }} <span class="nk-dbonus__k">{{ bonuses.length }}</span></div>
+          <ul class="nk-dbonus__list">
+            <li v-for="b in bonuses" :key="b.type" class="nk-dbonus__row">
+              <span class="nk-dbonus__lab">
+                <CdnImage v-if="b.icon" class="nk-dbonus__ic" :src="b.icon" alt="" />
+                <span class="nk-dbonus__n">{{ b.name }}</span>
+              </span>
+              <span class="nk-dbonus__v">{{ b.value }}</span>
+            </li>
+          </ul>
+        </div>
       </div>
     </aside>
 
@@ -300,31 +313,6 @@ function levelOf(r: DeckSkillRow): string {
             <h3 class="nk-dsk__name">{{ trace.name }}</h3>
             <div class="nk-dsk__prose-wrap">
               <p class="nk-dsk__prose" v-html="trace.descHtml"></p>
-            </div>
-
-            <div v-if="bonuses.length" class="nk-dbonus nk-dbonus--trace">
-              <div class="nk-dbonus__h">{{ t('char.sec.bonuses') }} <span class="nk-dbonus__k">{{ bonuses.length }}</span></div>
-              <ul class="nk-dbonus__list">
-                <li v-for="b in bonuses" :key="b.type" class="nk-dbonus__row">
-                  <span class="nk-dbonus__lab">
-                    <CdnImage v-if="b.icon" class="nk-dbonus__ic" :src="b.icon" alt="" />
-                    <span class="nk-dbonus__n">{{ b.name }}</span>
-                  </span>
-                  <span class="nk-dbonus__v">{{ b.value }}</span>
-                </li>
-              </ul>
-            </div>
-          </div>
-          <div
-            :key="trace.pointId ?? trace.idx"
-            class="nk-dsk__plate"
-            :class="{ 'is-typographic': !trace.icon }"
-            aria-hidden="true"
-          >
-            <div class="nk-dsk__frame">
-              <CdnImage v-if="trace.icon" class="nk-dsk__art" :src="trace.icon" alt="" />
-              <span class="nk-dsk__frame-type">{{ t('char.deck.trace') }}</span>
-              <span class="nk-dsk__artno">{{ traceNo }}</span>
             </div>
           </div>
         </div>

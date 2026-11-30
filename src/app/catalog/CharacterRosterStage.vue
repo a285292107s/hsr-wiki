@@ -16,6 +16,7 @@ import { elementTint } from '../../lib/element-tint';
 import { avatarDrawCardUrl, avatarShopIconUrl, elementIconUrl, pathIconUrl } from '../../lib/icons';
 import { useDelayedSkeleton } from '../composables/use-delayed-skeleton';
 import CdnImage from '../components/CdnImage.vue';
+import '../../styles/character-stage-grid.css';
 import '../../styles/roster-stage.css';
 
 const { t } = useI18n();

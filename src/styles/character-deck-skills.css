@@ -2,24 +2,6 @@
    维度分卡：标题卡(--nk-deck-card-hi) / 描述·指标·数据区(--nk-deck-card) / 指标条
    卡面与屏色场同色相（--c 注入纯黑 --blk-950），分隔只用色阶 + 间距梯度；真实 <table> 行线保留。 */
 
-.nk-deck__scr--skills {
-  --deck-sp-1: 6px;
-  --deck-sp-2: 10px;
-  --deck-sp-3: 16px;
-  --deck-sp-4: 24px;
-  --deck-sp-5: 40px;
-  --nk-deck-card: color-mix(in srgb, var(--c) 16%, var(--blk-950));
-  --nk-deck-card-hi: color-mix(in srgb, var(--c) 22%, var(--blk-950));
-}
-
-@media (min-width: 1024px) {
-  .nk-deck__scr.nk-deck__scr--skills {
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    column-gap: clamp(12px, 1.1vw, 18px); }
-  .nk-deck__scr--skills > .nk-dside { grid-column: 1 / span 4; }
-  .nk-deck__scr--skills > .nk-dwall { grid-column: 5 / span 8; }
-}
-
 /* ── 左栏：剧目菜单 ─────────────────────────────── */
 
 .nk-deck__scr--skills > .nk-dside,
@@ -189,7 +171,7 @@
 
 .nk-dtalents { display: flex;
   flex-direction: column;
-  flex: 1;
+  flex: 0 1 auto;
   min-height: 0;
   gap: var(--deck-sp-1);
   overflow-x: hidden;
@@ -201,8 +183,8 @@
   display: flex;
   align-items: center;
   gap: var(--deck-sp-2);
-  flex: 1 1 0;
-  min-height: 60px;
+  flex: 0 1 auto;
+  min-height: 104px;
   padding: var(--deck-sp-2) var(--deck-sp-2) var(--deck-sp-2) var(--deck-sp-1);
   border: 0;
   border-radius: var(--nk-radius-1);
@@ -443,12 +425,7 @@
 
 .nk-dsk__brief .nk-dsk__prose-wrap { flex: none; }
 
-.nk-dsk__info .nk-dsk__prose-wrap { flex: 1 1 auto;
-  min-height: 0;
-  overflow-x: hidden;
-  overflow-y: auto;
-  scrollbar-width: thin;
-  scrollbar-color: var(--nk-scrollbar-thumb) var(--nk-scrollbar-track); }
+.nk-dsk__info .nk-dsk__prose-wrap { flex: none; }
 
 .nk-dsk__prose { margin: 0;
   max-width: var(--nk-prose-max);
@@ -705,67 +682,24 @@
   font-size: var(--nk-fs-5);
   color: var(--nk-deck-label); }
 
-/* ── 行迹脚本页（plate）──────────────────────── */
+/* ── 行迹脚本页 ───────────────────────────────── */
 
-.nk-dsk__stage { display: grid;
-  grid-template-columns: minmax(0, 1.3fr) minmax(260px, 0.7fr);
-  gap: var(--deck-sp-4);
+.nk-dsk__stage { display: flex;
+  flex-direction: column;
+  justify-content: safe center;
   flex: 1;
   min-width: 0;
   min-height: 0; }
 
 .nk-dsk__info { display: flex;
   flex-direction: column;
-  gap: var(--deck-sp-2);
-  min-width: 0;
-  min-height: 0;
-  animation: nk-dsk-in 260ms var(--nk-ease-out); }
-
-.nk-dsk__plate { display: flex;
-  flex-direction: column;
-  min-width: 0;
-  min-height: 0;
-  animation: nk-dsk-in 260ms var(--nk-ease-out); }
-
-.nk-dsk__frame { position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  gap: var(--deck-sp-3);
   width: 100%;
-  height: 100%;
-  border-radius: var(--nk-radius-1);
-  background: var(--nk-deck-card); }
+  min-width: 0;
+  min-height: 0;
+  animation: nk-dsk-in 260ms var(--nk-ease-out); }
 
-.nk-dsk__art { width: min(260px, 76%);
-  height: auto;
-  aspect-ratio: 1;
-  object-fit: contain;
-  opacity: 0.9; }
-
-.nk-dsk__frame-type { position: absolute;
-  top: var(--deck-sp-2);
-  right: var(--deck-sp-3);
-  writing-mode: vertical-rl;
-  font-size: var(--nk-fs-5);
-  font-weight: 500;
-  letter-spacing: 0;
-  color: var(--nk-deck-label); }
-
-.nk-dsk__plate.is-typographic .nk-dsk__frame-type { position: static;
-  font-size: var(--nk-fs-title-3);
-  letter-spacing: 0.08em;
-  color: var(--nk-deck-ghost); }
-
-.nk-dsk__artno { position: absolute;
-  left: var(--deck-sp-3);
-  bottom: var(--deck-sp-2);
-  font-family: var(--font-body);
-  font-size: var(--nk-fs-title-2);
-  font-weight: 700;
-  line-height: 0.9;
-  letter-spacing: -0.02em;
-  color: var(--nk-deck-ghost);
-  font-variant-numeric: tabular-nums; }
+.nk-dsk__info .nk-dsk__name { margin-bottom: var(--deck-sp-1); }
 
 /* ── 行迹加成 ─────────────────────────────────── */
 
@@ -819,26 +753,24 @@
   white-space: nowrap;
   color: var(--text-bright); }
 
-.nk-dbonus--trace { margin-top: auto; }
-
-.nk-dbonus--trace .nk-dbonus__list { display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: minmax(0, 1fr);
-  gap: var(--deck-sp-3); }
-
-.nk-dbonus--trace .nk-dbonus__row { display: flex;
-  flex-direction: column;
-  align-items: flex-start;
+.nk-dbonus--trace { margin-top: var(--deck-sp-2);
+  padding-top: var(--deck-sp-3);
   gap: var(--deck-sp-1);
-  min-height: 0;
-  padding: 0; }
+  border-top: 1px solid var(--line-1); }
 
-.nk-dbonus--trace .nk-dbonus__lab { display: flex;
-  align-items: center;
-  gap: var(--deck-sp-1);
-  min-width: 0; }
+.nk-dbonus--trace .nk-dbonus__h { font-size: var(--nk-fs-5);
+  color: var(--nk-deck-body); }
 
-.nk-dbonus--trace .nk-dbonus__v { font-size: var(--nk-fs-7); }
+.nk-dbonus--trace .nk-dbonus__list { gap: 0; }
+
+.nk-dbonus--trace .nk-dbonus__row { justify-content: space-between;
+  min-height: 32px; }
+
+.nk-dbonus--trace .nk-dbonus__row + .nk-dbonus__row { border-top: 1px solid var(--line-1); }
+
+.nk-dbonus--trace .nk-dbonus__lab { flex: 1; }
+
+.nk-dbonus--trace .nk-dbonus__v { font-size: var(--nk-fs-6); }
 
 @keyframes nk-dsk-in {
   from { opacity: 0.001; transform: translateY(6px); }
@@ -850,8 +782,6 @@
 @media (max-width: 1279px) {
   .nk-dsk__name { font-size: var(--nk-fs-title-3); }
   .nk-dsk__hd .nk-dsk__name { font-size: var(--nk-fs-title-1); }
-  .nk-dsk__art { width: 220px; height: 220px; }
-  .nk-dsk__artno { font-size: var(--nk-fs-title-1); }
   .nk-dsk__cell dd { font-size: var(--nk-fs-8); }
 }
 
@@ -864,6 +794,8 @@
   .nk-dsk__cell dd { font-size: var(--nk-fs-8); }
   .nk-dsk__tbl th,
   .nk-dsk__tbl td { padding: 2px var(--deck-sp-1); }
+  .nk-dtal { min-height: 88px; }
+  .nk-dbonus--trace .nk-dbonus__row { min-height: 28px; }
 }
 
 @media (max-width: 1023px) {
@@ -879,15 +811,8 @@
     width: 280px;
     min-height: 84px;
     padding: var(--deck-sp-2) var(--deck-sp-3); }
-  .nk-dsk__stage { display: flex;
-    flex-direction: column;
-    gap: var(--deck-sp-3);
+  .nk-dsk__stage { justify-content: flex-start;
     flex: none; }
-  .nk-dsk__plate { order: -1; animation: none; }
-  .nk-dsk__frame { height: 220px; }
-  .nk-dsk__art { width: 148px; height: 148px; }
-  .nk-dsk__artno { left: var(--deck-sp-3); bottom: var(--deck-sp-1); font-size: var(--nk-fs-title-3); }
-  .nk-dsk__frame-type { top: var(--deck-sp-1); right: var(--deck-sp-2); }
   .nk-dsk__info { animation: none; }
   .nk-dsk__info .nk-dsk__prose-wrap { overflow: visible; }
   .nk-dsk__desk { overflow: visible; }
@@ -905,15 +830,23 @@
     min-height: 84px;
     padding: var(--deck-sp-2) var(--deck-sp-3); }
   .nk-dtal__ic { width: 44px; height: 44px; }
-  .nk-dbonus--trace .nk-dbonus__list { grid-auto-flow: row;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--deck-sp-2); }
+  .nk-dbonus--trace { margin-top: var(--deck-sp-2);
+    padding-top: var(--deck-sp-2); }
+  .nk-dbonus--trace .nk-dbonus__row { min-height: 44px; }
+
+  .nk-deck__scr--skills .nk-dside { gap: var(--deck-sp-2); }
+  .nk-deck__scr--skills > .nk-dwall { gap: var(--deck-sp-2); }
+  .nk-dsk__name { font-size: var(--nk-fs-title-2); }
+  .nk-dsk__hd .nk-dsk__name { font-size: var(--nk-fs-title-2); }
+  .nk-dsk__titles { flex: 1 1 100%; }
+  .nk-dsk__lv { width: 100%; }
+  .nk-dsk__lvrange { flex: 1; width: auto; min-width: 0; }
 }
 
 @media (max-width: 767px) {
   .nk-dsk__tab { padding: 0 var(--deck-sp-2); font-size: var(--nk-fs-5); }
   .nk-dsk__tabsnote { display: none; }
-  .nk-dsk__row { width: 262px; min-height: 72px; gap: var(--deck-sp-1); }
+  .nk-dsk__row { width: 264px; min-height: 72px; gap: var(--deck-sp-1); }
   .nk-dsk__rowic { display: none; }
   .nk-dsk__row--child { padding-left: var(--deck-sp-3); }
   .nk-dsk__brief .nk-dcard--head { padding: var(--deck-sp-2) 0; }
@@ -930,16 +863,10 @@
   .nk-dsk__cell { flex: 1 1 44%; padding: var(--deck-sp-2) var(--deck-sp-2); }
   .nk-dsk__cell:first-child { padding-left: var(--deck-sp-2); }
   .nk-dsk__cell dd { font-size: var(--nk-fs-8); }
-  .nk-dsk__frame { height: 160px; }
-  .nk-dsk__art { width: 112px; height: 112px; }
-  .nk-dsk__artno { left: var(--deck-sp-2); bottom: var(--deck-sp-1); font-size: var(--nk-fs-title-2); }
-  .nk-dsk__frame-type { display: none; }
-  .nk-dsk__plate.is-typographic .nk-dsk__frame-type { display: block; font-size: var(--nk-fs-title-1); }
   .nk-dsk__tbl th,
   .nk-dsk__tbl td { padding: var(--deck-sp-1) 4px; }
   .nk-dtal { width: 262px; min-height: 72px; gap: var(--deck-sp-1); }
   .nk-dtal__ic { width: 40px; height: 40px; }
-  .nk-dbonus--trace .nk-dbonus__v { font-size: var(--nk-fs-6); }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -953,8 +880,7 @@
   .nk-dtal__no,
   .nk-dtal__name { transition: none; }
   .nk-dsk__brief,
-  .nk-dsk__info,
-  .nk-dsk__plate { animation: none; }
+  .nk-dsk__info { animation: none; }
   .nk-dsk-fade-enter-active,
   .nk-dsk-fade-leave-active { transition: none; }
 }

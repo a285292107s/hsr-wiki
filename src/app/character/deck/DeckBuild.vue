@@ -32,7 +32,7 @@ const pad2 = (n: number) => String(n).padStart(2, '0');
   <section class="nk-deck__scr nk-deck__scr--build">
     <aside class="nk-dside">
       <div class="nk-dside__h"><h2>{{ t('char.deck.build') }}</h2><span>04</span></div>
-      <div class="nk-dsub">{{ t('catalog.lightcone.title') }}<span class="nkb__n">{{ cones.length }}</span></div>
+      <div class="nk-dsub">{{ t('catalog.lightcone.title') }}</div>
       <div class="nk-dcones">
         <a
           v-if="featured"
@@ -72,9 +72,12 @@ const pad2 = (n: number) => String(n).padStart(2, '0');
       </div>
     </aside>
     <div class="nk-dwall">
-      <div class="nkb">
+      <div
+        class="nkb"
+        :class="{ 'is-duo': teams.length === 2, 'is-tall': teams.length === 3, 'is-dense': teams.length > 3 }"
+      >
         <section v-if="relicMain.length || relicPieces.length" class="nkb__band nkb__band--slot">
-          <div class="nk-dsub">{{ t('catalog.relic.title') }}<span class="nkb__n">{{ pad2(relicMain.length) }}</span></div>
+          <div class="nk-dsub">{{ t('relic.sec.main') }}</div>
           <div class="nk-dslots">
             <div v-for="s in relicMain" :key="s.slot + s.prop" class="nk-dslot">
               <CdnImage class="nk-dslot__ic" :src="s.icon" alt="" />
@@ -82,9 +85,17 @@ const pad2 = (n: number) => String(n).padStart(2, '0');
               <b class="nk-dslot__v">{{ s.prop }}</b>
             </div>
           </div>
+          <div v-if="relicSubs.length" class="nkb__rail">
+            <div class="nkb__rail-h">{{ t('build.recommendedSub') }}</div>
+            <span v-for="(s, i) in relicSubs" :key="s" class="nkb__chip">
+              <b>{{ s }}</b>
+              <i>{{ pad2(i + 1) }}</i>
+            </span>
+          </div>
         </section>
 
         <section v-if="relicPieces.length" class="nkb__band nkb__band--sets">
+          <div class="nk-dsub">{{ t('relic.sec.effect') }}</div>
           <div class="nk-dsets">
             <div
               v-for="p in relicPieces"
@@ -99,21 +110,13 @@ const pad2 = (n: number) => String(n).padStart(2, '0');
               </span>
             </div>
           </div>
-          <div v-if="relicSubs.length" class="nkb__rail">
-            <div class="nkb__rail-h">{{ t('build.recommendedSub') }}</div>
-            <span v-for="(s, i) in relicSubs" :key="s" class="nkb__chip">
-              <b>{{ s }}</b>
-              <i>{{ pad2(i + 1) }}</i>
-            </span>
-          </div>
         </section>
 
         <section
           v-if="teams.length"
           class="nkb__band nkb__band--team"
-          :class="{ 'is-tall': teams.length === 3, 'is-dense': teams.length > 3 }"
         >
-          <div class="nk-dsub">{{ t('char.sec.teams') }}<span class="nkb__n">{{ pad2(teams.length) }}</span></div>
+          <div class="nk-dsub">{{ t('char.sec.teams') }}</div>
           <div class="nk-dteams">
             <div v-for="(team, ti) in teams" :key="team.teamId" class="nk-dteam">
               <span class="nk-dteam__no">{{ pad2(ti + 1) }}</span>

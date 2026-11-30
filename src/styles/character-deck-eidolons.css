@@ -1,13 +1,6 @@
 .nk-deck__scr--eidolons {
   --nk-eido-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
-  --nk-eido-dur: 240ms;
-  --deck-sp-1: 6px;
-  --deck-sp-2: 10px;
-  --deck-sp-3: 16px;
-  --deck-sp-4: 24px;
-  --deck-sp-5: 40px;
-  --nk-deck-card: color-mix(in srgb, var(--c) 16%, var(--blk-950));
-  --nk-deck-card-hi: color-mix(in srgb, var(--c) 22%, var(--blk-950)); }
+  --nk-eido-dur: 240ms; }
 
 /* ── 左栏：当前星魂导读 + E1–E6 目录 ── */
 .nk-efeat { display: flex;
