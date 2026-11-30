@@ -80,7 +80,7 @@ test.describe('布局验收：角色图鉴 · 图签舞台样式', () => {
     await expect(page.locator('.nk-roster-band')).toHaveCount(7);
     assertNoErrors();
   });
-  test('图签样式移动端：属性条横置在顶栏下且无页面横向溢出', async ({ page }) => {
+  test('图签样式移动端：属性条横置在顶栏下且无页面横向溢出', { tag: '@viewport-pinned' }, async ({ page }) => {
     const { assertNoErrors } = collectConsoleIssues(page);
     await page.setViewportSize({ width: 390, height: 844 });
     await gotoRoster(page);
