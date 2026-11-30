@@ -21,6 +21,8 @@
   font-variant-numeric: tabular-nums;
   color: var(--text-bright); }
 
+.nk-efeat__tag--ex { color: var(--gold-sem); }
+
 .nk-efeat__idx { margin-left: auto;
   font-family: var(--font-body);
   font-size: var(--nk-fs-4);
@@ -122,6 +124,10 @@
 .nk-elist__item.is-hot .nk-elist__no { color: var(--text-bright); }
 
 .nk-elist__item.is-hot .nk-elist__n { color: var(--text-bright); }
+
+.nk-elist__item--ex { border-top: 1px solid var(--line-1); }
+
+.nk-elist__item--ex .nk-elist__no { color: var(--gold-sem); }
 
 @media (hover: hover) {
   .nk-elist__item:hover { background: color-mix(in srgb, var(--text-bright) 5%, transparent); }

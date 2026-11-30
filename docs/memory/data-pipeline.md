@@ -36,6 +36,7 @@
 - **`param_list` 尾部的空槽是上游预留、未被任何 `#\d+` 引用**：参数表行集合必须由描述引用集驱动，按 `param_list` 长度驱动会多渲染空行或错位。
 - **换行与富文本要先两侧归一再判定**：数据里的 `\n` 渲染成 `<br>`、`<color=#…>` 渲染时被剥掉，不归一会把渲染正常的文本判成漏渲染；字面 `\n`（两字符序列）只在货币战争羁绊 `desc` 上出现，须显式归一。
 - **`TextMapCHS` 未命中的 hash 禁止落空串占位名**：`endgame` 的 3034001–03 `BuffName` / `BuffDesc` 四个 hash 无中文，只能不列该字段；`zh` / `name` 为空的未发布条目整条跳过。`endgame.ts` 的 `!zh`、`item.ts` 的 `!name`
+- **新增表可能用「字面量文本键」而不是 Hash 引用，`--search` 按内容永远搜不到**：`AvatarExRankConfig` 的 `OENAMINOLLF` / `NMAHGFAPENI` 值是 `AvatarExRankName_120401` / `AvatarExRankDesc_120401` 这种键字符串，真实文本要按 `xxhash.xxh64(键)` 的十进制去 `TextMapCHS` 取（`textmap.text_key_of` 已实现，直接 `resolve_text` 即可）。用 `query.py --search "AvatarExRank"` 得 0 条是**正确结果**，别据此判字段缺失。
 - **成就描述源 JSON 的换行是字面两字符 `\\n`（双反斜杠转义）**：`achievements.py` 用 `text.replace(r"\n", "\n")` 转真换行；用真实换行构造输入永远走不到那一行，删掉该行校验仍绿。`tools/converter/converters/achievements.py`
 - **单语言 TextMap 原始文件 60–70 MB（实测最大 `TextMapVI.json` 69.7 MB）**：加载必须**一次成表 + 按分组单遍产出语言包**，别按分组重复解析或逐键回查——13 语言全量跑一遍的耗时几乎全在这里。
 - **一切文本读写显式写 `encoding="utf-8"`**：转换器在本机（Windows）跑，`open()` 不传 encoding 时取系统默认（GBK）⇒ 含中文的索引 JSON 直接 `UnicodeDecodeError` 或静默乱码；写产物同时要 `newline="\n"`，否则会按 CRLF 落盘、把整份 JSON 变成整文件替换。
@@ -107,6 +108,8 @@
 
 ## 表名与命名的反常事实
 
+- **`AvatarExRankConfig`（奇缘星魂）字段名被混淆，且与「同名不同义」的表并排存在**：`PHFMCACHFIJ`=ID、`ACCJKGEKHKP`=AvatarID、`OENAMINOLLF`/`NMAHGFAPENI`=名称/描述键、`NNACKOBKFGE`=ParamList、`OLOIFNNLKJP`=图标、`PKBNJLOLPBM`=素材；映射只登记在 [转换器字段映射.md](../data/转换器字段映射.md)「奇缘星魂」节（唯一处）。同名的 `GridFightBackRoleExRank` 是货币战争侧的可读字段副本，**不是**同一张表、不能互为回退。`ODEKADIBFAO`/`NJNDLOFDBHB`/`OIBKPJEGPOK` 语义未定，别按相邻字段名猜。
+- **这批新表的官方美术只有 nanoka 有**：`SpriteOutput/SkillIcons/Avatar/1204/SkillIcon_1204_ExRank01.png` 在 StarRailTextures 镜像实测 403/缺失，而 `static.nanoka.cc/assets/hsr/skillicons/…webp` 200；`UI/UI3D/Rank/…_{id}_ExRank_1.png` 在官方镜像 404（同目录仅 `_Rank_1..6`）。新增 public 资源须重启 dev server 才可命中（见 [build-deploy.md](build-deploy.md)）。
 - **已知的「看似缺字段、实为设计」清单，别重复登记为漏转换**：光锥 `desc` 在多数命途上重复同一句专属说明（已判有意不渲染）、敌方 `figure` 字段全为空（故永远走 `monsterIconUrl` 回退取图，不是缺图）。
 - **类型注释会与数据现状脱节**：`misc.ts` 注释写「星启无 wave」而三模式所有节点的 `monsters` 都带 `wave`；定字段规则前先全量列一遍取值分布，以数据为准。
 - **vendor 没有 peak 排期表**：`ScheduleDataChallenge{Peak}` 不存在（只有 Maze / Story / Boss / Global），异相仲裁赛季恒无起止日期，`mazeStatus` 返回「未知」是正确行为——是数据缺口不是渲染 bug。

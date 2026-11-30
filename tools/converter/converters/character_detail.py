@@ -222,6 +222,19 @@ def _normalize_tree_icon(icon: str, avatar_id: int) -> str:
     filename = filename.replace(f"SkillIcon_{other_id}_", f"SkillIcon_{avatar_id}_", 1)
     return f"{prefix}{avatar_id}/{filename}"
 
+_EX_RANK_FIELDS = {
+    "id": "PHFMCACHFIJ",
+    "avatar_id": "ACCJKGEKHKP",
+    "tag": "AGOHEFBOPNO",
+    "name": "OENAMINOLLF",
+    "desc": "NMAHGFAPENI",
+    "params": "NNACKOBKFGE",
+    "icon": "OLOIFNNLKJP",
+    "material": "PKBNJLOLPBM",
+}
+
+_EX_RANK_TITLE_HASH = 17432769083266920987
+
 def _map_skill_icon(source_path: str, avatar_id: int) -> str:
     return map_icon_path(_normalize_tree_icon(source_path, avatar_id))
 
@@ -378,6 +391,28 @@ def _build_enhanced(
         }
     return result or None
 
+def _build_ex_rank(ex_rank_config: list[dict], avatar_id: int) -> dict | None:
+    row = next(
+        (x for x in ex_rank_config if x.get(_EX_RANK_FIELDS["avatar_id"]) == avatar_id),
+        None,
+    )
+    if not row:
+        return None
+    material = row.get(_EX_RANK_FIELDS["material"]) or {}
+    return {
+        "id": row.get(_EX_RANK_FIELDS["id"]),
+        "title": resolve_text({"Hash": _EX_RANK_TITLE_HASH}),
+        "tag": resolve_text(row.get(_EX_RANK_FIELDS["tag"], {})),
+        "name": resolve_text(row.get(_EX_RANK_FIELDS["name"], "")),
+        "desc": resolve_text(row.get(_EX_RANK_FIELDS["desc"], ""), clean=False),
+        "param_list": [unwrap_value(p) for p in row.get(_EX_RANK_FIELDS["params"], [])],
+        "icon": _map_skill_icon(row.get(_EX_RANK_FIELDS["icon"], ""), avatar_id),
+        "material": {
+            "id": material.get("ItemID"),
+            "num": material.get("ItemNum", 1),
+        },
+    }
+
 def convert() -> None:
     ensure_textmap_en()
     avatar_config = load_json(EXCEL_DIR / "AvatarConfig.json")
@@ -417,6 +452,7 @@ def convert() -> None:
     team_build = _maybe_load("TeamBuildConfig.json")
     enhanced_config = _maybe_load("AvatarConfigEnhanced.json")
     enhanced_hint = _maybe_load("AvatarEnhancedHintConfig.json")
+    ex_rank_config = _maybe_load("AvatarExRankConfig.json")
     servant_config = _maybe_load("AvatarServantConfig.json")
     servant_skill = _maybe_load("AvatarServantSkillConfig.json")
 
@@ -525,6 +561,9 @@ def convert() -> None:
             "teams": _build_teams(teams_by_avatar.get(avatar_id, [])),
             "skin": {},
         }
+        ex_rank = _build_ex_rank(ex_rank_config, avatar_id)
+        if ex_rank:
+            char_data["ex_rank"] = ex_rank
 
         save_json(char_data, output_dir / f"{avatar_id}.json")
         count += 1

@@ -358,7 +358,13 @@ onBeforeUnmount(() => {
             :char-id="char.charId"
             :sections="['eidolons']"
           />
-          <EidolonsPanel v-else :d="d" :char-id="char.charId" />
+          <EidolonsPanel
+            v-else
+            :d="d"
+            :char-id="char.charId"
+            :name-cache="app.nameCache"
+            :item-db="app.itemDb"
+          />
         </section>
         <section v-if="vis.has('bonuses') && !char.compareOn" class="nk-panel" data-panel="bonuses">
           <OverviewPanel :d="d" :sections="['bonuses']" />

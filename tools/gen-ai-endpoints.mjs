@@ -759,6 +759,10 @@ function characterPages(ctx) {
       .filter((rk) => rk && rk.name)
       .map((rk) => `<li><span>${esc(`星魂 ${rk.id}`)} ${txt(rk.name, null, 200)}</span><p>${txt(rk.desc, rk.param_list)}</p></li>`)
       .join('');
+    const exRank = d.ex_rank;
+    const exRankHtml = exRank && exRank.name
+      ? `<ul class="nk-snapshot__blocks"><li><span>${txt(exRank.name, null, 200)}</span><p>${txt(exRank.desc, exRank.param_list)}</p></li></ul>`
+      : '';
     const storyHtml = Object.keys(stories)
       .sort((a, b) => Number(a) - Number(b))
       .map((k) => stories[k])
@@ -774,6 +778,7 @@ function characterPages(ctx) {
       sections: [
         { title: '技能', html: skillHtml ? `<ul class="nk-snapshot__blocks">${skillHtml}</ul>` : '' },
         { title: ui('char.sec.eidolons', '星魂'), html: rankHtml ? `<ul class="nk-snapshot__blocks">${rankHtml}</ul>` : '' },
+        { title: exRank && exRank.title ? exRank.title : '', html: exRankHtml },
         { title: '角色档案', html: storyHtml ? `<ul class="nk-snapshot__blocks">${storyHtml}</ul>` : '' },
       ],
       links: siblingsOf(links, idx),

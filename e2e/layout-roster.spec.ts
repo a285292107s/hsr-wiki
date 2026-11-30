@@ -266,4 +266,29 @@ test.describe('布局验收：角色图鉴 · 图签舞台样式', () => {
 
     await expectNoPageOverflow(page);
   });
+
+  test('图签样式：星魂屏含 EX 奇缘星魂条目，点选后展示描述与解锁素材', async ({ page }) => {
+    const { assertNoErrors } = collectConsoleIssues(page);
+    await page.addInitScript((key) => {
+      try { localStorage.setItem(key, 'roster'); } catch { /* storage 不可用即走默认 */ }
+    }, ROSTER_KEY);
+    await page.goto('/character/1204');
+    await page.locator('.nk-deck__chip').nth(2).click();
+
+    const screen = page.locator('.nk-deck__scr--eidolons');
+    await expect(screen.locator('.nk-elist__item'), '六星魂 + EX 须各占一个条目').toHaveCount(7);
+    const exItem = screen.locator('.nk-elist__item--ex');
+    await expect(exItem).toHaveCount(1);
+    await expect(exItem).toContainText('万钧入盏，风静灯明');
+
+    await exItem.click();
+    await expect(screen.locator('.nk-efeat__tag')).toHaveText('EX');
+    await expect(screen.locator('.nk-efeat__name')).toHaveText('万钧入盏，风静灯明');
+    await expect(screen.locator('.nk-efeat__d'), '描述里的 #n[i] 须按参数展开').toContainText('攻击段数上限提高20层');
+    await expect(screen.locator('.nk-exrank__matname')).toHaveText('【景元】的奇缘星魂');
+    await expect(screen.locator('.nk-exrank__matnum')).toHaveText('×1');
+
+    await expectNoPageOverflow(page);
+    assertNoErrors();
+  });
 });

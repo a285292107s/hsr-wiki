@@ -1,20 +1,65 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import CdnImage from '../../components/CdnImage.vue';
-import { fmtDesc } from '../../../lib/format';
+import { fmtDesc, itemIconUrl, itemName } from '../../../lib/format';
 import { eidolonIconUrl } from '../../../lib/icons';
+import { imgAttrs } from '../../../lib/image';
 import { translate } from '../../i18n';
-import type { Rank } from '../../../services/types';
+import type { ExRank, ItemDb, NameCache, Rank } from '../../../services/types';
 import '../../../styles/character-deck-eidolons.css';
+import '../../../styles/character-exrank.css';
 
 const t = translate;
 
 const props = defineProps<{
   ranks: Array<[string, Rank]>;
   charId: string;
+  nameCache: NameCache;
+  itemDb: ItemDb;
+  exRank?: ExRank | null;
 }>();
 
 const rankPick = ref(0);
+
+interface DeckEidolonCard {
+  key: string;
+  tag: string;
+  name: string;
+  descHtml: string;
+  ex: boolean;
+}
+
+const cards = computed<DeckEidolonCard[]>(() => {
+  const list = props.ranks.map(([num, rk]) => ({
+    key: num,
+    tag: `E${num}`,
+    name: rk.name,
+    descHtml: fmtDesc(rk.desc, rk.param_list || []),
+    ex: false,
+  }));
+  const ex = props.exRank;
+  if (ex) {
+    list.push({
+      key: 'ex',
+      tag: 'EX',
+      name: ex.name,
+      descHtml: fmtDesc(ex.desc, ex.param_list),
+      ex: true,
+    });
+  }
+  return list;
+});
+
+const exMaterial = computed(() => {
+  const mat = props.exRank && props.exRank.material;
+  if (!mat || !mat.id) return null;
+  const info = props.itemDb[String(mat.id)];
+  return {
+    icon: itemIconUrl(info && info.item_figure_icon_path),
+    name: itemName(mat.id, props.nameCache, props.itemDb),
+    num: mat.num || 1,
+  };
+});
 
 const wallEl = ref<HTMLElement | null>(null);
 
@@ -173,18 +218,18 @@ onBeforeUnmount(() => {
 
 watch(() => props.ranks.map(([num]) => num).join(','), () => nextTick(() => scheduleLayout()));
 
-watch(() => props.ranks.length, (n) => {
+watch(() => cards.value.length, (n) => {
   if (rankPick.value > n - 1) rankPick.value = Math.max(n - 1, 0);
 });
 
-const picked = computed(() => props.ranks[rankPick.value] || null);
+const picked = computed(() => cards.value[rankPick.value] || null);
 
 const descHtml = computed(() => {
   const hit = picked.value;
-  return hit ? fmtDesc(hit[1].desc, hit[1].param_list || []) : '';
+  return hit ? hit.descHtml : '';
 });
 
-const total = computed(() => String(props.ranks.length).padStart(2, '0'));
+const total = computed(() => String(cards.value.length).padStart(2, '0'));
 </script>
 
 <template>
@@ -194,25 +239,30 @@ const total = computed(() => String(props.ranks.length).padStart(2, '0'));
 
       <div v-if="picked" class="nk-efeat">
         <div class="nk-efeat__top">
-          <span class="nk-efeat__tag">E{{ picked[0] }}</span>
+          <span class="nk-efeat__tag" :class="{ 'nk-efeat__tag--ex': picked.ex }">{{ picked.tag }}</span>
           <span class="nk-efeat__idx">{{ String(rankPick + 1).padStart(2, '0') }} / {{ total }}</span>
         </div>
-        <h3 :key="picked[0]" class="nk-efeat__name">{{ picked[1].name }}</h3>
-        <p :key="picked[0]" class="nk-efeat__d" v-html="descHtml"></p>
+        <h3 :key="picked.key" class="nk-efeat__name">{{ picked.name }}</h3>
+        <p :key="picked.key" class="nk-efeat__d" v-html="descHtml"></p>
+        <div v-if="picked.ex && exMaterial" class="nk-exrank__mat">
+          <img class="nk-exrank__maticon" v-bind="imgAttrs(exMaterial.icon)" alt="" loading="lazy">
+          <span class="nk-exrank__matname">{{ exMaterial.name }}</span>
+          <span class="nk-exrank__matnum">×{{ exMaterial.num }}</span>
+        </div>
       </div>
 
       <div class="nk-elist" role="group" :aria-label="t('char.sec.eidolons')">
         <button
-          v-for="([num, rk], i) in ranks"
-          :key="num"
+          v-for="(c, i) in cards"
+          :key="c.key"
           type="button"
           class="nk-elist__item"
-          :class="{ 'is-hot': rankPick === i }"
+          :class="{ 'is-hot': rankPick === i, 'nk-elist__item--ex': c.ex }"
           :aria-pressed="rankPick === i"
           @click="rankPick = i"
         >
-          <span class="nk-elist__no">E{{ num }}</span>
-          <span class="nk-elist__n">{{ rk.name }}</span>
+          <span class="nk-elist__no">{{ c.tag }}</span>
+          <span class="nk-elist__n">{{ c.name }}</span>
         </button>
       </div>
     </aside>

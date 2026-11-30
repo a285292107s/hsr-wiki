@@ -138,6 +138,22 @@ export interface EnhancedBundle {
   [k: string]: unknown;
 }
 
+export interface ExRankMaterial {
+  id: number;
+  num: number;
+}
+
+export interface ExRank {
+  id: number;
+  title: string;
+  tag?: string;
+  name: string;
+  desc: string;
+  param_list: number[];
+  icon: string;
+  material?: ExRankMaterial;
+}
+
 export interface CharacterData {
   name: string;
   name_en?: string;
@@ -161,6 +177,7 @@ export interface CharacterData {
   skills: Record<string, Skill>;
   skill_trees: Record<string, Record<string, SkillTree>>;
   enhanced?: Record<string, EnhancedBundle>;
+  ex_rank?: ExRank | null;
   memosprite?: Memosprite;
   unique?: Record<string, unknown>;
   stats: Record<string, CharStats>;

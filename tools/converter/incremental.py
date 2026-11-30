@@ -29,6 +29,7 @@ MODULE_SOURCES: dict[str, list[str]] = {
         "AvatarServantConfig.json", "AvatarServantSkillConfig.json",
         "TeamBuildConfig.json",
         "AvatarConfigEnhanced.json", "AvatarEnhancedHintConfig.json",
+        "AvatarExRankConfig.json",
         str(TEXTMAP_EN_FILE),
     ],
     "light_cones": ["EquipmentConfig.json", "EquipmentSkillConfig.json"],

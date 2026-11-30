@@ -233,6 +233,37 @@ test.describe('布局验收：角色详情页', () => {
     assertNoErrors();
   });
 
+  test('/character/1204：奇缘星魂（EX）展示名称 / 参数展开 / 解锁素材，无该系统的角色不出现', async ({ page }) => {
+    const { assertNoErrors } = collectConsoleIssues(page);
+    await page.goto('/character/1204');
+    await page.waitForSelector('.nk-stats__stat');
+
+    const panel = page.locator('.nk-panel[data-panel="eidolons"]');
+    const ex = panel.locator('.nk-eidolon--ex');
+    await expect(ex, '持有奇缘星魂的角色须渲染 EX 卡').toHaveCount(1);
+    await expect(ex.locator('.nk-exrank__kicker')).toHaveText('奇缘星魂');
+    await expect(ex.locator('.nk-eidolon__name')).toHaveText('万钧入盏，风静灯明');
+    await expect(ex.locator('.nk-exrank__tag')).toHaveText('强化');
+
+    const desc = ex.locator('.nk-skill__desc');
+    await expect(desc, '描述里的 #n[i] 须按参数展开').toContainText('攻击段数上限提高20层');
+    await expect(desc, '百分比参数须按比例换算').toContainText('240%');
+    await expect(desc, '多段占位符须按顺序展开').toContainText('6/12段');
+
+    const mat = ex.locator('.nk-exrank__mat');
+    await expect(mat.locator('.nk-exrank__matname')).toHaveText('【景元】的奇缘星魂');
+    await expect(mat.locator('.nk-exrank__matnum')).toHaveText('×1');
+
+    await expect(ex, 'EX 卡须排在六星魂之前').toHaveJSProperty('id', 'nk-exrank');
+    await expect(panel.locator('.nk-idxstrip__item'), '星魂索引只列 E1–E6').toHaveCount(6);
+    await expect(panel.locator('.nk-idxstrip__item').first()).toContainText('E1');
+
+    await page.goto('/character/1005');
+    await page.waitForSelector('.nk-stats__stat');
+    await expect(page.locator('.nk-eidolon--ex'), '未持有奇缘星魂的角色不得出现 EX 卡').toHaveCount(0);
+    assertNoErrors();
+  });
+
   test('/character/1204：区块章标压过正文且横线为实心发丝线', { tag: '@visual-detail' }, async ({ page }) => {
     const { assertNoErrors } = collectConsoleIssues(page);
     await page.goto('/character/1204');

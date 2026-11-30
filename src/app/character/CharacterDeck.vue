@@ -380,7 +380,13 @@ const stars = computed(() => '★'.repeat(parseInt(props.d.rarity.replace(/\D/g,
         :bonuses="bonuses"
       />
 
-      <DeckEidolons :ranks="ranks" :char-id="charId" />
+      <DeckEidolons
+        :ranks="ranks"
+        :char-id="charId"
+        :name-cache="nameCache"
+        :item-db="itemDb"
+        :ex-rank="d.ex_rank"
+      />
 
       <DeckBuild
         :cones="cones"

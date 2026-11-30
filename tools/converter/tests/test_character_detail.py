@@ -393,3 +393,60 @@ class TestBuildEnhanced:
                       "EnhancedDesc1": {"Hash": 5001}, "EnhancedDesc2": {"Hash": 9999}}]
         result = cd._build_enhanced(enhanced_config, hint_data, [], [], [], 1005)
         assert result["1"]["descs"] == ["有效描述"]
+
+
+class TestBuildExRank:
+    def _row(self, avatar_id=1204, item_id=131204, item_num=1):
+        return {
+            "PHFMCACHFIJ": avatar_id * 100 + 1,
+            "ACCJKGEKHKP": avatar_id,
+            "AGOHEFBOPNO": {"Hash": 7001},
+            "OENAMINOLLF": f"AvatarExRankName_{avatar_id}01",
+            "NMAHGFAPENI": f"AvatarExRankDesc_{avatar_id}01",
+            "NNACKOBKFGE": [{"Value": 1}, {"Value": 2.4}],
+            "OLOIFNNLKJP": f"SpriteOutput/SkillIcons/Avatar/{avatar_id}/SkillIcon_{avatar_id}_ExRank01.png",
+            "PKBNJLOLPBM": {"ItemID": item_id, "ItemNum": item_num},
+        }
+
+    def _fill_textmap(self):
+        import textmap
+        import xxhash
+        textmap._text_map["7001"] = "强化"
+        textmap._text_map[str(cd._EX_RANK_TITLE_HASH)] = "奇缘星魂"
+        textmap._text_map[str(xxhash.xxh64("AvatarExRankName_120401").intdigest())] = "万钧入盏，风静灯明"
+        textmap._text_map[str(xxhash.xxh64("AvatarExRankDesc_120401").intdigest())] = (
+            "【神君】攻击段数上限提高<unbreak>#6[i]</unbreak>层"
+        )
+
+    def test_fields_mapped(self):
+        self._fill_textmap()
+        result = cd._build_ex_rank([self._row()], 1204)
+        assert result == {
+            "id": 120401,
+            "title": "奇缘星魂",
+            "tag": "强化",
+            "name": "万钧入盏，风静灯明",
+            "desc": "【神君】攻击段数上限提高<unbreak>#6[i]</unbreak>层",
+            "param_list": [1, 2.4],
+            "icon": "icon/skill/Avatar/1204/SkillIcon_1204_ExRank01.png",
+            "material": {"id": 131204, "num": 1},
+        }
+
+    def test_picks_row_of_given_avatar(self):
+        self._fill_textmap()
+        rows = [self._row(1213, 131213), self._row(1204)]
+        assert cd._build_ex_rank(rows, 1204)["material"]["id"] == 131204
+        assert cd._build_ex_rank(rows, 1213)["material"]["id"] == 131213
+
+    def test_missing_avatar_returns_none(self):
+        self._fill_textmap()
+        assert cd._build_ex_rank([self._row()], 1102) is None
+
+    def test_empty_config_returns_none(self):
+        assert cd._build_ex_rank([], 1204) is None
+
+    def test_material_num_defaults_to_one(self):
+        self._fill_textmap()
+        row = self._row()
+        row["PKBNJLOLPBM"] = {"ItemID": 131204}
+        assert cd._build_ex_rank([row], 1204)["material"]["num"] == 1
