@@ -4,7 +4,6 @@ import { useRouter } from 'vue-router';
 import { useI18n } from 'vue-i18n';
 import {
   loadLocalCharacterList,
-  loadLocalElements,
   loadLocalPaths,
 } from '../../services/api';
 import { activeHref } from '../../lib/i18n/active';
@@ -12,7 +11,6 @@ import { stripLocalePrefix } from '../../lib/i18n/locales';
 import { userErrorDetail } from '../../lib/errors';
 import { getSavedTrailblazerGender, isTrailblazerId, trailblazerGenderOfId } from '../../lib/trailblazer';
 import { elemLabel, pathLabel } from '../../lib/enum-labels';
-import { elementTint } from '../../lib/element-tint';
 import { avatarDrawCardUrl, avatarShopIconUrl, elementIconUrl, pathIconUrl } from '../../lib/icons';
 import { useDelayedSkeleton } from '../composables/use-delayed-skeleton';
 import CdnImage from '../components/CdnImage.vue';
@@ -39,8 +37,6 @@ interface RosterChar {
 interface RosterBand {
   id: string;
   name: string;
-  color: string;
-  tint: number;
   chars: RosterChar[];
 }
 
@@ -142,15 +138,10 @@ async function load(): Promise<void> {
   phase.value = 'loading';
   errorMsg.value = '';
   try {
-    const [list, elements, paths] = await Promise.all([
+    const [list, paths] = await Promise.all([
       loadLocalCharacterList(),
-      loadLocalElements(),
       loadLocalPaths(),
     ]);
-    const colorOf = new Map<string, string>();
-    for (const e of elements as Array<{ id: string; color?: string }>) {
-      if (e.color) colorOf.set(e.id, e.color);
-    }
     const pathNameOf = new Map<string, string>();
     const pathIconOf = new Map<string, string>();
     for (const p of paths) {
@@ -185,8 +176,6 @@ async function load(): Promise<void> {
       built.push({
         id: el,
         name: elementName(el),
-        color: colorOf.get(el) || 'var(--text2)',
-        tint: elementTint(el),
         chars: chars.filter((c) => c.element === el),
       });
     }
@@ -356,7 +345,6 @@ onBeforeUnmount(() => {
     <aside
       v-if="phase === 'ready'"
       class="nk-roster-bar"
-      :style="activeBand ? { '--c': activeBand.color } : undefined"
       :aria-label="t('catalog.roster.railLabel')"
     >
       <div class="nk-roster-bar__search">
@@ -388,7 +376,6 @@ onBeforeUnmount(() => {
           :class="{ 'is-on': band.id === activeBand?.id }"
           :aria-current="band.id === activeBand?.id ? 'location' : undefined"
           :href="`#band-${band.id}`"
-          :style="{ '--c': band.color }"
           @click.prevent="onAnchorClick(band.id)"
         >
           <CdnImage :src="elementIconUrl(band.id)" alt="" />
@@ -478,7 +465,6 @@ onBeforeUnmount(() => {
         :id="`band-${band.id}`"
         :data-el="band.id"
         :aria-labelledby="`nk-roster-el-${band.id}`"
-        :style="{ '--c': band.color, '--p': `${band.tint}%` }"
       >
         <span class="nk-roster-ghost" aria-hidden="true">{{ band.name }}</span>
         <div class="nk-roster-stage">

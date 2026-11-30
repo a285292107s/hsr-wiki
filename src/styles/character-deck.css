@@ -1,5 +1,4 @@
 .nk-char-page.nk-page--detail[data-style='roster'] { --c: var(--primary);
-  --p: 32%;
   --pad: var(--stage-margin);
   --deck-h: calc(100dvh - var(--nk-nav-bar-size) - 40px);
   --nk-deck-card: color-mix(in srgb, var(--c) 16%, var(--blk-950));

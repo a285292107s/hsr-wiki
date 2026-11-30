@@ -41,6 +41,24 @@ test.describe('布局验收：角色图鉴 · 图签舞台样式', () => {
     assertNoErrors();
   });
 
+  test('图签样式：七个分幕共用一个色场并跟随强调色，不再按元素取色', async ({ page }) => {
+    const bandBgs = (): Promise<string[]> => page.evaluate(() => Array.from(
+      document.querySelectorAll('.nk-roster-band'),
+      (b) => getComputedStyle(b).backgroundColor,
+    ));
+
+    await gotoRoster(page);
+    const olive = await bandBgs();
+    expect(new Set(olive).size, '七个分幕必须共用同一色场（逐元素七色已退役）').toBe(1);
+
+    await page.evaluate(() => localStorage.setItem('HSR_WIKI_ACCENT', 'terracotta'));
+    await page.reload();
+    await expect(page.locator('.nk-roster-band').first()).toBeVisible();
+    const terracotta = await bandBgs();
+    expect(new Set(terracotta).size, '换强调色后仍须共用一个色场').toBe(1);
+    expect(terracotta[0], '分幕色场必须跟随强调色').not.toBe(olive[0]);
+  });
+
   test('图签样式：属性条常驻可直跳分幕，命途可一键重置', async ({ page }) => {
     const { assertNoErrors } = collectConsoleIssues(page);
     await gotoRoster(page);

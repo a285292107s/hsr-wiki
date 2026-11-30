@@ -15,7 +15,7 @@ import BuildsPanel from '../character/BuildsPanel.vue';
 import ComparePanel from '../character/ComparePanel.vue';
 import EnhFormCards from '../character/EnhFormCards.vue';
 import { visibleSections, SECTION_IDX } from '../character/sections';
-import { loadLocalElements, loadSkillAnimations } from '../../services/api';
+import { loadSkillAnimations } from '../../services/api';
 import type { CharacterData, SkillAnimationsDb } from '../../services/types';
 import type { FormCard, FormMode } from '../composables/use-enhanced-form';
 import '../../styles/skill-card.css';
@@ -28,12 +28,10 @@ import '../../styles/character-skeleton.css';
 import '../../styles/character-stage-grid.css';
 import '../../styles/character-deck.css';
 import { getSavedCharacterStyle } from '../../lib/catalog-style';
-import { elementTint } from '../../lib/element-tint';
 import { translate } from '../i18n';
 
 const t = translate;
 const stageStyle = getSavedCharacterStyle() === 'roster';
-const elementColor = ref('');
 
 const app = useAppStore();
 const char = useCharacterStore();
@@ -61,19 +59,6 @@ const { phase, showSkeleton, retry } = useDetailView({
   },
 });
 const d = computed<CharacterData | null>(() => char.renderData);
-const stageVars = computed(() => (stageStyle
-  ? { '--c': elementColor.value || 'var(--primary)', '--p': `${elementTint(d.value?.damage_type)}%` }
-  : undefined));
-
-watch(d, async (dd) => {
-  if (!stageStyle || !dd) return;
-  try {
-    const els = await loadLocalElements() as Array<{ id: string; color?: string }>;
-    elementColor.value = els.find((e) => e.id === dd.damage_type)?.color ?? '';
-  } catch {
-    elementColor.value = '';
-  }
-}, { immediate: true });
 
 const animDb = ref<SkillAnimationsDb | null>(null);
 
@@ -210,7 +195,6 @@ onBeforeUnmount(() => {
     ref="pageRef"
     class="nk-page--detail nk-char-page"
     :data-style="stageStyle ? 'roster' : undefined"
-    :style="stageVars"
     :aria-busy="phase === 'loading'"
   >
     <main class="nk-char-main">
