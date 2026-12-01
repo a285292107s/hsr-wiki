@@ -1,14 +1,13 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, ref } from 'vue';
+import { computed, nextTick, onBeforeUnmount, ref } from 'vue';
 import { useRelicStore } from '../stores/relic';
 import { fmtDesc, itemIconUrl } from '../../lib/format';
-import { bgStyle, cdnSrc, imgAttrs, swapImgOnError } from '../../lib/image';
+import { cdnSrc, imgAttrs, swapImgOnError } from '../../lib/image';
 import { SLOT_ICONS, SLOT_INDEX } from '../../lib/constants';
 import { propLabel, relicSlotLabel } from '../../lib/enum-labels';
 import type { LocalRelicPiece, RelicMainAffix, RelicSubAffix } from '../../services/types';
 import { useDetailView } from '../composables/use-detail-view';
-import '../../styles/relic.css';
-import '../../styles/detail-skeleton.css';
+import '../../styles/relic-stage.css';
 import { translate } from '../i18n';
 
 const t = translate;
@@ -51,9 +50,52 @@ const pieceNames = computed<Record<string, string>>(() => {
   return out;
 });
 
-const activePieceId = ref<number | null>(null);
-function focusPiece(id: number | null): void {
-  activePieceId.value = id;
+const tabs = computed(() => [
+  { id: 'set', label: t('relic.sec.effect') },
+  { id: 'main', label: t('relic.sec.main') },
+  { id: 'sub', label: t('relic.sec.sub') },
+  { id: 'story', label: t('relic.sec.story') },
+]);
+
+const activeTab = ref(0);
+
+function onTabKey(e: KeyboardEvent): void {
+  const last = tabs.value.length - 1;
+  let next = -1;
+  if (e.key === 'ArrowRight' || e.key === 'ArrowDown') next = activeTab.value >= last ? 0 : activeTab.value + 1;
+  else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') next = activeTab.value <= 0 ? last : activeTab.value - 1;
+  else if (e.key === 'Home') next = 0;
+  else if (e.key === 'End') next = last;
+  if (next < 0) return;
+  e.preventDefault();
+  activeTab.value = next;
+  void nextTick(() => document.getElementById(`nk-rtab-${tabs.value[next]!.id}`)?.focus());
+}
+
+const pickedPieceId = ref<number | null>(null);
+const previewPieceId = ref<number | null>(null);
+const found = (id: number | null): LocalRelicPiece | null =>
+  pieces.value.find((p) => p.id === id) ?? pieces.value[0] ?? null;
+const pickedPiece = computed<LocalRelicPiece | null>(() => found(pickedPieceId.value));
+const activePiece = computed<LocalRelicPiece | null>(
+  () => found(previewPieceId.value) ?? pickedPiece.value,
+);
+
+function pickPiece(p: LocalRelicPiece): void {
+  pickedPieceId.value = p.id;
+  previewPieceId.value = null;
+}
+
+function previewPiece(p: LocalRelicPiece): void {
+  previewPieceId.value = p.id;
+}
+
+function clearPreview(): void {
+  previewPieceId.value = null;
+}
+
+function isActivePiece(p: LocalRelicPiece): boolean {
+  return activePiece.value?.id === p.id;
 }
 
 function pieceIconUrl(p: LocalRelicPiece): string {
@@ -193,6 +235,12 @@ const pieceStories = computed<PieceStoryItem[]>(() => {
   return items;
 });
 
+const activeStory = computed<PieceStoryItem | null>(() => {
+  const piece = pickedPiece.value;
+  if (!piece) return pieceStories.value[0] ?? null;
+  return pieceStories.value.find((s) => s.piece.id === piece.id) ?? pieceStories.value[0] ?? null;
+});
+
 const maxLevelNote = computed(() => t('relic.affixNote', { n: pieces.value[0]?.max_level || 15 }));
 
 onBeforeUnmount(() => {
@@ -201,42 +249,33 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div class="nk-page--detail" tabindex="0" :aria-busy="phase === 'loading'">
+  <main class="nk-page--detail nk-rpage" :aria-busy="phase === 'loading'">
     <div
       v-if="phase === 'loading' && showSkeleton"
-      class="nk-skeleton nk-skeleton--relic"
+      class="nk-skeleton nk-rskeleton"
       role="status"
       aria-live="polite"
       :aria-label="t('relic.loadingAria')"
     >
-      <div class="nk-skeleton__hero">
-        <div class="nk-skeleton__hero-visual">
-          <div class="nk-sk nk-sk--shimmer nk-sk--fill"></div>
-        </div>
-        <div class="nk-skeleton__hero-panel">
-          <div class="nk-skeleton__hero-head">
-            <div class="nk-sk nk-sk--shimmer nk-sk--title nk-sk--bar-lg"></div>
-            <div class="nk-skeleton__hero-meta">
-              <div class="nk-sk nk-sk--shimmer nk-sk--chip nk-sk--bar-sm"></div>
-              <div class="nk-sk nk-sk--shimmer nk-sk--chip nk-sk--bar-xs"></div>
-            </div>
-          </div>
-          <div class="nk-relic-sk-pieces">
-            <div class="nk-sk nk-sk--shimmer nk-relic-sk-pieces__title"></div>
-            <div class="nk-relic-sk-pieces__list">
-              <div v-for="i in 4" :key="i" class="nk-sk nk-sk--shimmer nk-relic-sk-piece"></div>
-            </div>
-          </div>
+      <div class="nk-rskeleton__poster">
+        <div class="nk-sk nk-sk--shimmer nk-rskeleton__kick"></div>
+        <div class="nk-sk nk-sk--shimmer nk-rskeleton__art"></div>
+        <div class="nk-sk nk-sk--shimmer nk-sk--title nk-rskeleton__name"></div>
+        <div class="nk-sk nk-sk--shimmer nk-rskeleton__meta"></div>
+        <div class="nk-rskeleton__cast">
+          <div v-for="i in 4" :key="i" class="nk-sk nk-sk--shimmer nk-rskeleton__cast-item"></div>
         </div>
       </div>
-      <div class="nk-skeleton__body">
+      <div class="nk-rskeleton__desk">
+        <div class="nk-rskeleton__rail">
+          <div v-for="i in 4" :key="i" class="nk-sk nk-sk--shimmer nk-rskeleton__tab"></div>
+        </div>
+        <div class="nk-sk nk-sk--shimmer nk-sk--block-lg"></div>
         <div class="nk-sk nk-sk--shimmer nk-sk--block-md"></div>
-        <div class="nk-sk nk-sk--shimmer nk-sk--block-lg"></div>
-        <div class="nk-sk nk-sk--shimmer nk-sk--block-lg"></div>
       </div>
     </div>
 
-    <div v-else-if="phase === 'error'" class="nk-error-state">
+    <div v-else-if="phase === 'error'" class="nk-error-state" role="alert">
       <div class="nk-error-state__icon">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
           <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
@@ -248,177 +287,211 @@ onBeforeUnmount(() => {
       <button class="nk-error-state__retry" type="button" @click="retry">RETRY</button>
     </div>
 
-    <template v-else-if="d">
-      <div class="nk-hero nk-hero--relic">
-        <div class="nk-hero__visual">
-          <div
-            class="nk-hero__bg nk-hero__bg--relic"
-            :style="bgStyle(figureUrl)"
-          ></div>
-          <div class="nk-hero__scrim"></div>
+    <div v-else-if="d" class="nk-rpage__grid">
+      <aside class="nk-rposter">
+        <header class="nk-rposter__kick">
+          <span class="nk-rposter__type">{{ setTypeLabel }}</span>
+          <span class="nk-relic-count">{{ t('relic.pieceCount', { n: pieces.length }) }}</span>
+          <span v-if="d.release_version" class="nk-rposter__ver">v{{ d.release_version }}</span>
+        </header>
+
+        <div class="nk-rposter__art">
+          <img v-bind="imgAttrs(figureUrl)" class="nk-rposter__fig" :alt="d.name" fetchpriority="high" decoding="async">
         </div>
-        <div class="nk-hero__panel">
-          <header class="nk-hero__head">
-            <h1 class="nk-hero__name">{{ d.name }}</h1>
-            <div class="nk-hero__meta">
-              <span v-if="setRarity" class="nk-hero__stars">{{ '★'.repeat(setRarity) }}</span>
-              <span class="nk-hero__tag nk-relic-type" :class="isCavern ? 'is-cavern' : 'is-planar'">
-                {{ setTypeLabel }}
+
+        <h1 class="nk-rposter__name">{{ d.name }}</h1>
+
+        <div class="nk-rposter__meta">
+          <span v-if="setRarity" class="nk-rposter__stars" aria-hidden="true">{{ '★'.repeat(setRarity) }}</span>
+        </div>
+
+        <ul v-if="pieces.length" class="nk-rcast" :aria-label="t('relic.parts')">
+          <li v-for="p in pieces" :key="p.id" class="nk-rcast__item">
+            <button
+              type="button"
+              class="nk-rcast__btn"
+              :class="{ 'is-on': isActivePiece(p) }"
+              :aria-pressed="pickedPiece?.id === p.id"
+              @click="pickPiece(p)"
+            >
+              <span class="nk-rcast__fig">
+                <img v-bind="imgAttrs(pieceIconUrl(p))" alt="" @error="onPieceImgError(p)($event)">
               </span>
-              <span class="nk-relic-count">{{ t('relic.pieceCount', { n: pieces.length }) }}</span>
-              <span v-if="d.release_version" class="nk-relic-ver">v{{ d.release_version }}</span>
-            </div>
-          </header>
+              <span class="nk-rcast__text">
+                <span class="nk-relic-hero-piece__slot nk-rcast__slot">{{ relicSlotLabel(p) }}</span>
+                <span v-if="pieceNames[p.type]" class="nk-rcast__name" :title="pieceNames[p.type]">
+                  {{ pieceNames[p.type] }}
+                </span>
+              </span>
+            </button>
+          </li>
+        </ul>
+      </aside>
 
-          <section v-if="pieces.length" class="nk-relic-pieces">
-            <h2 class="nk-relic-pieces__title">{{ t('relic.parts') }}</h2>
-            <ul class="nk-relic-pieces__list">
-              <li
-                v-for="p in pieces"
-                :key="p.id"
-                class="nk-relic-piece"
-                :class="{ 'is-active': activePieceId === p.id }"
-                @mouseenter="focusPiece(p.id)"
-                @mouseleave="focusPiece(null)"
-              >
-                <span class="nk-relic-piece__fig">
-                  <img v-bind="imgAttrs(pieceIconUrl(p))" alt="" @error="onPieceImgError(p)($event)">
-                </span>
-                <span class="nk-relic-piece__text">
-                  <span class="nk-relic-hero-piece__slot">{{ relicSlotLabel(p) }}</span>
-                  <span v-if="pieceNames[p.type]" class="nk-relic-piece__name" :title="pieceNames[p.type]">
-                    {{ pieceNames[p.type] }}
-                  </span>
-                </span>
-              </li>
-            </ul>
-          </section>
+      <div class="nk-rdesk">
+        <div class="nk-rrail" role="tablist" :aria-label="t('cwRole.navAria')" @keydown="onTabKey">
+          <button
+            v-for="(tab, i) in tabs"
+            :id="`nk-rtab-${tab.id}`"
+            :key="tab.id"
+            type="button"
+            class="nk-rrail__tab"
+            :class="{ 'is-on': activeTab === i }"
+            role="tab"
+            :aria-selected="activeTab === i"
+            :aria-controls="`nk-rpanel-${tab.id}`"
+            :tabindex="activeTab === i ? 0 : -1"
+            @click="activeTab = i"
+          >
+            <span class="nk-rrail__no" aria-hidden="true">{{ i + 1 }}</span>{{ tab.label }}
+          </button>
         </div>
-      </div>
 
-      <div class="nk-panels">
-        <div class="nk-panel nk-panel--relic nk-panel--active">
-          <section v-if="setEffects.length" class="nk-relic-section">
-            <h2 class="nk-title"><span class="nk-title__idx">01</span>{{ t('relic.sec.effect') }}</h2>
-            <ul class="nk-relic-effects">
-              <li v-for="eff in setEffects" :key="eff.num" class="nk-relic-effect">
-                <span class="nk-relic-effect__req">{{ t('relic.setPieces', { n: eff.num }) }}</span>
-                <p class="nk-relic-effect__desc" v-html="eff.html"></p>
-              </li>
-            </ul>
-          </section>
+        <div class="nk-rpanels">
+          <div
+            v-show="activeTab === 0"
+            id="nk-rpanel-set"
+            class="nk-rpanel nk-rpanel--rest"
+            role="tabpanel"
+            aria-labelledby="nk-rtab-set"
+            tabindex="0"
+          >
+            <h2 class="nk-sr-only">{{ t('relic.sec.effect') }}</h2>
+            <div class="nk-rset">
+              <article v-for="eff in setEffects" :key="eff.num" class="nk-rset__row">
+                <span class="nk-rset__req">{{ t('relic.setPieces', { n: eff.num }) }}</span>
+                <p class="nk-rset__desc" v-html="eff.html"></p>
+              </article>
+            </div>
+          </div>
 
-          <section v-if="mainAffixRows.length" class="nk-relic-section">
-            <h2 class="nk-title"><span class="nk-title__idx">02</span>{{ t('relic.sec.main') }}</h2>
-            <p class="nk-relic-legend">{{ maxLevelNote }}</p>
-            <div class="nk-relic-table-wrap">
-              <table class="nk-relic-affix-table">
-                <caption class="nk-relic-caption">{{ t('relic.sec.main') }}</caption>
+          <div
+            v-show="activeTab === 1"
+            id="nk-rpanel-main"
+            class="nk-rpanel"
+            role="tabpanel"
+            aria-labelledby="nk-rtab-main"
+            tabindex="0"
+          >
+            <h2 class="nk-sr-only">{{ t('relic.sec.main') }}</h2>
+            <p class="nk-rnote">{{ maxLevelNote }}</p>
+            <div
+              class="nk-rtable-wrap"
+              role="group"
+              :aria-label="t('relic.sec.main')"
+              tabindex="0"
+              @mouseleave="clearPreview"
+            >
+              <table class="nk-rtable nk-relic-affix-table">
+                <caption class="nk-sr-only">{{ t('relic.sec.main') }}</caption>
                 <thead>
                   <tr>
                     <th class="nk-relic-affix-table__prop-h" scope="col">{{ t('relic.affixCol') }}</th>
                     <th
                       v-for="p in mainAffixColumns"
                       :key="p.id"
-                      class="nk-relic-affix-table__slot-h"
-                      :class="{ 'is-linked': activePieceId === p.id }"
+                      class="nk-rtable__slot-h"
+                      :class="{ 'is-linked': isActivePiece(p) }"
                       scope="col"
-                      @mouseenter="focusPiece(p.id)"
-                      @mouseleave="focusPiece(null)"
+                      @mouseenter="previewPiece(p)"
+                      @focusin="previewPiece(p)"
                     >
-                      <img class="nk-relic-affix-table__icon" v-bind="imgAttrs(pieceIconUrl(p))" alt="" @error="onPieceImgError(p)($event)">
-                      <span class="nk-relic-affix-table__slot-name">{{ relicSlotLabel(p) }}</span>
+                      <img class="nk-rtable__icon" v-bind="imgAttrs(pieceIconUrl(p))" alt="" @error="onPieceImgError(p)($event)">
+                      <span class="nk-rtable__slot-name">{{ relicSlotLabel(p) }}</span>
+                      <span v-if="pieceNames[p.type]" class="nk-rtable__slot-piece">{{ pieceNames[p.type] }}</span>
                     </th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr v-for="row in mainAffixRows" :key="row.property">
-                    <th class="nk-relic-affix-table__prop" scope="row">{{ row.name }}</th>
+                    <th class="nk-rtable__prop" scope="row">{{ row.name }}</th>
                     <td
                       v-for="cell in row.cells"
                       :key="cell.piece.id"
-                      class="nk-relic-affix-table__cell"
-                      :class="{ 'is-linked': activePieceId === cell.piece.id }"
+                      class="nk-rtable__cell"
+                      :class="{ 'is-linked': isActivePiece(cell.piece) }"
+                      @mouseenter="previewPiece(cell.piece)"
                     >
                       <template v-if="cell.affix">
-                        <span class="nk-relic-affix-table__init">{{ fmtAffix(cell.affix.base_value, row.property, cell.affix.base_value) }}</span>
-                        <span class="nk-relic-affix-table__arrow" aria-hidden="true">→</span>
-                        <span class="nk-relic-affix-table__max">{{ fmtAffix(mainAffixMax(cell.affix, cell.piece.max_level), row.property, cell.affix.base_value) }}</span>
+                        <span class="nk-rtable__from">{{ fmtAffix(cell.affix.base_value, row.property, cell.affix.base_value) }}</span>
+                        <span class="nk-rtable__arrow" aria-hidden="true">→</span>
+                        <span class="nk-rtable__to">{{ fmtAffix(mainAffixMax(cell.affix, cell.piece.max_level), row.property, cell.affix.base_value) }}</span>
                       </template>
-                      <span v-else class="nk-relic-affix-table__empty" :aria-label="t('relic.noAffixAria')">—</span>
+                      <span v-else class="nk-rtable__none" :aria-label="t('relic.noAffixAria')">—</span>
                     </td>
                   </tr>
                 </tbody>
               </table>
             </div>
-          </section>
+          </div>
 
-          <section v-if="subAffixList.length" class="nk-relic-section">
-            <h2 class="nk-title"><span class="nk-title__idx">03</span>{{ t('relic.sec.sub') }}</h2>
-            <dl class="nk-relic-enhance">
-              <div v-for="stat in enhanceStats" :key="stat.key" class="nk-relic-enhance__item">
-                <dt class="nk-relic-enhance__label">{{ stat.label }}</dt>
-                <dd class="nk-relic-enhance__val">{{ stat.value }}</dd>
+          <div
+            v-show="activeTab === 2"
+            id="nk-rpanel-sub"
+            class="nk-rpanel"
+            role="tabpanel"
+            aria-labelledby="nk-rtab-sub"
+            tabindex="0"
+          >
+            <h2 class="nk-sr-only">{{ t('relic.sec.sub') }}</h2>
+            <dl class="nk-rstats">
+              <div v-for="stat in enhanceStats" :key="stat.key" class="nk-rstats__item">
+                <dt class="nk-rstats__label">{{ stat.label }}</dt>
+                <dd class="nk-rstats__val">{{ stat.value }}</dd>
               </div>
             </dl>
-            <p class="nk-relic-legend">{{ t('relic.dropNote', { mult: enhanceInfo.multiplier }) }}</p>
-            <div class="nk-relic-table-wrap">
-              <table class="nk-relic-sub-table">
-                <caption class="nk-relic-caption">{{ t('relic.sec.sub') }}</caption>
+            <p class="nk-rnote">{{ t('relic.dropNote', { mult: enhanceInfo.multiplier }) }}</p>
+            <div class="nk-rtable-wrap" role="group" :aria-label="t('relic.sec.sub')" tabindex="0">
+              <table class="nk-rtable nk-relic-sub-table">
+                <caption class="nk-sr-only">{{ t('relic.sec.sub') }}</caption>
                 <thead>
                   <tr>
-                    <th class="nk-relic-sub-table__stat-h" scope="col">{{ t('relic.affixCol') }}</th>
-                    <th
-                      v-for="n in subAffixTierColumns"
-                      :key="n"
-                      class="nk-relic-sub-table__tier-h"
-                      scope="col"
-                    >{{ t('relic.tierTitle', { n }) }}</th>
+                    <th class="nk-rtable__stat-h" scope="col">{{ t('relic.affixCol') }}</th>
+                    <th v-for="n in subAffixTierColumns" :key="n" class="nk-rtable__tier-h" scope="col">
+                      {{ t('relic.tierTitle', { n }) }}
+                    </th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr v-for="a in subAffixList" :key="a.affix_id">
-                    <th class="nk-relic-sub-table__stat" scope="row">
-                      <span class="nk-relic-sub-table__stat-inner">
+                    <th class="nk-rtable__stat" scope="row">
+                      <span class="nk-rtable__stat-in">
                         <span class="nk-relic-subcell__name">{{ propLabel(a.property) }}</span>
                         <span class="nk-relic-subcell__max">{{ t('relic.maxValue', { value: fmtAffix(subAffixMax(a), a.property, a.base_value) }) }}</span>
                       </span>
                     </th>
-                    <td v-for="(v, n) in subAffixTiers(a)" :key="n" class="nk-relic-sub-table__tier">
+                    <td v-for="(v, n) in subAffixTiers(a)" :key="n" class="nk-rtable__tier">
                       {{ fmtAffix(v, a.property, a.base_value) }}
                     </td>
                   </tr>
                 </tbody>
               </table>
             </div>
-          </section>
+          </div>
 
-          <section v-if="pieceStories.length" class="nk-relic-section">
-            <h2 class="nk-title"><span class="nk-title__idx">04</span>{{ t('relic.sec.story') }}</h2>
-            <div class="nk-relic-stories">
-              <article
-                v-for="s in pieceStories"
-                :key="s.piece.id"
-                class="nk-relic-story"
-              >
-                <div class="nk-relic-story__head">
-                  <span class="nk-relic-story__fig">
-                    <img v-bind="imgAttrs(pieceIconUrl(s.piece))" alt="" loading="lazy" @error="onPieceImgError(s.piece)($event)">
-                  </span>
-                  <div class="nk-relic-story__heading">
-                    <div class="nk-relic-story__name">{{ s.name }}</div>
-                    <div class="nk-relic-story__slot">{{ relicSlotLabel(s.piece) }}</div>
-                  </div>
+          <div
+            v-show="activeTab === 3"
+            id="nk-rpanel-story"
+            class="nk-rpanel"
+            role="tabpanel"
+            aria-labelledby="nk-rtab-story"
+            tabindex="0"
+          >
+            <h2 class="nk-sr-only">{{ t('relic.sec.story') }}</h2>
+            <article v-if="activeStory" :key="activeStory.piece.id" class="nk-rsaga">
+              <header class="nk-rsaga__head">
+                <img class="nk-rsaga__fig" v-bind="imgAttrs(pieceIconUrl(activeStory.piece))" alt="" @error="onPieceImgError(activeStory.piece)($event)">
+                <div class="nk-rsaga__id">
+                  <h3 class="nk-rsaga__h">{{ activeStory.name }}</h3>
+                  <p class="nk-rsaga__slot">{{ relicSlotLabel(activeStory.piece) }}</p>
                 </div>
-                <div class="nk-relic-story__prose">
-                  <p v-if="s.descHtml" class="nk-relic-story__desc" v-html="s.descHtml"></p>
-                  <div class="nk-relic-story__body" v-html="s.storyHtml"></div>
-                </div>
-              </article>
-            </div>
-          </section>
+              </header>
+              <p v-if="activeStory.descHtml" class="nk-rsaga__desc" v-html="activeStory.descHtml"></p>
+              <div class="nk-rsaga__body" v-html="activeStory.storyHtml"></div>
+            </article>
+          </div>
         </div>
       </div>
-    </template>
-  </div>
+    </div>
+  </main>
 </template>
