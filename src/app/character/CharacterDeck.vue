@@ -315,6 +315,7 @@ const stars = computed(() => '★'.repeat(parseInt(props.d.rarity.replace(/\D/g,
           <div class="nk-dstage__top">
             <CdnImage class="nk-dstage__glyph" :src="elementIconUrl(d.damage_type)" alt="" />
             <h2 id="nk-deck-t-stage" class="nk-dstage__el">{{ elementName }}</h2>
+            <span class="nk-dstage__act">01</span>
           </div>
           <div class="nk-dstage__mark" aria-hidden="true">{{ elementName }}</div>
           <div class="nk-dstage__art">
@@ -337,7 +338,7 @@ const stars = computed(() => '★'.repeat(parseInt(props.d.rarity.replace(/\D/g,
               <span class="nk-dtag">{{ t('char.sec.stories') }} <b>{{ charId }}</b></span>
             </div>
           </div>
-          <div v-if="heroDesc" class="nk-dcard nk-dcard--lead">
+          <div v-if="heroDesc" class="nk-dcard nk-dcard--lead" tabindex="0">
             <p class="nk-dstage__lead" v-html="heroDesc"></p>
           </div>
           <div class="nk-dcard nk-dcard--stats">
@@ -402,5 +403,3 @@ const stars = computed(() => '★'.repeat(parseInt(props.d.rarity.replace(/\D/g,
     </div>
   </div>
 </template>
-
-

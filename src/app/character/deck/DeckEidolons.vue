@@ -235,7 +235,7 @@ const total = computed(() => String(cards.value.length).padStart(2, '0'));
 <template>
   <section class="nk-deck__scr nk-deck__scr--eidolons">
     <aside class="nk-dside">
-      <div class="nk-dside__h"><h2>{{ t('char.sec.eidolons') }}</h2></div>
+      <div class="nk-dside__h"><h2>{{ t('char.sec.eidolons') }}</h2><span>03</span></div>
 
       <div v-if="picked" class="nk-efeat">
         <div class="nk-efeat__top">

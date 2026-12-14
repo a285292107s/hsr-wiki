@@ -399,7 +399,7 @@ function levelOf(r: DeckSkillRow): string {
               </section>
 
               <section v-else-if="dataTab === 'table' && table" key="table" class="nk-dsk__panel" role="tabpanel">
-                <div class="nk-dsk__tblwrap">
+                <div class="nk-dsk__tblwrap" :data-cols="table.cols.length" tabindex="0">
                   <table class="nk-dsk__tbl">
                     <thead>
                       <tr>

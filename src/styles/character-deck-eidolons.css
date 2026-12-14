@@ -13,18 +13,29 @@
   align-items: baseline;
   gap: var(--deck-sp-2); }
 
-.nk-efeat__tag { font-family: var(--font-body);
-  font-size: var(--nk-fs-6);
-  font-weight: 800;
+.nk-efeat__tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 32px;
+  height: 32px;
+  padding: 0 var(--deck-sp-1);
+  border: 0;
+  border-radius: var(--nk-radius-1);
+  background: var(--nk-deck-card);
+  box-shadow: inset 0 0 0 1px var(--stage-edge);
+  font-family: var(--font-hud);
+  font-size: var(--nk-fs-4);
+  font-weight: 600;
   line-height: 1;
-  letter-spacing: 0;
+  letter-spacing: 0.04em;
   font-variant-numeric: tabular-nums;
-  color: var(--text-bright); }
+  color: var(--nk-deck-accent-ink); }
 
 .nk-efeat__tag--ex { color: var(--gold-sem); }
 
 .nk-efeat__idx { margin-left: auto;
-  font-family: var(--font-body);
+  font-family: var(--font-hud);
   font-size: var(--nk-fs-4);
   font-weight: 600;
   letter-spacing: 0;
@@ -48,6 +59,7 @@
   border: 0;
   border-radius: var(--nk-radius-1);
   background: var(--nk-deck-card);
+  box-shadow: inset 0 0 0 1px var(--stage-edge), inset 2px 0 0 0 var(--stage-edge-strong);
   font-family: var(--font-body);
   font-size: var(--nk-fs-5);
   line-height: 1.8;
@@ -55,7 +67,7 @@
   overflow-x: hidden;
   overflow-y: auto;
   scrollbar-width: thin;
-  scrollbar-color: var(--line-2) transparent;
+  scrollbar-color: var(--nk-scrollbar-thumb) var(--nk-scrollbar-track);
   animation: nk-eido-text-in 260ms var(--nk-eido-ease); }
 
 .nk-efeat__d :where(.hl) { color: var(--gold); font-weight: 700; }
@@ -72,28 +84,30 @@
   overflow-x: hidden;
   overflow-y: auto;
   scrollbar-width: thin;
-  scrollbar-color: var(--line-2) transparent; }
+  scrollbar-color: var(--nk-scrollbar-thumb) var(--nk-scrollbar-track); }
 
 .nk-elist__item { position: relative;
   display: flex;
   align-items: center;
   gap: var(--deck-sp-3);
   flex: 1 1 0;
-  min-height: 48px;
-  padding: var(--deck-sp-1) var(--deck-sp-3) var(--deck-sp-1) var(--deck-sp-3);
+  min-height: 56px;
+  max-height: 72px;
+  padding: var(--deck-sp-1) var(--deck-sp-3);
   border: 0;
   border-radius: var(--nk-radius-1);
   background: transparent;
   font: inherit;
   text-align: left;
   cursor: pointer;
-  transition: background-color var(--nk-eido-dur) var(--nk-eido-ease); }
+  box-shadow: inset 2px 0 0 0 transparent;
+  transition: background-color var(--nk-eido-dur) var(--nk-eido-ease), box-shadow var(--nk-eido-dur) var(--nk-eido-ease); }
 
 .nk-elist__item:focus-visible { outline-offset: -2px; }
 
 .nk-elist__no { flex: none;
   min-width: 26px;
-  font-family: var(--font-body);
+  font-family: var(--font-hud);
   font-size: var(--nk-fs-4);
   font-weight: 700;
   line-height: 1;
@@ -112,14 +126,8 @@
   overflow-wrap: anywhere;
   transition: color var(--nk-eido-dur) var(--nk-eido-ease); }
 
-.nk-elist__item.is-hot { background: color-mix(in srgb, var(--text-bright) 8%, transparent); }
-
-.nk-elist__item.is-hot::before { content: '';
-  position: absolute;
-  inset: var(--deck-sp-1) auto var(--deck-sp-1) 0;
-  width: 3px;
-  border-radius: var(--nk-radius-1);
-  background: var(--text-bright); }
+.nk-elist__item.is-hot { background: var(--nk-deck-card-hi);
+  box-shadow: inset 2px 0 0 0 var(--stage-edge-strong); }
 
 .nk-elist__item.is-hot .nk-elist__no { color: var(--text-bright); }
 
@@ -130,7 +138,7 @@
 .nk-elist__item--ex .nk-elist__no { color: var(--gold-sem); }
 
 @media (hover: hover) {
-  .nk-elist__item:hover { background: color-mix(in srgb, var(--text-bright) 5%, transparent); }
+  .nk-elist__item:hover { background: color-mix(in srgb, var(--c) 8%, transparent); }
 
   .nk-elist__item:hover .nk-elist__no { color: var(--text); }
 
@@ -231,17 +239,14 @@
 
 /* ── 选中态：聚焦式去强调——选中清晰聚焦、其余退为背景，不用彩色光晕 ── */
 @media (min-width: 1024px) {
-  .nk-shard { opacity: 0.5; }
-
   .nk-shard.is-on { z-index: 20;
-    opacity: 1;
     transform: rotate(var(--nk-rot, 0deg)) scale(1.045);
     filter: drop-shadow(0 14px 30px rgba(0, 0, 0, 0.62)); }
 
   .nk-shard.is-on .nk-shard__art { opacity: 1;
     filter: saturate(1.04) brightness(1.04); }
 
-  .nk-shard:not(.is-on) .nk-shard__art { filter: saturate(0.85) brightness(0.86); }
+  .nk-shard:not(.is-on) .nk-shard__art { opacity: 0.55; filter: saturate(0.82) brightness(0.72); }
 
   .nk-shard.is-on .nk-shard__badge { background: var(--text-bright);
     color: var(--blk-950); }
@@ -250,13 +255,14 @@
     color: var(--blk-950); }
 
   .nk-shard:not(.is-on) .nk-shard__badge,
-  .nk-shard:not(.is-on) .nk-shard__name { background: color-mix(in srgb, var(--blk-900) 58%, transparent);
-    color: var(--text3); }
+  .nk-shard:not(.is-on) .nk-shard__name { background: color-mix(in srgb, var(--blk-900) 88%, var(--c) 12%);
+    color: var(--text2); }
 }
 
 @media (hover: hover) and (min-width: 1024px) {
-  .nk-shard:not(.is-on):hover { opacity: 0.82;
-    transform: rotate(var(--nk-rot, 0deg)) scale(1.01); }
+  .nk-shard:not(.is-on):hover { transform: rotate(var(--nk-rot, 0deg)) scale(1.01); }
+
+  .nk-shard:not(.is-on):hover .nk-shard__art { opacity: 0.78; filter: saturate(0.95) brightness(0.9); }
 
   .nk-shard:hover .nk-shard__name { color: var(--text-bright); }
 }
@@ -341,7 +347,7 @@
 
   .nk-elist { flex: none; overflow: visible; }
 
-  .nk-elist__item { flex: none; min-height: 52px; }
+  .nk-elist__item { flex: none; min-height: 52px; max-height: none; }
 
   .nk-eido { display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -358,12 +364,14 @@
     aspect-ratio: 4 / 3;
     border-radius: var(--nk-radius-1);
     background: var(--nk-deck-card);
+    box-shadow: inset 0 0 0 1px var(--stage-edge);
     overflow: hidden;
     transform: none;
     filter: none;
     transition: background-color var(--nk-eido-dur) var(--nk-eido-ease); }
 
-  .nk-shard.is-on { background: var(--nk-deck-card-hi); }
+  .nk-shard.is-on { background: var(--nk-deck-card-hi);
+    box-shadow: inset 0 0 0 2px var(--stage-edge-strong); }
 
   .nk-shard__clip { background: none;
     -webkit-clip-path: none;

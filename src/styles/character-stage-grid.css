@@ -4,6 +4,9 @@
   --stage-margin: max(32px, calc((100vw - 1480px) / 2));
   --stage-gutter: 24px;
   --stage-grid: repeat(12, minmax(0, 1fr));
+  --stage-edge: color-mix(in srgb, var(--c) 30%, transparent);
+  --stage-edge-strong: color-mix(in srgb, var(--c) 62%, var(--text-bright));
+  --stage-ink: color-mix(in srgb, var(--c) 48%, var(--text-bright));
   --deck-sp-1: 8px;
   --deck-sp-2: 16px;
   --deck-sp-3: 24px;

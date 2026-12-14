@@ -114,7 +114,7 @@ function isCite(html: string): boolean {
           <span class="nk-darc__kick-no">{{ pad(activeStory.idx) }}</span>
           <h3 class="nk-darc__kick-t">{{ t('char.storyLabel', { idx: activeStory.idx }) }}</h3>
         </div>
-        <div :key="activeStory.key" class="nk-darc__body">
+        <div :key="activeStory.key" class="nk-darc__body" tabindex="0">
           <article class="nk-darc__prose">
             <p
               v-for="(p, i) in paragraphs"

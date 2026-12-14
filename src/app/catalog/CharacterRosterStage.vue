@@ -376,6 +376,7 @@ onBeforeUnmount(() => {
           :class="{ 'is-on': band.id === activeBand?.id }"
           :aria-current="band.id === activeBand?.id ? 'location' : undefined"
           :href="`#band-${band.id}`"
+          :title="band.name"
           @click.prevent="onAnchorClick(band.id)"
         >
           <CdnImage :src="elementIconUrl(band.id)" alt="" />
@@ -466,8 +467,10 @@ onBeforeUnmount(() => {
         :data-el="band.id"
         :aria-labelledby="`nk-roster-el-${band.id}`"
       >
-        <span class="nk-roster-ghost" aria-hidden="true">{{ band.name }}</span>
         <div class="nk-roster-stage">
+          <span class="nk-roster-ghostwrap" aria-hidden="true">
+            <span class="nk-roster-ghost">{{ band.name }}</span>
+          </span>
           <div class="nk-roster-stage__top">
             <CdnImage class="nk-roster-stage__glyph" :src="elementIconUrl(band.id)" alt="" />
             <h2 :id="`nk-roster-el-${band.id}`" class="nk-roster-stage__el">{{ band.name }}</h2>
