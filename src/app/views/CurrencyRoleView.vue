@@ -37,7 +37,7 @@ function setDescMode(mode: CwSkillDescMode): void {
   setCwSkillDescMode(mode);
 }
 
-const { data, error, loading, showSkeleton, run: load } = usePageData<CurrencyRoleDetail>(() =>
+const { data, error, failed, loading, showSkeleton, run: load } = usePageData<CurrencyRoleDetail>(() =>
   loadLocalCurrencyRole(roleId.value),
 );
 
@@ -258,7 +258,7 @@ function hideOnError(e: Event) {
       </div>
     </div>
 
-    <div v-else-if="error" class="nk-error-state" role="alert">
+    <div v-else-if="failed" class="nk-error-state" role="alert">
       <div class="nk-error-state__icon">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
           <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
@@ -268,7 +268,7 @@ function hideOnError(e: Event) {
       <div class="nk-error-state__title">{{ t('cwRole.errorTitle') }}</div>
       <div class="nk-error-state__detail">{{ t('common.loadErrorDetail') }}</div>
       <div class="nk-error-state__tech">{{ error }}</div>
-      <button class="nk-error-state__retry" type="button" @click="load">RETRY</button>
+      <button class="nk-error-state__retry" type="button" @click="load">{{ t('common.retry') }}</button>
     </div>
 
     <template v-else-if="data">

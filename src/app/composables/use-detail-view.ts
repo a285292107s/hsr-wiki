@@ -17,7 +17,7 @@ export function useDetailView(options: DetailViewOptions) {
   const app = useAppStore();
 
   const phase = computed<'loading' | 'error' | 'ready'>(() =>
-    options.error() ? 'error' : options.hasData() ? 'ready' : 'loading',
+    options.error() !== null ? 'error' : options.hasData() ? 'ready' : 'loading',
   );
   const showSkeleton = useDelayedSkeleton(() => phase.value === 'loading');
 

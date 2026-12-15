@@ -378,7 +378,7 @@
 .nk-item-card__pic:not(.is-broken) ~ .nk-item-card__noimg { display: none; }
 
 .nk-mob-grid { --nk-grid-min: 130px; --nk-grid-gap: 10px; grid-template-columns: repeat(auto-fill, minmax(var(--nk-grid-min), 1fr)); }
-.nk-mob-card { position: relative; display: block; text-decoration: none; cursor: pointer; animation: nk-card-in 0.4s var(--nk-ease-out) backwards; animation-delay: min(calc(var(--i, 0) * 16ms), 600ms); }
+.nk-mob-card { position: relative; display: block; min-width: 0; text-decoration: none; cursor: pointer; animation: nk-card-in 0.4s var(--nk-ease-out) backwards; animation-delay: min(calc(var(--i, 0) * 16ms), 600ms); }
 .nk-mob-card::before { content: ''; position: absolute; left: -6px; top: 34%; width: 2px; height: 0; transform: translateY(-50%); border-radius: var(--nk-radius-1); background: var(--primary); opacity: 0; transition: height 0.22s var(--nk-ease-out), opacity 0.22s var(--nk-ease-out); pointer-events: none; }
 @media (hover: hover) and (pointer: fine) {
   .nk-mob-card:hover::before, .nk-mob-card:focus-visible::before { height: 46%; opacity: 1; }
@@ -426,7 +426,7 @@
   .nk-lc-card__info { padding: 10px 8px 8px; }
   .nk-lc-card__name { font-size: var(--nk-fs-4); }
   .nk-idx-grid { --nk-grid-min: 150px; --nk-grid-gap: 14px; }
-  .nk-mob-grid { grid-template-columns: 1fr; gap: 1px; }
+  .nk-mob-grid { grid-template-columns: minmax(0, 1fr); gap: 1px; }
   .nk-mob-card {
     display: flex;
     align-items: center;
@@ -559,4 +559,3 @@
   .nk-skeleton__grid.nk-cw-trait-grid .nk-skeleton__card { height: 98px; }
   .nk-skeleton__grid.nk-cw-trait-grid .nk-skeleton__card-thumb { width: 45px; height: 45px; }
 }
-

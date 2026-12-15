@@ -6,6 +6,7 @@ import { useLoadGeneration } from './use-load-generation';
 export interface PageData<T> {
   data: Ref<T | null>;
   error: Ref<string>;
+  failed: Ref<boolean>;
   loading: Ref<boolean>;
   showSkeleton: Ref<boolean>;
   run(): Promise<void>;
@@ -15,6 +16,7 @@ export interface PageData<T> {
 export function usePageData<T>(loader: () => Promise<T>): PageData<T> {
   const data = shallowRef<T | null>(null);
   const error = ref('');
+  const failed = ref(false);
   const loading = ref(true);
   const showSkeleton = useDelayedSkeleton(() => loading.value);
   const loadGen = useLoadGeneration();
@@ -23,6 +25,7 @@ export function usePageData<T>(loader: () => Promise<T>): PageData<T> {
     const gen = loadGen.begin();
     loading.value = true;
     error.value = '';
+    failed.value = false;
     try {
       const d = await loader();
       if (!loadGen.isCurrent(gen)) return;
@@ -30,10 +33,11 @@ export function usePageData<T>(loader: () => Promise<T>): PageData<T> {
     } catch (e) {
       if (!loadGen.isCurrent(gen)) return;
       error.value = userErrorDetail(e);
+      failed.value = true;
     } finally {
       if (loadGen.isCurrent(gen)) loading.value = false;
     }
   }
 
-  return { data, error, loading, showSkeleton, run, retry: () => void run() };
+  return { data, error, failed, loading, showSkeleton, run, retry: () => void run() };
 }

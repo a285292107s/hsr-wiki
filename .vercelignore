@@ -1,4 +1,4 @@
-# Vercel 部署忽略清单（CLI 走这份；Git 部署本就不含以下目录，故对生产无影响）。
+# Vercel 部署忽略清单（CLI 与 Git 集成部署共用；规则按 gitignore 语义匹配，顶层目录要带前导 `/` 锚定）。
 #
 # 为什么必须有：本仓根目录同时存在 vendor 上游解包数据（约 2.4 GB / 13.8 万文件）、
 # temp 工作区（约 826 MB）、.pnpm-store（约 645 MB）与 dist（约 400 MB）——
@@ -9,7 +9,7 @@
 .git
 node_modules
 .pnpm-store
-vendor
+/vendor/
 temp
 dist
 dist-ssr

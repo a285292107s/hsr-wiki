@@ -25,7 +25,7 @@ import '../../styles/monster-detail.css';
 const route = useRoute();
 const { t } = useI18n();
 
-const { data, error, showSkeleton, run: load, retry } = usePageData<MonsterDetail>(() =>
+const { data, error, failed, showSkeleton, run: load, retry } = usePageData<MonsterDetail>(() =>
   loadLocalMonsterDetail(String(route.params.id)),
 );
 onMounted(() => {
@@ -331,7 +331,7 @@ function phaseTags(phase: MonsterPhase, kind: 'weak' | 'resist'): string {
       </div>
     </div>
 
-    <div v-else-if="error" class="nk-error-state" role="alert">
+    <div v-else-if="failed" class="nk-error-state" role="alert">
       <div class="nk-error-state__icon">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
           <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
@@ -341,7 +341,7 @@ function phaseTags(phase: MonsterPhase, kind: 'weak' | 'resist'): string {
       <div class="nk-error-state__title">{{ t('mob.error.title') }}</div>
       <div class="nk-error-state__detail">{{ t('common.loadErrorDetail') }}</div>
       <div class="nk-error-state__tech">{{ error }}</div>
-      <button class="nk-error-state__retry" type="button" @click="retry">RETRY</button>
+      <button class="nk-error-state__retry" type="button" @click="retry">{{ t('common.retry') }}</button>
     </div>
 
     <template v-else-if="d">

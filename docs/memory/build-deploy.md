@@ -39,6 +39,7 @@
 - **不可逆的产物布局决策（快照数量、rewrite、sitemap）要先算产物量级再决定**：为 2606 个物品新增详情页等于把 1200 个预渲染 HTML 翻近三倍，且必须同步 sitemap / vercel rewrite / 快照覆盖三处（跨模块契约）。**凡「零路由成本」的替代路径（检索 + 悬停）即能达成同一目的，就不要开新路由形态。**
 - **平台注入路由（`/_vercel/*`）优先于项目 rewrites——正则「匹配」不等于「会被 rewrite」**：本仓 catch-all `/((?!data/|assets/|…).*)` 在正则上**确实匹配** `/_vercel/speed-insights/script.js`，静态分析极易据此得出「接入分析会被投递成 HTML 外壳」的结论。线上实测反证：在**未加任何排除**的旧部署上，`/_vercel/insights/script.js` 与 `/_vercel/speed-insights/script.js` 均返回 `200 application/javascript` 真实包体，而同期 `/this-path-should-404` 仍返回 HTML 外壳（证明 catch-all 生效中）。判据：**「该 URL 被某条 rewrite 的 source 匹配」∧「该规则在此优先级生效」** 才是结论；平台保留路径这一层不减。凡对平台保留路径的判断，**一律用线上/预览实测终结，不要只做正则推演**（`/.well-known/*` 是另一处文档明示的保留路径）。
 - **探针必须有阳性对照组，否则假阴性会把你推向错误结论**：本次首版探针因把 `path.slice(1)` 后再去匹配「含前导 `/` 的 source 正则」，导致**全部路径报 EXCLUDED**（含 `/_vercel/*`），若就此收工会得出与事实相反的「无需处理」。是对照组 `/character/1308`（**必须 CAUGHT**）与 `/data/**`（**必须 EXCLUDED**）暴露了矛盾。**凡「判定 A 会被 B 影响」类探针，必须同时纳入一条确定应当命中的样本与一条确定应当放行的样本**，两侧都符合预期才采信结果。
+- **`.vercelignore` 按 gitignore 语义匹配，未锚定的目录名会命中任意深度**：`vendor` 本意是排除根目录的上游源数据（GB 级），却同时命中已入库的 `public/vendor/`，把 `public/vendor/spine/*.js` 从上传清单里剔除 ⇒ 线上 `/vendor/spine/*.js` 全部落 catch-all 返回 200 HTML（本地 `dist/vendor/spine` 存在，字体 / og 等同级公开文件正常命中；Vercel 文件系统优先于 rewrite，故不是 rewrite 覆盖）。顶层排除必须写带前导斜杠的 `/vendor/`；修完要在线上核对 JS 的 `Content-Type` 与浏览器控制台，不能只看状态码 200。
 
 ## 增量与确定性
 

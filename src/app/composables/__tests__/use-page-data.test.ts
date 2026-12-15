@@ -1,5 +1,6 @@
 // @vitest-environment node
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { NkError } from '../../../lib/errors';
 import { usePageData } from '../use-page-data';
 
 beforeEach(() => {
@@ -28,6 +29,28 @@ describe('usePageData', () => {
     expect(pd.error.value).toBe('boom');
     expect(pd.loading.value).toBe(false);
     expect(pd.data.value).toBeNull();
+  });
+
+  it('运营性 NkError：错误详情留空但 failed 置位', async () => {
+    const pd = usePageData<{ id: number }>(async () => {
+      throw new NkError('HTTP 404: /data/cn/characters/99999999.json', true);
+    });
+    await pd.run();
+    expect(pd.error.value).toBe('');
+    expect(pd.failed.value).toBe(true);
+    expect(pd.loading.value).toBe(false);
+    expect(pd.data.value).toBeNull();
+  });
+
+  it('重试成功后清除失败标记', async () => {
+    const pd = usePageData<{ id: number }>(vi.fn()
+      .mockRejectedValueOnce(new NkError('HTTP 404: retry', true))
+      .mockResolvedValueOnce({ id: 1 }));
+    await pd.run();
+    expect(pd.failed.value).toBe(true);
+    await pd.run();
+    expect(pd.failed.value).toBe(false);
+    expect(pd.data.value).toEqual({ id: 1 });
   });
 
   it('过期加载的成功结果静默丢弃（不覆盖新一代数据）', async () => {

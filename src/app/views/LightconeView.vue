@@ -208,7 +208,7 @@ onBeforeUnmount(() => {
       </div>
       <div class="nk-error-state__title">{{ t('lc.errorTitle') }}</div>
       <div v-if="lc.error" class="nk-error-state__detail">{{ lc.error }}</div>
-      <button class="nk-error-state__retry" type="button" @click="retry">RETRY</button>
+      <button class="nk-error-state__retry" type="button" @click="retry">{{ t('common.retry') }}</button>
     </div>
 
     <template v-else-if="d">

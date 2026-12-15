@@ -6,6 +6,7 @@ export const ROUTE_FAMILIES: readonly { name: string; path: (base: string) => st
   { name: 'character-catalog', path: (b) => `${b}/character` },
   { name: 'lightcone-catalog', path: (b) => `${b}/lightcone` },
   { name: 'relic-catalog', path: (b) => `${b}/relic` },
+  { name: 'monster-catalog', path: (b) => `${b}/monster` },
   { name: 'cw-hub', path: (b) => `${b}/currency` },
   { name: 'cw-role-catalog', path: (b) => `${b}/currency/role` },
   { name: 'cw-item', path: (b) => `${b}/currency/item` },

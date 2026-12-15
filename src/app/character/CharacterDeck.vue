@@ -343,7 +343,7 @@ const stars = computed(() => '★'.repeat(parseInt(props.d.rarity.replace(/\D/g,
           </div>
           <div class="nk-dcard nk-dcard--stats">
             <div class="nk-dstage__statsh">
-              <h3 class="nk-dcard__h">{{ t('char.sec.stats') }}</h3>
+              <h2 class="nk-dcard__h">{{ t('char.sec.stats') }}</h2>
               <span v-if="sliderEnabled" class="nk-dstage__lvval">Lv.{{ level }}<i>/{{ MAX_CHAR_LEVEL }}</i></span>
             </div>
             <input

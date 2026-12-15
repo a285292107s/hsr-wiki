@@ -6,7 +6,7 @@
 
 ## 前端单元（Vitest + happy-dom）
 
-- 配置：`vitest.config.ts`（独立于 `vite.config.ts`），`include: src/**/__tests__/**/*.test.ts`
+- 配置：`vitest.config.ts`（独立于 `vite.config.ts`），`include: src/**/__tests__/**/*.test.ts`，`setupFiles: src/test/setup.ts`（向 `globalThis` / `window` 注入 `localStorage` 与 `sessionStorage`，原因见 [memory/testing.md](../memory/testing.md)）
 - 范围：纯逻辑——数据层（缓存、API 契约、CDN 解析与健康探测）、`lib/` 与 `spine/` 纯函数、组合式函数、路由注册表、调试台引擎；**不挂载组件**（项目无组件测试运行器，禁止为此引入依赖）
 - **环境归属**：不依赖 DOM 的单测文件第一行加 `// @vitest-environment node`（happy-dom 环境启动实测约 0.3s/文件，node 下 environment 0ms）。判定依据：被测生产模块或测试本体是否触碰 `document` / `window` / `localStorage` / `HTMLElement` / `FileReader` / `MutationObserver`；拿不准就加 pragma 实测该文件，跑红即还原并保留 happy-dom
 - 跨刷新持久化由 HTTP 缓存承担，无 IndexedDB 持久层

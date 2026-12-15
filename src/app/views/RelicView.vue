@@ -284,7 +284,7 @@ onBeforeUnmount(() => {
       </div>
       <div class="nk-error-state__title">{{ t('relic.errorTitle') }}</div>
       <div v-if="relic.error" class="nk-error-state__detail">{{ relic.error }}</div>
-      <button class="nk-error-state__retry" type="button" @click="retry">RETRY</button>
+      <button class="nk-error-state__retry" type="button" @click="retry">{{ t('common.retry') }}</button>
     </div>
 
     <div v-else-if="d" class="nk-rpage__grid">
