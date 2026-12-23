@@ -1,10 +1,10 @@
 # DATA_CATALOG 分片：文件名首字母 BCD
 
-> 本文件由 `gen_catalog.py` 自动生成，是 [DATA_CATALOG.md](../DATA_CATALOG.md) 总索引的分片 b-d（共 336 个文件）。
+> 本文件由 `gen_catalog.py` 自动生成，是 [DATA_CATALOG.md](../DATA_CATALOG.md) 总索引的分片 b-d（共 364 个文件）。
 > `fields` 为全部记录字段的并集（官方数据中可选字段可能仅出现在部分记录）。
 > 只需要某一两张表时，优先 `python query.py <文件名> --schema`，不必读本分片。
 
-### CycleQuest.json (0.74 MB, 2,956 条)
+### CycleQuest.json (0.75 MB, 2,992 条)
 
 **字段** (10): `ActivityModuleID, CycleID, Cycledays, FinishedTimes, IsNonPeriodic, MaxLevel, MinLevel, QuestList, ScheduleDataID, WeekDayList`
 
@@ -31,7 +31,7 @@
 }
 ```
 
-### ChallengeMazeConfig.json (0.54 MB, 639 条)
+### ChallengeMazeConfig.json (0.55 MB, 651 条)
 
 **字段** (25): `ChallengeCountDown, ChallengeTargetID, ConfigList1, ConfigList2, DamageType1, DamageType2, EventIDList1, EventIDList2, Floor, GroupID, ID, MapEntranceID, MapEntranceID2, MazeBuffID, MazeGroupID1, MazeGroupID2, MonsterID1, MonsterID2, Name, NpcMonsterIDList1, NpcMonsterIDList2, PreChallengeMazeID, PreLevel, RewardID, StageNum`
 
@@ -134,7 +134,7 @@
 }
 ```
 
-### ConstValueClient.json (0.33 MB, 2,124 条)
+### ConstValueClient.json (0.34 MB, 2,142 条)
 
 **字段** (2): `ConstValueName, Value`
 
@@ -148,7 +148,7 @@
 }
 ```
 
-### BattleEventConfig.json (0.33 MB, 522 条)
+### BattleEventConfig.json (0.34 MB, 525 条)
 
 **字段** (16): `AbilityList, ActionBarDescrptionText, AssetPackName, BEActionBarType, BattleEventButtonType, BattleEventID, BattleEventName, DescrptionText, EliteGroup, EventSubType, HardLevel, HeadIcon, OverrideProperty, ParamList, Speed, Team`
 
@@ -175,7 +175,7 @@
 }
 ```
 
-### BattleEventSkillConfig.json (0.30 MB, 335 条)
+### BattleEventSkillConfig.json (0.30 MB, 340 条)
 
 **字段** (26): `AttackType, BPNeed, CutinPath, DelayRatio, ParamList, SPAdd, SPBase, SPMultipleRatio, SPNeed, ShowStanceList, SimpleParamList, SimpleSkillDesc, SkillButtonEffType, SkillComboValueDelta, SkillDesc, SkillEffect, SkillID, SkillIcon, SkillName, SkillNeed, SkillTag, SkillTriggerKey, SkillTypeDesc, StanceDamageDisplay, StanceDamageType, UltraSkillIcon`
 
@@ -232,7 +232,7 @@
 }
 ```
 
-### CocoonConfig.json (0.23 MB, 434 条)
+### CocoonConfig.json (0.24 MB, 455 条)
 
 **字段** (16): `AutoObtainDamageType, BuffDesc, CocoonType, DamageType, DropList, FarmType, ID, MappingInfoID, MaxChallengeCnt, OpenDate, ParamList, PropID, StageID, StageIDList, StaminaCost, WorldLevel`
 
@@ -264,7 +264,7 @@
 }
 ```
 
-### BookSeriesConfig.json (0.19 MB, 849 条)
+### BookSeriesConfig.json (0.19 MB, 861 条)
 
 **字段** (6): `BookSeries, BookSeriesComments, BookSeriesID, BookSeriesNum, BookSeriesWorld, IsShowInBookshelf`
 
@@ -380,7 +380,7 @@
 }
 ```
 
-### BattleEventData.json (0.11 MB, 482 条)
+### BattleEventData.json (0.11 MB, 486 条)
 
 **字段** (9): `BEActionBarPrefab, BasePoint, BattleEventID, BelongAvatarID, Config, IsSPReserved, LevelAreaPrefab, Prefab, SkillIDList`
 
@@ -419,26 +419,7 @@
 }
 ```
 
-### ChimeraWorkData.json (0.09 MB, 254 条)
-
-**字段** (9): `Atk, DisplayID, Hp, JsonConfig, Tag, WorkID, WorkIcon, WorkPrefab, WorkValue`
-
-**首条记录摘要**:
-```json
-{
-  "WorkID": 501,
-  "Tag": "Normal",
-  "Atk": 4,
-  "Hp": 10,
-  "WorkPrefab": "Gameplays/Chimera/Work/Prefab/Chimera_Tr...",
-  "WorkIcon": "SpriteOutput/Quest/Chimera/ChimeraWorkIc...",
-  "JsonConfig": "Config/Gameplays/Chimera/Work/ChimeraWor...",
-  "WorkValue": 2,
-  "DisplayID": 518
-}
-```
-
-### ChallengeStoryMazeConfig.json (0.09 MB, 112 条)
+### ChallengeStoryMazeConfig.json (0.09 MB, 116 条)
 
 **字段** (23): `ChallengeTargetID, ConfigList1, ConfigList2, DamageType1, DamageType2, EventIDList1, EventIDList2, Floor, GroupID, ID, MapEntranceID, MapEntranceID2, MazeBuffID, MazeGroupID1, MazeGroupID2, MonsterID1, MonsterID2, Name, NpcMonsterIDList1, NpcMonsterIDList2, PreChallengeMazeID, RewardID, StageNum`
 
@@ -494,6 +475,25 @@
 }
 ```
 
+### ChimeraWorkData.json (0.09 MB, 254 条)
+
+**字段** (9): `Atk, DisplayID, Hp, JsonConfig, Tag, WorkID, WorkIcon, WorkPrefab, WorkValue`
+
+**首条记录摘要**:
+```json
+{
+  "WorkID": 501,
+  "Tag": "Normal",
+  "Atk": 4,
+  "Hp": 10,
+  "WorkPrefab": "Gameplays/Chimera/Work/Prefab/Chimera_Tr...",
+  "WorkIcon": "SpriteOutput/Quest/Chimera/ChimeraWorkIc...",
+  "JsonConfig": "Config/Gameplays/Chimera/Work/ChimeraWor...",
+  "WorkValue": 2,
+  "DisplayID": 518
+}
+```
+
 ### BattleEventSkillConfigLD.json (0.09 MB, 100 条)
 
 **字段** (19): `AttackType, BPNeed, CutinPath, DelayRatio, ParamList, SPMultipleRatio, SPNeed, ShowStanceList, SimpleParamList, SimpleSkillDesc, SkillButtonEffType, SkillEffect, SkillID, SkillIcon, SkillName, SkillTag, SkillTriggerKey, SkillTypeDesc, UltraSkillIcon`
@@ -538,7 +538,7 @@
 }
 ```
 
-### ChallengeBossMazeConfig.json (0.08 MB, 92 条)
+### ChallengeBossMazeConfig.json (0.08 MB, 96 条)
 
 **字段** (23): `ChallengeTargetID, ConfigList1, ConfigList2, DamageType1, DamageType2, EventIDList1, EventIDList2, Floor, GroupID, ID, MapEntranceID, MapEntranceID2, MazeBuffID, MazeGroupID1, MazeGroupID2, MonsterID1, MonsterID2, Name, NpcMonsterIDList1, NpcMonsterIDList2, PreChallengeMazeID, RewardID, StageNum`
 
@@ -607,7 +607,7 @@
 }
 ```
 
-### ChestGroupProperty.json (0.07 MB, 368 条)
+### ChestGroupProperty.json (0.07 MB, 383 条)
 
 **字段** (7): `ChestID, FloorID, GPValue, GroupID, GroupProperty, InstanceID, LittleGameEntityID`
 
@@ -624,22 +624,7 @@
 }
 ```
 
-### CakeRacePerformance.json (0.06 MB, 335 条)
-
-**字段** (6): `AudioTag, PerformTextmap, PerformType, PerformanceID, PerformanceParam, Priority`
-
-**首条记录摘要**:
-```json
-{
-  "PerformanceID": 1011,
-  "PerformanceParam": [],
-  "PerformTextmap": {
-    "Hash": 7470042023964606390
-  }
-}
-```
-
-### BackGroundMusic.json (0.06 MB, 297 条)
+### BackGroundMusic.json (0.07 MB, 306 条)
 
 **字段** (6): `BGMDesc, GroupID, ID, MusicName, Unlock, UnlockDesc`
 
@@ -661,7 +646,22 @@
 }
 ```
 
-### BattleAchievement.json (0.06 MB, 501 条)
+### CakeRacePerformance.json (0.06 MB, 335 条)
+
+**字段** (6): `AudioTag, PerformTextmap, PerformType, PerformanceID, PerformanceParam, Priority`
+
+**首条记录摘要**:
+```json
+{
+  "PerformanceID": 1011,
+  "PerformanceParam": [],
+  "PerformTextmap": {
+    "Hash": 7470042023964606390
+  }
+}
+```
+
+### BattleAchievement.json (0.06 MB, 505 条)
 
 **字段** (5): `AbilityName, BattleAchievementID, ExcludeTagList, GameModeGroup, NeedTagList`
 
@@ -735,6 +735,21 @@
 }
 ```
 
+### DiceyDungeonSkillEffect.json (0.06 MB, 170 条)
+
+**字段** (9): `ACPLEBEGIAP, AHIJGPJDONA, BHAEGFDLCNO, CBBMDKDJEFJ, CBNJAHPNDMJ, EGLHDAMOEMO, GPNOCGKJJCG, LPCDOMBCAII, OENAMINOLLF`
+
+**首条记录摘要**:
+```json
+{
+  "EGLHDAMOEMO": 2,
+  "BHAEGFDLCNO": "Active",
+  "CBBMDKDJEFJ": "Config/Gameplays/DiceyDungeon/DiceyDunge...",
+  "ACPLEBEGIAP": [],
+  "CBNJAHPNDMJ": -1
+}
+```
+
 ### ChimeraDuelChimeraPreset.json (0.05 MB, 550 条)
 
 **字段** (7): `ChimeraID, ChimeraPresetID, DeltaAttack, DeltaHP, EquipmentID, ExpGained, SpecialParam`
@@ -783,7 +798,7 @@
 }
 ```
 
-### ChronicleConclusion.json (0.04 MB, 458 条)
+### ChronicleConclusion.json (0.05 MB, 466 条)
 
 **字段** (2): `MissionConclusion, MissionID`
 
@@ -824,6 +839,20 @@
 }
 ```
 
+### BackGroundMusicNormal.json (0.04 MB, 291 条)
+
+**字段** (4): `FCHEGBOMJHB, KILDBPGFAPG, PHFMCACHFIJ, PNOPJBELEDM`
+
+**首条记录摘要**:
+```json
+{
+  "PHFMCACHFIJ": 210000,
+  "KILDBPGFAPG": "BGM_Spacetrain",
+  "PNOPJBELEDM": 112,
+  "FCHEGBOMJHB": "TYPE_EASY"
+}
+```
+
 ### ChimeraTalk.json (0.04 MB, 295 条)
 
 **字段** (3): `EvPath, TalkContent, TalkID`
@@ -850,20 +879,6 @@
   "Level": 1,
   "FreeReward": 120001,
   "PremiumFixedReward1": 120101
-}
-```
-
-### BackGroundMusicNormal.json (0.04 MB, 282 条)
-
-**字段** (4): `FCHEGBOMJHB, KILDBPGFAPG, PHFMCACHFIJ, PNOPJBELEDM`
-
-**首条记录摘要**:
-```json
-{
-  "PHFMCACHFIJ": 210000,
-  "KILDBPGFAPG": "BGM_Spacetrain",
-  "PNOPJBELEDM": 112,
-  "FCHEGBOMJHB": "TYPE_EASY"
 }
 ```
 
@@ -910,6 +925,56 @@
 }
 ```
 
+### BattlePassConfig.json (0.03 MB, 33 条)
+
+**字段** (17): `BattlePassWeekID, BillboardShow, EquipmentShow, GlobalScheduleDataID, GroupID, ID, LevelUpShow, NextID, Purchase128, Purchase68, RefreshBeginWeek, ScheduleDataID, VersionQuestList, WeekChainQuestList, WeekOrder1, WeekOrder2, WeekQuestList`
+
+**首条记录摘要**:
+```json
+{
+  "ID": 1,
+  "GroupID": 1,
+  "NextID": 2,
+  "ScheduleDataID": 1000001,
+  "BattlePassWeekID": 1,
+  "WeekQuestList": "<list[6]>",
+  "WeekOrder1": [
+    2000102,
+    2000103
+  ],
+  "WeekOrder2": [],
+  "WeekChainQuestList": [],
+  "VersionQuestList": "<list[6]>",
+  "LevelUpShow": [],
+  "BillboardShow": [],
+  "EquipmentShow": []
+}
+```
+
+### ChallengeGroupConfig.json (0.03 MB, 59 条)
+
+**字段** (16): `BackGroundPath, ChallengeGroupType, GlobalScheduleID, GroupID, GroupName, MapEntranceID, MappingInfoID, MazeBuffID, PreMissionID, RewardLineGroupID, ScheduleDataID, TabPicPath, TabPicSelectPath, ThemePicPath, TierceID, WorldID`
+
+**首条记录摘要**:
+```json
+{
+  "GroupID": 100,
+  "GroupName": {
+    "Hash": 13535919676396601281
+  },
+  "RewardLineGroupID": 1,
+  "PreMissionID": 4010134,
+  "MapEntranceID": 1010201,
+  "MappingInfoID": 1206,
+  "WorldID": 201,
+  "BackGroundPath": "SpriteOutput/Abyss/UI3D_SceneBg/AbyssSen...",
+  "TabPicPath": "SpriteOutput/UI/Abyss/Process/TypeIcon/A...",
+  "TabPicSelectPath": "SpriteOutput/UI/Abyss/Process/TypeIcon/A...",
+  "ChallengeGroupType": "Memory",
+  "ThemePicPath": ""
+}
+```
+
 ### ConstValueCommon.json (0.03 MB, 284 条)
 
 **字段** (2): `ConstValueName, Value`
@@ -950,56 +1015,6 @@
 }
 ```
 
-### ChallengeGroupConfig.json (0.03 MB, 58 条)
-
-**字段** (16): `BackGroundPath, ChallengeGroupType, GlobalScheduleID, GroupID, GroupName, MapEntranceID, MappingInfoID, MazeBuffID, PreMissionID, RewardLineGroupID, ScheduleDataID, TabPicPath, TabPicSelectPath, ThemePicPath, TierceID, WorldID`
-
-**首条记录摘要**:
-```json
-{
-  "GroupID": 100,
-  "GroupName": {
-    "Hash": 13535919676396601281
-  },
-  "RewardLineGroupID": 1,
-  "PreMissionID": 4010134,
-  "MapEntranceID": 1010201,
-  "MappingInfoID": 1206,
-  "WorldID": 201,
-  "BackGroundPath": "SpriteOutput/Abyss/UI3D_SceneBg/AbyssSen...",
-  "TabPicPath": "SpriteOutput/UI/Abyss/Process/TypeIcon/A...",
-  "TabPicSelectPath": "SpriteOutput/UI/Abyss/Process/TypeIcon/A...",
-  "ChallengeGroupType": "Memory",
-  "ThemePicPath": ""
-}
-```
-
-### BattlePassConfig.json (0.03 MB, 32 条)
-
-**字段** (17): `BattlePassWeekID, BillboardShow, EquipmentShow, GlobalScheduleDataID, GroupID, ID, LevelUpShow, NextID, Purchase128, Purchase68, RefreshBeginWeek, ScheduleDataID, VersionQuestList, WeekChainQuestList, WeekOrder1, WeekOrder2, WeekQuestList`
-
-**首条记录摘要**:
-```json
-{
-  "ID": 1,
-  "GroupID": 1,
-  "NextID": 2,
-  "ScheduleDataID": 1000001,
-  "BattlePassWeekID": 1,
-  "WeekQuestList": "<list[6]>",
-  "WeekOrder1": [
-    2000102,
-    2000103
-  ],
-  "WeekOrder2": [],
-  "WeekChainQuestList": [],
-  "VersionQuestList": "<list[6]>",
-  "LevelUpShow": [],
-  "BillboardShow": [],
-  "EquipmentShow": []
-}
-```
-
 ### B51RacingTR.json (0.03 MB, 99 条)
 
 **字段** (10): `AvatarIconPath, DriverID, ID, MaxCount, Priority, TRContent, TRName, Type, TypeCD, VoiceID`
@@ -1023,7 +1038,37 @@
 }
 ```
 
-### BillboardIconConfig.json (0.03 MB, 218 条)
+### BangbooLevel.json (0.03 MB, 43 条)
+
+**字段** (19): `AMFEFIDDMDA, ANKIMCODPOE, CALBPAIIKHO, EJBCPOEAKHH, ENGHMIAMPLG, FABOPAPALFB, FBKAMIHGLFK, FGOBNIEICGF, FIIKOBLGNID, GINFOPOAKHK, JFMGHPIEAEM, KENOPKIJJIG, MHBEHHMJHOM, NMAHGFAPENI, OENAMINOLLF, PGFAPDAPENF, PHFMCACHFIJ, PLDMJFJLABD, PLHLDOKIKKH`
+
+**首条记录摘要**:
+```json
+{
+  "PHFMCACHFIJ": 100,
+  "FBKAMIHGLFK": "",
+  "KENOPKIJJIG": "",
+  "PLHLDOKIKKH": "",
+  "ENGHMIAMPLG": 333100,
+  "PGFAPDAPENF": [],
+  "ANKIMCODPOE": [
+    2,
+    1,
+    3
+  ],
+  "FIIKOBLGNID": [],
+  "PLDMJFJLABD": [
+    1
+  ],
+  "CALBPAIIKHO": [],
+  "GINFOPOAKHK": "Config/Gameplays/LittleGame/BangbooVsChe...",
+  "MHBEHHMJHOM": [],
+  "JFMGHPIEAEM": "<list[2]>",
+  "FGOBNIEICGF": []
+}
+```
+
+### BillboardIconConfig.json (0.03 MB, 221 条)
 
 **字段** (3): `BillboardIconPath, ID, Priority`
 
@@ -1103,6 +1148,25 @@
 }
 ```
 
+### ContentPackageConfig.json (0.02 MB, 54 条)
+
+**字段** (10): `ActivityModuleID, AfterGuideEntranceID, ContentID, EarlyAccessCondition, GuideConditions, InitEntranceID, IsHaveResidentPart, IsQuickStart, MainMissionIDList, ReleaseCondition`
+
+**首条记录摘要**:
+```json
+{
+  "ContentID": 200001,
+  "MainMissionIDList": [
+    8023301
+  ],
+  "EarlyAccessCondition": "[PlayerLevel:21]&((![FinishMainMission:1...",
+  "ReleaseCondition": "[FinishMainMission:1032501]",
+  "InitEntranceID": 1030403,
+  "GuideConditions": "[FinishSubMission:802330102]",
+  "AfterGuideEntranceID": 1030402
+}
+```
+
 ### ChallengeTargetConfig.json (0.02 MB, 133 条)
 
 **字段** (5): `ChallengeTargetName, ChallengeTargetParam1, ChallengeTargetType, ID, RewardID`
@@ -1120,7 +1184,7 @@
 }
 ```
 
-### ChestMonster.json (0.02 MB, 140 条)
+### ChestMonster.json (0.02 MB, 143 条)
 
 **字段** (8): `ConfigID, EventID, FloorID, GroupID, ID, MainMissionID, MonsterType, PlaneID`
 
@@ -1137,28 +1201,9 @@
 }
 ```
 
-### ContentPackageConfig.json (0.02 MB, 51 条)
-
-**字段** (9): `ActivityModuleID, AfterGuideEntranceID, ContentID, EarlyAccessCondition, GuideConditions, InitEntranceID, IsHaveResidentPart, MainMissionIDList, ReleaseCondition`
-
-**首条记录摘要**:
-```json
-{
-  "ContentID": 200001,
-  "MainMissionIDList": [
-    8023301
-  ],
-  "EarlyAccessCondition": "[PlayerLevel:21]&((![FinishMainMission:1...",
-  "ReleaseCondition": "[FinishMainMission:1032501]",
-  "InitEntranceID": 1030403,
-  "GuideConditions": "[FinishSubMission:802330102]",
-  "AfterGuideEntranceID": 1030402
-}
-```
-
 ### CommonAvatarSkillConfig.json (0.02 MB, 17 条)
 
-**字段** (36): `AttackType, BPAdd, BPNeed, CoolDown, DelayRatio, ExtraEffectIDList, HideInUI, InitCoolDown, Level, LevelUpCostList, MaxLevel, ParamList, RatedRankID, RatedSkillTreeID, RelatedExRankIDList, SPBase, SPMultipleRatio, SPNeed, ShowDamageList, ShowHealList, ShowStanceList, SimpleExtraEffectIDList, SimpleParamList, SimpleSkillDesc, SkillComboValueDelta, SkillDesc, SkillEffect, SkillID, SkillIcon, SkillName, SkillTag, SkillTriggerKey, SkillTypeDesc, StanceDamageDisplay, StanceDamageType, UltraSkillIcon`
+**字段** (37): `AttackType, BPAdd, BPNeed, CoolDown, DelayRatio, ExtraEffectIDList, HideInUI, InitCoolDown, Level, LevelUpCostList, MaxLevel, ParamList, RatedRankID, RatedSkillTreeID, RelatedExRankIDList, SPBase, SPMultipleRatio, SPNeed, ShowDamageList, ShowHealList, ShowStanceList, SimpleExtraEffectIDList, SimpleParamList, SimpleSkillDesc, SkillCategory, SkillComboValueDelta, SkillDesc, SkillEffect, SkillID, SkillIcon, SkillName, SkillTag, SkillTriggerKey, SkillTypeDesc, StanceDamageDisplay, StanceDamageType, UltraSkillIcon`
 
 **首条记录摘要**:
 ```json
@@ -1214,6 +1259,21 @@
 }
 ```
 
+### BangbooPostUser.json (0.02 MB, 127 条)
+
+**字段** (3): `OENAMINOLLF, PEGNLFICABO, PHFMCACHFIJ`
+
+**首条记录摘要**:
+```json
+{
+  "PHFMCACHFIJ": 10001,
+  "OENAMINOLLF": {
+    "Hash": 15835469176174345646
+  },
+  "PEGNLFICABO": "SpriteOutput/AvatarRoundIcon/WebIcon/Web..."
+}
+```
+
 ### CakeConfig.json (0.02 MB, 27 条)
 
 **字段** (12): `CakeDarkMatPath, CatCakeHeadIcon, CatCakeMiniIcon, CatCakeTailPath, CatCaughtLines, CatMatPath, CatMissedLines, CatTailColour, ID, NPCID, RuanMadeCakeName, RuanMadeCakeStory`
@@ -1260,6 +1320,64 @@
 }
 ```
 
+### ChallengePeakConfig.json (0.02 MB, 48 条)
+
+**字段** (8): `DamageType, EventIDList, HPProgressValueList, ID, NormalTargetList, ProgressValueList, TagList, Title`
+
+**首条记录摘要**:
+```json
+{
+  "ID": 101,
+  "Title": {
+    "Hash": 9016368862888813841
+  },
+  "NormalTargetList": [
+    3001,
+    3002,
+    3000
+  ],
+  "DamageType": [
+    "Fire",
+    "Imaginary"
+  ],
+  "EventIDList": [
+    30501011
+  ],
+  "TagList": [
+    3033001
+  ],
+  "ProgressValueList": [
+    3,
+    5,
+    0,
+    0,
+    0
+  ],
+  "HPProgressValueList": [
+    0,
+    0,
+    20,
+    60,
+    60
+  ]
+}
+```
+
+### BangbooPostComment.json (0.02 MB, 155 条)
+
+**字段** (4): `AHCGOKDLKHM, FKJHDKELMPI, JAKLCIIEDON, PHFMCACHFIJ`
+
+**首条记录摘要**:
+```json
+{
+  "PHFMCACHFIJ": 1021,
+  "JAKLCIIEDON": 10002,
+  "FKJHDKELMPI": {
+    "Hash": 7352447468891802858
+  }
+}
+```
+
 ### CutsceneActor.json (0.02 MB, 111 条)
 
 **字段** (4): `ActorID, ActorModelPath, ResidentEffectKey, ResidentPossessionKey`
@@ -1290,6 +1408,30 @@
   "IconPath": "SpriteOutput/Quest/ActivityChenLing/Sold...",
   "IconOutlinePath": "SpriteOutput/Quest/ActivityChenLing/Sold...",
   "EffectGridPreShow": []
+}
+```
+
+### ChallengeStoryGroupExtra.json (0.02 MB, 29 条)
+
+**字段** (10): `BuffList, GroupID, StoryType, SubMazeBuffList, ThemeID, ThemeIconPicPath, ThemePosterBgPicPath, ThemePosterEffectPrefabPath, ThemePosterTabPicPath, ThemeToastPicPath`
+
+**首条记录摘要**:
+```json
+{
+  "GroupID": 2001,
+  "ThemeToastPicPath": "SpriteOutput/ChallengeTheme/ThemePic/Cha...",
+  "ThemeIconPicPath": "SpriteOutput/ChallengeTheme/ThemeIcon/Ch...",
+  "ThemePosterEffectPrefabPath": "UI/Abyss/ChallengeStoryPosterEffThemePan...",
+  "ThemePosterBgPicPath": "SpriteOutput/ChallengeTheme/ThemeBg/Chal...",
+  "ThemePosterTabPicPath": "SpriteOutput/Quest/TabIcon/BtnChallengeS...",
+  "ThemeID": 1,
+  "SubMazeBuffList": [],
+  "StoryType": "Normal",
+  "BuffList": [
+    3031301,
+    3031302,
+    3031303
+  ]
 }
 ```
 
@@ -1333,49 +1475,6 @@
 }
 ```
 
-### ChallengePeakConfig.json (0.02 MB, 44 条)
-
-**字段** (8): `DamageType, EventIDList, HPProgressValueList, ID, NormalTargetList, ProgressValueList, TagList, Title`
-
-**首条记录摘要**:
-```json
-{
-  "ID": 101,
-  "Title": {
-    "Hash": 9016368862888813841
-  },
-  "NormalTargetList": [
-    3001,
-    3002,
-    3000
-  ],
-  "DamageType": [
-    "Fire",
-    "Imaginary"
-  ],
-  "EventIDList": [
-    30501011
-  ],
-  "TagList": [
-    3033001
-  ],
-  "ProgressValueList": [
-    3,
-    5,
-    0,
-    0,
-    0
-  ],
-  "HPProgressValueList": [
-    0,
-    0,
-    20,
-    60,
-    60
-  ]
-}
-```
-
 ### ChimeraDuelItem.json (0.02 MB, 48 条)
 
 **字段** (10): `ChimeraItemIconPath, EffectID, ItemID, ItemName, Price, Rarity, ShopItemIconPath, SkillIDList, Type, Vendor`
@@ -1397,30 +1496,6 @@
   "EffectID": 8001,
   "ShopItemIconPath": "SpriteOutput/Quest/ChimeraDuel/ChimeraDu...",
   "ChimeraItemIconPath": "SpriteOutput/Quest/ChimeraDuel/ChimeraDu..."
-}
-```
-
-### ChallengeStoryGroupExtra.json (0.02 MB, 28 条)
-
-**字段** (10): `BuffList, GroupID, StoryType, SubMazeBuffList, ThemeID, ThemeIconPicPath, ThemePosterBgPicPath, ThemePosterEffectPrefabPath, ThemePosterTabPicPath, ThemeToastPicPath`
-
-**首条记录摘要**:
-```json
-{
-  "GroupID": 2001,
-  "ThemeToastPicPath": "SpriteOutput/ChallengeTheme/ThemePic/Cha...",
-  "ThemeIconPicPath": "SpriteOutput/ChallengeTheme/ThemeIcon/Ch...",
-  "ThemePosterEffectPrefabPath": "UI/Abyss/ChallengeStoryPosterEffThemePan...",
-  "ThemePosterBgPicPath": "SpriteOutput/ChallengeTheme/ThemeBg/Chal...",
-  "ThemePosterTabPicPath": "SpriteOutput/Quest/TabIcon/BtnChallengeS...",
-  "ThemeID": 1,
-  "SubMazeBuffList": [],
-  "StoryType": "Normal",
-  "BuffList": [
-    3031301,
-    3031302,
-    3031303
-  ]
 }
 ```
 
@@ -1491,7 +1566,7 @@
 }
 ```
 
-### BattleBGM.json (0.02 MB, 208 条)
+### BattleBGM.json (0.02 MB, 210 条)
 
 **字段** (3): `BGMName, Priority, StageType`
 
@@ -1500,6 +1575,24 @@
 {
   "BGMName": "State_Combat_Silence",
   "Priority": 100
+}
+```
+
+### BangbooDialog.json (0.02 MB, 77 条)
+
+**字段** (6): `BGCCFFPEALM, CLNEMINPKIP, GIBLMPGPMMA, JEMHFHJKBEN, PEPOHJHNFHF, PHFMCACHFIJ`
+
+**首条记录摘要**:
+```json
+{
+  "PHFMCACHFIJ": 1,
+  "CLNEMINPKIP": 8,
+  "JEMHFHJKBEN": "SpriteOutput/Collaboration/Bangboo/Round...",
+  "GIBLMPGPMMA": "",
+  "PEPOHJHNFHF": {
+    "Hash": 8352197314413593861
+  },
+  "BGCCFFPEALM": 2
 }
 ```
 
@@ -1529,6 +1622,25 @@
     0
   ],
   "ShopUnlockTutorial": ""
+}
+```
+
+### ChenLingGameBoyRankingsNPC.json (0.02 MB, 68 条)
+
+**字段** (5): `GameBoyRankingsNPCID, NPCIconPath, NPCNameID, NPCScore, NPCSignature`
+
+**首条记录摘要**:
+```json
+{
+  "GameBoyRankingsNPCID": 1,
+  "NPCNameID": {
+    "Hash": 13404786005867661949
+  },
+  "NPCIconPath": "SpriteOutput/AvatarRoundIcon/UI_Message_...",
+  "NPCSignature": {
+    "Hash": 2941117082371005839
+  },
+  "NPCScore": 34420
 }
 ```
 
@@ -1614,25 +1726,6 @@
 }
 ```
 
-### ChenLingGameBoyRankingsNPC.json (0.02 MB, 64 条)
-
-**字段** (5): `GameBoyRankingsNPCID, NPCIconPath, NPCNameID, NPCScore, NPCSignature`
-
-**首条记录摘要**:
-```json
-{
-  "GameBoyRankingsNPCID": 1,
-  "NPCNameID": {
-    "Hash": 13404786005867661949
-  },
-  "NPCIconPath": "SpriteOutput/AvatarRoundIcon/UI_Message_...",
-  "NPCSignature": {
-    "Hash": 2941117082371005839
-  },
-  "NPCScore": 34420
-}
-```
-
 ### ConstValueSwordTraining.json (0.02 MB, 60 条)
 
 **字段** (2): `ConstValueName, Value`
@@ -1644,6 +1737,57 @@
   "Value": {
     "IntValue": 281023
   }
+}
+```
+
+### BangbooStar.json (0.02 MB, 34 条)
+
+**字段** (7): `BDCOFIOCJFO, FJIKMHCJMKH, GINFOPOAKHK, NGPFMPAAHIB, OHLBMAGECPM, PFEKICDNALA, PHFMCACHFIJ`
+
+**首条记录摘要**:
+```json
+{
+  "PHFMCACHFIJ": 1,
+  "BDCOFIOCJFO": 1,
+  "NGPFMPAAHIB": 50301,
+  "OHLBMAGECPM": {
+    "Hash": 10913610376486173514
+  },
+  "FJIKMHCJMKH": {
+    "1": 10,
+    "4": 0.6,
+    "3": 30
+  },
+  "GINFOPOAKHK": "Config/Gameplays/LittleGame/BangbooVsChe...",
+  "PFEKICDNALA": "<list[5]>"
+}
+```
+
+### ChallengeBossGroupExtra.json (0.02 MB, 24 条)
+
+**字段** (10): `BossPositionDetailPrefabPath3, BossPositionEntrancePrefabPath3, BossPositionPrefabPath1, BossPositionPrefabPath2, BuffList1, BuffList2, BuffList3, GroupID, ThemeIconPicPath, ThemePosterTabPicPath`
+
+**首条记录摘要**:
+```json
+{
+  "GroupID": 3001,
+  "BuffList1": [
+    3111008,
+    3111010,
+    3111011
+  ],
+  "BuffList2": [
+    3111008,
+    3111009,
+    3111012
+  ],
+  "BuffList3": [],
+  "ThemeIconPicPath": "SpriteOutput/ChallengeBoss/ChallengeBoss...",
+  "ThemePosterTabPicPath": "SpriteOutput/Quest/TabIcon/BtnChallengeB...",
+  "BossPositionPrefabPath1": "UI/UI3D/ChallengeBoss/Widget/CB_SmallBos...",
+  "BossPositionPrefabPath2": "UI/UI3D/ChallengeBoss/Widget/CB_SmallBos...",
+  "BossPositionEntrancePrefabPath3": "",
+  "BossPositionDetailPrefabPath3": ""
 }
 ```
 
@@ -1740,34 +1884,6 @@
 }
 ```
 
-### ChallengeBossGroupExtra.json (0.02 MB, 23 条)
-
-**字段** (10): `BossPositionDetailPrefabPath3, BossPositionEntrancePrefabPath3, BossPositionPrefabPath1, BossPositionPrefabPath2, BuffList1, BuffList2, BuffList3, GroupID, ThemeIconPicPath, ThemePosterTabPicPath`
-
-**首条记录摘要**:
-```json
-{
-  "GroupID": 3001,
-  "BuffList1": [
-    3111008,
-    3111010,
-    3111011
-  ],
-  "BuffList2": [
-    3111008,
-    3111009,
-    3111012
-  ],
-  "BuffList3": [],
-  "ThemeIconPicPath": "SpriteOutput/ChallengeBoss/ChallengeBoss...",
-  "ThemePosterTabPicPath": "SpriteOutput/Quest/TabIcon/BtnChallengeB...",
-  "BossPositionPrefabPath1": "UI/UI3D/ChallengeBoss/Widget/CB_SmallBos...",
-  "BossPositionPrefabPath2": "UI/UI3D/ChallengeBoss/Widget/CB_SmallBos...",
-  "BossPositionEntrancePrefabPath3": "",
-  "BossPositionDetailPrefabPath3": ""
-}
-```
-
 ### BlindBoxPetAppearance.json (0.01 MB, 34 条)
 
 **字段** (8): `CHMJNLMHJBA, EGBGCKNLHDH, FNBGMDDOHEA, GEANMKLMFEI, IODLAAIECIG, OLJDOBFJLOM, OLOIFNNLKJP, PBLDLDIEFNC`
@@ -1800,6 +1916,29 @@
 }
 ```
 
+### ChallengeStoryGroupConfig.json (0.01 MB, 29 条)
+
+**字段** (12): `BackGroundPath, ChallengeGroupType, GroupID, GroupName, MazeBuffID, PreMissionID, RewardLineGroupID, ScheduleDataID, TabPicPath, TabPicSelectPath, ThemePicPath, TierceID`
+
+**首条记录摘要**:
+```json
+{
+  "GroupID": 2001,
+  "GroupName": {
+    "Hash": 16470015507639752765
+  },
+  "RewardLineGroupID": 2000,
+  "PreMissionID": 4020103,
+  "ScheduleDataID": 202001,
+  "MazeBuffID": 3031001,
+  "BackGroundPath": "",
+  "TabPicPath": "SpriteOutput/TabIcon/Abyss/ChallengeThem...",
+  "TabPicSelectPath": "SpriteOutput/TabIcon/Abyss/ChallengeThem...",
+  "ChallengeGroupType": "Story",
+  "ThemePicPath": "SpriteOutput/DailyMission/Banner/Challen..."
+}
+```
+
 ### DrinkMakerRequestData.json (0.01 MB, 59 条)
 
 **字段** (8): `BanModeEntrance, FailTip, Mode, ParamList, RequestDesc, RequestID, RequestShortDesc, SuccessTip`
@@ -1816,6 +1955,25 @@
     1
   ],
   "BanModeEntrance": "BanTagMode"
+}
+```
+
+### DiceyDungeonSkill.json (0.01 MB, 63 条)
+
+**字段** (10): `AAGKEBFHLMC, AODGNFHAPBL, DFJAMDAJLBD, EGLHDAMOEMO, GNEMBHJFDIA, HNLDJCPFBGE, JBCBONFABOM, LLDCHLHNADA, MPADIDFJBEF, PHFMCACHFIJ`
+
+**首条记录摘要**:
+```json
+{
+  "PHFMCACHFIJ": 101,
+  "JBCBONFABOM": "EHPNMGBJADN",
+  "LLDCHLHNADA": 101,
+  "AAGKEBFHLMC": 1,
+  "MPADIDFJBEF": "CIDBMHEPJPL",
+  "GNEMBHJFDIA": 3,
+  "AODGNFHAPBL": true,
+  "EGLHDAMOEMO": 101,
+  "DFJAMDAJLBD": []
 }
 ```
 
@@ -1856,26 +2014,20 @@
 }
 ```
 
-### ChallengeStoryGroupConfig.json (0.01 MB, 28 条)
+### ChallengeStoryMazeExtra.json (0.01 MB, 116 条)
 
-**字段** (12): `BackGroundPath, ChallengeGroupType, GroupID, GroupName, MazeBuffID, PreMissionID, RewardLineGroupID, ScheduleDataID, TabPicPath, TabPicSelectPath, ThemePicPath, TierceID`
+**字段** (4): `BattleTargetID, ClearScore, ID, TurnLimit`
 
 **首条记录摘要**:
 ```json
 {
-  "GroupID": 2001,
-  "GroupName": {
-    "Hash": 16470015507639752765
-  },
-  "RewardLineGroupID": 2000,
-  "PreMissionID": 4020103,
-  "ScheduleDataID": 202001,
-  "MazeBuffID": 3031001,
-  "BackGroundPath": "",
-  "TabPicPath": "SpriteOutput/TabIcon/Abyss/ChallengeThem...",
-  "TabPicSelectPath": "SpriteOutput/TabIcon/Abyss/ChallengeThem...",
-  "ChallengeGroupType": "Story",
-  "ThemePicPath": "SpriteOutput/DailyMission/Banner/Challen..."
+  "ID": 20011,
+  "TurnLimit": 5,
+  "BattleTargetID": [
+    2001,
+    2002
+  ],
+  "ClearScore": 30000
 }
 ```
 
@@ -1909,24 +2061,7 @@
 }
 ```
 
-### ChallengeStoryMazeExtra.json (0.01 MB, 112 条)
-
-**字段** (4): `BattleTargetID, ClearScore, ID, TurnLimit`
-
-**首条记录摘要**:
-```json
-{
-  "ID": 20011,
-  "TurnLimit": 5,
-  "BattleTargetID": [
-    2001,
-    2002
-  ],
-  "ClearScore": 30000
-}
-```
-
-### ChallengePeakGroupConfig.json (0.01 MB, 11 条)
+### ChallengePeakGroupConfig.json (0.01 MB, 12 条)
 
 **字段** (14): `ActivityModule, BossLevelID, BossUI3DAnimatorPath, BossUI3DPrefabPath, HandBookPanelBannerPath, HintGoodsID, ID, PreLevelIDList, RankIconPathList, RecommendID, RewardGroupID, ThemeIconPicPath, ThemePosterTabPicPath, Title`
 
@@ -1952,6 +2087,90 @@
   "ThemeIconPicPath": "SpriteOutput/ChallengePeak/ChallengePeak...",
   "HandBookPanelBannerPath": "SpriteOutput/DailyMission/Banner/Challen...",
   "RankIconPathList": "<list[4]>"
+}
+```
+
+### BangbooHandBookTalk.json (0.01 MB, 53 条)
+
+**字段** (5): `GIBLMPGPMMA, IDAHMJFOBED, JEMHFHJKBEN, PEPOHJHNFHF, PHFMCACHFIJ`
+
+**首条记录摘要**:
+```json
+{
+  "PHFMCACHFIJ": 1,
+  "JEMHFHJKBEN": "SpriteOutput/Collaboration/Bangboo/Round...",
+  "GIBLMPGPMMA": "",
+  "IDAHMJFOBED": {
+    "Hash": 11981873821755441789
+  },
+  "PEPOHJHNFHF": {
+    "Hash": 5135488590319555603
+  }
+}
+```
+
+### DiceyDungeonMonster.json (0.01 MB, 29 条)
+
+**字段** (9): `AMMPNOLLCIN, CDMFNHJGGKF, CJDCPIMPMJL, CNOJKLGFBMK, EGHJKNDKGMA, LPHBINAEOJM, OENAMINOLLF, OLOIFNNLKJP, PHFMCACHFIJ`
+
+**首条记录摘要**:
+```json
+{
+  "PHFMCACHFIJ": 101,
+  "OENAMINOLLF": {
+    "Hash": 7292995365048487675
+  },
+  "CDMFNHJGGKF": "UI/UI3D/DiceyDungeon/_dependencies/Model...",
+  "OLOIFNNLKJP": "",
+  "AMMPNOLLCIN": 300,
+  "CJDCPIMPMJL": [
+    10101
+  ],
+  "CNOJKLGFBMK": "-0.53,0.4,-0.47|0,50,0|0.5,0.5,0.5",
+  "LPHBINAEOJM": "-0.53,0.4,-0.47|0,50,0|0.5,0.5,0.5",
+  "EGHJKNDKGMA": []
+}
+```
+
+### BadgeConfig.json (0.01 MB, 30 条)
+
+**字段** (9): `BadgeID, BadgeLevel, ComeFromGoto, ComeFromText, IconMiddlePath, ItemID, Param, Prefab, Type`
+
+**首条记录摘要**:
+```json
+{
+  "BadgeID": 295532,
+  "ItemID": 230532,
+  "Type": "Memory",
+  "Prefab": "Stages/OriginalResPos/InteractiveProp/Ch...",
+  "IconMiddlePath": "SpriteOutput/ItemFigures/295532.png",
+  "ComeFromText": {
+    "Hash": 7569505056917482352
+  },
+  "ComeFromGoto": 1517
+}
+```
+
+### ChallengeBossGroupConfig.json (0.01 MB, 24 条)
+
+**字段** (12): `BackGroundPath, ChallengeGroupType, GroupID, GroupName, MazeBuffID, PreMissionID, RewardLineGroupID, ScheduleDataID, TabPicPath, TabPicSelectPath, ThemePicPath, TierceID`
+
+**首条记录摘要**:
+```json
+{
+  "GroupID": 3001,
+  "GroupName": {
+    "Hash": 4153661169282237429
+  },
+  "RewardLineGroupID": 3000,
+  "PreMissionID": 4020103,
+  "ScheduleDataID": 203001,
+  "MazeBuffID": 3031001,
+  "BackGroundPath": "",
+  "TabPicPath": "SpriteOutput/TabIcon/Abyss/ChallengeBoss...",
+  "TabPicSelectPath": "SpriteOutput/TabIcon/Abyss/ChallengeBoss...",
+  "ChallengeGroupType": "Boss",
+  "ThemePicPath": "SpriteOutput/DailyMission/Banner/Challen..."
 }
 ```
 
@@ -1986,29 +2205,6 @@
 }
 ```
 
-### ChallengeBossGroupConfig.json (0.01 MB, 23 条)
-
-**字段** (12): `BackGroundPath, ChallengeGroupType, GroupID, GroupName, MazeBuffID, PreMissionID, RewardLineGroupID, ScheduleDataID, TabPicPath, TabPicSelectPath, ThemePicPath, TierceID`
-
-**首条记录摘要**:
-```json
-{
-  "GroupID": 3001,
-  "GroupName": {
-    "Hash": 4153661169282237429
-  },
-  "RewardLineGroupID": 3000,
-  "PreMissionID": 4020103,
-  "ScheduleDataID": 203001,
-  "MazeBuffID": 3031001,
-  "BackGroundPath": "",
-  "TabPicPath": "SpriteOutput/TabIcon/Abyss/ChallengeBoss...",
-  "TabPicSelectPath": "SpriteOutput/TabIcon/Abyss/ChallengeBoss...",
-  "ChallengeGroupType": "Boss",
-  "ThemePicPath": "SpriteOutput/DailyMission/Banner/Challen..."
-}
-```
-
 ### ChenLingStageWave.json (0.01 MB, 85 条)
 
 **字段** (4): `EnemyList, StageID, Type, Wave`
@@ -2022,6 +2218,47 @@
   "EnemyList": [
     1011
   ]
+}
+```
+
+### ChenLingGameBoyCase.json (0.01 MB, 17 条)
+
+**字段** (16): `ChallengeTimeLimit, CheatCodeList, CheatQuestID, CheatSettlementTitleID, CoverImagePath, FDCheatEntityID, FDCheatInstanceID, FDGroupID, FDHardEntityID, FDHardInstanceID, GameBoyCaseID, GameBoyChallengeIDList, GameBoyNameID, GameBoyThemeID, RankingsNPCList, SettlementTitleID`
+
+**首条记录摘要**:
+```json
+{
+  "GameBoyCaseID": 1,
+  "FDGroupID": 28,
+  "FDHardInstanceID": 110001,
+  "FDHardEntityID": 17,
+  "FDCheatInstanceID": 110002,
+  "FDCheatEntityID": 17,
+  "CheatCodeList": "WWDDASDW",
+  "CoverImagePath": "SpriteOutput/AvatarDrawCardResult/1212.p...",
+  "GameBoyChallengeIDList": [
+    7,
+    5,
+    6
+  ],
+  "ChallengeTimeLimit": 60,
+  "GameBoyNameID": {
+    "Hash": 17804661510867958164
+  },
+  "GameBoyThemeID": "01",
+  "CheatQuestID": 2200641,
+  "RankingsNPCList": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "SettlementTitleID": {
+    "Hash": 13186066336154128023
+  },
+  "CheatSettlementTitleID": {
+    "Hash": 5790321781566483320
+  }
 }
 ```
 
@@ -2052,7 +2289,7 @@
 }
 ```
 
-### BattleArea.json (0.01 MB, 101 条)
+### BattleArea.json (0.01 MB, 102 条)
 
 **字段** (9): `BattleAreaGroupID, BattleAreaID, FloorBattleAreaID, FloorID, ID, IsLegacy, IsUseUnifiedConfig, PlaneID, UnifiedConfigID`
 
@@ -2113,47 +2350,6 @@
 }
 ```
 
-### ChenLingGameBoyCase.json (0.01 MB, 16 条)
-
-**字段** (16): `ChallengeTimeLimit, CheatCodeList, CheatQuestID, CheatSettlementTitleID, CoverImagePath, FDCheatEntityID, FDCheatInstanceID, FDGroupID, FDHardEntityID, FDHardInstanceID, GameBoyCaseID, GameBoyChallengeIDList, GameBoyNameID, GameBoyThemeID, RankingsNPCList, SettlementTitleID`
-
-**首条记录摘要**:
-```json
-{
-  "GameBoyCaseID": 1,
-  "FDGroupID": 28,
-  "FDHardInstanceID": 110001,
-  "FDHardEntityID": 17,
-  "FDCheatInstanceID": 110002,
-  "FDCheatEntityID": 17,
-  "CheatCodeList": "WWDDASDW",
-  "CoverImagePath": "SpriteOutput/AvatarDrawCardResult/1212.p...",
-  "GameBoyChallengeIDList": [
-    7,
-    5,
-    6
-  ],
-  "ChallengeTimeLimit": 60,
-  "GameBoyNameID": {
-    "Hash": 17804661510867958164
-  },
-  "GameBoyThemeID": "01",
-  "CheatQuestID": 2200641,
-  "RankingsNPCList": [
-    1,
-    2,
-    3,
-    4
-  ],
-  "SettlementTitleID": {
-    "Hash": 13186066336154128023
-  },
-  "CheatSettlementTitleID": {
-    "Hash": 5790321781566483320
-  }
-}
-```
-
 ### ChenLingEnemyMaterialMap.json (0.01 MB, 72 条)
 
 **字段** (3): `MaterialPath, SoldierID, StageID`
@@ -2203,25 +2399,6 @@
   "CriticalDamage": "#bababa",
   "SkillTreePanelPath": "SpriteOutput/UI/Avatar/SkillTree/Attribu...",
   "MazeEnterBattleWeakIconPath": "SpriteOutput/UI/Nature/IconAttributeMidd..."
-}
-```
-
-### BadgeConfig.json (0.01 MB, 26 条)
-
-**字段** (9): `BadgeID, BadgeLevel, ComeFromGoto, ComeFromText, IconMiddlePath, ItemID, Param, Prefab, Type`
-
-**首条记录摘要**:
-```json
-{
-  "BadgeID": 295532,
-  "ItemID": 230532,
-  "Type": "Memory",
-  "Prefab": "Stages/OriginalResPos/InteractiveProp/Ch...",
-  "IconMiddlePath": "SpriteOutput/ItemFigures/295532.png",
-  "ComeFromText": {
-    "Hash": 7569505056917482352
-  },
-  "ComeFromGoto": 1517
 }
 ```
 
@@ -2296,6 +2473,39 @@
 {
   "ChimeraGroupID": 40000,
   "ChimeraIDList": "<list[53]>"
+}
+```
+
+### BangbooPost.json (0.01 MB, 16 条)
+
+**字段** (13): `AFJMLPDGCHC, BINBPJFMIAB, DPFCAIKMBEP, FBKAMIHGLFK, FLBGELFEBCK, JAKLCIIEDON, JFKMCIFGHLK, KJGJGNLACKF, KMIBDJKKGDE, LIDHGBEAJMA, MCCIABAGFOK, NDJDMJBHLNC, PHFMCACHFIJ`
+
+**首条记录摘要**:
+```json
+{
+  "PHFMCACHFIJ": 101,
+  "JAKLCIIEDON": 10018,
+  "JFKMCIFGHLK": {
+    "Hash": 14435170621673494687
+  },
+  "FBKAMIHGLFK": "SpriteOutput/Collaboration/Bangboo/Limao...",
+  "MCCIABAGFOK": "",
+  "DPFCAIKMBEP": {
+    "Hash": 6722177217444994569
+  },
+  "KJGJGNLACKF": {
+    "Hash": 17696567787493125264
+  },
+  "NDJDMJBHLNC": {
+    "Hash": 14971428602981916719
+  },
+  "KMIBDJKKGDE": 21201,
+  "LIDHGBEAJMA": "<list[9]>",
+  "BINBPJFMIAB": {
+    "Hash": 7967704590558124439
+  },
+  "AFJMLPDGCHC": true,
+  "FLBGELFEBCK": 401
 }
 ```
 
@@ -2411,6 +2621,93 @@
 }
 ```
 
+### BangbooEnemyConfig.json (0.01 MB, 15 条)
+
+**字段** (9): `FBKAMIHGLFK, FCFKHADHCHF, FJIKMHCJMKH, GINFOPOAKHK, GMPGDEINODK, OENAMINOLLF, OHLBMAGECPM, PFEKICDNALA, PHFMCACHFIJ`
+
+**首条记录摘要**:
+```json
+{
+  "PHFMCACHFIJ": 1,
+  "OENAMINOLLF": {
+    "Hash": 11549317119012680557
+  },
+  "GMPGDEINODK": "Normal",
+  "FBKAMIHGLFK": "SpriteOutput/Collaboration/Bangboo/HandB...",
+  "OHLBMAGECPM": {
+    "Hash": 9693471367041164971
+  },
+  "FJIKMHCJMKH": {
+    "1": 10,
+    "4": 1,
+    "3": 80
+  },
+  "GINFOPOAKHK": "Config/Gameplays/LittleGame/BangbooVsChe...",
+  "PFEKICDNALA": "<list[4]>"
+}
+```
+
+### BangbooConfig.json (0.01 MB, 18 条)
+
+**字段** (13): `AAMKNOOMEOO, ALPKKNKAFBG, BDGBBGDCNKJ, DIBNINJBFHN, EFGJAHMOPJJ, FBKAMIHGLFK, FLBGELFEBCK, GMPGDEINODK, MBKJODNLNKA, OENAMINOLLF, OFNJBIJFLJG, OICGFNGNLOE, PHFMCACHFIJ`
+
+**首条记录摘要**:
+```json
+{
+  "PHFMCACHFIJ": 1,
+  "OENAMINOLLF": {
+    "Hash": 12129429095656897987
+  },
+  "FBKAMIHGLFK": "SpriteOutput/Collaboration/Bangboo/Figur...",
+  "GMPGDEINODK": "Fight",
+  "ALPKKNKAFBG": 2,
+  "OICGFNGNLOE": 100,
+  "DIBNINJBFHN": 5,
+  "MBKJODNLNKA": [],
+  "BDGBBGDCNKJ": [
+    "Ev_Vo_Bangboo_SelectConfirm_Avocaboo"
+  ],
+  "EFGJAHMOPJJ": [
+    "Ev_Vo_Bangboo_SelectConfirm_Avocaboo"
+  ],
+  "FLBGELFEBCK": 200
+}
+```
+
+### ChallengeBossMazeTierce.json (0.01 MB, 7 条)
+
+**字段** (14): `DLCKKJFMJOB, EGEEJLHBALB, EMNJGCPDIFF, GNGENMHNLAH, HFIAAGAKFMD, IMCMJHAMMKK, JEBMBCLBIOI, LCHKKJDBLGM, LOJCIDLKPKG, MLMEGBLDFKE, OGALGHMIIAH, OGEOMCGNNMP, PHFMCACHFIJ, PHOIICMCGIH`
+
+**首条记录摘要**:
+```json
+{
+  "PHFMCACHFIJ": 30185,
+  "DLCKKJFMJOB": 30184,
+  "EMNJGCPDIFF": 3013102,
+  "LCHKKJDBLGM": [],
+  "PHOIICMCGIH": 5,
+  "MLMEGBLDFKE": [
+    200001
+  ],
+  "JEBMBCLBIOI": [
+    4034013
+  ],
+  "HFIAAGAKFMD": [
+    420464
+  ],
+  "LOJCIDLKPKG": "<list[4]>",
+  "OGEOMCGNNMP": [
+    5001,
+    5002,
+    5003
+  ],
+  "GNGENMHNLAH": 5000,
+  "IMCMJHAMMKK": 101713,
+  "EGEEJLHBALB": "<list[8]>",
+  "OGALGHMIIAH": "<list[8]>"
+}
+```
+
 ### CakeRaceField.json (0.01 MB, 4 条)
 
 **字段** (17): `FieldBattleItemList, FieldBetCost, FieldCatNum, FieldCatWeight, FieldCost, FieldDesc, FieldEffectWeight, FieldID, FieldName, FieldScoreRate, FieldSectionNum, FieldSectionWeight, FieldUnlockConditionList, FieldUnlockDesc, IsMultiPlaySupported, RegionRandomType, RewardID`
@@ -2440,6 +2737,29 @@
   "FieldSectionNum": 3,
   "FieldCatWeight": "<list[5]>",
   "FieldCatNum": 5
+}
+```
+
+### DiceyDungeonBuff.json (0.01 MB, 22 条)
+
+**字段** (16): `BGGBEEFFCFB, DKIIMLKBOHN, EGKEELDPMAD, EMFLGPIJNBF, GPNOCGKJJCG, HDJBEMNAAOJ, JLBGDHEPEOM, JMGFJLMFHEC, LPCDOMBCAII, NDAIGIEMABD, NIGAAALLFIG, NJLPFBCMBEI, OENAMINOLLF, OGIBKFEPBBN, OLOIFNNLKJP, PNPGAKCCAME`
+
+**首条记录摘要**:
+```json
+{
+  "NDAIGIEMABD": 1,
+  "OLOIFNNLKJP": "SpriteOutput/Quest/DiceyDungeon/DiceyDun...",
+  "JMGFJLMFHEC": [
+    "LHCDBOOACAE"
+  ],
+  "HDJBEMNAAOJ": 999,
+  "NJLPFBCMBEI": [],
+  "BGGBEEFFCFB": [],
+  "EGKEELDPMAD": [],
+  "OGIBKFEPBBN": [],
+  "DKIIMLKBOHN": true,
+  "PNPGAKCCAME": true,
+  "EMFLGPIJNBF": []
 }
 ```
 
@@ -2628,6 +2948,75 @@
 }
 ```
 
+### ChallengeBossMazeExtra.json (0.01 MB, 96 条)
+
+**字段** (4): `ID, MonsterID1, MonsterID2, MonsterID3`
+
+**首条记录摘要**:
+```json
+{
+  "ID": 30011,
+  "MonsterID1": 100401401,
+  "MonsterID2": 302401301
+}
+```
+
+### ChallengeStoryMazeTierce.json (0.01 MB, 6 条)
+
+**字段** (16): `DLCKKJFMJOB, EGEEJLHBALB, EMNJGCPDIFF, GNGENMHNLAH, HFIAAGAKFMD, IDBJENCBJHM, IMCMJHAMMKK, JEBMBCLBIOI, LCHKKJDBLGM, LDKPJPCMMAE, LOJCIDLKPKG, MLMEGBLDFKE, OGALGHMIIAH, OGEOMCGNNMP, PHFMCACHFIJ, PHOIICMCGIH`
+
+**首条记录摘要**:
+```json
+{
+  "PHFMCACHFIJ": 20245,
+  "DLCKKJFMJOB": 20244,
+  "EMNJGCPDIFF": 3000301,
+  "LCHKKJDBLGM": [],
+  "PHOIICMCGIH": 9,
+  "MLMEGBLDFKE": [
+    200001
+  ],
+  "JEBMBCLBIOI": [
+    2004010
+  ],
+  "HFIAAGAKFMD": [
+    30322043
+  ],
+  "LOJCIDLKPKG": [
+    "Physical",
+    "Imaginary"
+  ],
+  "OGEOMCGNNMP": [
+    4001,
+    4002,
+    4003
+  ],
+  "GNGENMHNLAH": 4000,
+  "IDBJENCBJHM": 45000,
+  "LDKPJPCMMAE": [
+    4001,
+    4002
+  ],
+  "IMCMJHAMMKK": 102113,
+  "EGEEJLHBALB": "<list[8]>",
+  "OGALGHMIIAH": "<list[8]>"
+}
+```
+
+### BattlePassReward.json (0.01 MB, 106 条)
+
+**字段** (4): `ID, NumShow, RewardIcon, RewardItem`
+
+**首条记录摘要**:
+```json
+{
+  "ID": 1,
+  "RewardItem": 300011,
+  "RewardIcon": "",
+  "NumShow": true
+}
+```
+
 ### CakeRaceTriggerCondition.json (0.01 MB, 72 条)
 
 **字段** (3): `ConditionID, ConditionType, ParamList`
@@ -2640,20 +3029,6 @@
   "ParamList": [
     "1"
   ]
-}
-```
-
-### BattlePassReward.json (0.01 MB, 104 条)
-
-**字段** (4): `ID, NumShow, RewardIcon, RewardItem`
-
-**首条记录摘要**:
-```json
-{
-  "ID": 1,
-  "RewardItem": 300011,
-  "RewardIcon": "",
-  "NumShow": true
 }
 ```
 
@@ -2682,50 +3057,41 @@
 }
 ```
 
-### ChallengeBossMazeTierce.json (0.01 MB, 6 条)
+### ChallengeMazeTierce.json (0.01 MB, 6 条)
 
-**字段** (14): `DLCKKJFMJOB, EGEEJLHBALB, EMNJGCPDIFF, GNGENMHNLAH, HFIAAGAKFMD, IMCMJHAMMKK, JEBMBCLBIOI, LCHKKJDBLGM, LOJCIDLKPKG, MLMEGBLDFKE, OGALGHMIIAH, OGEOMCGNNMP, PHFMCACHFIJ, PHOIICMCGIH`
+**字段** (15): `DLCKKJFMJOB, EGEEJLHBALB, EMNJGCPDIFF, GNGENMHNLAH, GNOOAGPBNLD, HFIAAGAKFMD, IMCMJHAMMKK, JEBMBCLBIOI, LCHKKJDBLGM, LOJCIDLKPKG, MLMEGBLDFKE, OGALGHMIIAH, OGEOMCGNNMP, PHFMCACHFIJ, PHOIICMCGIH`
 
 **首条记录摘要**:
 ```json
 {
-  "PHFMCACHFIJ": 30185,
-  "DLCKKJFMJOB": 30184,
-  "EMNJGCPDIFF": 3013102,
+  "PHFMCACHFIJ": 5213,
+  "DLCKKJFMJOB": 5212,
+  "EMNJGCPDIFF": 3014002,
   "LCHKKJDBLGM": [],
-  "PHOIICMCGIH": 5,
+  "PHOIICMCGIH": 11,
   "MLMEGBLDFKE": [
     200001
   ],
   "JEBMBCLBIOI": [
-    4034013
+    5014010
   ],
   "HFIAAGAKFMD": [
-    420464
+    30123123
   ],
-  "LOJCIDLKPKG": "<list[4]>",
+  "LOJCIDLKPKG": [
+    "Fire",
+    "Imaginary"
+  ],
+  "GNOOAGPBNLD": 45,
   "OGEOMCGNNMP": [
-    5001,
-    5002,
-    5003
+    601,
+    602,
+    603
   ],
-  "GNGENMHNLAH": 5000,
-  "IMCMJHAMMKK": 101713,
+  "GNGENMHNLAH": 600,
+  "IMCMJHAMMKK": 101913,
   "EGEEJLHBALB": "<list[8]>",
   "OGALGHMIIAH": "<list[8]>"
-}
-```
-
-### ChallengeBossMazeExtra.json (0.01 MB, 92 条)
-
-**字段** (4): `ID, MonsterID1, MonsterID2, MonsterID3`
-
-**首条记录摘要**:
-```json
-{
-  "ID": 30011,
-  "MonsterID1": 100401401,
-  "MonsterID2": 302401301
 }
 ```
 
@@ -2847,6 +3213,18 @@
 }
 ```
 
+### BattlePassQuest.json (0.01 MB, 145 条)
+
+**字段** (2): `ID, ShowTime`
+
+**首条记录摘要**:
+```json
+{
+  "ID": 2000204,
+  "ShowTime": true
+}
+```
+
 ### BattleCollegeConfig.json (0.01 MB, 13 条)
 
 **字段** (16): `AimList, BattleAreaGroupID, BattleAreaID, FloorID, ID, PlaneID, RewardID, SortID, StageID, StageIntroDescIDList, StageIntroTitle, TrialAvatarList, TutorialID, TutorialTypeGroupID, VideoAssetID, VideoCoverPath`
@@ -2926,18 +3304,6 @@
     0,
     0
   ]
-}
-```
-
-### BattlePassQuest.json (0.01 MB, 141 条)
-
-**字段** (2): `ID, ShowTime`
-
-**首条记录摘要**:
-```json
-{
-  "ID": 2000204,
-  "ShowTime": true
 }
 ```
 
@@ -3074,48 +3440,6 @@
 }
 ```
 
-### ChallengeStoryMazeTierce.json (0.01 MB, 5 条)
-
-**字段** (16): `DLCKKJFMJOB, EGEEJLHBALB, EMNJGCPDIFF, GNGENMHNLAH, HFIAAGAKFMD, IDBJENCBJHM, IMCMJHAMMKK, JEBMBCLBIOI, LCHKKJDBLGM, LDKPJPCMMAE, LOJCIDLKPKG, MLMEGBLDFKE, OGALGHMIIAH, OGEOMCGNNMP, PHFMCACHFIJ, PHOIICMCGIH`
-
-**首条记录摘要**:
-```json
-{
-  "PHFMCACHFIJ": 20245,
-  "DLCKKJFMJOB": 20244,
-  "EMNJGCPDIFF": 3000301,
-  "LCHKKJDBLGM": [],
-  "PHOIICMCGIH": 9,
-  "MLMEGBLDFKE": [
-    200001
-  ],
-  "JEBMBCLBIOI": [
-    2004010
-  ],
-  "HFIAAGAKFMD": [
-    30322043
-  ],
-  "LOJCIDLKPKG": [
-    "Physical",
-    "Imaginary"
-  ],
-  "OGEOMCGNNMP": [
-    4001,
-    4002,
-    4003
-  ],
-  "GNGENMHNLAH": 4000,
-  "IDBJENCBJHM": 45000,
-  "LDKPJPCMMAE": [
-    4001,
-    4002
-  ],
-  "IMCMJHAMMKK": 102113,
-  "EGEEJLHBALB": "<list[8]>",
-  "OGALGHMIIAH": "<list[8]>"
-}
-```
-
 ### ComicDessertForumComment.json (0.01 MB, 24 条)
 
 **字段** (7): `CommentContent, ID, IsPlayer, ParentCommentID, TalkerIconPath, UserIconPath, UserName`
@@ -3156,44 +3480,6 @@
 {
   "ConstValueName": "Activity_B51Racing_RankScoreList",
   "Value": "<dict[1]>"
-}
-```
-
-### ChallengeMazeTierce.json (0.01 MB, 5 条)
-
-**字段** (15): `DLCKKJFMJOB, EGEEJLHBALB, EMNJGCPDIFF, GNGENMHNLAH, GNOOAGPBNLD, HFIAAGAKFMD, IMCMJHAMMKK, JEBMBCLBIOI, LCHKKJDBLGM, LOJCIDLKPKG, MLMEGBLDFKE, OGALGHMIIAH, OGEOMCGNNMP, PHFMCACHFIJ, PHOIICMCGIH`
-
-**首条记录摘要**:
-```json
-{
-  "PHFMCACHFIJ": 5213,
-  "DLCKKJFMJOB": 5212,
-  "EMNJGCPDIFF": 3014002,
-  "LCHKKJDBLGM": [],
-  "PHOIICMCGIH": 11,
-  "MLMEGBLDFKE": [
-    200001
-  ],
-  "JEBMBCLBIOI": [
-    5014010
-  ],
-  "HFIAAGAKFMD": [
-    30123123
-  ],
-  "LOJCIDLKPKG": [
-    "Fire",
-    "Imaginary"
-  ],
-  "GNOOAGPBNLD": 45,
-  "OGEOMCGNNMP": [
-    601,
-    602,
-    603
-  ],
-  "GNGENMHNLAH": 600,
-  "IMCMJHAMMKK": 101913,
-  "EGEEJLHBALB": "<list[8]>",
-  "OGALGHMIIAH": "<list[8]>"
 }
 ```
 
@@ -3375,6 +3661,27 @@
 }
 ```
 
+### DiceyDungeonNode.json (0.01 MB, 29 条)
+
+**字段** (8): `BOOMBHIAAGK, DBLDCKODNEN, GMPGDEINODK, MLDLOJJBIJD, NFLMDLHEFMP, NPGMECCBABG, OFPKAAEMNJB, PHFMCACHFIJ`
+
+**首条记录摘要**:
+```json
+{
+  "PHFMCACHFIJ": 101,
+  "MLDLOJJBIJD": 1,
+  "GMPGDEINODK": "NKDECDGECFL",
+  "DBLDCKODNEN": 101,
+  "OFPKAAEMNJB": [
+    105,
+    108,
+    106
+  ],
+  "NFLMDLHEFMP": [],
+  "BOOMBHIAAGK": "1,2,4,6|1,3,4,5"
+}
+```
+
 ### ClockParkStory.json (0.01 MB, 27 条)
 
 **字段** (3): `ImgPath, StoryID, StoryJsonPath`
@@ -3461,7 +3768,7 @@
 }
 ```
 
-### ChallengeMazeGroupExtra.json (0.00 MB, 58 条)
+### ChallengeMazeGroupExtra.json (0.01 MB, 59 条)
 
 **字段** (2): `GroupID, ThemePosterBgPicPath`
 
@@ -3470,6 +3777,20 @@
 {
   "GroupID": 100,
   "ThemePosterBgPicPath": "SpriteOutput/Abyss/2D_SceneBg/AbyssSence..."
+}
+```
+
+### DiceyDungeonConstValueCommo.json (0.00 MB, 37 条)
+
+**字段** (2): `CFIODNCJBKK, MNDFOPKBHKP`
+
+**首条记录摘要**:
+```json
+{
+  "CFIODNCJBKK": "Activity_DiceyDungeon_MaxSkillNum",
+  "MNDFOPKBHKP": {
+    "IntValue": 5
+  }
 }
 ```
 
@@ -3568,6 +3889,27 @@
 }
 ```
 
+### BangbooHandBook.json (0.00 MB, 31 条)
+
+**字段** (7): `AAMKNOOMEOO, ACCJKGEKHKP, BMODPDGHLFP, CKLHCHIBBLJ, ICGACGKHFEO, KMAAFAEHIGB, PHFMCACHFIJ`
+
+**首条记录摘要**:
+```json
+{
+  "PHFMCACHFIJ": 101,
+  "KMAAFAEHIGB": 2,
+  "BMODPDGHLFP": [
+    10,
+    11
+  ],
+  "CKLHCHIBBLJ": [
+    12,
+    13
+  ],
+  "AAMKNOOMEOO": 100
+}
+```
+
 ### CakeRaceTitle.json (0.00 MB, 14 条)
 
 **字段** (10): `BgColor, ConditionParam, ConditionType, ExtremType, ParamList, ParamType, Priority, TitleDesc, TitleID, TitleName`
@@ -3614,6 +3956,27 @@
   "UnlockParam": [
     802110102
   ]
+}
+```
+
+### BangbooCutin.json (0.00 MB, 12 条)
+
+**字段** (7): `BAPBOMHGFAC, BBPDDPJKELC, FBKAMIHGLFK, MCCIABAGFOK, MEGADPLNDHJ, OENAMINOLLF, PHFMCACHFIJ`
+
+**首条记录摘要**:
+```json
+{
+  "PHFMCACHFIJ": 1,
+  "FBKAMIHGLFK": "SpriteOutput/Collaboration/Bangboo/Avata...",
+  "MCCIABAGFOK": "",
+  "OENAMINOLLF": {
+    "Hash": 12926981492608685148
+  },
+  "BBPDDPJKELC": "Ev_vo_ambient_zzz01_v480_ellen_101",
+  "MEGADPLNDHJ": true,
+  "BAPBOMHGFAC": {
+    "Hash": 15755243041853558224
+  }
 }
 ```
 
@@ -3688,6 +4051,72 @@
   "FinishSubMissionID": 802112103,
   "FinishQuestID": 6018115,
   "EmotionProblemList": "<list[3]>"
+}
+```
+
+### ChenLingGameBoyChallenge.json (0.00 MB, 15 条)
+
+**字段** (6): `ChallengeType, GameBoyChallengeID, Parameter1, Parameter2, Parameter3, TextmapMazePuzzle`
+
+**首条记录摘要**:
+```json
+{
+  "GameBoyChallengeID": 1,
+  "ChallengeType": "Time",
+  "TextmapMazePuzzle": {
+    "Hash": 11134269247780150671
+  },
+  "Parameter1": {
+    "IntValue": 20
+  },
+  "Parameter2": {
+    "IntValue": 0
+  },
+  "Parameter3": {
+    "IntValue": 0
+  }
+}
+```
+
+### DiceyDungeonAvatar.json (0.00 MB, 4 条)
+
+**字段** (16): `ALDIJJKBFKA, CDMFNHJGGKF, CHMJNLMHJBA, CNOJKLGFBMK, DOLFIMKHDPI, GPNOCGKJJCG, HOEOBCOLOGH, JOAKHHNMNNC, LCDEHDIHHOJ, LPHBINAEOJM, NPKLCCHFEKM, OENAMINOLLF, OLOIFNNLKJP, PBAFLPGCAHP, PCIHLALBPDB, PHFMCACHFIJ`
+
+**首条记录摘要**:
+```json
+{
+  "PHFMCACHFIJ": 1,
+  "OENAMINOLLF": {
+    "Hash": 15619304256615288125
+  },
+  "GPNOCGKJJCG": {
+    "Hash": 16320942274349932736
+  },
+  "OLOIFNNLKJP": "SpriteOutput/AvatarRoundIcon/Avatar/1505...",
+  "PCIHLALBPDB": "SpriteOutput/AvatarShopIcon/Avatar/1505....",
+  "CHMJNLMHJBA": "SpriteOutput/AvatarDrawCardResult/1505.p...",
+  "CDMFNHJGGKF": "UI/UI3D/DiceyDungeon/_dependencies/Model...",
+  "DOLFIMKHDPI": 500,
+  "PBAFLPGCAHP": [
+    101,
+    102,
+    103
+  ],
+  "HOEOBCOLOGH": [
+    1011
+  ],
+  "NPKLCCHFEKM": "<list[8]>",
+  "JOAKHHNMNNC": [
+    121,
+    122,
+    123,
+    124,
+    125
+  ],
+  "CNOJKLGFBMK": "0.06,0.07,0.02|0,-18,0|1,1,1",
+  "LPHBINAEOJM": "-0.085,0.55,0.27|0,65,0|1,1,1",
+  "ALDIJJKBFKA": "0.008,0,0|0,0,0|1,1,1",
+  "LCDEHDIHHOJ": "SpriteOutput/Quest/DiceyDungeon/DiceyDun..."
 }
 ```
 
@@ -3771,6 +4200,19 @@
 }
 ```
 
+### DiceyDungeonSkillPool.json (0.00 MB, 51 条)
+
+**字段** (3): `ACCJKGEKHKP, APAKCBFMCAB, BOKJJKFCFME`
+
+**首条记录摘要**:
+```json
+{
+  "ACCJKGEKHKP": 1,
+  "BOKJJKFCFME": 1011,
+  "APAKCBFMCAB": 100
+}
+```
+
 ### BoxingBreakBuffSelectConfig.json (0.00 MB, 35 条)
 
 **字段** (3): `BoxingClubBuffID, BoxingClubNatureType, ExtraEffectIDList`
@@ -3825,6 +4267,35 @@
   "MessageText": {
     "Hash": 16900203660680289150
   }
+}
+```
+
+### ChallengePeakBossConfig.json (0.00 MB, 12 条)
+
+**字段** (7): `BuffList, ColorMedalTarget, HardEventIDList, HardTagList, HardTarget, HardTitle, ID`
+
+**首条记录摘要**:
+```json
+{
+  "ID": 104,
+  "HardTitle": {
+    "Hash": 7760170859122248016
+  },
+  "BuffList": [
+    3033006,
+    3033007,
+    3033008
+  ],
+  "ColorMedalTarget": 6,
+  "HardTarget": 3007,
+  "HardEventIDList": [
+    30501022
+  ],
+  "HardTagList": [
+    3033010,
+    3033013,
+    3033019
+  ]
 }
 ```
 
@@ -3927,35 +4398,6 @@
 }
 ```
 
-### ChallengePeakBossConfig.json (0.00 MB, 11 条)
-
-**字段** (7): `BuffList, ColorMedalTarget, HardEventIDList, HardTagList, HardTarget, HardTitle, ID`
-
-**首条记录摘要**:
-```json
-{
-  "ID": 104,
-  "HardTitle": {
-    "Hash": 7760170859122248016
-  },
-  "BuffList": [
-    3033006,
-    3033007,
-    3033008
-  ],
-  "ColorMedalTarget": 6,
-  "HardTarget": 3007,
-  "HardEventIDList": [
-    30501022
-  ],
-  "HardTagList": [
-    3033010,
-    3033013,
-    3033019
-  ]
-}
-```
-
 ### ChimeraAbilityDisplay.json (0.00 MB, 22 条)
 
 **字段** (3): `AbilityDesc, AbilityName, DisplayID`
@@ -3985,30 +4427,6 @@
   "BoxingBuffBackground": "SpriteOutput/Quest/BoxingClubResonance/A...",
   "BoxingBuffIconBackground": "SpriteOutput/Quest/BoxingClubResonance/A...",
   "NatureIconBackGround": "SpriteOutput/Quest/BoxingClubResonance/A..."
-}
-```
-
-### ChenLingGameBoyChallenge.json (0.00 MB, 12 条)
-
-**字段** (6): `ChallengeType, GameBoyChallengeID, Parameter1, Parameter2, Parameter3, TextmapMazePuzzle`
-
-**首条记录摘要**:
-```json
-{
-  "GameBoyChallengeID": 1,
-  "ChallengeType": "Time",
-  "TextmapMazePuzzle": {
-    "Hash": 11134269247780150671
-  },
-  "Parameter1": {
-    "IntValue": 20
-  },
-  "Parameter2": {
-    "IntValue": 0
-  },
-  "Parameter3": {
-    "IntValue": 0
-  }
 }
 ```
 
@@ -4082,6 +4500,20 @@
       }
     ]
   }
+}
+```
+
+### DifficultyAdjustmentStage.json (0.00 MB, 44 条)
+
+**字段** (2): `EventIDs, ID`
+
+**首条记录摘要**:
+```json
+{
+  "ID": 20003011,
+  "EventIDs": [
+    20003011
+  ]
 }
 ```
 
@@ -4177,20 +4609,6 @@
   "WorkName": {
     "Hash": 18120990285137646372
   }
-}
-```
-
-### DifficultyAdjustmentStage.json (0.00 MB, 42 条)
-
-**字段** (2): `EventIDs, ID`
-
-**首条记录摘要**:
-```json
-{
-  "ID": 20003011,
-  "EventIDs": [
-    20003011
-  ]
 }
 ```
 
@@ -4462,6 +4880,20 @@
   "ThemeSubColor1": "#2c68c2",
   "ThemeSubColor2": "#3164ae",
   "ThemeEffColor": "#8AC0F5"
+}
+```
+
+### DiceyDungeonMiracle.json (0.00 MB, 20 条)
+
+**字段** (4): `EGLHDAMOEMO, OLJGBLPGLOB, OLOIFNNLKJP, PHFMCACHFIJ`
+
+**首条记录摘要**:
+```json
+{
+  "PHFMCACHFIJ": 121,
+  "OLOIFNNLKJP": "SpriteOutput/ItemIcon/403016.png",
+  "EGLHDAMOEMO": 121,
+  "OLJGBLPGLOB": 121
 }
 ```
 
@@ -4752,6 +5184,21 @@
 }
 ```
 
+### BangbooAttribute.json (0.00 MB, 11 条)
+
+**字段** (3): `MJOOFPBABEA, OLOIFNNLKJP, PHFMCACHFIJ`
+
+**首条记录摘要**:
+```json
+{
+  "PHFMCACHFIJ": 1,
+  "MJOOFPBABEA": {
+    "Hash": 16199566840602857138
+  },
+  "OLOIFNNLKJP": "SpriteOutput/UI/Avatar/Icon/IconAttack.p..."
+}
+```
+
 ### ChimeraDuelGame.json (0.00 MB, 6 条)
 
 **字段** (7): `ChimeraNumLimitList, CoinNum, GameID, GameType, RoundIDList, ShouldExitPuzzleOnEnd, WinCon`
@@ -4898,6 +5345,17 @@
 }
 ```
 
+### BattleAreaUnifiedConfig.json (0.00 MB, 61 条)
+
+**字段** (1): `ID`
+
+**首条记录摘要**:
+```json
+{
+  "ID": 1001
+}
+```
+
 ### ChimeraGalleryTalk.json (0.00 MB, 9 条)
 
 **字段** (4): `ConditionType, NumberedTitle, Sort, Title`
@@ -4913,17 +5371,6 @@
     "Hash": 13365392720921639745
   },
   "Sort": 4
-}
-```
-
-### BattleAreaUnifiedConfig.json (0.00 MB, 60 条)
-
-**字段** (1): `ID`
-
-**首条记录摘要**:
-```json
-{
-  "ID": 1001
 }
 ```
 
@@ -4972,6 +5419,19 @@
 }
 ```
 
+### DiceyDungeonMiraclePool.json (0.00 MB, 20 条)
+
+**字段** (3): `ACCJKGEKHKP, APAKCBFMCAB, CPHEIEFFJIN`
+
+**首条记录摘要**:
+```json
+{
+  "ACCJKGEKHKP": 1,
+  "CPHEIEFFJIN": 121,
+  "APAKCBFMCAB": 100
+}
+```
+
 ### ClockParkLottery.json (0.00 MB, 12 条)
 
 **字段** (4): `LotteryAttributeGain, LotteryID, LotteryType, Weight`
@@ -4988,6 +5448,21 @@
 }
 ```
 
+### BangbooSkill.json (0.00 MB, 8 条)
+
+**字段** (3): `NMAHGFAPENI, OLOIFNNLKJP, PHFMCACHFIJ`
+
+**首条记录摘要**:
+```json
+{
+  "PHFMCACHFIJ": 1,
+  "OLOIFNNLKJP": "SpriteOutput/Collaboration/Bangboo/Skill...",
+  "NMAHGFAPENI": {
+    "Hash": 478960082973070305
+  }
+}
+```
+
 ### ConstValueFantasticStory.json (0.00 MB, 17 条)
 
 **字段** (2): `ConstValueName, Value`
@@ -4997,6 +5472,20 @@
 {
   "ConstValueName": "ActivityNPC_Mapinfo",
   "Value": "5004"
+}
+```
+
+### CLGameBoyChallengePack.json (0.00 MB, 12 条)
+
+**字段** (4): `CheatChallengeID, GameBoyChallengePackID, HardChallengeID, RewardID`
+
+**首条记录摘要**:
+```json
+{
+  "GameBoyChallengePackID": 1,
+  "HardChallengeID": 1,
+  "CheatChallengeID": 4,
+  "RewardID": 319003
 }
 ```
 
@@ -5033,6 +5522,26 @@
 }
 ```
 
+### BangbooHole.json (0.00 MB, 6 条)
+
+**字段** (4): `CFPOHAONOLM, ENIDMPHBPKF, OENAMINOLLF, PHFMCACHFIJ`
+
+**首条记录摘要**:
+```json
+{
+  "PHFMCACHFIJ": 1,
+  "CFPOHAONOLM": "Story",
+  "ENIDMPHBPKF": [
+    101,
+    102,
+    103
+  ],
+  "OENAMINOLLF": {
+    "Hash": 5022014129900728268
+  }
+}
+```
+
 ### ChenLingFesConstValueCommon.json (0.00 MB, 8 条)
 
 **字段** (2): `ConstValueName, Value`
@@ -5044,6 +5553,24 @@
   "Value": {
     "IntValue": 40532
   }
+}
+```
+
+### DiceyDungeonGlossary.json (0.00 MB, 5 条)
+
+**字段** (4): `GPNOCGKJJCG, OENAMINOLLF, OLOIFNNLKJP, PHFMCACHFIJ`
+
+**首条记录摘要**:
+```json
+{
+  "PHFMCACHFIJ": 2,
+  "OENAMINOLLF": {
+    "Hash": 11369893811752911604
+  },
+  "GPNOCGKJJCG": {
+    "Hash": 4308311743357326667
+  },
+  "OLOIFNNLKJP": "SpriteOutput/Quest/DiceyDungeon/DiceyDun..."
 }
 ```
 
@@ -5087,6 +5614,21 @@
   "TagID": 1,
   "Type": "Sweetness",
   "Value": -2
+}
+```
+
+### BackGroundMusicGroup.json (0.00 MB, 8 条)
+
+**字段** (4): `GroupIcon, GroupName, ID, Type`
+
+**首条记录摘要**:
+```json
+{
+  "ID": 1,
+  "GroupName": {
+    "Hash": 4653917360591113803
+  },
+  "GroupIcon": "SpriteOutput/UI/Train/Jukebox/JukeboxAlb..."
 }
 ```
 
@@ -5219,6 +5761,18 @@
 }
 ```
 
+### ChatBubbleConfig.json (0.00 MB, 15 条)
+
+**字段** (3): `ID, ShowParam, ShowType`
+
+**首条记录摘要**:
+```json
+{
+  "ID": 220000,
+  "ShowType": "Always"
+}
+```
+
 ### ChallengeRaid.json (0.00 MB, 8 条)
 
 **字段** (4): `ChallengeID, IconPath, MonsterList, ScoringGroupID`
@@ -5252,30 +5806,21 @@
 }
 ```
 
-### ChatBubbleConfig.json (0.00 MB, 14 条)
+### DiceyDungeonLevel.json (0.00 MB, 5 条)
 
-**字段** (3): `ID, ShowParam, ShowType`
-
-**首条记录摘要**:
-```json
-{
-  "ID": 220000,
-  "ShowType": "Always"
-}
-```
-
-### BackGroundMusicGroup.json (0.00 MB, 7 条)
-
-**字段** (4): `GroupIcon, GroupName, ID, Type`
+**字段** (7): `ACCJKGEKHKP, BFKPPONEECE, CPMLJDEHOMG, GMPGDEINODK, OENAMINOLLF, OLKODILAAHP, PHFMCACHFIJ`
 
 **首条记录摘要**:
 ```json
 {
-  "ID": 1,
-  "GroupName": {
-    "Hash": 4653917360591113803
+  "PHFMCACHFIJ": 1,
+  "OENAMINOLLF": {
+    "Hash": 14365155789067115940
   },
-  "GroupIcon": "SpriteOutput/UI/Train/Jukebox/JukeboxAlb..."
+  "OLKODILAAHP": 5014001,
+  "GMPGDEINODK": "DDGDJCKKHPH",
+  "ACCJKGEKHKP": 1,
+  "BFKPPONEECE": []
 }
 ```
 
@@ -5299,20 +5844,6 @@
     "Hash": 7640126297720460135
   },
   "PriceMultiplier": 1
-}
-```
-
-### CLGameBoyChallengePack.json (0.00 MB, 9 条)
-
-**字段** (4): `CheatChallengeID, GameBoyChallengePackID, HardChallengeID, RewardID`
-
-**首条记录摘要**:
-```json
-{
-  "GameBoyChallengePackID": 1,
-  "HardChallengeID": 1,
-  "CheatChallengeID": 4,
-  "RewardID": 319003
 }
 ```
 
@@ -5903,6 +6434,24 @@
 }
 ```
 
+### DirectDeliveryNotice.json (0.00 MB, 4 条)
+
+**字段** (4): `ActivityModule, ID, RewardList, UnlockQuestId`
+
+**首条记录摘要**:
+```json
+{
+  "ID": 1,
+  "ActivityModule": 5004901,
+  "UnlockQuestId": 6070508,
+  "RewardList": [
+    3140101,
+    3140102,
+    3140103
+  ]
+}
+```
+
 ### BlindBoxPetType.json (0.00 MB, 2 条)
 
 **字段** (7): `AOBEAMFDGGC, GBANBJFKIJL, GMPGDEINODK, IFHBHIHHFBM, KBHANONLIKP, KHDOMCOJDMI, OENAMINOLLF`
@@ -6053,6 +6602,24 @@
 }
 ```
 
+### BangbooAvatar.json (0.00 MB, 2 条)
+
+**字段** (4): `EMNJMFKIMNA, IDAHMJFOBED, LKEOFOJOCDI, PHFMCACHFIJ`
+
+**首条记录摘要**:
+```json
+{
+  "PHFMCACHFIJ": 1,
+  "IDAHMJFOBED": {
+    "Hash": 16924916505037789653
+  },
+  "EMNJMFKIMNA": {
+    "Hash": 15753753133061294709
+  },
+  "LKEOFOJOCDI": "SpriteOutput/AvatarShopIcon/Avatar/1515...."
+}
+```
+
 ### ChallengeActivityConfig.json (0.00 MB, 1 条)
 
 **字段** (4): `ActivityID, ActivityRewardList, ChallengeList, MarkScoreList`
@@ -6068,24 +6635,6 @@
     5000,
     8000,
     11000
-  ]
-}
-```
-
-### DirectDeliveryNotice.json (0.00 MB, 3 条)
-
-**字段** (4): `ActivityModule, ID, RewardList, UnlockQuestId`
-
-**首条记录摘要**:
-```json
-{
-  "ID": 1,
-  "ActivityModule": 5004901,
-  "UnlockQuestId": 6070508,
-  "RewardList": [
-    3140101,
-    3140102,
-    3140103
   ]
 }
 ```
@@ -6464,6 +7013,8 @@
   "DailyCount": 1
 }
 ```
+
+### BangbooSpecialRule.json (0.00 MB, 0 条)
 
 ### ChallengePeakRewardOR.json (0.00 MB, 0 条)
 

@@ -1,10 +1,10 @@
 # DATA_CATALOG 分片：文件名首字母 NOPQ
 
-> 本文件由 `gen_catalog.py` 自动生成，是 [DATA_CATALOG.md](../DATA_CATALOG.md) 总索引的分片 n-q（共 211 个文件）。
+> 本文件由 `gen_catalog.py` 自动生成，是 [DATA_CATALOG.md](../DATA_CATALOG.md) 总索引的分片 n-q（共 212 个文件）。
 > `fields` 为全部记录字段的并集（官方数据中可选字段可能仅出现在部分记录）。
 > 只需要某一两张表时，优先 `python query.py <文件名> --schema`，不必读本分片。
 
-### PlaneEvent.json (11.37 MB, 80,458 条)
+### PlaneEvent.json (11.47 MB, 81,158 条)
 
 **字段** (7): `DisplayItemList, DropList, EventID, IsUseMonsterDrop, Reward, StageID, WorldLevel`
 
@@ -17,7 +17,7 @@
 }
 ```
 
-### PerformanceE.json (2.61 MB, 12,676 条)
+### PerformanceE.json (2.62 MB, 12,726 条)
 
 **字段** (11): `ChangePlayerType, EndBlack, EndWithCrack, FloorID, IsIntroDialogue, IsSkip, PerformanceCharacter, PerformanceID, PerformancePath, PlaneID, StartBlack`
 
@@ -30,7 +30,7 @@
 }
 ```
 
-### PerformanceSkipFlagE.json (1.45 MB, 12,482 条)
+### PerformanceSkipFlagE.json (1.46 MB, 12,532 条)
 
 **字段** (4): `ActorList, ContainImportBranch, PerformanceID, Skippable`
 
@@ -42,7 +42,7 @@
 }
 ```
 
-### QuestData.json (1.28 MB, 6,063 条)
+### QuestData.json (1.30 MB, 6,160 条)
 
 **字段** (10): `FinishWayID, GotoID, ImagePath, QuestDisplay, QuestID, QuestTitle, QuestType, RewardID, UnlockParamList, UnlockType`
 
@@ -63,7 +63,7 @@
 }
 ```
 
-### PerformanceDS.json (1.27 MB, 5,159 条)
+### PerformanceDS.json (1.29 MB, 5,248 条)
 
 **字段** (10): `EndBlack, EndWithCrack, FloorID, GroupID, IsSkip, PerformanceCharacter, PerformanceID, PerformancePath, PlaneID, StartBlack`
 
@@ -81,7 +81,7 @@
 }
 ```
 
-### PerformanceSkipFlagD.json (1.15 MB, 6,991 条)
+### PerformanceSkipFlagD.json (1.17 MB, 7,080 条)
 
 **字段** (4): `ActorList, ContainImportBranch, PerformanceID, Skippable`
 
@@ -106,7 +106,7 @@
 }
 ```
 
-### PerformanceSkipOverride.json (0.66 MB, 4,191 条)
+### PerformanceSkipOverride.json (0.67 MB, 4,287 条)
 
 **字段** (9): `Desc, IsConfirmRequiredToSkipFlag, IsOverrideCharacter, IsOverrideImportantFlag, OverrideCharacterList, OverrideImportantFlag, PackID, PerformanceID, PerformanceType`
 
@@ -122,7 +122,7 @@
 }
 ```
 
-### NPCData.json (0.58 MB, 2,060 条)
+### NPCData.json (0.59 MB, 2,075 条)
 
 **字段** (7): `ConfigEntityPath, DefaultNPCName, DefaultNPCTitle, ID, JsonPath, SeriesID, SubType`
 
@@ -173,7 +173,7 @@
 }
 ```
 
-### PerformanceC.json (0.17 MB, 764 条)
+### PerformanceC.json (0.17 MB, 776 条)
 
 **字段** (8): `EndBlack, EndWithCrack, FloorID, IsSkip, PerformanceID, PerformancePath, PlaneID, StartBlack`
 
@@ -208,7 +208,7 @@
 }
 ```
 
-### PerformanceRecallData.json (0.15 MB, 300 条)
+### PerformanceRecallData.json (0.16 MB, 308 条)
 
 **字段** (13): `CategoryID, ID, ImgHeightSize, ImgPath, ImgPathWall, ImgPathWall_F, ImgPath_F, Name, PerformanceID, ShowInPlayerRoom, UnlockCondition, WorldID, isVideo`
 
@@ -232,7 +232,20 @@
 }
 ```
 
-### NPCMonsterData.json (0.14 MB, 303 条)
+### PerformanceSkipFlagC.json (0.14 MB, 776 条)
+
+**字段** (4): `ActorList, ContainImportBranch, PerformanceID, Skippable`
+
+**首条记录摘要**:
+```json
+{
+  "PerformanceID": 100010101,
+  "Skippable": true,
+  "ActorList": "<list[2]>"
+}
+```
+
+### NPCMonsterData.json (0.14 MB, 304 条)
 
 **字段** (10): `ConfigEntityPath, DefaultAIPath, ID, IsMazeLink, JsonPath, MappingInfoID, MiniMapIconType, NPCName, PrototypeID, Rank`
 
@@ -254,20 +267,7 @@
 }
 ```
 
-### PerformanceSkipFlagC.json (0.14 MB, 764 条)
-
-**字段** (4): `ActorList, ContainImportBranch, PerformanceID, Skippable`
-
-**首条记录摘要**:
-```json
-{
-  "PerformanceID": 100010101,
-  "Skippable": true,
-  "ActorList": "<list[2]>"
-}
-```
-
-### ProgramGroupConfig.json (0.09 MB, 354 条)
+### ProgramGroupConfig.json (0.10 MB, 388 条)
 
 **字段** (8): `Asset, Duration, ID, IfAnAsset, Order, PlayType, ProgramGroupID, SoundEvent`
 
@@ -285,7 +285,7 @@
 }
 ```
 
-### PossessionConfig.json (0.09 MB, 241 条)
+### PossessionConfig.json (0.09 MB, 247 条)
 
 **字段** (7): `AttachPoint, IsEffect, LocalPosition, LocalRotation, LocalScale, PossessionName, PossessionPrefabPath`
 
@@ -313,7 +313,7 @@
 }
 ```
 
-### PerformanceVideo.json (0.08 MB, 340 条)
+### PerformanceVideo.json (0.08 MB, 349 条)
 
 **字段** (8): `EndBlack, EndWithCrack, FloorID, IsSkip, PerformanceID, PerformancePath, PlaneID, StartBlack`
 
@@ -367,6 +367,25 @@
 }
 ```
 
+### PerformanceReplayLOverride.json (0.06 MB, 224 条)
+
+**字段** (19): `IsOverrideBranchFlag, IsOverrideDeactiveGroupFlag, IsOverrideEndBlackTypeFlag, IsOverrideMissionAudioStateFlag, IsOverrideMissionLGDisableFlag, IsOverridePerformancePriorityFlag, IsOverridePropStateFlag, OverrideActiveGroup, OverrideDeactiveGroup, OverrideEndBlackType, OverrideIntent, OverrideIsBranch, OverrideMissionAudioState, OverrideMissionLGDisable, OverridePerformancePriority, OverridePropState, PatchLevelGraph, PerformanceID, PerformanceType`
+
+**首条记录摘要**:
+```json
+{
+  "PerformanceType": "PlayVideo",
+  "PerformanceID": 103080104,
+  "IsOverrideBranchFlag": 1,
+  "OverrideIntent": 1,
+  "OverrideActiveGroup": [],
+  "OverrideDeactiveGroup": [],
+  "OverridePropState": [],
+  "OverrideMissionAudioState": "",
+  "PatchLevelGraph": ""
+}
+```
+
 ### PasterConfig.json (0.06 MB, 244 条)
 
 **字段** (8): `DefaultUnlock, ID, IncreaseCompletion, PasterTextmap, PasterUnlockDesc, TextPasterPrefab, TravelBrochureID, Type`
@@ -388,25 +407,6 @@
 }
 ```
 
-### PerformanceReplayLOverride.json (0.06 MB, 208 条)
-
-**字段** (19): `IsOverrideBranchFlag, IsOverrideDeactiveGroupFlag, IsOverrideEndBlackTypeFlag, IsOverrideMissionAudioStateFlag, IsOverrideMissionLGDisableFlag, IsOverridePerformancePriorityFlag, IsOverridePropStateFlag, OverrideActiveGroup, OverrideDeactiveGroup, OverrideEndBlackType, OverrideIntent, OverrideIsBranch, OverrideMissionAudioState, OverrideMissionLGDisable, OverridePerformancePriority, OverridePropState, PatchLevelGraph, PerformanceID, PerformanceType`
-
-**首条记录摘要**:
-```json
-{
-  "PerformanceType": "PlayVideo",
-  "PerformanceID": 103080104,
-  "IsOverrideBranchFlag": 1,
-  "OverrideIntent": 1,
-  "OverrideActiveGroup": [],
-  "OverrideDeactiveGroup": [],
-  "OverridePropState": [],
-  "OverrideMissionAudioState": "",
-  "PatchLevelGraph": ""
-}
-```
-
 ### OfferingLevelConfig.json (0.06 MB, 682 条)
 
 **字段** (6): `ItemCost, Level, RewardID, Type, TypeID, UnlockID`
@@ -421,7 +421,7 @@
 }
 ```
 
-### NPCMonsterMark.json (0.06 MB, 805 条)
+### NPCMonsterMark.json (0.06 MB, 809 条)
 
 **字段** (3): `GroupID, ID, InstanceID`
 
@@ -494,7 +494,7 @@
 }
 ```
 
-### PerformanceReplayOverride.json (0.04 MB, 321 条)
+### PerformanceReplayOverride.json (0.04 MB, 323 条)
 
 **字段** (3): `Desc, PerformanceID, PerformanceType`
 
@@ -534,7 +534,7 @@
 }
 ```
 
-### PerformanceSkipCharacter.json (0.03 MB, 262 条)
+### PerformanceSkipCharacter.json (0.03 MB, 273 条)
 
 **字段** (2): `IconPath, TalkSentenceName`
 
@@ -622,6 +622,22 @@
 }
 ```
 
+### PlayerIcon.json (0.02 MB, 135 条)
+
+**字段** (6): `ID, ImagePath, IsVisible, Sort, SortType, Type`
+
+**首条记录摘要**:
+```json
+{
+  "ID": 200001,
+  "ImagePath": "SpriteOutput/AvatarRoundIcon/UI_Message_...",
+  "IsVisible": true,
+  "Type": "Default",
+  "SortType": 1,
+  "Sort": 71
+}
+```
+
 ### PlanetFesAvatarBuff.json (0.02 MB, 190 条)
 
 **字段** (4): `ID, SourceID, Type, TypeParam`
@@ -677,22 +693,6 @@
 }
 ```
 
-### PlayerIcon.json (0.02 MB, 126 条)
-
-**字段** (6): `ID, ImagePath, IsVisible, Sort, SortType, Type`
-
-**首条记录摘要**:
-```json
-{
-  "ID": 200001,
-  "ImagePath": "SpriteOutput/AvatarRoundIcon/UI_Message_...",
-  "IsVisible": true,
-  "Type": "Default",
-  "SortType": 1,
-  "Sort": 71
-}
-```
-
 ### PixAirEnemyDisplayConfig.json (0.02 MB, 52 条)
 
 **字段** (7): `EnemyDeadTalk, EnemyDesc, EnemyDisplayID, EnemyIcon, EnemyName, EnemyTrashTalk, PrefabPath`
@@ -736,45 +736,7 @@
 }
 ```
 
-### PlanetFesAvatar.json (0.02 MB, 25 条)
-
-**字段** (18): `AnimConfig, Body, CD, CargoIcon, Description, GachaUnlockIDList, HeadIcon, ID, IncomeParam, ItemID, LandType, MidIcon, MiniIcon, Name, PlanetType, Rarity, Skill1List, Skill2List`
-
-**首条记录摘要**:
-```json
-{
-  "ID": 1,
-  "PlanetType": "Exhibition",
-  "LandType": "Exhibition",
-  "Rarity": 1,
-  "ItemID": 252201,
-  "CD": 20,
-  "Skill1List": [
-    10010,
-    10011,
-    10012,
-    10013,
-    10014
-  ],
-  "Skill2List": [],
-  "IncomeParam": 100,
-  "GachaUnlockIDList": [
-    103
-  ],
-  "Name": {
-    "Hash": 14504468711031923758
-  },
-  "Description": "PlanetFesAvatar_Description_1",
-  "HeadIcon": "SpriteOutput/AvatarSpine/AvatarRoundIcon...",
-  "MiniIcon": "SpriteOutput/AvatarSpine/AvatarMiniIcon/...",
-  "Body": "UI/Quest/PlanetFes/AvatarSpinePrefab/Pla...",
-  "AnimConfig": "Config/Gameplays/PlanetFes/PlanetFesSpin...",
-  "MidIcon": "SpriteOutput/AvatarSpine/AvatarIcon/1317...",
-  "CargoIcon": "SpriteOutput/Quest/PlanetFes/TransportIt..."
-}
-```
-
-### PlayerReturnConfig.json (0.02 MB, 30 条)
+### PlayerReturnConfig.json (0.02 MB, 31 条)
 
 **字段** (20): `ActivityModuleID, AssistGroupID, BpExpExtraRatio, DailyDoubleTime, DispatchLink, ExtraHcoinConfigID, ExtraHcoinTime, ExtraMultipleDropList, FarmMultipleDropID, KeyPointID, LimitTime, LoginReward, PlayerReturnID, QuestGroupID, RecommendActivity, RecommendAvatar, RecommendMission, ReturnRewardIDList, TotalDoubleTime, ValidityPeriod`
 
@@ -821,7 +783,45 @@
 }
 ```
 
-### OverrideFloorConfig.json (0.02 MB, 161 条)
+### PlanetFesAvatar.json (0.02 MB, 25 条)
+
+**字段** (18): `AnimConfig, Body, CD, CargoIcon, Description, GachaUnlockIDList, HeadIcon, ID, IncomeParam, ItemID, LandType, MidIcon, MiniIcon, Name, PlanetType, Rarity, Skill1List, Skill2List`
+
+**首条记录摘要**:
+```json
+{
+  "ID": 1,
+  "PlanetType": "Exhibition",
+  "LandType": "Exhibition",
+  "Rarity": 1,
+  "ItemID": 252201,
+  "CD": 20,
+  "Skill1List": [
+    10010,
+    10011,
+    10012,
+    10013,
+    10014
+  ],
+  "Skill2List": [],
+  "IncomeParam": 100,
+  "GachaUnlockIDList": [
+    103
+  ],
+  "Name": {
+    "Hash": 14504468711031923758
+  },
+  "Description": "PlanetFesAvatar_Description_1",
+  "HeadIcon": "SpriteOutput/AvatarSpine/AvatarRoundIcon...",
+  "MiniIcon": "SpriteOutput/AvatarSpine/AvatarMiniIcon/...",
+  "Body": "UI/Quest/PlanetFes/AvatarSpinePrefab/Pla...",
+  "AnimConfig": "Config/Gameplays/PlanetFes/PlanetFesSpin...",
+  "MidIcon": "SpriteOutput/AvatarSpine/AvatarIcon/1317...",
+  "CargoIcon": "SpriteOutput/Quest/PlanetFes/TransportIt..."
+}
+```
+
+### OverrideFloorConfig.json (0.02 MB, 172 条)
 
 **字段** (5): `ContentID, DimensionID, EnableCondition, FloorID, IsHideInNavMapSubTab`
 
@@ -912,7 +912,7 @@
 }
 ```
 
-### NavMapSubTab.json (0.01 MB, 84 条)
+### NavMapSubTab.json (0.01 MB, 85 条)
 
 **字段** (4): `FloorID, MenuSortID, NavMapTabID, UnlockConditionExpression`
 
@@ -920,7 +920,7 @@
 ```json
 {
   "FloorID": 10000000,
-  "MenuSortID": 2,
+  "MenuSortID": 3,
   "UnlockConditionExpression": "[RealFinishMainMission:1000501]|[RealFin...",
   "NavMapTabID": 10000000
 }
@@ -1024,25 +1024,7 @@
 }
 ```
 
-### PhotoGraphAvatarConfig.json (0.01 MB, 96 条)
-
-**字段** (2): `AvatarID, EmotionConfigList`
-
-**首条记录摘要**:
-```json
-{
-  "AvatarID": 1001,
-  "EmotionConfigList": [
-    10010,
-    10011,
-    10012,
-    10013,
-    10014
-  ]
-}
-```
-
-### NavMapTab.json (0.01 MB, 82 条)
+### NavMapTab.json (0.01 MB, 83 条)
 
 **字段** (7): `Desc, ID, MapSpaceType, MenuIconID, Name, SortID, WorldID`
 
@@ -1062,7 +1044,39 @@
 }
 ```
 
-### PerformanceReplayExclude.json (0.01 MB, 170 条)
+### PhotoGraphAvatarConfig.json (0.01 MB, 96 条)
+
+**字段** (2): `AvatarID, EmotionConfigList`
+
+**首条记录摘要**:
+```json
+{
+  "AvatarID": 1001,
+  "EmotionConfigList": [
+    10010,
+    10011,
+    10012,
+    10013,
+    10014
+  ]
+}
+```
+
+### PlayerOutfitDetail.json (0.01 MB, 62 条)
+
+**字段** (4): `JsonPath, OutfitID, TargetGenderType, VirtualCameraPath`
+
+**首条记录摘要**:
+```json
+{
+  "OutfitID": 1000,
+  "TargetGenderType": "TARGET_GENDER_MAN",
+  "JsonPath": "Config/ConfigPlayerOutfit/PlayerBoy_Char...",
+  "VirtualCameraPath": ""
+}
+```
+
+### PerformanceReplayExclude.json (0.01 MB, 171 条)
 
 **字段** (2): `PerformanceID, PerformanceType`
 
@@ -1207,19 +1221,6 @@
 }
 ```
 
-### PlayerOutfitDetail.json (0.01 MB, 58 条)
-
-**字段** (3): `JsonPath, OutfitID, TargetGenderType`
-
-**首条记录摘要**:
-```json
-{
-  "OutfitID": 1000,
-  "TargetGenderType": "TARGET_GENDER_MAN",
-  "JsonPath": "Config/ConfigPlayerOutfit/PlayerBoy_Char..."
-}
-```
-
 ### ParkourLevelConfig.json (0.01 MB, 13 条)
 
 **字段** (18): `BGMIDList, Desc, FinishDisplay, GameAssetPath, GameAssetPathOnClear, ID, LapCount, LevelRegionState, MinimapAngle, MinimapResPath, Name, NextStorySubMissionID, RailBallLimit, StoryLevel, TargetRank, TriggerCarTaskUnlock, UnlockParam, UnlockType`
@@ -1265,6 +1266,23 @@
   "ID": 1001,
   "TriggerShowType": "Sprite",
   "SpritePath": "SpriteOutput/Emoji/114006.png"
+}
+```
+
+### PreAvatarLevelingTemplate.json (0.01 MB, 24 条)
+
+**字段** (13): `BossMaterialAmount, CoinAmount, ExpAmount, PromotionMaterialAmount, SkillMaterialLargeAmount, SkillMaterialMediumAmount, SkillMaterialSmallAmount, TemplateID, TracksDestinyAmount, WorldLevel, WorldMaterialLargeAmount, WorldMaterialMediumAmount, WorldMaterialSmallAmount`
+
+**首条记录摘要**:
+```json
+{
+  "TemplateID": 1,
+  "WorldLevel": 1,
+  "BossMaterialAmount": 1,
+  "SkillMaterialSmallAmount": 18,
+  "WorldMaterialSmallAmount": 56,
+  "CoinAmount": 101734,
+  "ExpAmount": 497340
 }
 ```
 
@@ -1454,23 +1472,6 @@
 }
 ```
 
-### PreAvatarLevelingTemplate.json (0.01 MB, 18 条)
-
-**字段** (13): `BossMaterialAmount, CoinAmount, ExpAmount, PromotionMaterialAmount, SkillMaterialLargeAmount, SkillMaterialMediumAmount, SkillMaterialSmallAmount, TemplateID, TracksDestinyAmount, WorldLevel, WorldMaterialLargeAmount, WorldMaterialMediumAmount, WorldMaterialSmallAmount`
-
-**首条记录摘要**:
-```json
-{
-  "TemplateID": 1,
-  "WorldLevel": 1,
-  "BossMaterialAmount": 1,
-  "SkillMaterialSmallAmount": 18,
-  "WorldMaterialSmallAmount": 56,
-  "CoinAmount": 101734,
-  "ExpAmount": 497340
-}
-```
-
 ### PlanetFesLevel.json (0.01 MB, 10 条)
 
 **字段** (9): `BasicBuffIDList, BuffIDList, CostNum, Description, GrantGold, GrantItemList, Level, NewTipsList, QuestID`
@@ -1615,6 +1616,23 @@
 }
 ```
 
+### PlayerPersonalCard.json (0.00 MB, 9 条)
+
+**字段** (8): `CardID, CardPrefabPath, ChatPrefabPath, FriendPrefabPath, ReplaceIconPath, ShowParam, ShowType, SupportPrefabPath`
+
+**首条记录摘要**:
+```json
+{
+  "CardID": 253000,
+  "ReplaceIconPath": "SpriteOutput/PlayerInfo/Card/PlayerInfoi...",
+  "CardPrefabPath": "UI/PlayerInfo/PersonalCard/253000/Person...",
+  "FriendPrefabPath": "UI/PlayerInfo/PersonalCard/253000/Person...",
+  "SupportPrefabPath": "UI/PlayerInfo/PersonalCard/253000/Person...",
+  "ChatPrefabPath": "UI/PlayerInfo/PersonalCard/253000/Person...",
+  "ShowType": "Always"
+}
+```
+
 ### NormalMode.json (0.00 MB, 32 条)
 
 **字段** (5): `Desc01, Desc02, Desc03, NormalModeID, Title`
@@ -1686,23 +1704,6 @@
   },
   "Pic": "SpriteOutput/Quest/PlanetFes/BuildingImg...",
   "CargoIcon": "SpriteOutput/Quest/Monopoly/3DBlockIcon/..."
-}
-```
-
-### PlayerPersonalCard.json (0.00 MB, 8 条)
-
-**字段** (8): `CardID, CardPrefabPath, ChatPrefabPath, FriendPrefabPath, ReplaceIconPath, ShowParam, ShowType, SupportPrefabPath`
-
-**首条记录摘要**:
-```json
-{
-  "CardID": 253000,
-  "ReplaceIconPath": "SpriteOutput/PlayerInfo/Card/PlayerInfoi...",
-  "CardPrefabPath": "UI/PlayerInfo/PersonalCard/253000/Person...",
-  "FriendPrefabPath": "UI/PlayerInfo/PersonalCard/253000/Person...",
-  "SupportPrefabPath": "UI/PlayerInfo/PersonalCard/253000/Person...",
-  "ChatPrefabPath": "UI/PlayerInfo/PersonalCard/253000/Person...",
-  "ShowType": "Always"
 }
 ```
 
@@ -1951,6 +1952,20 @@
 }
 ```
 
+### PlayerOutfitBase.json (0.00 MB, 31 条)
+
+**字段** (3): `ItemID, OutfitID, SlotTypeList`
+
+**首条记录摘要**:
+```json
+{
+  "OutfitID": 1000,
+  "SlotTypeList": [
+    "HeadDecor"
+  ]
+}
+```
+
 ### OfferingUIPageConfig.json (0.00 MB, 14 条)
 
 **字段** (8): `CostTitle, ID, LevelTitle, LongTailDesc, LongTailTitle, MaxTip, Name, SubmitBtnName`
@@ -2007,20 +2022,6 @@
 }
 ```
 
-### PlayerOutfitBase.json (0.00 MB, 29 条)
-
-**字段** (3): `ItemID, OutfitID, SlotTypeList`
-
-**首条记录摘要**:
-```json
-{
-  "OutfitID": 1000,
-  "SlotTypeList": [
-    "HeadDecor"
-  ]
-}
-```
-
 ### PixAirStageConfig.json (0.00 MB, 7 条)
 
 **字段** (9): `AreaIDList, IconPath, MechanismTip, Name, PreStageList, RewardTip, StageID, Type, UnlockScore`
@@ -2051,6 +2052,32 @@
   "RewardTip": {
     "Hash": 11807661102719463210
   }
+}
+```
+
+### PetConfig.json (0.00 MB, 6 条)
+
+**字段** (8): `ACJDHMPPCCI, EGBGCKNLHDH, FNBGMDDOHEA, HHDHIDNHCBI, KBHANONLIKP, KHDOMCOJDMI, OLJDOBFJLOM, PBLDLDIEFNC`
+
+**首条记录摘要**:
+```json
+{
+  "PBLDLDIEFNC": 1001,
+  "HHDHIDNHCBI": 251001,
+  "FNBGMDDOHEA": 24001,
+  "EGBGCKNLHDH": "Characters/CharacterPrefabs/Manikin/Pet/...",
+  "KHDOMCOJDMI": [
+    0,
+    0,
+    0
+  ],
+  "KBHANONLIKP": [
+    0,
+    0.05,
+    0
+  ],
+  "OLJDOBFJLOM": "Config/ConfigCharacter/Manikin/Pet/Manik...",
+  "ACJDHMPPCCI": "Idle_Show_02"
 }
 ```
 
@@ -2132,32 +2159,6 @@
     "Hash": 10089855168639591785
   },
   "NPCIconPath": "SpriteOutput/AvatarRoundIcon/Avatar/1006..."
-}
-```
-
-### PetConfig.json (0.00 MB, 5 条)
-
-**字段** (8): `ACJDHMPPCCI, EGBGCKNLHDH, FNBGMDDOHEA, HHDHIDNHCBI, KBHANONLIKP, KHDOMCOJDMI, OLJDOBFJLOM, PBLDLDIEFNC`
-
-**首条记录摘要**:
-```json
-{
-  "PBLDLDIEFNC": 1001,
-  "HHDHIDNHCBI": 251001,
-  "FNBGMDDOHEA": 24001,
-  "EGBGCKNLHDH": "Characters/CharacterPrefabs/Manikin/Pet/...",
-  "KHDOMCOJDMI": [
-    0,
-    0,
-    0
-  ],
-  "KBHANONLIKP": [
-    0,
-    0.05,
-    0
-  ],
-  "OLJDOBFJLOM": "Config/ConfigCharacter/Manikin/Pet/Manik...",
-  "ACJDHMPPCCI": "Idle_Show_02"
 }
 ```
 
@@ -2928,6 +2929,22 @@
 }
 ```
 
+### PetConfig_Index_PetItemID.json (0.00 MB, 6 条)
+
+**字段** (2): `HHDHIDNHCBI, MGNHKOHFLPO`
+
+**首条记录摘要**:
+```json
+{
+  "HHDHIDNHCBI": 251001,
+  "MGNHKOHFLPO": [
+    {
+      "PBLDLDIEFNC": 1001
+    }
+  ]
+}
+```
+
 ### OfferingLevelUnlockDesc.json (0.00 MB, 7 条)
 
 **字段** (2): `UnlockDesc, UnlockID`
@@ -3007,22 +3024,6 @@
 {
   "RaiseCurveID": 1,
   "RaiseValue": 1
-}
-```
-
-### PetConfig_Index_PetItemID.json (0.00 MB, 5 条)
-
-**字段** (2): `HHDHIDNHCBI, MGNHKOHFLPO`
-
-**首条记录摘要**:
-```json
-{
-  "HHDHIDNHCBI": 251001,
-  "MGNHKOHFLPO": [
-    {
-      "PBLDLDIEFNC": 1001
-    }
-  ]
 }
 ```
 
@@ -3185,6 +3186,20 @@
 }
 ```
 
+### PreAvatarTextmapConfig.json (0.00 MB, 4 条)
+
+**字段** (2): `PreAvatarID, PreAvatarName`
+
+**首条记录摘要**:
+```json
+{
+  "PreAvatarID": 1514,
+  "PreAvatarName": {
+    "Hash": 15790771233229611397
+  }
+}
+```
+
 ### PerformanceReplayGender.json (0.00 MB, 4 条)
 
 **字段** (3): `Gender, PerformanceID, PerformanceType`
@@ -3279,20 +3294,6 @@
 }
 ```
 
-### PreAvatarTextmapConfig.json (0.00 MB, 3 条)
-
-**字段** (2): `PreAvatarID, PreAvatarName`
-
-**首条记录摘要**:
-```json
-{
-  "PreAvatarID": 1511,
-  "PreAvatarName": {
-    "Hash": 5660079937402905393
-  }
-}
-```
-
 ### PixAirNodeTypeConfig.json (0.00 MB, 3 条)
 
 **字段** (2): `NodeName, NodeType`
@@ -3358,6 +3359,21 @@
 ```json
 {
   "GroupID": 1
+}
+```
+
+### PreAvatarPathOverrideConfig.json (0.00 MB, 1 条)
+
+**字段** (3): `AvatarID, PathIconPath, PathName`
+
+**首条记录摘要**:
+```json
+{
+  "AvatarID": 1601,
+  "PathName": {
+    "Hash": 12231837529899178232
+  },
+  "PathIconPath": "SpriteOutput/ProfessionIconSmall/IconPro..."
 }
 ```
 

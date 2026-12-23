@@ -4,7 +4,7 @@
 > `fields` 为全部记录字段的并集（官方数据中可选字段可能仅出现在部分记录）。
 > 只需要某一两张表时，优先 `python query.py <文件名> --schema`，不必读本分片。
 
-### ItemConfig.json (1.81 MB, 2,972 条)
+### ItemConfig.json (1.82 MB, 2,993 条)
 
 **字段** (21): `CustomDataList, ID, InventoryDisplayTag, IsShowRedDot, ItemAvatarIconPath, ItemBGDesc, ItemCurrencyIconPath, ItemDesc, ItemFigureIconPath, ItemGroup, ItemIconPath, ItemMainType, ItemName, ItemSubType, PileLimit, PurposeType, Rarity, ReturnItemIDList, SellType, UseMethod, isVisible`
 
@@ -33,7 +33,7 @@
 }
 ```
 
-### ItemConfigBook.json (0.52 MB, 785 条)
+### ItemConfigBook.json (0.53 MB, 797 条)
 
 **字段** (18): `CustomDataList, ID, InventoryDisplayTag, ItemAvatarIconPath, ItemBGDesc, ItemCurrencyIconPath, ItemDesc, ItemFigureIconPath, ItemIconPath, ItemMainType, ItemName, ItemSubType, PileLimit, PurposeType, Rarity, ReturnItemIDList, UseMethod, isVisible`
 
@@ -67,7 +67,7 @@
 }
 ```
 
-### ItemConfigRelic.json (0.50 MB, 790 条)
+### ItemConfigRelic.json (0.51 MB, 806 条)
 
 **字段** (16): `CustomDataList, ID, InventoryDisplayTag, ItemAvatarIconPath, ItemBGDesc, ItemCurrencyIconPath, ItemFigureIconPath, ItemIconPath, ItemMainType, ItemName, ItemSubType, PileLimit, Rarity, ReturnItemIDList, SellType, isVisible`
 
@@ -102,7 +102,7 @@
 }
 ```
 
-### ItemComefrom.json (0.39 MB, 2,402 条)
+### ItemComefrom.json (0.39 MB, 2,434 条)
 
 **字段** (7): `ComefromID, Desc, GotoID, GotoParam, ID, NPCMonsterTrackID, Sort`
 
@@ -136,6 +136,22 @@
 }
 ```
 
+### LinearQuest.json (0.34 MB, 3,115 条)
+
+**字段** (4): `LinearID, MaxLevel, MinLevel, QuestList`
+
+**首条记录摘要**:
+```json
+{
+  "LinearID": 1001711,
+  "QuestList": [
+    1001711
+  ],
+  "MinLevel": 1,
+  "MaxLevel": 999
+}
+```
+
 ### LimaoNewsMessageItem.json (0.33 MB, 1,375 条)
 
 **字段** (11): `BGOCHGHFOLJ, BHNIBPKLDKO, FBKAMIHGLFK, GEFCMECLLIJ, HMGLFJABIII, IJBDLNLOJKK, JAKLCIIEDON, JGMIOKAJMFB, LDLDCLEIFML, LINLNNHIBAK, NJFABJDCPNC`
@@ -157,23 +173,7 @@
 }
 ```
 
-### LinearQuest.json (0.33 MB, 3,054 条)
-
-**字段** (4): `LinearID, MaxLevel, MinLevel, QuestList`
-
-**首条记录摘要**:
-```json
-{
-  "LinearID": 1001711,
-  "QuestList": [
-    1001711
-  ],
-  "MinLevel": 1,
-  "MaxLevel": 999
-}
-```
-
-### LocalbookConfig.json (0.29 MB, 1,144 条)
+### LocalbookConfig.json (0.30 MB, 1,156 条)
 
 **字段** (7): `BookContent, BookDisplayType, BookID, BookInsideName, BookSeriesID, BookSeriesInsideID, LocalBookImagePath`
 
@@ -240,7 +240,7 @@
 }
 ```
 
-### ItemComposeConfig.json (0.20 MB, 345 条)
+### ItemComposeConfig.json (0.20 MB, 349 条)
 
 **字段** (20): `CoinCost, FormulaRequire, FormulaType, FuncType, ID, IsCanAcceleratedCompose, IsShowHoldNumber, ItemComposeTag, ItemID, LimitType, LimitTypeParam, LimitValue, MaterialCost, MaxCount, Order, RelicList, SpecialMaterialCost, SpecialMaterialCostNumber, Type, WorldLevelRequire`
 
@@ -273,7 +273,7 @@
 }
 ```
 
-### LoadingDesc.json (0.19 MB, 423 条)
+### LoadingDesc.json (0.20 MB, 426 条)
 
 **字段** (14): `DescTextmapID, ForceParam, ForceParamForOr, Group, ID, ImageID, LockParam, LockParamForOr, MaxLevel, MinLevel, TitleTextmapID, UnlockParam, UnlockParamForOr, Weight`
 
@@ -301,7 +301,7 @@
 }
 ```
 
-### ItemConfigDisk.json (0.18 MB, 285 条)
+### ItemConfigDisk.json (0.18 MB, 294 条)
 
 **字段** (17): `CustomDataList, ID, InventoryDisplayTag, ItemAvatarIconPath, ItemBGDesc, ItemCurrencyIconPath, ItemDesc, ItemFigureIconPath, ItemIconPath, ItemMainType, ItemName, ItemSubType, PileLimit, PurposeType, Rarity, ReturnItemIDList, isVisible`
 
@@ -334,7 +334,7 @@
 }
 ```
 
-### ItemConfigEquipment.json (0.11 MB, 172 条)
+### ItemConfigEquipment.json (0.11 MB, 174 条)
 
 **字段** (17): `CustomDataList, ID, InventoryDisplayTag, ItemAvatarIconPath, ItemBGDesc, ItemCurrencyIconPath, ItemDesc, ItemFigureIconPath, ItemIconPath, ItemMainType, ItemName, ItemSubType, PileLimit, Rarity, ReturnItemIDList, SellType, isVisible`
 
@@ -372,7 +372,7 @@
 }
 ```
 
-### InControlActionMap.json (0.10 MB, 353 条)
+### InControlActionMap.json (0.10 MB, 357 条)
 
 **字段** (7): `FuncGotoIDList, actionName, actionTextmapID, actionTypeList, defaultInControlTypes, defaultKey, defaultMouseType`
 
@@ -515,6 +515,33 @@
 }
 ```
 
+### ItemPlayerCard.json (0.09 MB, 135 条)
+
+**字段** (17): `CustomDataList, ID, InventoryDisplayTag, ItemAvatarIconPath, ItemBGDesc, ItemCurrencyIconPath, ItemDesc, ItemFigureIconPath, ItemIconPath, ItemMainType, ItemName, ItemSubType, PileLimit, Rarity, ReturnItemIDList, UseMethod, isVisible`
+
+**首条记录摘要**:
+```json
+{
+  "ID": 200001,
+  "ItemMainType": "Usable",
+  "ItemSubType": "HeadIcon",
+  "InventoryDisplayTag": 1,
+  "Rarity": "VeryRare",
+  "isVisible": true,
+  "ItemName": {
+    "Hash": 216656405702675284
+  },
+  "ItemIconPath": "SpriteOutput/AvatarRoundIcon/UI_Message_...",
+  "ItemFigureIconPath": "",
+  "ItemCurrencyIconPath": "",
+  "ItemAvatarIconPath": "",
+  "PileLimit": 1,
+  "UseMethod": "AutoConversionItem",
+  "CustomDataList": [],
+  "ReturnItemIDList": []
+}
+```
+
 ### LimaoNewsPost.json (0.08 MB, 112 条)
 
 **字段** (18): `AEONKNDCDKN, BDACPPLKLGL, BDEBECLIHMD, BDKECJFBAJJ, DGLJLJEHNNB, DPFCAIKMBEP, EEIEODMEMFI, EFFFIJHJHMA, GACBINGMEJB, GAPKKIEIEHE, HIHLLBFEONI, JFBDBCKPPEI, KHIALKEMEGH, KJGJGNLACKF, LIDHGBEAJMA, MHLNDBFHHLF, NEPKPFOBEIO, ODLDEEANNCM`
@@ -545,33 +572,6 @@
   },
   "LIDHGBEAJMA": "<list[11]>",
   "GACBINGMEJB": ""
-}
-```
-
-### ItemPlayerCard.json (0.08 MB, 126 条)
-
-**字段** (17): `CustomDataList, ID, InventoryDisplayTag, ItemAvatarIconPath, ItemBGDesc, ItemCurrencyIconPath, ItemDesc, ItemFigureIconPath, ItemIconPath, ItemMainType, ItemName, ItemSubType, PileLimit, Rarity, ReturnItemIDList, UseMethod, isVisible`
-
-**首条记录摘要**:
-```json
-{
-  "ID": 200001,
-  "ItemMainType": "Usable",
-  "ItemSubType": "HeadIcon",
-  "InventoryDisplayTag": 1,
-  "Rarity": "VeryRare",
-  "isVisible": true,
-  "ItemName": {
-    "Hash": 216656405702675284
-  },
-  "ItemIconPath": "SpriteOutput/AvatarRoundIcon/UI_Message_...",
-  "ItemFigureIconPath": "",
-  "ItemCurrencyIconPath": "",
-  "ItemAvatarIconPath": "",
-  "PileLimit": 1,
-  "UseMethod": "AutoConversionItem",
-  "CustomDataList": [],
-  "ReturnItemIDList": []
 }
 ```
 
@@ -904,7 +904,7 @@
 }
 ```
 
-### LoopCGConfig.json (0.05 MB, 480 条)
+### LoopCGConfig.json (0.05 MB, 498 条)
 
 **字段** (4): `CaptionPath, IsPlayerInvolved, VideoID, VideoPath`
 
@@ -944,7 +944,7 @@
 }
 ```
 
-### IntroData.json (0.04 MB, 234 条)
+### IntroData.json (0.04 MB, 239 条)
 
 **字段** (4): `Desc, Desc_Os, ID, Title`
 
@@ -1109,7 +1109,7 @@
 }
 ```
 
-### LoopCGEncryptionConfig.json (0.02 MB, 480 条)
+### LoopCGEncryptionConfig.json (0.02 MB, 498 条)
 
 **字段** (3): `Encryption, EncryptionMethod, VideoID`
 
@@ -1316,7 +1316,7 @@
 }
 ```
 
-### InfiniteEliteGroup.json (0.02 MB, 64 条)
+### InfiniteEliteGroup.json (0.02 MB, 66 条)
 
 **字段** (6): `AttackRatio, DefenceRatio, EliteGroup, HPRatio, SpeedRatio, StanceRatio`
 
@@ -1342,24 +1342,7 @@
 }
 ```
 
-### IdleLiveSpineAnimGroup.json (0.02 MB, 71 条)
-
-**字段** (4): `AnimGroupID, BubbleText, FemaleStateList, MaleStateList`
-
-**首条记录摘要**:
-```json
-{
-  "AnimGroupID": 1,
-  "MaleStateList": [
-    "Move_Sit_Idle"
-  ],
-  "FemaleStateList": [
-    "Move_Sit_Idle"
-  ]
-}
-```
-
-### ItemConfigBadge.json (0.01 MB, 26 条)
+### ItemConfigBadge.json (0.02 MB, 30 条)
 
 **字段** (15): `CustomDataList, ID, InventoryDisplayTag, ItemAvatarIconPath, ItemCurrencyIconPath, ItemDesc, ItemFigureIconPath, ItemGroup, ItemIconPath, ItemMainType, ItemName, ItemSubType, PileLimit, Rarity, ReturnItemIDList`
 
@@ -1385,6 +1368,23 @@
   "CustomDataList": [],
   "ReturnItemIDList": [],
   "ItemGroup": 1001
+}
+```
+
+### IdleLiveSpineAnimGroup.json (0.02 MB, 71 条)
+
+**字段** (4): `AnimGroupID, BubbleText, FemaleStateList, MaleStateList`
+
+**首条记录摘要**:
+```json
+{
+  "AnimGroupID": 1,
+  "MaleStateList": [
+    "Move_Sit_Idle"
+  ],
+  "FemaleStateList": [
+    "Move_Sit_Idle"
+  ]
 }
 ```
 
@@ -1573,7 +1573,7 @@
 }
 ```
 
-### ItemUseData.json (0.01 MB, 75 条)
+### ItemUseData.json (0.01 MB, 76 条)
 
 **字段** (4): `IsAutoUse, UseDataID, UseMultipleMax, UseParam`
 
@@ -1932,34 +1932,7 @@
 }
 ```
 
-### IdleLiveChestLevel.json (0.01 MB, 120 条)
-
-**字段** (2): `ExpUpLimit, Level`
-
-**首条记录摘要**:
-```json
-{
-  "Level": 1,
-  "ExpUpLimit": 10
-}
-```
-
-### IdleLiveGachaAvatarText.json (0.01 MB, 37 条)
-
-**字段** (3): `AvatarID, AvatarText, VoiceID`
-
-**首条记录摘要**:
-```json
-{
-  "AvatarID": 1001,
-  "AvatarText": {
-    "Hash": 12290626317035918465
-  },
-  "VoiceID": "Ev_archive_vo_avatar_turn_begin_mar7th_0..."
-}
-```
-
-### ItemConfigAvatarSkin.json (0.01 MB, 9 条)
+### ItemConfigAvatarSkin.json (0.01 MB, 10 条)
 
 **字段** (15): `CustomDataList, ID, InventoryDisplayTag, ItemAvatarIconPath, ItemCurrencyIconPath, ItemDesc, ItemFigureIconPath, ItemIconPath, ItemMainType, ItemName, ItemSubType, PileLimit, Rarity, ReturnItemIDList, isVisible`
 
@@ -1988,6 +1961,33 @@
 }
 ```
 
+### IdleLiveChestLevel.json (0.01 MB, 120 条)
+
+**字段** (2): `ExpUpLimit, Level`
+
+**首条记录摘要**:
+```json
+{
+  "Level": 1,
+  "ExpUpLimit": 10
+}
+```
+
+### IdleLiveGachaAvatarText.json (0.01 MB, 37 条)
+
+**字段** (3): `AvatarID, AvatarText, VoiceID`
+
+**首条记录摘要**:
+```json
+{
+  "AvatarID": 1001,
+  "AvatarText": {
+    "Hash": 12290626317035918465
+  },
+  "VoiceID": "Ev_archive_vo_avatar_turn_begin_mar7th_0..."
+}
+```
+
 ### IdleLiveAvatarUpgradeCost.json (0.01 MB, 120 条)
 
 **字段** (2): `Cost, Level`
@@ -2009,18 +2009,6 @@
 {
   "IIAJADPLGLH": 1000001,
   "JNFGLIOMLEJ": 100000100
-}
-```
-
-### IdleLiveQuestRoundIcon.json (0.00 MB, 39 条)
-
-**字段** (2): `QuestID, QuestRoundIconPath`
-
-**首条记录摘要**:
-```json
-{
-  "QuestID": 8061501,
-  "QuestRoundIconPath": "SpriteOutput/Quest/IdleLive/RewardFuctio..."
 }
 ```
 
@@ -2049,6 +2037,18 @@
     "Type": "PlayerLevel",
     "Param": "1"
   }
+}
+```
+
+### IdleLiveQuestRoundIcon.json (0.00 MB, 39 条)
+
+**字段** (2): `QuestID, QuestRoundIconPath`
+
+**首条记录摘要**:
+```json
+{
+  "QuestID": 8061501,
+  "QuestRoundIconPath": "SpriteOutput/Quest/IdleLive/RewardFuctio..."
 }
 ```
 
@@ -2087,7 +2087,8 @@
     11
   ],
   "Left3": [
-    17
+    17,
+    4800
   ],
   "Left4": [
     4
@@ -2211,6 +2212,34 @@
 }
 ```
 
+### ItemConfigAvatarLD.json (0.00 MB, 6 条)
+
+**字段** (14): `CustomDataList, ID, InventoryDisplayTag, ItemAvatarIconPath, ItemBGDesc, ItemCurrencyIconPath, ItemFigureIconPath, ItemIconPath, ItemMainType, ItemName, ItemSubType, PileLimit, Rarity, ReturnItemIDList`
+
+**首条记录摘要**:
+```json
+{
+  "ID": 1014,
+  "ItemMainType": "AvatarCard",
+  "ItemSubType": "AvatarCard",
+  "InventoryDisplayTag": 1,
+  "Rarity": "SuperRare",
+  "ItemName": {
+    "Hash": 9372088759984559843
+  },
+  "ItemBGDesc": {
+    "Hash": 15294814221316395218
+  },
+  "ItemIconPath": "SpriteOutput/AvatarIcon/Avatar/1014.png",
+  "ItemFigureIconPath": "SpriteOutput/AvatarIcon/Avatar/1014.png",
+  "ItemCurrencyIconPath": "",
+  "ItemAvatarIconPath": "SpriteOutput/AvatarShopIcon/Avatar/1014....",
+  "PileLimit": 1,
+  "CustomDataList": [],
+  "ReturnItemIDList": []
+}
+```
+
 ### IdleLiveDungeon.json (0.00 MB, 5 条)
 
 **字段** (17): `BGMState, BattleTime, BossFigurePath, BossIconPath, ChatPhase, CrystalPerHourIncrease, Desc, ID, IncomeHpProgress, MaxHpProgress, MonsterFigure, Name, RecommondTagList, RewardID, StageID, TicketPerHourIncrease, UnlockChapterIndex`
@@ -2240,6 +2269,34 @@
     "Assault"
   ],
   "StageID": 88881
+}
+```
+
+### ItemConfigAvatarRankLD.json (0.00 MB, 6 条)
+
+**字段** (14): `CustomDataList, ID, InventoryDisplayTag, ItemAvatarIconPath, ItemCurrencyIconPath, ItemDesc, ItemFigureIconPath, ItemIconPath, ItemMainType, ItemName, ItemSubType, PileLimit, Rarity, ReturnItemIDList`
+
+**首条记录摘要**:
+```json
+{
+  "ID": 11014,
+  "ItemMainType": "Material",
+  "ItemSubType": "Eidolon",
+  "InventoryDisplayTag": 1,
+  "Rarity": "SuperRare",
+  "ItemName": {
+    "Hash": 10280517407674501024
+  },
+  "ItemDesc": {
+    "Hash": 17872245014823595764
+  },
+  "ItemIconPath": "SpriteOutput/ItemIcon/11003.png",
+  "ItemFigureIconPath": "SpriteOutput/ItemFigures/11003.png",
+  "ItemCurrencyIconPath": "SpriteOutput/ItemIcon/11003.png",
+  "ItemAvatarIconPath": "",
+  "PileLimit": 999,
+  "CustomDataList": [],
+  "ReturnItemIDList": []
 }
 ```
 
@@ -2282,6 +2339,49 @@
   "GachaName": {
     "Hash": 4385135621580189899
   }
+}
+```
+
+### ItemComefromLimit.json (0.00 MB, 26 条)
+
+**字段** (4): `ComefromID, ID, OpenParaList, OpenType`
+
+**首条记录摘要**:
+```json
+{
+  "ID": 110321,
+  "ComefromID": 1,
+  "OpenType": "QuickGuide",
+  "OpenParaList": [
+    1902
+  ]
+}
+```
+
+### ItemConfigAvatarPlayerIcLD.json (0.00 MB, 6 条)
+
+**字段** (15): `CustomDataList, ID, InventoryDisplayTag, ItemAvatarIconPath, ItemCurrencyIconPath, ItemFigureIconPath, ItemIconPath, ItemMainType, ItemName, ItemSubType, PileLimit, Rarity, ReturnItemIDList, UseMethod, isVisible`
+
+**首条记录摘要**:
+```json
+{
+  "ID": 201014,
+  "ItemMainType": "Usable",
+  "ItemSubType": "HeadIcon",
+  "InventoryDisplayTag": 1,
+  "Rarity": "SuperRare",
+  "isVisible": true,
+  "ItemName": {
+    "Hash": 9372088759984559843
+  },
+  "ItemIconPath": "SpriteOutput/AvatarRoundIcon/Avatar/1014...",
+  "ItemFigureIconPath": "",
+  "ItemCurrencyIconPath": "",
+  "ItemAvatarIconPath": "",
+  "PileLimit": 1,
+  "UseMethod": "AutoConversionItem",
+  "CustomDataList": [],
+  "ReturnItemIDList": []
 }
 ```
 
@@ -2342,6 +2442,18 @@
 }
 ```
 
+### LittleWheelFuncConfig.json (0.00 MB, 22 条)
+
+**字段** (3): `IconPath, LittleWheelFuncID, Type`
+
+**首条记录摘要**:
+```json
+{
+  "LittleWheelFuncID": "Message",
+  "IconPath": "SpriteOutput/labyrinthPlay/PhoneMessageN..."
+}
+```
+
 ### LimaoNewsEmployee.json (0.00 MB, 8 条)
 
 **字段** (8): `EDFFEFOCCBN, EGCJJGJJLOE, EKJGBBEIHMD, ELGNMHLEEEH, JBJJIOFBBCN, KNFOBJPKBPN, LPNBEANGIGE, PBAOJGFDKDG`
@@ -2378,18 +2490,6 @@
   },
   "NodeIcon": "SpriteOutput/MonsterRoundIcon/Monster_80...",
   "ImagePath": "SpriteOutput/MonsterFigure/Monster_80250..."
-}
-```
-
-### LittleWheelFuncConfig.json (0.00 MB, 21 条)
-
-**字段** (3): `IconPath, LittleWheelFuncID, Type`
-
-**首条记录摘要**:
-```json
-{
-  "LittleWheelFuncID": "Message",
-  "IconPath": "SpriteOutput/labyrinthPlay/PhoneMessageN..."
 }
 ```
 
@@ -2457,62 +2557,6 @@
 }
 ```
 
-### ItemConfigAvatarLD.json (0.00 MB, 4 条)
-
-**字段** (14): `CustomDataList, ID, InventoryDisplayTag, ItemAvatarIconPath, ItemBGDesc, ItemCurrencyIconPath, ItemFigureIconPath, ItemIconPath, ItemMainType, ItemName, ItemSubType, PileLimit, Rarity, ReturnItemIDList`
-
-**首条记录摘要**:
-```json
-{
-  "ID": 1014,
-  "ItemMainType": "AvatarCard",
-  "ItemSubType": "AvatarCard",
-  "InventoryDisplayTag": 1,
-  "Rarity": "SuperRare",
-  "ItemName": {
-    "Hash": 9372088759984559843
-  },
-  "ItemBGDesc": {
-    "Hash": 15294814221316395218
-  },
-  "ItemIconPath": "SpriteOutput/AvatarIcon/Avatar/1014.png",
-  "ItemFigureIconPath": "SpriteOutput/AvatarIcon/Avatar/1014.png",
-  "ItemCurrencyIconPath": "",
-  "ItemAvatarIconPath": "SpriteOutput/AvatarShopIcon/Avatar/1014....",
-  "PileLimit": 1,
-  "CustomDataList": [],
-  "ReturnItemIDList": []
-}
-```
-
-### ItemConfigAvatarRankLD.json (0.00 MB, 4 条)
-
-**字段** (14): `CustomDataList, ID, InventoryDisplayTag, ItemAvatarIconPath, ItemCurrencyIconPath, ItemDesc, ItemFigureIconPath, ItemIconPath, ItemMainType, ItemName, ItemSubType, PileLimit, Rarity, ReturnItemIDList`
-
-**首条记录摘要**:
-```json
-{
-  "ID": 11014,
-  "ItemMainType": "Material",
-  "ItemSubType": "Eidolon",
-  "InventoryDisplayTag": 1,
-  "Rarity": "SuperRare",
-  "ItemName": {
-    "Hash": 10280517407674501024
-  },
-  "ItemDesc": {
-    "Hash": 17872245014823595764
-  },
-  "ItemIconPath": "SpriteOutput/ItemIcon/11003.png",
-  "ItemFigureIconPath": "SpriteOutput/ItemFigures/11003.png",
-  "ItemCurrencyIconPath": "SpriteOutput/ItemIcon/11003.png",
-  "ItemAvatarIconPath": "",
-  "PileLimit": 999,
-  "CustomDataList": [],
-  "ReturnItemIDList": []
-}
-```
-
 ### LoadingFuncConfig.json (0.00 MB, 9 条)
 
 **字段** (5): `LoadingFuncID, LoadingFuncType, LoadingFuncTypeParam, LoadingRandomParam, RandomNumber`
@@ -2557,33 +2601,6 @@
   "JFKMCIFGHLK": {
     "Hash": 1652022200471624107
   }
-}
-```
-
-### ItemConfigAvatarPlayerIcLD.json (0.00 MB, 4 条)
-
-**字段** (15): `CustomDataList, ID, InventoryDisplayTag, ItemAvatarIconPath, ItemCurrencyIconPath, ItemFigureIconPath, ItemIconPath, ItemMainType, ItemName, ItemSubType, PileLimit, Rarity, ReturnItemIDList, UseMethod, isVisible`
-
-**首条记录摘要**:
-```json
-{
-  "ID": 201014,
-  "ItemMainType": "Usable",
-  "ItemSubType": "HeadIcon",
-  "InventoryDisplayTag": 1,
-  "Rarity": "SuperRare",
-  "isVisible": true,
-  "ItemName": {
-    "Hash": 9372088759984559843
-  },
-  "ItemIconPath": "SpriteOutput/AvatarRoundIcon/Avatar/1014...",
-  "ItemFigureIconPath": "",
-  "ItemCurrencyIconPath": "",
-  "ItemAvatarIconPath": "",
-  "PileLimit": 1,
-  "UseMethod": "AutoConversionItem",
-  "CustomDataList": [],
-  "ReturnItemIDList": []
 }
 ```
 
@@ -2946,20 +2963,6 @@
 }
 ```
 
-### ILBattleSkillTriggerKey.json (0.00 MB, 8 条)
-
-**字段** (2): `Name, SkillTriggerKey`
-
-**首条记录摘要**:
-```json
-{
-  "SkillTriggerKey": "Skill01",
-  "Name": {
-    "Hash": 17463272543800423219
-  }
-}
-```
-
 ### IdleLiveEvent.json (0.00 MB, 5 条)
 
 **字段** (4): `AvatarList, ChangeTeam, FigurePath, ID`
@@ -2973,6 +2976,20 @@
   ],
   "FigurePath": "SpriteOutput/Quest/TrainParty/EventBg/Ca...",
   "ChangeTeam": true
+}
+```
+
+### ILBattleSkillTriggerKey.json (0.00 MB, 8 条)
+
+**字段** (2): `Name, SkillTriggerKey`
+
+**首条记录摘要**:
+```json
+{
+  "SkillTriggerKey": "Skill01",
+  "Name": {
+    "Hash": 17463272543800423219
+  }
 }
 ```
 
@@ -3297,22 +3314,6 @@
   "Value": {
     "IntValue": 7
   }
-}
-```
-
-### ItemComefromLimit.json (0.00 MB, 2 条)
-
-**字段** (4): `ComefromID, ID, OpenParaList, OpenType`
-
-**首条记录摘要**:
-```json
-{
-  "ID": 281,
-  "ComefromID": 2,
-  "OpenType": "FinishQuest",
-  "OpenParaList": [
-    2200502
-  ]
 }
 ```
 

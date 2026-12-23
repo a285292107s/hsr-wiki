@@ -66,6 +66,7 @@
 ## 图标入库：新版本缺口的补数路径
 
 - **图标分类缺文件看兜底链、别猜**：图片走 jsdelivr（主）+ raw.githubusercontent（回退）同仓库镜像（两者都指向已提交的 `public/data/assets/icons/`），某分类在仓库里缺文件时两端同时 404 → 占位符。判据：先按「jsdelivr 与 raw 都 404」定性，再去解包补数并提交入库，别拿同角色其它分类的 200 当该分类有图的证据。
+- **`check-icon-coverage --strict` 抓不到转换器重写后的 `icon/...` 伪路径**：它只扫站点数据里的 `"SpriteOutput/` 字面量，而角色头像 / 光锥图标 / 星魂 `icon/skill/...` / 遗器与物品图标在结构层已被 converter 改写成 `icon/...` ⇒ 新版本新增条目引用但本地未入库时，该守卫仍可能报「新增 = 0」。换版同步后必须按前端 `icons.ts` 的 URL 规则枚举新条目的本地路径并核对 `public/data/assets/icons/<cat>/*.webp`；`rank` 可直接取 nanoka 的 webp（与既有入库字节一致），其余类别从更新后的游戏 `StarRail_Data/StreamingAssets` 导出 PNG 后按 `ingest-icons.py` 的 q82/method6 转码。按容器批量导出时不要带 `--dedupe_names`：不同分类的同名资源（如 `1514`）会被只导出第一份。
 - **补数走 AnimeStudio CLI 的 map 定向导出，不要全量扫包**：`AnimeStudio.CLI.exe "<game>\StarRail_Data" <导出目录> --game SR --map_op AssetMap,Load --map_type MessagePack --map_name "<textures>\index\game.map" --group_assets ByContainer --types Sprite --containers "<分类正则>" --dedupe_content`；`--containers` 让 map 只回捞相关包。前提是 `index/game.map` 建时已含当前版本——旧 map 只会回捞到旧资产（「map 里搜不到资产名」即此因，重建 map 等于整盘扫）；`--src` 要给 `<导出目录>/assets/asbres/spriteoutput`（解包根可能多一层 `ui/`，别依赖脚本默认路径）。
 - **`ingest-icons.py --crop-alpha 4:5` 的产物比例并不统一，这是算法而非流程漂移**：裁剪窗口宽高被 `min(w2, W) / min(h2, H)` 夹回画布后不再缩小，所以宽幅或几乎满画布的立绘会原样保留比例——目录里 4:5 与 0.9~1.1 的比例混存是正常形态；判据是「窗口受画布限制」，不要为了凑 4:5 手裁或换源。
 

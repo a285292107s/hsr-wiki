@@ -1,12 +1,12 @@
 # DATA_CATALOG 分片：文件名首字母 EFGH
 
-> 本文件由 `gen_catalog.py` 自动生成，是 [DATA_CATALOG.md](../DATA_CATALOG.md) 总索引的分片 e-h（共 424 个文件）。
+> 本文件由 `gen_catalog.py` 自动生成，是 [DATA_CATALOG.md](../DATA_CATALOG.md) 总索引的分片 e-h（共 425 个文件）。
 > `fields` 为全部记录字段的并集（官方数据中可选字段可能仅出现在部分记录）。
 > 只需要某一两张表时，优先 `python query.py <文件名> --schema`，不必读本分片。
 
-### GridFightFrontSkill.json (12.19 MB, 8,024 条)
+### GridFightFrontSkill.json (12.43 MB, 8,024 条)
 
-**字段** (35): `AttackType, BPAdd, BPNeed, CoolDown, DelayRatio, ExtraEffectIDList, HideInUI, InitCoolDown, Level, LevelUpCostList, MaxLevel, ParamList, RatedRankID, RatedSkillTreeID, RelatedExRankIDList, SPBase, SPMultipleRatio, SPNeed, ShowDamageList, ShowHealList, ShowStanceList, SimpleExtraEffectIDList, SimpleParamList, SimpleSkillDesc, SkillDesc, SkillEffect, SkillID, SkillIcon, SkillName, SkillTag, SkillTriggerKey, SkillTypeDesc, StanceDamageDisplay, StanceDamageType, UltraSkillIcon`
+**字段** (36): `AttackType, BPAdd, BPNeed, CoolDown, DelayRatio, ExtraEffectIDList, HideInUI, InitCoolDown, Level, LevelUpCostList, MaxLevel, ParamList, RatedRankID, RatedSkillTreeID, RelatedExRankIDList, SPBase, SPMultipleRatio, SPNeed, ShowDamageList, ShowHealList, ShowStanceList, SimpleExtraEffectIDList, SimpleParamList, SimpleSkillDesc, SkillCategory, SkillDesc, SkillEffect, SkillID, SkillIcon, SkillName, SkillTag, SkillTriggerKey, SkillTypeDesc, StanceDamageDisplay, StanceDamageType, UltraSkillIcon`
 
 **首条记录摘要**:
 ```json
@@ -21,6 +21,7 @@
   "SkillTypeDesc": {
     "Hash": 765041958489320547
   },
+  "SkillCategory": "Passive",
   "Level": 1,
   "MaxLevel": 1,
   "SkillTriggerKey": "SkillPC01",
@@ -55,7 +56,7 @@
 }
 ```
 
-### FreeStyleMotion.json (3.70 MB, 8,113 条)
+### FreeStyleMotion.json (3.85 MB, 8,440 条)
 
 **字段** (7): `FreeStyleCharacterID, ID, LoopMotionPath, LoopMotionRibbonPath, StartMotion, StartMotionPath, StartMotionRibbonPath`
 
@@ -72,7 +73,7 @@
 }
 ```
 
-### FinishWay.json (1.33 MB, 6,078 条)
+### FinishWay.json (1.35 MB, 6,175 条)
 
 **字段** (13): `FinishType, ID, IsBackTrack, MazeFloorID, MazePlaneID, ParamInt1, ParamInt2, ParamInt3, ParamIntList, ParamItemList, ParamStr1, ParamType, Progress`
 
@@ -202,7 +203,7 @@
 }
 ```
 
-### EquipmentPromotionConfig.json (0.66 MB, 1,204 条)
+### EquipmentPromotionConfig.json (0.66 MB, 1,218 条)
 
 **字段** (12): `BaseAttack, BaseAttackAdd, BaseDefence, BaseDefenceAdd, BaseHP, BaseHPAdd, EquipmentID, MaxLevel, PlayerLevelRequire, Promotion, PromotionCostList, WorldLevelRequire`
 
@@ -327,7 +328,7 @@
 }
 ```
 
-### EquipmentSkillConfig.json (0.38 MB, 860 条)
+### EquipmentSkillConfig.json (0.39 MB, 870 条)
 
 **字段** (7): `AbilityName, AbilityProperty, Level, ParamList, SkillDesc, SkillID, SkillName`
 
@@ -355,7 +356,7 @@
 }
 ```
 
-### EliteGroup.json (0.35 MB, 1,437 条)
+### EliteGroup.json (0.36 MB, 1,462 条)
 
 **字段** (6): `AttackRatio, DefenceRatio, EliteGroup, HPRatio, SpeedRatio, StanceRatio`
 
@@ -574,9 +575,9 @@
 }
 ```
 
-### GridFightServantSkill.json (0.20 MB, 162 条)
+### GridFightServantSkill.json (0.21 MB, 162 条)
 
-**字段** (25): `AttackType, DelayRatio, ExtraEffectIDList, Level, MaxLevel, ParamList, RatedRankID, RatedSkillTreeID, SPBase, SPMultipleRatio, ShowStanceList, SimpleExtraEffectIDList, SimpleParamList, SimpleSkillDesc, SkillDesc, SkillEffect, SkillID, SkillIcon, SkillName, SkillTag, SkillTriggerKey, SkillTypeDesc, StanceDamageDisplay, StanceDamageType, UltraSkillIcon`
+**字段** (26): `AttackType, DelayRatio, ExtraEffectIDList, Level, MaxLevel, ParamList, RatedRankID, RatedSkillTreeID, SPBase, SPMultipleRatio, ShowStanceList, SimpleExtraEffectIDList, SimpleParamList, SimpleSkillDesc, SkillCategory, SkillDesc, SkillEffect, SkillID, SkillIcon, SkillName, SkillTag, SkillTriggerKey, SkillTypeDesc, StanceDamageDisplay, StanceDamageType, UltraSkillIcon`
 
 **首条记录摘要**:
 ```json
@@ -591,6 +592,7 @@
   "SkillTypeDesc": {
     "Hash": 14537074486625075419
   },
+  "SkillCategory": "Servant",
   "Level": 1,
   "MaxLevel": 15,
   "SkillTriggerKey": "Skill01",
@@ -633,6 +635,36 @@
 }
 ```
 
+### GachaBasicInfo.json (0.19 MB, 314 条)
+
+**字段** (12): `EndTime, GachaID, GachaType, PoolDesc, PoolDescFTC, PoolLabelIcon, PoolLabelIconSelected, PoolName, PrefabPath, SortID, StartTime, TypeTitle`
+
+**首条记录摘要**:
+```json
+{
+  "GachaID": 1001,
+  "GachaType": "Normal",
+  "SortID": 99,
+  "StartTime": "",
+  "EndTime": "",
+  "PrefabPath": "UI/Drawcard/GachaPanel/StandardGacha_100...",
+  "PoolName": {
+    "Hash": 12642828881931173103
+  },
+  "PoolDesc": {
+    "Hash": 1121704090967857799
+  },
+  "PoolDescFTC": {
+    "Hash": 6970163302865048869
+  },
+  "PoolLabelIcon": "SpriteOutput/DrawCardPic/GachaTabIcon/Ta...",
+  "PoolLabelIconSelected": "SpriteOutput/DrawCardPic/GachaTabIcon/Ta...",
+  "TypeTitle": {
+    "Hash": 10012362747660649297
+  }
+}
+```
+
 ### GridFightTraitMazebuff.json (0.19 MB, 273 条)
 
 **字段** (15): `BuffDesc, BuffEffect, BuffIcon, BuffName, BuffRarity, BuffSeries, BuffSimpleDesc, ID, InBattleBindingKey, InBattleBindingType, Lv, LvMax, MazeBuffType, ModifierName, ParamList`
@@ -662,36 +694,6 @@
   },
   "BuffEffect": "",
   "MazeBuffType": "Level"
-}
-```
-
-### GachaBasicInfo.json (0.19 MB, 306 条)
-
-**字段** (12): `EndTime, GachaID, GachaType, PoolDesc, PoolDescFTC, PoolLabelIcon, PoolLabelIconSelected, PoolName, PrefabPath, SortID, StartTime, TypeTitle`
-
-**首条记录摘要**:
-```json
-{
-  "GachaID": 1001,
-  "GachaType": "Normal",
-  "SortID": 99,
-  "StartTime": "",
-  "EndTime": "",
-  "PrefabPath": "UI/Drawcard/GachaPanel/StandardGacha_100...",
-  "PoolName": {
-    "Hash": 12642828881931173103
-  },
-  "PoolDesc": {
-    "Hash": 1121704090967857799
-  },
-  "PoolDescFTC": {
-    "Hash": 6970163302865048869
-  },
-  "PoolLabelIcon": "SpriteOutput/DrawCardPic/GachaTabIcon/Ta...",
-  "PoolLabelIconSelected": "SpriteOutput/DrawCardPic/GachaTabIcon/Ta...",
-  "TypeTitle": {
-    "Hash": 10012362747660649297
-  }
 }
 ```
 
@@ -829,7 +831,7 @@
 }
 ```
 
-### EquipmentConfig.json (0.12 MB, 172 条)
+### EquipmentConfig.json (0.12 MB, 174 条)
 
 **字段** (18): `AvatarBaseType, AvatarDetailOffset, BattleDialogOffset, CoinCost, EquipmentID, EquipmentName, ExpProvide, ExpType, GachaResultOffset, ImagePath, ItemRightPanelOffset, MaxPromotion, MaxRank, RankUpCostList, Rarity, Release, SkillID, ThumbnailPath`
 
@@ -893,7 +895,7 @@
 }
 ```
 
-### GotoConfig.json (0.10 MB, 782 条)
+### GotoConfig.json (0.11 MB, 790 条)
 
 **字段** (6): `GotoType, ID, ParamIntList, ParamStringList, UnlockID, UnlockMainMission`
 
@@ -928,7 +930,7 @@
 }
 ```
 
-### ExtraEffectConfig.json (0.10 MB, 326 条)
+### ExtraEffectConfig.json (0.10 MB, 327 条)
 
 **字段** (6): `DescParamList, ExtraEffectDesc, ExtraEffectID, ExtraEffectIconPath, ExtraEffectName, ExtraEffectType`
 
@@ -1059,7 +1061,7 @@
 }
 ```
 
-### FuncUnlockData.json (0.08 MB, 489 条)
+### FuncUnlockData.json (0.08 MB, 490 条)
 
 **字段** (3): `Conditions, ShowCondition, UnlockID`
 
@@ -1434,7 +1436,7 @@
 }
 ```
 
-### FarmElementConfig.json (0.05 MB, 203 条)
+### FarmElementConfig.json (0.05 MB, 210 条)
 
 **字段** (10): `AutoObtainDamageType, DamageType, DropList, ID, MappingInfoID, MaxChallengeCnt, ParamList, StageID, StaminaCost, WorldLevel`
 
@@ -1739,6 +1741,32 @@
 }
 ```
 
+### GameplayGuideData.json (0.04 MB, 118 条)
+
+**字段** (12): `ID, IconPath, MapEntranceID, Name, Order, OverrideShowCondition, RelatedID, ShowItemAmount, SubType, TabID, TabIconPath, UnlockMission`
+
+**首条记录摘要**:
+```json
+{
+  "ID": 1001,
+  "Name": {
+    "Hash": 15273583115720605064
+  },
+  "Order": 1001,
+  "IconPath": "SpriteOutput/DailyMission/AvatarRelicPac...",
+  "TabIconPath": "",
+  "MapEntranceID": 2010101,
+  "ShowItemAmount": 1,
+  "UnlockMission": [
+    4010121
+  ],
+  "TabID": 1001,
+  "RelatedID": 1001,
+  "OverrideShowCondition": [],
+  "SubType": 201
+}
+```
+
 ### GridFightStageRoute.json (0.04 MB, 493 条)
 
 **字段** (4): `ChapterID, ID, NodeTemplateID, SectionID`
@@ -1819,33 +1847,7 @@
 }
 ```
 
-### GameplayGuideData.json (0.04 MB, 114 条)
-
-**字段** (12): `ID, IconPath, MapEntranceID, Name, Order, OverrideShowCondition, RelatedID, ShowItemAmount, SubType, TabID, TabIconPath, UnlockMission`
-
-**首条记录摘要**:
-```json
-{
-  "ID": 1001,
-  "Name": {
-    "Hash": 15273583115720605064
-  },
-  "Order": 1001,
-  "IconPath": "SpriteOutput/DailyMission/AvatarRelicPac...",
-  "TabIconPath": "",
-  "MapEntranceID": 2010101,
-  "ShowItemAmount": 1,
-  "UnlockMission": [
-    4010121
-  ],
-  "TabID": 1001,
-  "RelatedID": 1001,
-  "OverrideShowCondition": [],
-  "SubType": 201
-}
-```
-
-### FiveDimPuzzleChallenge.json (0.04 MB, 60 条)
+### FiveDimPuzzleChallenge.json (0.04 MB, 63 条)
 
 **字段** (15): `ActiveDescText, ActiveNameText, DescText, FinishDescText, FinishNameText, FloorID, GroupID, InstanceID, NameText, ProgressGPList, ProgressLimit, PuzzleID, PuzzleStateGP, RelatedMissionIDList, UIActiveGP`
 
@@ -1991,6 +1993,29 @@
 }
 ```
 
+### GuideChallengeData.json (0.04 MB, 108 条)
+
+**字段** (8): `ID, IconPath, MapEntranceID, Name, RelatedID, TabID, TabIconPath, UnlockConditions`
+
+**首条记录摘要**:
+```json
+{
+  "ID": 9999,
+  "Name": {
+    "Hash": 6410641494565517684
+  },
+  "IconPath": "",
+  "TabIconPath": "",
+  "UnlockConditions": [
+    {
+      "Type": "PlayerLevel",
+      "Param": "21"
+    }
+  ],
+  "TabID": 1001
+}
+```
+
 ### GridFightRankSkillModify.json (0.04 MB, 184 条)
 
 **字段** (5): `ModifyOps, ModifySkillIndexs, ModifyValues, RankID, SkillID`
@@ -2024,29 +2049,6 @@
   "OrbID": 100,
   "BonusID": 20001,
   "Type": "White"
-}
-```
-
-### GuideChallengeData.json (0.04 MB, 105 条)
-
-**字段** (8): `ID, IconPath, MapEntranceID, Name, RelatedID, TabID, TabIconPath, UnlockConditions`
-
-**首条记录摘要**:
-```json
-{
-  "ID": 9999,
-  "Name": {
-    "Hash": 6410641494565517684
-  },
-  "IconPath": "",
-  "TabIconPath": "",
-  "UnlockConditions": [
-    {
-      "Type": "PlayerLevel",
-      "Param": "21"
-    }
-  ],
-  "TabID": 1001
 }
 ```
 
@@ -2135,6 +2137,19 @@
 }
 ```
 
+### FreeStyleCharacterInfo.json (0.03 MB, 314 条)
+
+**字段** (3): `AvatarBodyID, AvatarFlagID, FreeStyleCharacterID`
+
+**首条记录摘要**:
+```json
+{
+  "FreeStyleCharacterID": "NPC_Male",
+  "AvatarFlagID": 1,
+  "AvatarBodyID": 1
+}
+```
+
 ### EvolveBuildGearConfig.json (0.03 MB, 181 条)
 
 **字段** (7): `DynamicIndexList, GearID, IndexList, Level, MazeBuffID, SimpIndexList, Type`
@@ -2164,19 +2179,6 @@
   "RoleID": 1001,
   "Star": 1,
   "BESkillIDList": []
-}
-```
-
-### FreeStyleCharacterInfo.json (0.03 MB, 306 条)
-
-**字段** (3): `AvatarBodyID, AvatarFlagID, FreeStyleCharacterID`
-
-**首条记录摘要**:
-```json
-{
-  "FreeStyleCharacterID": "NPC_Male",
-  "AvatarFlagID": 1,
-  "AvatarBodyID": 1
 }
 ```
 
@@ -2278,23 +2280,6 @@
 }
 ```
 
-### FarmStageUnlockConfig.json (0.03 MB, 91 条)
-
-**字段** (10): `FarmGachaIDList, FarmType, ID, OpenInAdvanceLimitActivityModuleID, OpenInAdvanceLimitUnlockID, UIEnterBattleArea, UIEntranceBgPath, UIEnviromentConfig, UnlockWorldLevelEnd, UnlockWorldLevelStart`
-
-**首条记录摘要**:
-```json
-{
-  "ID": 1001,
-  "FarmType": "COCOON_AVATAR_EXP",
-  "FarmGachaIDList": [],
-  "UnlockWorldLevelEnd": 4,
-  "UIEnterBattleArea": 2010101,
-  "UIEntranceBgPath": "UI/UI3D/UI3DFarmStage/_dependencies/Mate...",
-  "UIEnviromentConfig": ""
-}
-```
-
 ### GridFightMonster.json (0.03 MB, 184 条)
 
 **字段** (6): `MonsterID, MonsterTier, Star1EliteGroup3, Star2EliteGroup3, Star3EliteGroup3, Star4EliteGroup3`
@@ -2327,6 +2312,18 @@
 }
 ```
 
+### GridFightConstCommon.json (0.03 MB, 162 条)
+
+**字段** (2): `ConstValueName, Value`
+
+**首条记录摘要**:
+```json
+{
+  "ConstValueName": "GridFight_AvatarRarity",
+  "Value": "<dict[1]>"
+}
+```
+
 ### FateTraitBuff.json (0.03 MB, 64 条)
 
 **字段** (11): `BNCKFPAGOMF, ENJOALLODBG, EPHLMOECOHP, FCGFFAJIBKA, GODMIEOJGAE, JFKADAONNOD, KBNHPKIOGLH, LBLJLNPBDPB, NHALJPDONCP, PBLPLDJKPEI, PDMPABKDHDI`
@@ -2354,15 +2351,20 @@
 }
 ```
 
-### GridFightConstCommon.json (0.03 MB, 160 条)
+### FarmStageUnlockConfig.json (0.03 MB, 95 条)
 
-**字段** (2): `ConstValueName, Value`
+**字段** (12): `ActivityModuleID, FarmGachaIDList, FarmType, ID, OpenInAdvanceLimitActivityModuleID, OpenInAdvanceLimitUnlockID, UIEnterBattleArea, UIEntranceBgPath, UIEntranceParam, UIEnviromentConfig, UnlockWorldLevelEnd, UnlockWorldLevelStart`
 
 **首条记录摘要**:
 ```json
 {
-  "ConstValueName": "GridFight_AvatarRarity",
-  "Value": "<dict[1]>"
+  "ID": 1001,
+  "FarmType": "COCOON_AVATAR_EXP",
+  "FarmGachaIDList": [],
+  "UnlockWorldLevelEnd": 4,
+  "UIEnterBattleArea": 2010101,
+  "UIEntranceBgPath": "UI/UI3D/UI3DFarmStage/_dependencies/Mate...",
+  "UIEnviromentConfig": ""
 }
 ```
 
@@ -2494,7 +2496,7 @@
 }
 ```
 
-### EnterPageConfig.json (0.02 MB, 529 条)
+### EnterPageConfig.json (0.02 MB, 531 条)
 
 **字段** (1): `Key`
 
@@ -2540,7 +2542,7 @@
 }
 ```
 
-### GridFightAffixConfig.json (0.02 MB, 53 条)
+### GridFightAffixConfig.json (0.02 MB, 52 条)
 
 **字段** (7): `AffixDesc, AffixName, EffectParamList, ID, IconPath, JsonPath, RuleParamList`
 
@@ -2880,7 +2882,7 @@
 }
 ```
 
-### FunctionHud.json (0.02 MB, 75 条)
+### FunctionHud.json (0.02 MB, 76 条)
 
 **字段** (7): `FunctionID, ID, IconPath, Name, OverrideHudIconPath, RedDot, RedDotHud`
 
@@ -2942,6 +2944,19 @@
   "ILLBMODJJGP": 99,
   "EFAIIOHKFGD": 3152001,
   "AMONFPEGLAF": 4
+}
+```
+
+### GuideVideoConfig.json (0.02 MB, 159 条)
+
+**字段** (3): `SizeType, VideoID, VideoPath`
+
+**首条记录摘要**:
+```json
+{
+  "VideoID": 11001,
+  "VideoPath": "Activity_Parkour_Guide_Bomb.usm",
+  "SizeType": "Small"
 }
 ```
 
@@ -3126,19 +3141,6 @@
 }
 ```
 
-### GuideVideoConfig.json (0.01 MB, 139 条)
-
-**字段** (3): `SizeType, VideoID, VideoPath`
-
-**首条记录摘要**:
-```json
-{
-  "VideoID": 11001,
-  "VideoPath": "Activity_Parkour_Guide_Bomb.usm",
-  "SizeType": "Small"
-}
-```
-
 ### GiftDanmuSender.json (0.01 MB, 103 条)
 
 **字段** (3): `ID, IconPath, Name`
@@ -3289,6 +3291,15 @@
 }
 ```
 
+### FinishTypeConfig.json (0.01 MB, 214 条)
+
+**字段** (2): `FinishType, NeedVerseParam`
+
+**首条记录摘要**:
+```json
+{}
+```
+
 ### GridFightEnhance.json (0.01 MB, 25 条)
 
 **字段** (11): `Cost, EffectParamList, EnhanceDesc, EnhanceName, EnhanceSimpleDesc, GroupID, ID, IconPath, JsonPath, PrevEnhanceIDList, SelectCondition`
@@ -3319,15 +3330,6 @@
 }
 ```
 
-### FinishTypeConfig.json (0.01 MB, 211 条)
-
-**字段** (2): `FinishType, NeedVerseParam`
-
-**首条记录摘要**:
-```json
-{}
-```
-
 ### FuncEntranceList.json (0.01 MB, 21 条)
 
 **字段** (7): `BottomFuncEntranceIDList, FuncEntranceIDList, HudFuncEntranceIDList, ID, LeftHudFuncEntranceIDList, UnlockGotoTypeList, WheelSupport`
@@ -3343,14 +3345,14 @@
     11,
     32
   ],
-  "HudFuncEntranceIDList": "<list[11]>",
+  "HudFuncEntranceIDList": "<list[12]>",
   "LeftHudFuncEntranceIDList": [
     1,
     3,
     4,
     16
   ],
-  "UnlockGotoTypeList": "<list[76]>",
+  "UnlockGotoTypeList": "<list[77]>",
   "WheelSupport": true
 }
 ```
@@ -3618,6 +3620,18 @@
 }
 ```
 
+### EquipmentAtlas.json (0.01 MB, 174 条)
+
+**字段** (2): `DefaultUnlock, EquipmentID`
+
+**首条记录摘要**:
+```json
+{
+  "EquipmentID": 20000,
+  "DefaultUnlock": true
+}
+```
+
 ### GridFightSeasonExpScore.json (0.01 MB, 80 条)
 
 **字段** (6): `ChapterID, DivisionID, Exp, ScoreRuleID, SectionID, WeeklyScore`
@@ -3655,18 +3669,6 @@
     1033803
   ],
   "OFABOLACEEN": []
-}
-```
-
-### EquipmentAtlas.json (0.01 MB, 172 条)
-
-**字段** (2): `DefaultUnlock, EquipmentID`
-
-**首条记录摘要**:
-```json
-{
-  "EquipmentID": 20000,
-  "DefaultUnlock": true
 }
 ```
 
@@ -3920,6 +3922,21 @@
 }
 ```
 
+### Function.json (0.01 MB, 79 条)
+
+**字段** (5): `GotoID, ID, OverrideGotoID, OverrideUnlockID, UnlockID`
+
+**首条记录摘要**:
+```json
+{
+  "ID": 2,
+  "GotoID": 200,
+  "UnlockID": 200,
+  "OverrideGotoID": "<list[5]>",
+  "OverrideUnlockID": []
+}
+```
+
 ### GridFightClaraEnhance.json (0.01 MB, 23 条)
 
 **字段** (12): `BuffID, Category, CostCoin, EnhanceDesc, EnhanceName, EnhanceSelectDesc, EnhanceSelectName, EnhanceSelectSimpleDesc, EnhanceSimpleDesc, ID, Limit, ParamList`
@@ -3954,21 +3971,6 @@
       "Value": 0.4
     }
   ]
-}
-```
-
-### Function.json (0.01 MB, 78 条)
-
-**字段** (5): `GotoID, ID, OverrideGotoID, OverrideUnlockID, UnlockID`
-
-**首条记录摘要**:
-```json
-{
-  "ID": 2,
-  "GotoID": 200,
-  "UnlockID": 200,
-  "OverrideGotoID": "<list[5]>",
-  "OverrideUnlockID": []
 }
 ```
 
@@ -5118,6 +5120,22 @@
 }
 ```
 
+### GameplayGuideSubTypeData.json (0.00 MB, 22 条)
+
+**字段** (4): `ItemListForType, Name, SubTypeID, TabIconPath`
+
+**首条记录摘要**:
+```json
+{
+  "SubTypeID": 1,
+  "Name": {
+    "Hash": 11529769430929077637
+  },
+  "TabIconPath": "SpriteOutput/ProfessionIconSmall/IconPro...",
+  "ItemListForType": []
+}
+```
+
 ### ElationSkill.json (0.00 MB, 73 条)
 
 **字段** (2): `ElationSkillID, PriorityValue`
@@ -5180,22 +5198,6 @@
   "ID": 10031,
   "Level": 1,
   "IconPath": "SpriteOutput/GridFight/BuffItem/GridFigh..."
-}
-```
-
-### GameplayGuideSubTypeData.json (0.00 MB, 21 条)
-
-**字段** (4): `ItemListForType, Name, SubTypeID, TabIconPath`
-
-**首条记录摘要**:
-```json
-{
-  "SubTypeID": 1,
-  "Name": {
-    "Hash": 11529769430929077637
-  },
-  "TabIconPath": "SpriteOutput/ProfessionIconSmall/IconPro...",
-  "ItemListForType": []
 }
 ```
 
@@ -5640,7 +5642,7 @@
 ```json
 {
   "DivisionID": 1,
-  "RewardQuest": 7303101,
+  "RewardQuest": 7303201,
   "TutorialStageName": {
     "Hash": 17835817723450284223
   },
@@ -6603,6 +6605,25 @@
 }
 ```
 
+### FunctionHudSpecial.json (0.00 MB, 6 条)
+
+**字段** (8): `ActivityModuleIDList, ControlRightHud, FirstWorldText, HideConditions, ID, IsLargeBtn, NotInScheduleToast, OverrideIconPath`
+
+**首条记录摘要**:
+```json
+{
+  "ID": 6,
+  "IsLargeBtn": true,
+  "FirstWorldText": "Store",
+  "ActivityModuleIDList": [
+    5012701
+  ],
+  "ControlRightHud": true,
+  "OverrideIconPath": "SpriteOutput/PhoneAPPIcon/ShopActivityIc...",
+  "HideConditions": []
+}
+```
+
 ### GachaTypeBasicInfo.json (0.00 MB, 6 条)
 
 **字段** (7): `BuyPos, DiamondID, GachaBar, GachaTypeID, ItemCosume, ItemPrice, UpPropability`
@@ -6887,25 +6908,6 @@
 {}
 ```
 
-### FunctionHudSpecial.json (0.00 MB, 5 条)
-
-**字段** (8): `ActivityModuleIDList, ControlRightHud, FirstWorldText, HideConditions, ID, IsLargeBtn, NotInScheduleToast, OverrideIconPath`
-
-**首条记录摘要**:
-```json
-{
-  "ID": 6,
-  "IsLargeBtn": true,
-  "FirstWorldText": "Store",
-  "ActivityModuleIDList": [
-    5012701
-  ],
-  "ControlRightHud": true,
-  "OverrideIconPath": "SpriteOutput/PhoneAPPIcon/ShopActivityIc...",
-  "HideConditions": []
-}
-```
-
 ### EvoBld2RaccoonTalk.json (0.00 MB, 4 条)
 
 **字段** (4): `RaccoonPicPath, RaccoonState, Season, TextmapList`
@@ -6987,7 +6989,7 @@
   "ActivityTagList": [
     3
   ],
-  "SortWeight": 6036
+  "SortWeight": 6048
 }
 ```
 
@@ -7719,6 +7721,23 @@
 }
 ```
 
+### GotoConfigLD.json (0.00 MB, 3 条)
+
+**字段** (5): `GotoType, ID, ParamIntList, ParamStringList, UnlockID`
+
+**首条记录摘要**:
+```json
+{
+  "ID": 886,
+  "GotoType": 8,
+  "ParamIntList": [
+    50147
+  ],
+  "ParamStringList": [],
+  "UnlockID": 3630
+}
+```
+
 ### GridFightAhaMaxStar.json (0.00 MB, 2 条)
 
 **字段** (5): `Desc, ID, IconPath, Name, ParamList`
@@ -8068,23 +8087,6 @@
 }
 ```
 
-### GachaShowToastData.json (0.00 MB, 1 条)
-
-**字段** (7): `GachaID, GotoBGMState, LoopBGMState, LoopVideoID, RoleID, ShowVideoID, TransitionVideoID`
-
-**首条记录摘要**:
-```json
-{
-  "GachaID": 2142,
-  "RoleID": 1511,
-  "ShowVideoID": 41,
-  "LoopVideoID": 1862,
-  "TransitionVideoID": 42,
-  "LoopBGMState": "State_Menu_Get_Avatar_Nihilux",
-  "GotoBGMState": "State_Menu_Get_Avatar_Nihilux_Transition"
-}
-```
-
 ### GrowthTargetTimeLimitTop.json (0.00 MB, 4 条)
 
 **字段** (2): `ActivityModule, GachaID`
@@ -8307,13 +8309,15 @@
 }
 ```
 
-### ENpcA07.json (0.00 MB, 0 条)
-
 ### EnergyBarConfig.json (0.00 MB, 0 条)
+
+### ENpcA07.json (0.00 MB, 0 条)
 
 ### FinishTypeConfigLD.json (0.00 MB, 0 条)
 
 ### FreeStyleCharacterInfoLD.json (0.00 MB, 0 条)
+
+### GachaShowToastData.json (0.00 MB, 0 条)
 
 ### GMAccountConfig.json (0.00 MB, 0 条)
 

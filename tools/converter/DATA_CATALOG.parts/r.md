@@ -4,7 +4,7 @@
 > `fields` 为全部记录字段的并集（官方数据中可选字段可能仅出现在部分记录）。
 > 只需要某一两张表时，优先 `python query.py <文件名> --schema`，不必读本分片。
 
-### RogueMazeBuff.json (1.20 MB, 1,853 条)
+### RogueMazeBuff.json (1.21 MB, 1,855 条)
 
 **字段** (17): `BuffDesc, BuffDescBattle, BuffDescParamByAvatarSkillID, BuffEffect, BuffIcon, BuffName, BuffRarity, BuffSeries, BuffSimpleDesc, ID, InBattleBindingKey, InBattleBindingType, Lv, LvMax, MazeBuffType, ModifierName, ParamList`
 
@@ -45,7 +45,7 @@
 }
 ```
 
-### RewardData.json (1.04 MB, 9,885 条)
+### RewardData.json (1.05 MB, 9,974 条)
 
 **字段** (27): `Count_1, Count_2, Count_3, Count_4, Count_5, Count_6, Hcoin, IsSpecial, ItemID_1, ItemID_2, ItemID_3, ItemID_4, ItemID_5, ItemID_6, Level_1, Level_2, Level_3, Level_4, Level_5, Level_6, Rank_1, Rank_2, Rank_3, Rank_4, Rank_5, Rank_6, RewardID`
 
@@ -120,7 +120,7 @@
 }
 ```
 
-### RaidConfig.json (0.23 MB, 325 条)
+### RaidConfig.json (0.24 MB, 326 条)
 
 **字段** (35): `AutoObtainDamageType, BuffDesc, BuffParamList, DamageType, DifficultyAdjustmentType, DisplayEventID, EnterType, EntrancePageBGImagePath, FinishEntranceID, HardLevel, IsEntryByProp, IsHiddenAreaMap, LimitIDList, LockCaptain, LockCaptainAvatarID, MainMissionIDAfter, MainMissionIDBefore, MainMissionIDList, MappingInfoID, MonsterHideList, MonsterList, RaidDesc, RaidID, RaidName, RaidTagList, RaidTargetID, RecoverType, RewardList, SkipJoinLineup, SkipRewardOnFinish, TeamLimitIDList, TeamType, TrialAvatarList, Type, UnlockWorldLevel`
 
@@ -197,7 +197,7 @@
 }
 ```
 
-### RelicConfig.json (0.19 MB, 790 条)
+### RelicConfig.json (0.20 MB, 806 条)
 
 **字段** (11): `CoinCost, ExpProvide, ExpType, ID, MainAffixGroup, MaxLevel, Mode, Rarity, SetID, SubAffixGroup, Type`
 
@@ -579,6 +579,21 @@
 }
 ```
 
+### RogueTournWeeklyDisplay.json (0.08 MB, 316 条)
+
+**字段** (3): `DescParams, WeeklyDisplayContent, WeeklyDisplayID`
+
+**首条记录摘要**:
+```json
+{
+  "WeeklyDisplayID": 1001,
+  "WeeklyDisplayContent": {
+    "Hash": 16523463738176474651
+  },
+  "DescParams": []
+}
+```
+
 ### RogueTournCocoonConfig.json (0.08 MB, 75 条)
 
 **字段** (15): `Difficulty, DisplayID, DisplayItemList, DisplayMonsterMap, DropList, EventID, ID, MaxChallengeCnt, NpcMonsterID, PicPath, RecommendDamageTypes, RecommendLevel, RogueKeyCost, StaminaCost, WorldLevel`
@@ -624,22 +639,7 @@
 }
 ```
 
-### RogueTournWeeklyDisplay.json (0.07 MB, 306 条)
-
-**字段** (3): `DescParams, WeeklyDisplayContent, WeeklyDisplayID`
-
-**首条记录摘要**:
-```json
-{
-  "WeeklyDisplayID": 1001,
-  "WeeklyDisplayContent": {
-    "Hash": 16523463738176474651
-  },
-  "DescParams": []
-}
-```
-
-### RogueTournBuffGroup.json (0.07 MB, 459 条)
+### RogueTournBuffGroup.json (0.07 MB, 461 条)
 
 **字段** (3): `RogueBuffDrop, RogueBuffGroupID, TournMode`
 
@@ -651,7 +651,7 @@
 }
 ```
 
-### RetCodeError.json (0.07 MB, 852 条)
+### RetCodeError.json (0.07 MB, 850 条)
 
 **字段** (3): `ErrorID, IsPileToastCenter, Text`
 
@@ -664,21 +664,7 @@
 }
 ```
 
-### RogueTournHandbookMiracle.json (0.07 MB, 544 条)
-
-**字段** (5): `HandbookMiracleID, MiracleCategory, MiracleDisplayID, MiracleEffectID, UnlockDesc`
-
-**首条记录摘要**:
-```json
-{
-  "HandbookMiracleID": 6101,
-  "MiracleDisplayID": 6101,
-  "MiracleCategory": "Common",
-  "UnlockDesc": 806
-}
-```
-
-### RelicDataInfo.json (0.07 MB, 196 条)
+### RelicDataInfo.json (0.07 MB, 200 条)
 
 **字段** (8): `BGStoryContent, BGStoryTitle, IconPath, ItemBGDesc, ItemFigureIconPath, RelicName, SetID, Type`
 
@@ -693,6 +679,20 @@
   "ItemBGDesc": "ItemBGDesc_31011",
   "BGStoryTitle": "RelicStoryTitle_31011",
   "BGStoryContent": "RelicStoryContent_31011"
+}
+```
+
+### RogueTournHandbookMiracle.json (0.07 MB, 544 条)
+
+**字段** (5): `HandbookMiracleID, MiracleCategory, MiracleDisplayID, MiracleEffectID, UnlockDesc`
+
+**首条记录摘要**:
+```json
+{
+  "HandbookMiracleID": 6101,
+  "MiracleDisplayID": 6101,
+  "MiracleCategory": "Common",
+  "UnlockDesc": 806
 }
 ```
 
@@ -711,7 +711,7 @@
 }
 ```
 
-### RogueTournWeeklyChallenge.json (0.06 MB, 120 条)
+### RogueTournWeeklyChallenge.json (0.06 MB, 126 条)
 
 **字段** (9): `ChallengeID, DisplayFinalMonsterGroups, DisplayMonsterGroups1, DisplayMonsterGroups2, DisplayMonsterGroups3, RewardID, WeeklyContentDetailList, WeeklyContentList, WeeklyName`
 
@@ -1015,7 +1015,7 @@
 }
 ```
 
-### RelicSetSkillConfig.json (0.03 MB, 98 条)
+### RelicSetSkillConfig.json (0.03 MB, 100 条)
 
 **字段** (6): `AbilityName, AbilityParamList, PropertyList, RequireNum, SetID, SkillDesc`
 
@@ -1371,6 +1371,30 @@
 }
 ```
 
+### RelicSetConfig.json (0.02 MB, 65 条)
+
+**字段** (10): `DisplayItemID, DisplayItemIDRarity4, IsPlanarSuit, Release, ReleaseVersion, SetID, SetIconFigurePath, SetIconPath, SetName, SetSkillList`
+
+**首条记录摘要**:
+```json
+{
+  "SetID": 101,
+  "SetSkillList": [
+    2,
+    4
+  ],
+  "SetIconPath": "SpriteOutput/ItemIcon/71000.png",
+  "SetIconFigurePath": "SpriteOutput/ItemFigures/71000.png",
+  "SetName": {
+    "Hash": 17317659818484992751
+  },
+  "DisplayItemID": 81014,
+  "DisplayItemIDRarity4": 81013,
+  "Release": true,
+  "ReleaseVersion": "1.0"
+}
+```
+
 ### RogueDLCAeonDiceSurface.json (0.02 MB, 42 条)
 
 **字段** (13): `AeonDiceID, AeonSurfaceDiceID, DescParam, Dice3DSurfaceList, DiceActiveStage, DiceEffectParam, DiceEffectType, DiceSurfaceDesc, DiceSurfaceIcon, DiceSurfaceName, ExtraEffect, Rarity, Sort`
@@ -1404,30 +1428,6 @@
     61000018,
     61000019
   ]
-}
-```
-
-### RelicSetConfig.json (0.02 MB, 64 条)
-
-**字段** (10): `DisplayItemID, DisplayItemIDRarity4, IsPlanarSuit, Release, ReleaseVersion, SetID, SetIconFigurePath, SetIconPath, SetName, SetSkillList`
-
-**首条记录摘要**:
-```json
-{
-  "SetID": 101,
-  "SetSkillList": [
-    2,
-    4
-  ],
-  "SetIconPath": "SpriteOutput/ItemIcon/71000.png",
-  "SetIconFigurePath": "SpriteOutput/ItemFigures/71000.png",
-  "SetName": {
-    "Hash": 17317659818484992751
-  },
-  "DisplayItemID": 81014,
-  "DisplayItemIDRarity4": 81013,
-  "Release": true,
-  "ReleaseVersion": "1.0"
 }
 ```
 
@@ -1504,6 +1504,27 @@
 }
 ```
 
+### RelicMainAffixAvatarValue.json (0.02 MB, 101 条)
+
+**字段** (12): `Attack, AvatarID, BreakDamage, CriticalChance, CriticalDamage, DamageAddedRatio, Defence, HP, HealRatio, SPRatio, Speed, StatusProbability`
+
+**首条记录摘要**:
+```json
+{
+  "AvatarID": 1001,
+  "Attack": 0.1,
+  "HP": 0.1,
+  "Defence": 1,
+  "Speed": 1,
+  "CriticalChance": 0.1,
+  "CriticalDamage": 0.1,
+  "StatusProbability": 0.8,
+  "BreakDamage": 0.1,
+  "DamageAddedRatio": 0.1,
+  "SPRatio": 0.8
+}
+```
+
 ### RogueTalent.json (0.02 MB, 42 条)
 
 **字段** (10): `Cost, EffectDesc, EffectDescParamList, EffectTag, EffectTitle, Icon, IsImportant, NextTalentIDList, TalentID, UnlockIDList`
@@ -1538,27 +1559,6 @@
       "Value": 3
     }
   ]
-}
-```
-
-### RelicMainAffixAvatarValue.json (0.02 MB, 99 条)
-
-**字段** (12): `Attack, AvatarID, BreakDamage, CriticalChance, CriticalDamage, DamageAddedRatio, Defence, HP, HealRatio, SPRatio, Speed, StatusProbability`
-
-**首条记录摘要**:
-```json
-{
-  "AvatarID": 1001,
-  "Attack": 0.1,
-  "HP": 0.1,
-  "Defence": 1,
-  "Speed": 1,
-  "CriticalChance": 0.1,
-  "CriticalDamage": 0.1,
-  "StatusProbability": 0.8,
-  "BreakDamage": 0.1,
-  "DamageAddedRatio": 0.1,
-  "SPRatio": 0.8
 }
 ```
 
@@ -1612,6 +1612,26 @@
 }
 ```
 
+### RelicSubAffixAvatarValue.json (0.02 MB, 101 条)
+
+**字段** (10): `Attack, AvatarID, BreakDamage, CriticalChance, CriticalDamage, Defence, HP, Speed, StatusProbability, StatusResistance`
+
+**首条记录摘要**:
+```json
+{
+  "AvatarID": 1001,
+  "Attack": 0.1,
+  "HP": 0.1,
+  "Defence": 1,
+  "Speed": 1,
+  "CriticalChance": 0.1,
+  "CriticalDamage": 0.1,
+  "StatusProbability": 0.8,
+  "StatusResistance": 0.8,
+  "BreakDamage": 0.1
+}
+```
+
 ### RogueNousTalent.json (0.02 MB, 40 条)
 
 **字段** (9): `Cost, EffectDesc, EffectDescParamList, EffectTag, EffectTitle, Icon, NextTalentIDList, TalentID, UnlockIDList`
@@ -1645,26 +1665,6 @@
       "Value": 0.2
     }
   ]
-}
-```
-
-### RelicSubAffixAvatarValue.json (0.02 MB, 99 条)
-
-**字段** (10): `Attack, AvatarID, BreakDamage, CriticalChance, CriticalDamage, Defence, HP, Speed, StatusProbability, StatusResistance`
-
-**首条记录摘要**:
-```json
-{
-  "AvatarID": 1001,
-  "Attack": 0.1,
-  "HP": 0.1,
-  "Defence": 1,
-  "Speed": 1,
-  "CriticalChance": 0.1,
-  "CriticalDamage": 0.1,
-  "StatusProbability": 0.8,
-  "StatusResistance": 0.8,
-  "BreakDamage": 0.1
 }
 ```
 
@@ -3094,6 +3094,18 @@
 }
 ```
 
+### RogueTournAvatar.json (0.01 MB, 86 条)
+
+**字段** (2): `AvatarID, SpecialAvatarID`
+
+**首条记录摘要**:
+```json
+{
+  "AvatarID": 1002,
+  "SpecialAvatarID": 3711002
+}
+```
+
 ### RogueDLCDifficulty.json (0.01 MB, 37 条)
 
 **字段** (3): `DifficultyCutList, DifficultyID, LevelList`
@@ -3124,15 +3136,15 @@
 }
 ```
 
-### RogueTournAvatar.json (0.01 MB, 85 条)
+### RogueTournRole.json (0.01 MB, 101 条)
 
-**字段** (2): `AvatarID, SpecialAvatarID`
+**字段** (2): `AvatarID, BuffID`
 
 **首条记录摘要**:
 ```json
 {
-  "AvatarID": 1002,
-  "SpecialAvatarID": 3711002
+  "AvatarID": 1001,
+  "BuffID": 661001
 }
 ```
 
@@ -3157,18 +3169,6 @@
     109004
   ],
   "CustomerID": 110
-}
-```
-
-### RogueTournRole.json (0.00 MB, 99 条)
-
-**字段** (2): `AvatarID, BuffID`
-
-**首条记录摘要**:
-```json
-{
-  "AvatarID": 1001,
-  "BuffID": 661001
 }
 ```
 
@@ -3343,7 +3343,7 @@
 }
 ```
 
-### RogueTournFormulaRandom.json (0.00 MB, 142 条)
+### RogueTournFormulaRandom.json (0.00 MB, 144 条)
 
 **字段** (1): `RandomID`
 
@@ -3683,6 +3683,25 @@
   "AssistantImagePanelPrefab": "UI/Maze/MiniGame/Widget/MiniGameReshaGui...",
   "HiddenRouteUnlockFloorSavedValueKey": "EasterA1",
   "HiddenRouteClearFloorSavedValueKey": "EasterA1Phase"
+}
+```
+
+### RecommendConfig.json (0.00 MB, 11 条)
+
+**字段** (12): `ActivityModuleID, GoodsID, HideAfterSell, ID, ImagePath, NameText, Order, OrderAfterSell, RechargeBenefitID, TabType, TagText, Type`
+
+**首条记录摘要**:
+```json
+{
+  "ID": 1,
+  "Order": 3,
+  "OrderAfterSell": 103,
+  "Type": 1,
+  "ImagePath": "SpriteOutput/UI/Shop/ShopIterate/PromoSh...",
+  "TabType": "SmallBanner",
+  "NameText": "ShopRecommend_1",
+  "TagText": "ShopRecommend_Tag1",
+  "GoodsID": []
 }
 ```
 
@@ -4142,25 +4161,6 @@
 }
 ```
 
-### RecommendConfig.json (0.00 MB, 8 条)
-
-**字段** (12): `ActivityModuleID, GoodsID, HideAfterSell, ID, ImagePath, NameText, Order, OrderAfterSell, RechargeBenefitID, TabType, TagText, Type`
-
-**首条记录摘要**:
-```json
-{
-  "ID": 1,
-  "Order": 3,
-  "OrderAfterSell": 103,
-  "Type": 1,
-  "ImagePath": "SpriteOutput/UI/Shop/ShopIterate/PromoSh...",
-  "TabType": "SmallBanner",
-  "NameText": "ShopRecommend_1",
-  "TagText": "ShopRecommend_Tag1",
-  "GoodsID": []
-}
-```
-
 ### RogueDLCAeonDimension.json (0.00 MB, 7 条)
 
 **字段** (5): `AeonDimensionID, AeonDimensionMaxPoint, AeonIcon, DimensionIcon, PlayShortDesc`
@@ -4205,6 +4205,21 @@
 }
 ```
 
+### RecommendDisplay.json (0.00 MB, 10 条)
+
+**字段** (5): `EnvironmentProfilePath, ID, IntroID, UI3DPrefab, UIPrefab`
+
+**首条记录摘要**:
+```json
+{
+  "ID": 10,
+  "UIPrefab": "",
+  "UI3DPrefab": "UI/UI3D/ShopActivity/UI3D_ShopGiftPack2_...",
+  "EnvironmentProfilePath": "",
+  "IntroID": 204
+}
+```
+
 ### RogueTournWorkbenchFunc.json (0.00 MB, 10 条)
 
 **字段** (5): `DisableFuncDesc, FuncDesc, FuncID, FuncName, FuncType`
@@ -4220,6 +4235,22 @@
   "FuncDesc": {
     "Hash": 14227153442758834295
   }
+}
+```
+
+### RelicSetBonusValue.json (0.00 MB, 16 条)
+
+**字段** (4): `BonusValue, Property, SetID, Threshold`
+
+**首条记录摘要**:
+```json
+{
+  "SetID": 124,
+  "Property": "Speed",
+  "Threshold": {
+    "Value": 95.01
+  },
+  "BonusValue": -10
 }
 ```
 
@@ -4265,22 +4296,6 @@
   "MainAeonNum": 3,
   "SubAeonNum": 3,
   "BuffGroup": 12021
-}
-```
-
-### RelicSetBonusValue.json (0.00 MB, 15 条)
-
-**字段** (4): `BonusValue, Property, SetID, Threshold`
-
-**首条记录摘要**:
-```json
-{
-  "SetID": 124,
-  "Property": "Speed",
-  "Threshold": {
-    "Value": 95.01
-  },
-  "BonusValue": -10
 }
 ```
 
@@ -4507,21 +4522,6 @@
     109003
   ],
   "DeleteIDList": []
-}
-```
-
-### RecommendDisplay.json (0.00 MB, 7 条)
-
-**字段** (5): `EnvironmentProfilePath, ID, IntroID, UI3DPrefab, UIPrefab`
-
-**首条记录摘要**:
-```json
-{
-  "ID": 10,
-  "UIPrefab": "",
-  "UI3DPrefab": "UI/UI3D/ShopActivity/UI3D_ShopGiftPack2_...",
-  "EnvironmentProfilePath": "",
-  "IntroID": 204
 }
 ```
 
