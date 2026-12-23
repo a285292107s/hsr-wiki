@@ -4,9 +4,9 @@
 > `fields` 为全部记录字段的并集（官方数据中可选字段可能仅出现在部分记录）。
 > 只需要某一两张表时，优先 `python query.py <文件名> --schema`，不必读本分片。
 
-### MonsterConfig.json (4.20 MB, 2,781 条)
+### MonsterConfig.json (4.30 MB, 2,791 条)
 
-**字段** (26): `AbilityNameList, AttackModifyRatio, CustomValueTags, CustomValues, DamageTypeResistance, DebuffResist, DefenceModifyRatio, DynamicValues, EliteGroup, HPModifyRatio, HardLevelGroup, MonsterID, MonsterIntroduction, MonsterName, MonsterStrategy, MonsterTemplateID, OverrideAIPath, OverrideAISkillSequence, OverrideSkillParams, SkillList, SpeedModifyRatio, SpeedModifyValue, StanceModifyRatio, StanceModifyValue, StanceWeakList, SummonIDList`
+**字段** (27): `AbilityNameList, AttackModifyRatio, CustomValueTags, CustomValues, DamageTypeResistance, DebuffResist, DefenceModifyRatio, DynamicValues, EliteGroup, HPModifyRatio, HardLevelGroup, MonsterID, MonsterIntroduction, MonsterName, MonsterStrategy, MonsterTemplateID, OverrideAIPath, OverrideAISkillSequence, OverrideSkillParams, RecommendTagList, SkillList, SpeedModifyRatio, SpeedModifyValue, StanceModifyRatio, StanceModifyValue, StanceWeakList, SummonIDList`
 
 **首条记录摘要**:
 ```json
@@ -49,6 +49,7 @@
   "CustomValues": [],
   "DynamicValues": [],
   "SummonIDList": [],
+  "RecommendTagList": [],
   "OverrideAIPath": "",
   "OverrideAISkillSequence": [],
   "AbilityNameList": [],
@@ -156,7 +157,7 @@
 }
 ```
 
-### MainMission.json (1.07 MB, 2,208 条)
+### MainMission.json (1.08 MB, 2,224 条)
 
 **字段** (21): `BeginOperation, BeginParam, ChapterID, DisplayPriority, DisplayRewardID, IsInRaid, MainMissionID, MissionAdvance, MissionPack, MissionStoryEvent, Name, NextMainMissionList, NextTrackMainMission, RewardID, SubRewardList, SubType, TakeOperation, TakeParam, TrackWeight, Type, WorldID`
 
@@ -192,7 +193,7 @@
 }
 ```
 
-### MazeProp.json (1.07 MB, 1,877 条)
+### MazeProp.json (1.08 MB, 1,894 条)
 
 **字段** (15): `BoardShowList, ConfigEntityPath, DamageTypeList, HasRendererComponent, ID, IsMapContent, JsonPath, LodPriority, MiniMapIconType, MiniMapStateIcons, PerformanceType, PropIconPath, PropName, PropStateList, PropType`
 
@@ -215,7 +216,7 @@
 }
 ```
 
-### MonsterTemplateConfig.json (0.95 MB, 665 条)
+### MonsterTemplateConfig.json (0.95 MB, 666 条)
 
 **字段** (32): `AIPath, AISkillSequence, AtlasSortID, AttackBase, CriticalDamageBase, DefenceBase, HPBase, IconPath, ImagePath, InitialDelayRatio, JsonConfig, ManikinConfigPath, ManikinImagePath, ManikinPrefabPath, MinimumFatigueRatio, MonsterCampID, MonsterName, MonsterStrategy, MonsterTemplateID, NPCMonsterList, NatureID, PrefabPath, Rank, RoundIconPath, SpeedBase, SpeedModifyValue, StanceBase, StanceCount, StanceModifyValue, StanceType, StatusResistanceBase, TemplateGroupID`
 
@@ -276,7 +277,7 @@
 }
 ```
 
-### MonsterDrop.json (0.94 MB, 4,669 条)
+### MonsterDrop.json (0.94 MB, 4,676 条)
 
 **字段** (4): `AvatarExpReward, DisplayItemList, MonsterTemplateID, WorldLevel`
 
@@ -289,7 +290,7 @@
 }
 ```
 
-### MazeFloor.json (0.66 MB, 703 条)
+### MazeFloor.json (0.66 MB, 708 条)
 
 **字段** (18): `BGMWorldState, BaseFloorID, CombatBGMHigh, CombatBGMLow, EnterAudioEvent, ExitAudioEvent, FloorBGMBusyStateName, FloorBGMGroupName, FloorBGMNormalStateName, FloorDefaultEmotion, FloorID, FloorName, FloorTag, FloorType, MapLayerNameList, MunicipalConfigPath, OptionalLoadBlocksConfig, WalkingEffectAdditiveScale`
 
@@ -318,7 +319,7 @@
 }
 ```
 
-### MappingInfo.json (0.58 MB, 1,742 条)
+### MappingInfo.json (0.60 MB, 1,782 条)
 
 **字段** (9): `Desc, DisplayItemList, FarmType, ID, IsShowInFog, Name, ShowMonsterList, Type, WorldLevel`
 
@@ -343,7 +344,7 @@
 }
 ```
 
-### MazeChest.json (0.36 MB, 2,168 条)
+### MazeChest.json (0.36 MB, 2,198 条)
 
 **字段** (3): `ChestType, ID, WorldID`
 
@@ -400,7 +401,7 @@
 }
 ```
 
-### MapEntrance.json (0.20 MB, 933 条)
+### MapEntrance.json (0.20 MB, 943 条)
 
 **字段** (9): `BeginMainMissionList, EntranceType, FinishMainMissionList, FinishSubMissionList, FloorID, ID, PlaneID, StartAnchorID, StartGroupID`
 
@@ -456,7 +457,7 @@
 }
 ```
 
-### MiniMapIcon.json (0.13 MB, 425 条)
+### MiniMapIcon.json (0.14 MB, 428 条)
 
 **字段** (17): `BillboardIcon, CircleRange, ConnectID, FiveDimBillboardIDList, ID, IconName, IconOrientetionSwitch, IconPath, IsCrossLayer, IsFollowMapScale, IsFollowPropScale, IsShowCornerArrow, IsShowInBillboard, MissionIconPath, ModelIcon, Priority, isShowinMap`
 
@@ -474,7 +475,7 @@
 }
 ```
 
-### MazePlane.json (0.10 MB, 383 条)
+### MazePlane.json (0.10 MB, 386 条)
 
 **字段** (8): `FloorIDList, MazePoolType, PlaneID, PlaneName, PlaneType, StartFloorID, SubType, WorldID`
 
@@ -498,7 +499,7 @@
 }
 ```
 
-### MessageGroupConfig.json (0.08 MB, 789 条)
+### MessageGroupConfig.json (0.08 MB, 800 条)
 
 **字段** (4): `ActivityModuleID, ID, MessageContactsID, MessageSectionIDList`
 
@@ -529,7 +530,7 @@
 }
 ```
 
-### MessageSectionConfig.json (0.07 MB, 801 条)
+### MessageSectionConfig.json (0.08 MB, 812 条)
 
 **字段** (4): `ID, IsPerformMessage, MainMissionLink, StartMessageItemIDList`
 
@@ -582,7 +583,7 @@
 }
 ```
 
-### MessageContactsConfig.json (0.07 MB, 316 条)
+### MessageContactsConfig.json (0.07 MB, 318 条)
 
 **字段** (6): `ContactsCamp, ContactsType, ID, IconPath, Name, SignatureText`
 
@@ -655,7 +656,7 @@
 }
 ```
 
-### MissionChapterConfig.json (0.04 MB, 81 条)
+### MissionChapterConfig.json (0.04 MB, 83 条)
 
 **字段** (12): `ChapterDesc, ChapterDisplayPriority, ChapterFigureIconPath, ChapterIconPath, ChapterName, ChapterSequence, ChapterType, FinalMainMission, ID, LinkChapterList, OriginMainMission, StageName`
 
@@ -733,7 +734,7 @@
 }
 ```
 
-### MainMissionSchedule.json (0.04 MB, 463 条)
+### MainMissionSchedule.json (0.04 MB, 470 条)
 
 **字段** (5): `ActivityModuleID, HideRemainTime, IsNotDelete, MainMissionID, ScheduleDataID`
 
@@ -747,7 +748,7 @@
 
 ### MonsterUniqueConfig.json (0.04 MB, 35 条)
 
-**字段** (26): `AbilityNameList, AttackModifyRatio, CustomValueTags, CustomValues, DamageTypeResistance, DebuffResist, DefenceModifyRatio, DynamicValues, EliteGroup, HPModifyRatio, HardLevelGroup, MonsterID, MonsterIntroduction, MonsterName, MonsterStrategy, MonsterTemplateID, OverrideAIPath, OverrideAISkillSequence, OverrideSkillParams, SkillList, SpeedModifyRatio, SpeedModifyValue, StanceModifyRatio, StanceModifyValue, StanceWeakList, SummonIDList`
+**字段** (27): `AbilityNameList, AttackModifyRatio, CustomValueTags, CustomValues, DamageTypeResistance, DebuffResist, DefenceModifyRatio, DynamicValues, EliteGroup, HPModifyRatio, HardLevelGroup, MonsterID, MonsterIntroduction, MonsterName, MonsterStrategy, MonsterTemplateID, OverrideAIPath, OverrideAISkillSequence, OverrideSkillParams, RecommendTagList, SkillList, SpeedModifyRatio, SpeedModifyValue, StanceModifyRatio, StanceModifyValue, StanceWeakList, SummonIDList`
 
 **首条记录摘要**:
 ```json
@@ -785,6 +786,7 @@
   "CustomValues": [],
   "DynamicValues": [],
   "SummonIDList": [],
+  "RecommendTagList": [],
   "OverrideAIPath": "",
   "OverrideAISkillSequence": [],
   "AbilityNameList": [],
@@ -1417,7 +1419,7 @@
 }
 ```
 
-### MazeFloorUnlock.json (0.01 MB, 102 条)
+### MazeFloorUnlock.json (0.01 MB, 103 条)
 
 **字段** (2): `FloorID, UnlockConditionExpression`
 
@@ -1524,6 +1526,26 @@
 }
 ```
 
+### MazePuzzleOrigamiColony.json (0.01 MB, 46 条)
+
+**字段** (6): `FinishQuestID, FloorID, MaterialCost, MirrorFloorID, OrigamiColonyID, TalkSentenceID`
+
+**首条记录摘要**:
+```json
+{
+  "OrigamiColonyID": 1,
+  "FloorID": 20311001,
+  "MaterialCost": [
+    {
+      "ItemID": 122000,
+      "ItemNum": 1
+    }
+  ],
+  "TalkSentenceID": 414030589,
+  "FinishQuestID": 2200011
+}
+```
+
 ### ModelIconConfig.json (0.01 MB, 73 条)
 
 **字段** (2): `ID, PrefabPath`
@@ -1555,23 +1577,23 @@
 }
 ```
 
-### MazePuzzleOrigamiColony.json (0.01 MB, 45 条)
+### MultiplePathAvatarAtlas.json (0.01 MB, 12 条)
 
-**字段** (6): `FinishQuestID, FloorID, MaterialCost, MirrorFloorID, OrigamiColonyID, TalkSentenceID`
+**字段** (3): `AvatarID, StoryIDList, VoiceIDList`
 
 **首条记录摘要**:
 ```json
 {
-  "OrigamiColonyID": 1,
-  "FloorID": 20311001,
-  "MaterialCost": [
-    {
-      "ItemID": 122000,
-      "ItemNum": 1
-    }
-  ],
-  "TalkSentenceID": 414030589,
-  "FinishQuestID": 2200011
+  "AvatarID": 8001,
+  "VoiceIDList": "<list[61]>",
+  "StoryIDList": [
+    11,
+    12,
+    13,
+    14,
+    15,
+    16
+  ]
 }
 ```
 
@@ -1589,23 +1611,16 @@
 }
 ```
 
-### MultiplePathAvatarAtlas.json (0.01 MB, 12 条)
+### MessageItemImage.json (0.01 MB, 73 条)
 
-**字段** (3): `AvatarID, StoryIDList, VoiceIDList`
+**字段** (3): `FemaleImagePath, ID, ImagePath`
 
 **首条记录摘要**:
 ```json
 {
-  "AvatarID": 8001,
-  "VoiceIDList": "<list[60]>",
-  "StoryIDList": [
-    11,
-    12,
-    13,
-    14,
-    15,
-    16
-  ]
+  "ID": 10001,
+  "ImagePath": "SpriteOutput/PhoneMessagePic/PhoneMessag...",
+  "FemaleImagePath": ""
 }
 ```
 
@@ -1634,19 +1649,6 @@
   "KHPNJPFNHKN": {
     "Hash": 4777937433354781248
   }
-}
-```
-
-### MessageItemImage.json (0.01 MB, 71 条)
-
-**字段** (3): `FemaleImagePath, ID, ImagePath`
-
-**首条记录摘要**:
-```json
-{
-  "ID": 10001,
-  "ImagePath": "SpriteOutput/PhoneMessagePic/PhoneMessag...",
-  "FemaleImagePath": ""
 }
 ```
 
@@ -2169,7 +2171,7 @@
 }
 ```
 
-### MapDefaultEntrance.json (0.01 MB, 118 条)
+### MapDefaultEntrance.json (0.01 MB, 119 条)
 
 **字段** (2): `EntranceID, FloorID`
 
@@ -2288,6 +2290,31 @@
   "Desc": {
     "Hash": 12260593840324955187
   }
+}
+```
+
+### MazePropLD.json (0.01 MB, 12 条)
+
+**字段** (14): `BoardShowList, ConfigEntityPath, DamageTypeList, HasRendererComponent, ID, IsMapContent, JsonPath, LodPriority, MiniMapIconType, MiniMapStateIcons, PerformanceType, PropIconPath, PropStateList, PropType`
+
+**首条记录摘要**:
+```json
+{
+  "ID": 105209,
+  "PropType": "PROP_ORDINARY",
+  "PropIconPath": "",
+  "BoardShowList": [],
+  "ConfigEntityPath": "Config/ConfigEntity/Props/Chap05/Prop_Ch...",
+  "DamageTypeList": [],
+  "MiniMapStateIcons": [],
+  "JsonPath": "Config/Props/Chap05/Prop_Chap05_BlackBoa...",
+  "PropStateList": [
+    "Closed",
+    "Open"
+  ],
+  "PerformanceType": "B",
+  "HasRendererComponent": true,
+  "LodPriority": 1
 }
 ```
 
@@ -2863,6 +2890,26 @@
 }
 ```
 
+### MazeSkillLD.json (0.00 MB, 12 条)
+
+**字段** (7): `MPCost, MazeSkillDesc, MazeSkillId, MazeSkillName, MazeSkilltype, RelatedAvatarSkill, SkillTriggerKey`
+
+**首条记录摘要**:
+```json
+{
+  "MazeSkillId": 101401,
+  "MazeSkillName": {
+    "Hash": 1705476568878360541
+  },
+  "MazeSkilltype": 1,
+  "MazeSkillDesc": {
+    "Hash": 2349585899956578359
+  },
+  "RelatedAvatarSkill": 101406,
+  "SkillTriggerKey": "NormalAtk"
+}
+```
+
 ### MuseumTarget.json (0.00 MB, 17 条)
 
 **字段** (7): `MuseumMissionList, Order, RewardType, TargetID, TriggerPhase, TriggerTurns, TypeParameter`
@@ -2996,31 +3043,6 @@
 }
 ```
 
-### MazePropLD.json (0.00 MB, 6 条)
-
-**字段** (14): `BoardShowList, ConfigEntityPath, DamageTypeList, HasRendererComponent, ID, IsMapContent, JsonPath, LodPriority, MiniMapIconType, MiniMapStateIcons, PerformanceType, PropIconPath, PropStateList, PropType`
-
-**首条记录摘要**:
-```json
-{
-  "ID": 105209,
-  "PropType": "PROP_ORDINARY",
-  "PropIconPath": "",
-  "BoardShowList": [],
-  "ConfigEntityPath": "Config/ConfigEntity/Props/Chap05/Prop_Ch...",
-  "DamageTypeList": [],
-  "MiniMapStateIcons": [],
-  "JsonPath": "Config/Props/Chap05/Prop_Chap05_BlackBoa...",
-  "PropStateList": [
-    "Closed",
-    "Open"
-  ],
-  "PerformanceType": "B",
-  "HasRendererComponent": true,
-  "LodPriority": 1
-}
-```
-
 ### MatchThreeV2SpecialRule.json (0.00 MB, 19 条)
 
 **字段** (3): `Desc, Icon, SpecialRuleID`
@@ -3087,6 +3109,18 @@
 }
 ```
 
+### MappingInfoEntranceConfig.json (0.00 MB, 54 条)
+
+**字段** (2): `EntranceID, ID`
+
+**首条记录摘要**:
+```json
+{
+  "ID": 2101,
+  "EntranceID": 102020107
+}
+```
+
 ### MonsterTestStatusConfig.json (0.00 MB, 347 条)
 
 ### MarbleRoundCustomBuff.json (0.00 MB, 27 条)
@@ -3121,18 +3155,6 @@
     "Hash": 4363004274901613814
   },
   "EmptyGridList": []
-}
-```
-
-### MappingInfoEntranceConfig.json (0.00 MB, 52 条)
-
-**字段** (2): `EntranceID, ID`
-
-**首条记录摘要**:
-```json
-{
-  "ID": 2101,
-  "EntranceID": 102020107
 }
 ```
 
@@ -3256,26 +3278,6 @@
   "FinishType": "Rank",
   "Param1": 1,
   "FixedScore": 1000
-}
-```
-
-### MazeSkillLD.json (0.00 MB, 8 条)
-
-**字段** (7): `MPCost, MazeSkillDesc, MazeSkillId, MazeSkillName, MazeSkilltype, RelatedAvatarSkill, SkillTriggerKey`
-
-**首条记录摘要**:
-```json
-{
-  "MazeSkillId": 101401,
-  "MazeSkillName": {
-    "Hash": 1705476568878360541
-  },
-  "MazeSkilltype": 1,
-  "MazeSkillDesc": {
-    "Hash": 2349585899956578359
-  },
-  "RelatedAvatarSkill": 101406,
-  "SkillTriggerKey": "NormalAtk"
 }
 ```
 
@@ -3535,6 +3537,25 @@
 }
 ```
 
+### MainStoryActView.json (0.00 MB, 6 条)
+
+**字段** (7): `BannerPicPath, ChronicleChapterName, ID, IsCompleted, IsCompletionOverride, Name, SortID`
+
+**首条记录摘要**:
+```json
+{
+  "ID": 101,
+  "Name": {
+    "Hash": 12797381317990825304
+  },
+  "ChronicleChapterName": {
+    "Hash": 17098130525213388215
+  },
+  "SortID": 9,
+  "BannerPicPath": "SpriteOutput/DailyMission/Banner/MainSto..."
+}
+```
+
 ### MapEntranceUnlock.json (0.00 MB, 14 条)
 
 **字段** (2): `EntranceID, UnlockConditionExpression`
@@ -3579,25 +3600,6 @@
   "AreaItemNoTextID": {
     "Hash": 9498466054790979532
   }
-}
-```
-
-### MainStoryActView.json (0.00 MB, 6 条)
-
-**字段** (6): `BannerPicPath, ChronicleChapterName, ID, IsCompletionOverride, Name, SortID`
-
-**首条记录摘要**:
-```json
-{
-  "ID": 101,
-  "Name": {
-    "Hash": 12797381317990825304
-  },
-  "ChronicleChapterName": {
-    "Hash": 17098130525213388215
-  },
-  "SortID": 9,
-  "BannerPicPath": "SpriteOutput/DailyMission/Banner/MainSto..."
 }
 ```
 
@@ -4480,8 +4482,8 @@
 **首条记录摘要**:
 ```json
 {
-  "ID": 470,
-  "VersionFinalMainMissionID": 1054705
+  "ID": 480,
+  "VersionFinalMainMissionID": 1054804
 }
 ```
 

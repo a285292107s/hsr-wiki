@@ -1,6 +1,6 @@
 # DATA_CATALOG 分片：文件名首字母 ST
 
-> 本文件由 `gen_catalog.py` 自动生成，是 [DATA_CATALOG.md](../DATA_CATALOG.md) 总索引的分片 s-t（共 257 个文件）。
+> 本文件由 `gen_catalog.py` 自动生成，是 [DATA_CATALOG.md](../DATA_CATALOG.md) 总索引的分片 s-t（共 262 个文件）。
 > `fields` 为全部记录字段的并集（官方数据中可选字段可能仅出现在部分记录）。
 > 只需要某一两张表时，优先 `python query.py <文件名> --schema`，不必读本分片。
 
@@ -30,7 +30,7 @@
 }
 ```
 
-### StageConfig.json (24.83 MB, 29,776 条)
+### StageConfig.json (24.92 MB, 29,875 条)
 
 **字段** (21): `BattleScoringGroup, EliteGroup, ForbidAutoBattle, ForbidExitBattle, ForbidViewMode, HardLevelGroup, Level, LevelGraphPath, LevelLoseCondition, LevelWinCondition, MonsterList, MonsterWarningRatio, Release, ResetBattleSpeed, StageAbilityConfig, StageConfigData, StageID, StageName, StageType, SubLevelGraphs, TrialAvatarList`
 
@@ -109,7 +109,7 @@
 }
 ```
 
-### SpecialAvatarRelicSubValue.json (2.97 MB, 1,689 条)
+### SpecialAvatarRelicSubValue.json (2.97 MB, 1,690 条)
 
 **字段** (2): `RelicSubValueType, SubValue`
 
@@ -138,7 +138,7 @@
 }
 ```
 
-### StageInfiniteMonsterGroup.json (1.40 MB, 1,764 条)
+### StageInfiniteMonsterGroup.json (1.41 MB, 1,800 条)
 
 **字段** (3): `EliteGroup, InfiniteMonsterGroupID, MonsterList`
 
@@ -151,7 +151,7 @@
 }
 ```
 
-### StatusConfig.json (1.30 MB, 2,851 条)
+### StatusConfig.json (1.31 MB, 2,876 条)
 
 **字段** (11): `CanDispel, ModifierName, ReadParamList, StatusDesc, StatusEffect, StatusID, StatusIconPath, StatusIconPathHighSize, StatusName, StatusType, TagList`
 
@@ -204,7 +204,7 @@
 }
 ```
 
-### StageInfiniteWaveConfig.json (0.55 MB, 1,828 条)
+### StageInfiniteWaveConfig.json (0.56 MB, 1,864 条)
 
 **字段** (7): `Ability, ClearPreviousAbility, InfiniteWaveID, MaxMonsterCount, MaxTeammateCount, MonsterGroupIDList, ParamList`
 
@@ -224,7 +224,7 @@
 }
 ```
 
-### TutorialData.json (0.47 MB, 1,302 条)
+### TutorialData.json (0.48 MB, 1,329 条)
 
 **字段** (7): `CanInterrupt, FinishTriggerParams, Priority, RestoreType, TriggerParams, TutorialID, TutorialJsonPath`
 
@@ -239,7 +239,7 @@
 }
 ```
 
-### TutorialGuideTalkData.json (0.44 MB, 2,880 条)
+### TutorialGuideTalkData.json (0.45 MB, 2,942 条)
 
 **字段** (3): `AvatarHeadIcon, ID, TalkDataText`
 
@@ -251,7 +251,7 @@
 }
 ```
 
-### StoryCharacter.json (0.39 MB, 1,735 条)
+### StoryCharacter.json (0.40 MB, 1,749 条)
 
 **字段** (5): `CharacterID, ConfigEntityPath, JsonPath, StoryCharacterID, SubType`
 
@@ -265,7 +265,7 @@
 }
 ```
 
-### ShopGoodsConfig.json (0.34 MB, 922 条)
+### ShopGoodsConfig.json (0.34 MB, 930 条)
 
 **字段** (27): `ActivityModuleID, CurrencyCostList, CurrencyList, CycleDays, GoodsID, GoodsSortID, IsLimitedTimePurchase, IsNew, IsOnSale, ItemCount, ItemGroupID, ItemID, Level, LimitTimes, LimitType1, LimitValue1List, LimitValue2List, OnShelfType1, OnShelfType2, OnShelfValue1List, OnShelfValue2List, Rank, RefreshType, ScheduleDataID, ShopID, TagParam, TagType`
 
@@ -291,7 +291,7 @@
 }
 ```
 
-### TutorialGuideGroup.json (0.32 MB, 886 条)
+### TutorialGuideGroup.json (0.32 MB, 897 条)
 
 **字段** (10): `CanReview, FinishTriggerParams, GroupID, MessageText, Order, RewardID, TriggerParams, TutorialGuideIDList, TutorialShowType, TutorialType`
 
@@ -315,7 +315,7 @@
 }
 ```
 
-### TutorialGuideData.json (0.24 MB, 1,600 条)
+### TutorialGuideData.json (0.24 MB, 1,623 条)
 
 **字段** (4): `DescText, ID, ImagePath, PlatformType`
 
@@ -372,7 +372,7 @@
 }
 ```
 
-### ScheduleDataShop.json (0.10 MB, 1,001 条)
+### ScheduleDataShop.json (0.10 MB, 1,002 条)
 
 **字段** (3): `BeginTime, EndTime, ID`
 
@@ -385,7 +385,7 @@
 }
 ```
 
-### StoryProp.json (0.09 MB, 409 条)
+### StoryProp.json (0.10 MB, 424 条)
 
 **字段** (6): `ConfigEntityPath, JsonPath, PropID, StoryCharacterID, StoryCharacterModelPath, StoryCharacterUniqueName`
 
@@ -419,7 +419,7 @@
 }
 ```
 
-### StageInfiniteGroup.json (0.07 MB, 639 条)
+### StageInfiniteGroup.json (0.07 MB, 653 条)
 
 **字段** (2): `WaveGroupID, WaveIDList`
 
@@ -449,7 +449,7 @@
 }
 ```
 
-### TeamBuildConfig.json (0.06 MB, 138 条)
+### TeamBuildConfig.json (0.06 MB, 140 条)
 
 **字段** (10): `AvatarID, BackupGroupList1, BackupGroupList2, BackupGroupList3, BackupList1, BackupList2, BackupList3, MemberList, Position, TeamID`
 
@@ -507,7 +507,7 @@
 }
 ```
 
-### TeleportConfig.json (0.06 MB, 491 条)
+### TeleportConfig.json (0.06 MB, 498 条)
 
 **字段** (6): `ConfigID, FloorID, GroupID, ID, InitialEnable, PlaneID`
 
@@ -522,7 +522,7 @@
 }
 ```
 
-### StoryAtlas.json (0.05 MB, 466 条)
+### StoryAtlas.json (0.06 MB, 476 条)
 
 **字段** (6): `AvatarID, ReplaceID, SortID, Story, StoryID, Unlock`
 
@@ -709,7 +709,7 @@
 }
 ```
 
-### ScheduleDataQuest.json (0.03 MB, 294 条)
+### ScheduleDataQuest.json (0.03 MB, 299 条)
 
 **字段** (3): `BeginTime, EndTime, ID`
 
@@ -952,6 +952,18 @@
 }
 ```
 
+### TextSpriteConfig.json (0.02 MB, 140 条)
+
+**字段** (2): `SpriteName, SpritePath`
+
+**首条记录摘要**:
+```json
+{
+  "SpriteName": "ActivityChimeraATK",
+  "SpritePath": "SpriteOutput/UI/Quest/Chimera/ChimeraTex..."
+}
+```
+
 ### ScheduleDataActivityPanel.json (0.02 MB, 183 条)
 
 **字段** (3): `BeginTime, EndTime, ID`
@@ -991,7 +1003,7 @@
 }
 ```
 
-### SummonUnitData.json (0.02 MB, 76 条)
+### SummonUnitData.json (0.02 MB, 77 条)
 
 **字段** (9): `DestroyOnEnterBattle, ID, IsClient, IsTeamSummon, JsonPath, MaxSummonCount, RemoveMazeBuffOnDestroy, SummonerType, UniqueGroup`
 
@@ -1004,18 +1016,6 @@
   "RemoveMazeBuffOnDestroy": true,
   "MaxSummonCount": 1,
   "UniqueGroup": "TeamField"
-}
-```
-
-### TextSpriteConfig.json (0.02 MB, 135 条)
-
-**字段** (2): `SpriteName, SpritePath`
-
-**首条记录摘要**:
-```json
-{
-  "SpriteName": "ActivityChimeraATK",
-  "SpritePath": "SpriteOutput/UI/Quest/Chimera/ChimeraTex..."
 }
 ```
 
@@ -1503,6 +1503,57 @@
 }
 ```
 
+### StageInvasionConfig.json (0.01 MB, 33 条)
+
+**字段** (3): `InvasionID, MonsterInvasionList, StageID`
+
+**首条记录摘要**:
+```json
+{
+  "StageID": 30509012,
+  "InvasionID": 2,
+  "MonsterInvasionList": "<list[2]>"
+}
+```
+
+### SpecialNPCData.json (0.01 MB, 28 条)
+
+**字段** (5): `ConfigEntityPath, ID, JsonPath, MazeSkillIdList, PrefabPath`
+
+**首条记录摘要**:
+```json
+{
+  "ID": 12113,
+  "PrefabPath": "Characters/CharacterPrefabs/FakePlayer/W...",
+  "ConfigEntityPath": "",
+  "JsonPath": "Config/ConfigCharacter/FakePlayer/FakePl...",
+  "MazeSkillIdList": [
+    1211201
+  ]
+}
+```
+
+### SysMailConfig.json (0.01 MB, 39 条)
+
+**字段** (6): `MailDetail, MailID, MailLifeTime, MailSender, MailTitle, Type`
+
+**首条记录摘要**:
+```json
+{
+  "MailID": 101,
+  "MailTitle": {
+    "Hash": 62901240679193809
+  },
+  "MailSender": {
+    "Hash": 5555264597229776791
+  },
+  "MailDetail": {
+    "Hash": 16520542609381106997
+  },
+  "MailLifeTime": 30
+}
+```
+
 ### TarotBookStory.json (0.01 MB, 65 条)
 
 **字段** (5): `CardID, CharacterID, ClueList, ID, PreStoryID`
@@ -1536,44 +1587,6 @@
 }
 ```
 
-### SysMailConfig.json (0.01 MB, 38 条)
-
-**字段** (6): `MailDetail, MailID, MailLifeTime, MailSender, MailTitle, Type`
-
-**首条记录摘要**:
-```json
-{
-  "MailID": 101,
-  "MailTitle": {
-    "Hash": 62901240679193809
-  },
-  "MailSender": {
-    "Hash": 5555264597229776791
-  },
-  "MailDetail": {
-    "Hash": 16520542609381106997
-  },
-  "MailLifeTime": 30
-}
-```
-
-### SpecialNPCData.json (0.01 MB, 26 条)
-
-**字段** (5): `ConfigEntityPath, ID, JsonPath, MazeSkillIdList, PrefabPath`
-
-**首条记录摘要**:
-```json
-{
-  "ID": 12113,
-  "PrefabPath": "Characters/CharacterPrefabs/FakePlayer/W...",
-  "ConfigEntityPath": "",
-  "JsonPath": "Config/ConfigCharacter/FakePlayer/FakePl...",
-  "MazeSkillIdList": [
-    1211201
-  ]
-}
-```
-
 ### TreasureDungeonAvatar.json (0.01 MB, 45 条)
 
 **字段** (5): `AvatarPickID, Dialogue1, FigureDiff, FigureScale, SpecialAvataID`
@@ -1591,19 +1604,6 @@
     126
   ],
   "FigureScale": 1.3
-}
-```
-
-### StageInvasionConfig.json (0.01 MB, 30 条)
-
-**字段** (3): `InvasionID, MonsterInvasionList, StageID`
-
-**首条记录摘要**:
-```json
-{
-  "StageID": 30509012,
-  "InvasionID": 2,
-  "MonsterInvasionList": "<list[2]>"
 }
 ```
 
@@ -1640,6 +1640,20 @@
 }
 ```
 
+### SpecialMappingInfo.json (0.01 MB, 120 条)
+
+**字段** (2): `ID, ParamList`
+
+**首条记录摘要**:
+```json
+{
+  "ID": 2223,
+  "ParamList": [
+    402
+  ]
+}
+```
+
 ### TeamTowersBoss.json (0.01 MB, 16 条)
 
 **字段** (10): `BDACPPLKLGL, CBBDEODGNDG, DBIHGLJEGPO, FBKAMIHGLFK, GFLGOBHOKHI, HAEDMJHMJHC, KKJHBCAHFAO, NMAHGFAPENI, OENAMINOLLF, PHFMCACHFIJ`
@@ -1661,20 +1675,6 @@
   "DBIHGLJEGPO": 1001,
   "HAEDMJHMJHC": 100101,
   "CBBDEODGNDG": []
-}
-```
-
-### SpecialMappingInfo.json (0.01 MB, 117 条)
-
-**字段** (2): `ID, ParamList`
-
-**首条记录摘要**:
-```json
-{
-  "ID": 2223,
-  "ParamList": [
-    402
-  ]
 }
 ```
 
@@ -2154,6 +2154,19 @@
 }
 ```
 
+### ScheduleDataChallengeMaze.json (0.01 MB, 54 条)
+
+**字段** (3): `BeginTime, EndTime, ID`
+
+**首条记录摘要**:
+```json
+{
+  "ID": 200101,
+  "BeginTime": "2023-02-06 04:00:00",
+  "EndTime": "2023-03-06 04:00:00"
+}
+```
+
 ### StageBattleEventConfig.json (0.01 MB, 16 条)
 
 **字段** (9): `AbilityNameList, EventID, EventType, IconPath, IncludeAvatar, IncludeMonster, ModifierNameList, ParamList, SelfModifierNameList`
@@ -2175,19 +2188,6 @@
       "Value": 2
     }
   ]
-}
-```
-
-### ScheduleDataChallengeMaze.json (0.01 MB, 53 条)
-
-**字段** (3): `BeginTime, EndTime, ID`
-
-**首条记录摘要**:
-```json
-{
-  "ID": 200101,
-  "BeginTime": "2023-02-06 04:00:00",
-  "EndTime": "2023-03-06 04:00:00"
 }
 ```
 
@@ -2577,6 +2577,18 @@
 }
 ```
 
+### TeamBuildGroupConfig.json (0.00 MB, 31 条)
+
+**字段** (2): `AvatarIDList, GroupID`
+
+**首条记录摘要**:
+```json
+{
+  "GroupID": 101,
+  "AvatarIDList": "<list[14]>"
+}
+```
+
 ### StarFightGoal.json (0.00 MB, 60 条)
 
 **字段** (2): `BattleTargetID, ID`
@@ -2586,18 +2598,6 @@
 {
   "ID": 6026100,
   "BattleTargetID": 5001104
-}
-```
-
-### TeamBuildGroupConfig.json (0.00 MB, 30 条)
-
-**字段** (2): `AvatarIDList, GroupID`
-
-**首条记录摘要**:
-```json
-{
-  "GroupID": 101,
-  "AvatarIDList": "<list[14]>"
 }
 ```
 
@@ -2701,6 +2701,19 @@
 }
 ```
 
+### ScheduleDataChallengeStory.json (0.00 MB, 29 条)
+
+**字段** (3): `BeginTime, EndTime, ID`
+
+**首条记录摘要**:
+```json
+{
+  "ID": 202001,
+  "BeginTime": "2024-01-08 04:00:00",
+  "EndTime": "2024-02-19 04:00:00"
+}
+```
+
 ### TrainPartyPassengerDiary.json (0.00 MB, 34 条)
 
 **字段** (2): `DiaryID, DiaryText`
@@ -2770,19 +2783,6 @@
 {
   "JGFADOCKGOO": 1,
   "MCCIHOMFKFK": "SpriteOutput/Quest/TeamTower/BrickType/T..."
-}
-```
-
-### ScheduleDataChallengeStory.json (0.00 MB, 28 条)
-
-**字段** (3): `BeginTime, EndTime, ID`
-
-**首条记录摘要**:
-```json
-{
-  "ID": 202001,
-  "BeginTime": "2024-01-08 04:00:00",
-  "EndTime": "2024-02-19 04:00:00"
 }
 ```
 
@@ -2937,6 +2937,19 @@
 }
 ```
 
+### ScheduleDataChallengeBoss.json (0.00 MB, 24 条)
+
+**字段** (3): `BeginTime, EndTime, ID`
+
+**首条记录摘要**:
+```json
+{
+  "ID": 203001,
+  "BeginTime": "2024-06-17 04:00:00",
+  "EndTime": "2024-08-05 04:00:00"
+}
+```
+
 ### TarotWikiUnlockConditions.json (0.00 MB, 15 条)
 
 **字段** (3): `Conditions, ShowCondition, UnlockID`
@@ -2962,19 +2975,6 @@
   "Desc": {
     "Hash": 9119038707340371448
   }
-}
-```
-
-### ScheduleDataChallengeBoss.json (0.00 MB, 23 条)
-
-**字段** (3): `BeginTime, EndTime, ID`
-
-**首条记录摘要**:
-```json
-{
-  "ID": 203001,
-  "BeginTime": "2024-06-17 04:00:00",
-  "EndTime": "2024-08-05 04:00:00"
 }
 ```
 
@@ -3284,6 +3284,21 @@
 }
 ```
 
+### ScheduleDataGlobal.json (0.00 MB, 9 条)
+
+**字段** (5): `BeginTime, EndTime, GlobalBeginTime, GlobalEndTime, ID`
+
+**首条记录摘要**:
+```json
+{
+  "ID": 291008,
+  "BeginTime": "2023-12-11 04:00:00",
+  "GlobalBeginTime": "",
+  "EndTime": "2023-12-25 04:00:00",
+  "GlobalEndTime": "2023-12-27 06:00:00"
+}
+```
+
 ### StanceLevelEffect.json (0.00 MB, 14 条)
 
 **字段** (3): `ID, LevelDifference, StanceLevelEffect`
@@ -3377,21 +3392,6 @@
   "EffectNumDesc": {
     "Hash": 10429551673612096970
   }
-}
-```
-
-### ScheduleDataGlobal.json (0.00 MB, 8 条)
-
-**字段** (5): `BeginTime, EndTime, GlobalBeginTime, GlobalEndTime, ID`
-
-**首条记录摘要**:
-```json
-{
-  "ID": 291008,
-  "BeginTime": "2023-12-11 04:00:00",
-  "GlobalBeginTime": "",
-  "EndTime": "2023-12-25 04:00:00",
-  "GlobalEndTime": "2023-12-27 06:00:00"
 }
 ```
 
@@ -4481,6 +4481,8 @@
 }
 ```
 
+### ServerGMCommand.json (0.00 MB, 0 条)
+
 ### StoryCharacterLD.json (0.00 MB, 0 条)
 
 ### StoryPropLD.json (0.00 MB, 0 条)
@@ -4488,3 +4490,11 @@
 ### TagInfo.json (0.00 MB, 0 条)
 
 ### TextJoinConditionalItem.json (0.00 MB, 0 条)
+
+### TutorialDataLD.json (0.00 MB, 0 条)
+
+### TutorialGuideDataLD.json (0.00 MB, 0 条)
+
+### TutorialGuideGroupLD.json (0.00 MB, 0 条)
+
+### TutorialGuideTalkDataLD.json (0.00 MB, 0 条)

@@ -1,6 +1,6 @@
 # DATA_CATALOG 分片：文件名首字母 A
 
-> 本文件由 `gen_catalog.py` 自动生成，是 [DATA_CATALOG.md](../DATA_CATALOG.md) 总索引的分片 a（共 328 个文件）。
+> 本文件由 `gen_catalog.py` 自动生成，是 [DATA_CATALOG.md](../DATA_CATALOG.md) 总索引的分片 a（共 340 个文件）。
 > `fields` 为全部记录字段的并集（官方数据中可选字段可能仅出现在部分记录）。
 > 只需要某一两张表时，优先 `python query.py <文件名> --schema`，不必读本分片。
 
@@ -91,7 +91,7 @@
 }
 ```
 
-### AchievementData.json (0.72 MB, 1,993 条)
+### AchievementData.json (0.73 MB, 2,024 条)
 
 **字段** (16): `AchievementDesc, AchievementDescPS, AchievementID, AchievementTitle, AchievementTitlePS, HideAchievementDesc, LinearQuestID, PSTrophyID, ParamList, Priority, QuestID, Rarity, RecordText, RecordType, SeriesID, ShowType`
 
@@ -429,9 +429,39 @@
 }
 ```
 
-### AvatarConfig.json (0.23 MB, 95 条)
+### ActivityPanel.json (0.22 MB, 291 条)
 
-**字段** (41): `AIPath, ActionAvatarHeadIconPath, AdventurePlayerID, AssistBgOffset, AssistOffset, AvatarBaseType, AvatarCutinBgImgPath, AvatarCutinFrontImgPath, AvatarCutinImgPath, AvatarCutinIntroText, AvatarDropOffset, AvatarFullName, AvatarGachaResultImgPath, AvatarID, AvatarMiniIconPath, AvatarName, AvatarSelfShowOffset, AvatarSideIconPath, AvatarTrialOffset, AvatarVOTag, DamageType, DamageTypeResistance, DefaultAvatarHeadIconPath, DefaultAvatarModelPath, ExpGroup, JsonPath, ManikinJsonPath, MaxPromotion, MaxRank, PlayerCardOffset, RankIDList, Rarity, Release, SPNeed, SideAvatarHeadIconPath, SkillList, SkilltreePrefabPath, SubAvatarTypeList, UIAvatarModelPath, UltraSkillCutInPrefabPath, WaitingAvatarHeadIconPath`
+**字段** (21): `ActivityTagList, ActivityThemeID, DailyHint, DisplayItemList, DisplayItemManualSort, FinishConditions, FinishType, GuideVideoID, IntroDesc, IsSkipSwitchStoryLine, IsSocialShow, PanelBrief, PanelDesc, PanelID, SortWeight, TabIcon, TabName, TagDesc, TitleName, UIPrefab, UnlockConditions`
+
+**首条记录摘要**:
+```json
+{
+  "PanelID": 10014,
+  "UIPrefab": "UI/Quest/Widget/SevenDayRewardPanel.pref...",
+  "UnlockConditions": "[FinishMainMission:1000510]",
+  "SortWeight": 3010,
+  "TabName": {
+    "Hash": 13731166576056034340
+  },
+  "TitleName": {
+    "Hash": 3846159296087366346
+  },
+  "ActivityTagList": [],
+  "TabIcon": "SpriteOutput/Quest/TabIcon/SignInRewardT...",
+  "TagDesc": {
+    "Hash": 4551139714852869785
+  },
+  "IntroDesc": {
+    "Hash": 16859379134862628959
+  },
+  "DisplayItemList": [],
+  "FinishConditions": ""
+}
+```
+
+### AvatarConfig.json (0.20 MB, 95 条)
+
+**字段** (35): `AIPath, ActionAvatarHeadIconPath, AdventurePlayerID, AvatarBaseType, AvatarCutinBgImgPath, AvatarCutinFrontImgPath, AvatarCutinImgPath, AvatarCutinIntroText, AvatarFullName, AvatarGachaResultImgPath, AvatarID, AvatarMiniIconPath, AvatarName, AvatarSideIconPath, AvatarVOTag, DamageType, DamageTypeResistance, DefaultAvatarHeadIconPath, DefaultAvatarModelPath, ExpGroup, JsonPath, ManikinJsonPath, MaxPromotion, MaxRank, RankIDList, Rarity, Release, SPNeed, SideAvatarHeadIconPath, SkillList, SkilltreePrefabPath, SubAvatarTypeList, UIAvatarModelPath, UltraSkillCutInPrefabPath, WaitingAvatarHeadIconPath`
 
 **首条记录摘要**:
 ```json
@@ -478,59 +508,7 @@
   "AvatarCutinFrontImgPath": "SpriteOutput/AvatarDrawCard/1001.png",
   "AvatarCutinIntroText": {
     "Hash": 7663786577497784004
-  },
-  "AvatarDropOffset": "<list[9]>",
-  "AvatarTrialOffset": [],
-  "PlayerCardOffset": [
-    82,
-    -84,
-    0.77
-  ],
-  "AssistOffset": [
-    70,
-    -72,
-    1.1
-  ],
-  "AssistBgOffset": [
-    108,
-    -300,
-    1
-  ],
-  "AvatarSelfShowOffset": [
-    0,
-    -100,
-    5
-  ]
-}
-```
-
-### ActivityPanel.json (0.21 MB, 283 条)
-
-**字段** (21): `ActivityTagList, ActivityThemeID, DailyHint, DisplayItemList, DisplayItemManualSort, FinishConditions, FinishType, GuideVideoID, IntroDesc, IsSkipSwitchStoryLine, IsSocialShow, PanelBrief, PanelDesc, PanelID, SortWeight, TabIcon, TabName, TagDesc, TitleName, UIPrefab, UnlockConditions`
-
-**首条记录摘要**:
-```json
-{
-  "PanelID": 10014,
-  "UIPrefab": "UI/Quest/Widget/SevenDayRewardPanel.pref...",
-  "UnlockConditions": "[FinishMainMission:1000510]",
-  "SortWeight": 3010,
-  "TabName": {
-    "Hash": 13731166576056034340
-  },
-  "TitleName": {
-    "Hash": 3846159296087366346
-  },
-  "ActivityTagList": [],
-  "TabIcon": "SpriteOutput/Quest/TabIcon/SignInRewardT...",
-  "TagDesc": {
-    "Hash": 4551139714852869785
-  },
-  "IntroDesc": {
-    "Hash": 16859379134862628959
-  },
-  "DisplayItemList": [],
-  "FinishConditions": ""
+  }
 }
 ```
 
@@ -619,7 +597,7 @@
 }
 ```
 
-### ActionGroup.json (0.11 MB, 288 条)
+### ActionGroup.json (0.11 MB, 292 条)
 
 **字段** (10): `ActionGroupName, ActionGroupTextmapID, ActionListForAnd, ActionListForOr, ActionName, FranceKeyMouseImagePath, GermanyKeyMouseImagePath, KeyMouseImagePath, PsImagePath, XboxImagePath`
 
@@ -641,40 +619,7 @@
 }
 ```
 
-### AvatarMazeBuff.json (0.10 MB, 152 条)
-
-**字段** (21): `BuffDesc, BuffDescBattle, BuffDescParamByAvatarSkillID, BuffEffect, BuffIcon, BuffName, BuffRarity, BuffSeries, DisplayType, ID, InBattleBindingKey, InBattleBindingType, IsDisplayEnvInLevel, Lv, LvMax, MazeBuffIconType, MazeBuffPool, MazeBuffType, ModifierName, ParamList, UseType`
-
-**首条记录摘要**:
-```json
-{
-  "ID": 100801,
-  "BuffSeries": 1,
-  "BuffRarity": 1,
-  "Lv": 1,
-  "LvMax": 1,
-  "ModifierName": "ADV_StageAbility_Maze_Arlan",
-  "InBattleBindingType": "CharacterSkill",
-  "InBattleBindingKey": "SkillMaze",
-  "ParamList": [],
-  "BuffIcon": "SpriteOutput/BuffIcon/Inlevel/IconDotCom...",
-  "BuffName": {
-    "Hash": 13013349132478528449
-  },
-  "BuffDesc": {
-    "Hash": 13013349132478528449
-  },
-  "BuffDescBattle": {
-    "Hash": 13013349132478528449
-  },
-  "BuffEffect": "",
-  "MazeBuffType": "Character",
-  "UseType": "TriggerBattle",
-  "MazeBuffIconType": "Other"
-}
-```
-
-### AvatarDemoConfig.json (0.10 MB, 149 条)
+### AvatarDemoConfig.json (0.10 MB, 151 条)
 
 **字段** (21): `AvatarDemoGuide, AvatarID, ConfigList1, EnableMazeSkillEffect, EnableSwitchAvatar, EventIDList1, GuideGroupID, MapEntranceID, MazeGroupID1, NormalWaveNotShowDetail, NpcMonsterIDList1, OperationRecordPath, OverrideDisplaySkillTriggerKeyList, RaidID, RandomSeed, RewardID, SPList, ScoringGroupID, StageID, StageType, TrialAvatarList`
 
@@ -708,6 +653,39 @@
   ],
   "EnableMazeSkillEffect": true,
   "EnableSwitchAvatar": true
+}
+```
+
+### AvatarMazeBuff.json (0.10 MB, 152 条)
+
+**字段** (21): `BuffDesc, BuffDescBattle, BuffDescParamByAvatarSkillID, BuffEffect, BuffIcon, BuffName, BuffRarity, BuffSeries, DisplayType, ID, InBattleBindingKey, InBattleBindingType, IsDisplayEnvInLevel, Lv, LvMax, MazeBuffIconType, MazeBuffPool, MazeBuffType, ModifierName, ParamList, UseType`
+
+**首条记录摘要**:
+```json
+{
+  "ID": 100801,
+  "BuffSeries": 1,
+  "BuffRarity": 1,
+  "Lv": 1,
+  "LvMax": 1,
+  "ModifierName": "ADV_StageAbility_Maze_Arlan",
+  "InBattleBindingType": "CharacterSkill",
+  "InBattleBindingKey": "SkillMaze",
+  "ParamList": [],
+  "BuffIcon": "SpriteOutput/BuffIcon/Inlevel/IconDotCom...",
+  "BuffName": {
+    "Hash": 13013349132478528449
+  },
+  "BuffDesc": {
+    "Hash": 13013349132478528449
+  },
+  "BuffDescBattle": {
+    "Hash": 13013349132478528449
+  },
+  "BuffEffect": "",
+  "MazeBuffType": "Character",
+  "UseType": "TriggerBattle",
+  "MazeBuffIconType": "Other"
 }
 ```
 
@@ -793,7 +771,7 @@
 }
 ```
 
-### ActivityConfig.json (0.08 MB, 551 条)
+### ActivityConfig.json (0.08 MB, 571 条)
 
 **字段** (5): `ActivityID, ActivityModuleIDList, ActivityPanelID, EarlyAccessContentID, ResidentModuleList`
 
@@ -851,28 +829,9 @@
 }
 ```
 
-### ActivityDiceContentConfig.json (0.08 MB, 116 条)
+### AetherDivideSpiritSkill.json (0.08 MB, 78 条)
 
-**字段** (12): `AIEffectWeight, Content, ContentID, DiceSkillJsonPath, GlossaryIDList, ImageTextmap, ImgPath, SKillDesc, SKillImagePathSmall, SKillImgPath, SKillImgPathUI3D, SkillParam`
-
-**首条记录摘要**:
-```json
-{
-  "ContentID": 1,
-  "Content": 1,
-  "DiceSkillJsonPath": "",
-  "SkillParam": [],
-  "GlossaryIDList": [],
-  "ImgPath": "UI/UI3D/DiceCombat/_dependencies/Texture...",
-  "SKillImgPath": "",
-  "SKillImgPathUI3D": "",
-  "SKillImagePathSmall": ""
-}
-```
-
-### AetherDivideSpiritSkill.json (0.07 MB, 78 条)
-
-**字段** (20): `AttackType, BPAdd, BPNeed, ExtraEffectIDList, ParamList, PropertyType, SPMultipleRatio, SPNeed, SimpleExtraEffectIDList, SimpleParamList, SimpleSkillDesc, SkillDesc, SkillEffect, SkillID, SkillIcon, SkillName, SkillTag, SkillTriggerKey, SkillTypeDesc, UltraSkillIcon`
+**字段** (21): `AttackType, BPAdd, BPNeed, ExtraEffectIDList, ParamList, PropertyType, SPMultipleRatio, SPNeed, SimpleExtraEffectIDList, SimpleParamList, SimpleSkillDesc, SkillCategory, SkillDesc, SkillEffect, SkillID, SkillIcon, SkillName, SkillTag, SkillTriggerKey, SkillTypeDesc, UltraSkillIcon`
 
 **首条记录摘要**:
 ```json
@@ -887,6 +846,7 @@
   "SkillTypeDesc": {
     "Hash": 12757588871161859361
   },
+  "SkillCategory": "Normal",
   "SkillTriggerKey": "Skill01",
   "AttackType": "Normal",
   "SkillIcon": "SpriteOutput/Quest/AetherDivide/SkillIco...",
@@ -919,6 +879,25 @@
     }
   ],
   "SkillEffect": "SingleAttack"
+}
+```
+
+### ActivityDiceContentConfig.json (0.08 MB, 116 条)
+
+**字段** (12): `AIEffectWeight, Content, ContentID, DiceSkillJsonPath, GlossaryIDList, ImageTextmap, ImgPath, SKillDesc, SKillImagePathSmall, SKillImgPath, SKillImgPathUI3D, SkillParam`
+
+**首条记录摘要**:
+```json
+{
+  "ContentID": 1,
+  "Content": 1,
+  "DiceSkillJsonPath": "",
+  "SkillParam": [],
+  "GlossaryIDList": [],
+  "ImgPath": "UI/UI3D/DiceCombat/_dependencies/Texture...",
+  "SKillImgPath": "",
+  "SKillImgPathUI3D": "",
+  "SKillImagePathSmall": ""
 }
 ```
 
@@ -1049,7 +1028,7 @@
 }
 ```
 
-### ActivityQuestRewardData.json (0.04 MB, 202 条)
+### ActivityQuestRewardData.json (0.04 MB, 203 条)
 
 **字段** (4): `ActivityModuleID, QuestList, QuestTabID, QuestTabName`
 
@@ -1065,69 +1044,7 @@
 }
 ```
 
-### ActivityAvatarConfig.json (0.04 MB, 20 条)
-
-**字段** (40): `AIPath, ActionAvatarHeadIconPath, AdventurePlayerID, AssistBgOffset, AssistOffset, AvatarBaseType, AvatarCutinBgImgPath, AvatarCutinFrontImgPath, AvatarCutinImgPath, AvatarCutinIntroText, AvatarDropOffset, AvatarFullName, AvatarGachaResultImgPath, AvatarID, AvatarMiniIconPath, AvatarName, AvatarSelfShowOffset, AvatarSideIconPath, AvatarTrialOffset, AvatarVOTag, DamageType, DamageTypeResistance, DefaultAvatarHeadIconPath, DefaultAvatarModelPath, ExpGroup, JsonPath, ManikinJsonPath, MaxPromotion, PlayerCardOffset, RankIDList, Rarity, Release, SPNeed, SideAvatarHeadIconPath, SkillList, SkilltreePrefabPath, SubAvatarTypeList, UIAvatarModelPath, UltraSkillCutInPrefabPath, WaitingAvatarHeadIconPath`
-
-**首条记录摘要**:
-```json
-{
-  "AvatarID": 6023,
-  "AvatarName": {
-    "Hash": 3935327619204177027
-  },
-  "AvatarFullName": {
-    "Hash": 10074817416191240931
-  },
-  "AdventurePlayerID": 1001,
-  "AvatarVOTag": "test",
-  "Rarity": "CombatPowerAvatarRarityType4",
-  "JsonPath": "Config/ConfigCharacter/Activity/Avatar/A...",
-  "DamageType": "Physical",
-  "SPNeed": {
-    "Value": 100
-  },
-  "ExpGroup": 1,
-  "MaxPromotion": 6,
-  "RankIDList": [
-    6023
-  ],
-  "SkillList": [
-    602301,
-    602302,
-    602303,
-    602304
-  ],
-  "AvatarBaseType": "Warrior",
-  "SubAvatarTypeList": [],
-  "DefaultAvatarModelPath": "Characters/CharacterPrefabs/Activity/Ava...",
-  "DefaultAvatarHeadIconPath": "SpriteOutput/AvatarIcon/Avatar/999.png",
-  "AvatarSideIconPath": "SpriteOutput/AvatarRoundIcon/Avatar/999....",
-  "AvatarMiniIconPath": "SpriteOutput/AvatarDrawCard/999.png",
-  "AvatarGachaResultImgPath": "SpriteOutput/AvatarDrawCardResult/999.pn...",
-  "ActionAvatarHeadIconPath": "SpriteOutput/AvatarIconTeam/6023B.png",
-  "UltraSkillCutInPrefabPath": "UI/Battle/UltraSkillCutIn/Avatar/UltraSk...",
-  "UIAvatarModelPath": "Characters/CharacterPrefabs/Manikin/Avat...",
-  "ManikinJsonPath": "Config/ConfigCharacter/Manikin/Avatar/Ma...",
-  "AIPath": "Config/ConfigAI/Avatar_ComplexSkilll_Aut...",
-  "SkilltreePrefabPath": "UI/Avatar/Widget/WarriorSkillTreeGroup.p...",
-  "DamageTypeResistance": [],
-  "Release": true,
-  "SideAvatarHeadIconPath": "SpriteOutput/MosterIcon/Monster_8033010....",
-  "WaitingAvatarHeadIconPath": "SpriteOutput/AvatarIconTeam/6023.png",
-  "AvatarCutinImgPath": "SpriteOutput/AvatarCutinFigures/999.png",
-  "AvatarCutinBgImgPath": "SpriteOutput/AvatarCutinBg/999.png",
-  "AvatarCutinFrontImgPath": "SpriteOutput/AvatarDrawCard/999.png",
-  "AvatarDropOffset": [],
-  "AvatarTrialOffset": [],
-  "PlayerCardOffset": [],
-  "AssistOffset": [],
-  "AssistBgOffset": [],
-  "AvatarSelfShowOffset": []
-}
-```
-
-### ActivityResidentPanel.json (0.04 MB, 39 条)
+### ActivityResidentPanel.json (0.04 MB, 40 条)
 
 **字段** (11): `DisplayItemList, DisplayItemManualSort, EntranceImg, ExpectTime, FinishConditions, IntroDesc, IntroGuideImg, IntroGuideVideoID, PanelDesc, PanelID, SortWeight`
 
@@ -1173,6 +1090,18 @@
     100101,
     100102
   ]
+}
+```
+
+### AvatarLinkConfig.json (0.04 MB, 759 条)
+
+**字段** (2): `AvatarID, LinkAvatar`
+
+**首条记录摘要**:
+```json
+{
+  "AvatarID": 1001,
+  "LinkAvatar": 8001
 }
 ```
 
@@ -1236,15 +1165,59 @@
 }
 ```
 
-### AvatarLinkConfig.json (0.04 MB, 741 条)
+### ActivityAvatarConfig.json (0.04 MB, 20 条)
 
-**字段** (2): `AvatarID, LinkAvatar`
+**字段** (34): `AIPath, ActionAvatarHeadIconPath, AdventurePlayerID, AvatarBaseType, AvatarCutinBgImgPath, AvatarCutinFrontImgPath, AvatarCutinImgPath, AvatarCutinIntroText, AvatarFullName, AvatarGachaResultImgPath, AvatarID, AvatarMiniIconPath, AvatarName, AvatarSideIconPath, AvatarVOTag, DamageType, DamageTypeResistance, DefaultAvatarHeadIconPath, DefaultAvatarModelPath, ExpGroup, JsonPath, ManikinJsonPath, MaxPromotion, RankIDList, Rarity, Release, SPNeed, SideAvatarHeadIconPath, SkillList, SkilltreePrefabPath, SubAvatarTypeList, UIAvatarModelPath, UltraSkillCutInPrefabPath, WaitingAvatarHeadIconPath`
 
 **首条记录摘要**:
 ```json
 {
-  "AvatarID": 1001,
-  "LinkAvatar": 8001
+  "AvatarID": 6023,
+  "AvatarName": {
+    "Hash": 3935327619204177027
+  },
+  "AvatarFullName": {
+    "Hash": 10074817416191240931
+  },
+  "AdventurePlayerID": 1001,
+  "AvatarVOTag": "test",
+  "Rarity": "CombatPowerAvatarRarityType4",
+  "JsonPath": "Config/ConfigCharacter/Activity/Avatar/A...",
+  "DamageType": "Physical",
+  "SPNeed": {
+    "Value": 100
+  },
+  "ExpGroup": 1,
+  "MaxPromotion": 6,
+  "RankIDList": [
+    6023
+  ],
+  "SkillList": [
+    602301,
+    602302,
+    602303,
+    602304
+  ],
+  "AvatarBaseType": "Warrior",
+  "SubAvatarTypeList": [],
+  "DefaultAvatarModelPath": "Characters/CharacterPrefabs/Activity/Ava...",
+  "DefaultAvatarHeadIconPath": "SpriteOutput/AvatarIcon/Avatar/999.png",
+  "AvatarSideIconPath": "SpriteOutput/AvatarRoundIcon/Avatar/999....",
+  "AvatarMiniIconPath": "SpriteOutput/AvatarDrawCard/999.png",
+  "AvatarGachaResultImgPath": "SpriteOutput/AvatarDrawCardResult/999.pn...",
+  "ActionAvatarHeadIconPath": "SpriteOutput/AvatarIconTeam/6023B.png",
+  "UltraSkillCutInPrefabPath": "UI/Battle/UltraSkillCutIn/Avatar/UltraSk...",
+  "UIAvatarModelPath": "Characters/CharacterPrefabs/Manikin/Avat...",
+  "ManikinJsonPath": "Config/ConfigCharacter/Manikin/Avatar/Ma...",
+  "AIPath": "Config/ConfigAI/Avatar_ComplexSkilll_Aut...",
+  "SkilltreePrefabPath": "UI/Avatar/Widget/WarriorSkillTreeGroup.p...",
+  "DamageTypeResistance": [],
+  "Release": true,
+  "SideAvatarHeadIconPath": "SpriteOutput/MosterIcon/Monster_8033010....",
+  "WaitingAvatarHeadIconPath": "SpriteOutput/AvatarIconTeam/6023.png",
+  "AvatarCutinImgPath": "SpriteOutput/AvatarCutinFigures/999.png",
+  "AvatarCutinBgImgPath": "SpriteOutput/AvatarCutinBg/999.png",
+  "AvatarCutinFrontImgPath": "SpriteOutput/AvatarDrawCard/999.png"
 }
 ```
 
@@ -1270,7 +1243,7 @@
 }
 ```
 
-### AvatarDemoGuide.json (0.04 MB, 322 条)
+### AvatarDemoGuide.json (0.04 MB, 328 条)
 
 **字段** (4): `AvatarDemoIntroduction, Index, StageID, Type`
 
@@ -1284,7 +1257,7 @@
 }
 ```
 
-### ActivityPanelCondition.json (0.03 MB, 106 条)
+### ActivityPanelCondition.json (0.04 MB, 109 条)
 
 **字段** (9): `ActivityGoto, ActivityGotoStoryLineRestore, ActivityOpenActivityModule, GuideConditions, GuideGoto, GuideTakeMission, PanelID, PreConditions, ShopOnlyActivityModule`
 
@@ -1356,6 +1329,56 @@
 }
 ```
 
+### AvatarAtlas.json (0.03 MB, 92 条)
+
+**字段** (7): `AvatarID, CV_CN, CV_EN, CV_JP, CV_KR, CampID, DefaultUnlock`
+
+**首条记录摘要**:
+```json
+{
+  "AvatarID": 8001,
+  "DefaultUnlock": true,
+  "CV_CN": {
+    "Hash": 7802620064838336067
+  },
+  "CV_JP": {
+    "Hash": 1063823762930993958
+  },
+  "CV_KR": {
+    "Hash": 4192964690940311577
+  },
+  "CV_EN": {
+    "Hash": 382378936445878100
+  },
+  "CampID": 100
+}
+```
+
+### AvatarStatusConfigLD.json (0.03 MB, 58 条)
+
+**字段** (11): `CanDispel, ModifierName, ReadParamList, StatusDesc, StatusEffect, StatusID, StatusIconPath, StatusIconPathHighSize, StatusName, StatusType, TagList`
+
+**首条记录摘要**:
+```json
+{
+  "StatusID": 10010141,
+  "ModifierName": "MAvatar_Saber_00_Passive_ExceedSpStatus",
+  "StatusName": {
+    "Hash": 5955949095916632524
+  },
+  "StatusType": "Other",
+  "StatusDesc": {
+    "Hash": 3338485609105024445
+  },
+  "StatusIconPath": "SpriteOutput/BuffIcon/Inlevel/Avatar/Ico...",
+  "StatusIconPathHighSize": "",
+  "ReadParamList": [
+    "Saber_00_EntityStockSPForShow_Fake"
+  ],
+  "TagList": []
+}
+```
+
 ### ActivityDiceV2Stage.json (0.03 MB, 11 条)
 
 **字段** (15): `AJJDAJLFNBP, BFJDEHGEDFB, DEAKHCBABDF, EKMLKINHNOJ, ENHDOJLCADJ, HPIANKGODCK, JDMNNJLANMI, KKKDCNECFDG, LCNHHDJNHPF, LIPCDDAPHNF, MBHMFMANFOJ, MPHLEBAPCOK, NCNDBAIHDMC, OKDHOHKPEKK, PHFMCACHFIJ`
@@ -1382,31 +1405,6 @@
   "KKKDCNECFDG": "UI/UI3D/DiceCombat/V2/_dependencies/Text...",
   "AJJDAJLFNBP": "UI/UI3D/DiceCombat/V2/_dependencies/Text...",
   "EKMLKINHNOJ": []
-}
-```
-
-### AvatarAtlas.json (0.03 MB, 90 条)
-
-**字段** (7): `AvatarID, CV_CN, CV_EN, CV_JP, CV_KR, CampID, DefaultUnlock`
-
-**首条记录摘要**:
-```json
-{
-  "AvatarID": 8001,
-  "DefaultUnlock": true,
-  "CV_CN": {
-    "Hash": 7802620064838336067
-  },
-  "CV_JP": {
-    "Hash": 1063823762930993958
-  },
-  "CV_KR": {
-    "Hash": 4192964690940311577
-  },
-  "CV_EN": {
-    "Hash": 382378936445878100
-  },
-  "CampID": 100
 }
 ```
 
@@ -1539,7 +1537,7 @@
 **首条记录摘要**:
 ```json
 {
-  "VOTag": "mar7th",
+  "VOTag": "Sparxie",
   "ActionBegin": 100,
   "ActionBeginAdvantage": 100,
   "ActionBeginHighThreat": 100,
@@ -1617,31 +1615,6 @@
 }
 ```
 
-### AvatarStatusConfigLD.json (0.02 MB, 43 条)
-
-**字段** (11): `CanDispel, ModifierName, ReadParamList, StatusDesc, StatusEffect, StatusID, StatusIconPath, StatusIconPathHighSize, StatusName, StatusType, TagList`
-
-**首条记录摘要**:
-```json
-{
-  "StatusID": 10010142,
-  "ModifierName": "MAvatar_Saber_00_SkillTree01_Buff",
-  "StatusName": {
-    "Hash": 15581856802943047963
-  },
-  "StatusType": "Buff",
-  "StatusDesc": {
-    "Hash": 7472415217407868377
-  },
-  "StatusIconPath": "SpriteOutput/BuffIcon/Inlevel/IconBuffCr...",
-  "StatusIconPathHighSize": "",
-  "ReadParamList": [
-    "MDF_PropertyValue"
-  ],
-  "TagList": []
-}
-```
-
 ### AetherDivideChallengeList.json (0.02 MB, 42 条)
 
 **字段** (14): `BattleAreaID, ChallengeType, EventID, GroupID, ID, MissionID, OpponentImageIconPath, OpponentImagePath, OpponentName, OpponentPrefabPath, OpponentStrength, Rank, RewardID, VersusImagePath`
@@ -1710,6 +1683,81 @@
 }
 ```
 
+### AvatarRankConfigLD.json (0.02 MB, 36 条)
+
+**字段** (11): `Desc, ExtraEffectIDList, IconPath, Name, Param, Rank, RankAbility, RankID, SkillAddLevelList, Trigger, UnlockCost`
+
+**首条记录摘要**:
+```json
+{
+  "RankID": 101401,
+  "Rank": 1,
+  "Trigger": {
+    "Hash": 2089636447
+  },
+  "Name": "AvatarRankName_101401",
+  "Desc": "AvatarRankDesc_101401",
+  "ExtraEffectIDList": [],
+  "IconPath": "SpriteOutput/SkillIcons/Avatar/1014/Skil...",
+  "SkillAddLevelList": {},
+  "RankAbility": [],
+  "UnlockCost": [
+    {
+      "ItemID": 11014,
+      "ItemNum": 1
+    }
+  ],
+  "Param": [
+    {
+      "Value": 0.6
+    },
+    {
+      "Value": 1
+    }
+  ]
+}
+```
+
+### AvatarSkin.json (0.02 MB, 10 条)
+
+**字段** (30): `ActionAvatarHeadIconPath, ActivitySkinName, AdventureCharacterConfigOverrideJsonPath, AdventureDefaultAvatarHeadIconPath, AudioEventTag, AvatarCutinBgImgPath, AvatarCutinFrontImgPath, AvatarCutinImgPath, AvatarID, AvatarMiniIconPath, AvatarSideIconPath, AvatarSkinSynopsis, DefaultAvatarHeadIconPath, DefaultAvatarModelPath, DressIconPath, FreeStyleCharacterID, GachaResultImgPath, ID, IntroDataID, PlayerCardID, PlayerPrefabPath, ShopBgPath, ShowType, SideAvatarHeadIconPath, SkinConfigPath, Type, UIAvatarModelPath, UltraSkillCutInPrefabPath, VideoID, WaitingAvatarHeadIconPath`
+
+**首条记录摘要**:
+```json
+{
+  "ID": 1100101,
+  "AvatarID": 1001,
+  "Type": "Normal",
+  "PlayerCardID": 202029,
+  "AvatarSkinSynopsis": {
+    "Hash": 1478179930850312670
+  },
+  "FreeStyleCharacterID": "NPC_Avatar_Maid_Mar_7th_01",
+  "AvatarCutinFrontImgPath": "SpriteOutput/AvatarDrawCard/AvatarSkin/1...",
+  "PlayerPrefabPath": "Characters/CharacterPrefabs/Player/Mar_7...",
+  "DefaultAvatarModelPath": "Characters/CharacterPrefabs/Avatar/Mar_7...",
+  "UIAvatarModelPath": "Characters/CharacterPrefabs/Manikin/Avat...",
+  "UltraSkillCutInPrefabPath": "UI/Battle/UltraSkillCutIn/Avatar/AvatarS...",
+  "DefaultAvatarHeadIconPath": "SpriteOutput/AvatarIcon/AvatarSkin/11001...",
+  "AdventureDefaultAvatarHeadIconPath": "SpriteOutput/AvatarIconTeam/AvatarSkin/1...",
+  "WaitingAvatarHeadIconPath": "SpriteOutput/AvatarIconTeam/AvatarSkin/1...",
+  "ActionAvatarHeadIconPath": "SpriteOutput/AvatarIconTeam/AvatarSkin/1...",
+  "SideAvatarHeadIconPath": "SpriteOutput/AvatarIconTeam/AvatarSkin/1...",
+  "AvatarSideIconPath": "SpriteOutput/AvatarRoundIcon/AvatarSkin/...",
+  "AvatarCutinImgPath": "SpriteOutput/AvatarCutinFigures/AvatarSk...",
+  "AvatarCutinBgImgPath": "SpriteOutput/AvatarCutinBg/AvatarSkin/11...",
+  "AvatarMiniIconPath": "SpriteOutput/AvatarMiniIcon/AvatarSkin/1...",
+  "ShowType": "Always",
+  "IntroDataID": 126,
+  "ShopBgPath": "UI/Shop/AvatarSkinPanel/AvatarSkinShop_1...",
+  "GachaResultImgPath": "SpriteOutput/AvatarDrawCardResult/Avatar...",
+  "SkinConfigPath": "Config/ConfigSkin/Avatar/AvatarSkin_Mar_...",
+  "AdventureCharacterConfigOverrideJsonPath": "",
+  "AudioEventTag": "",
+  "DressIconPath": ""
+}
+```
+
 ### ActivityDiceShopGoodsConfig.json (0.02 MB, 56 条)
 
 **字段** (6): `DiceShopGoodsID, GoodsSortID, ItemCost, ItemID, UnlockCondition, UnlockTipsList`
@@ -1753,53 +1801,6 @@
     "Hash": 8501315528084562143
   },
   "PGAMJHMNLLN": []
-}
-```
-
-### AvatarSkin.json (0.02 MB, 9 条)
-
-**字段** (33): `ActionAvatarHeadIconPath, ActivitySkinName, AdventureCharacterConfigOverrideJsonPath, AdventureDefaultAvatarHeadIconPath, AssistOffset, AudioEventTag, AvatarCutinBgImgPath, AvatarCutinFrontImgPath, AvatarCutinImgPath, AvatarDropOffset, AvatarID, AvatarMiniIconPath, AvatarSelfShowOffset, AvatarSideIconPath, AvatarSkinSynopsis, DefaultAvatarHeadIconPath, DefaultAvatarModelPath, DressIconPath, FreeStyleCharacterID, GachaResultImgPath, ID, IntroDataID, PlayerCardID, PlayerPrefabPath, ShopBgPath, ShowType, SideAvatarHeadIconPath, SkinConfigPath, Type, UIAvatarModelPath, UltraSkillCutInPrefabPath, VideoID, WaitingAvatarHeadIconPath`
-
-**首条记录摘要**:
-```json
-{
-  "ID": 1100101,
-  "AvatarID": 1001,
-  "Type": "Normal",
-  "PlayerCardID": 202029,
-  "AvatarSkinSynopsis": {
-    "Hash": 1478179930850312670
-  },
-  "FreeStyleCharacterID": "NPC_Avatar_Maid_Mar_7th_01",
-  "AvatarCutinFrontImgPath": "SpriteOutput/AvatarDrawCard/AvatarSkin/1...",
-  "AssistOffset": [],
-  "PlayerPrefabPath": "Characters/CharacterPrefabs/Player/Mar_7...",
-  "DefaultAvatarModelPath": "Characters/CharacterPrefabs/Avatar/Mar_7...",
-  "UIAvatarModelPath": "Characters/CharacterPrefabs/Manikin/Avat...",
-  "UltraSkillCutInPrefabPath": "UI/Battle/UltraSkillCutIn/Avatar/AvatarS...",
-  "DefaultAvatarHeadIconPath": "SpriteOutput/AvatarIcon/AvatarSkin/11001...",
-  "AdventureDefaultAvatarHeadIconPath": "SpriteOutput/AvatarIconTeam/AvatarSkin/1...",
-  "WaitingAvatarHeadIconPath": "SpriteOutput/AvatarIconTeam/AvatarSkin/1...",
-  "ActionAvatarHeadIconPath": "SpriteOutput/AvatarIconTeam/AvatarSkin/1...",
-  "SideAvatarHeadIconPath": "SpriteOutput/AvatarIconTeam/AvatarSkin/1...",
-  "AvatarSideIconPath": "SpriteOutput/AvatarRoundIcon/AvatarSkin/...",
-  "AvatarCutinImgPath": "SpriteOutput/AvatarCutinFigures/AvatarSk...",
-  "AvatarCutinBgImgPath": "SpriteOutput/AvatarCutinBg/AvatarSkin/11...",
-  "AvatarMiniIconPath": "SpriteOutput/AvatarMiniIcon/AvatarSkin/1...",
-  "AvatarDropOffset": [
-    -100,
-    20,
-    0.38
-  ],
-  "AvatarSelfShowOffset": [],
-  "ShowType": "Always",
-  "IntroDataID": 126,
-  "ShopBgPath": "UI/Shop/AvatarSkinPanel/AvatarSkinShop_1...",
-  "GachaResultImgPath": "SpriteOutput/AvatarDrawCardResult/Avatar...",
-  "SkinConfigPath": "Config/ConfigSkin/Avatar/AvatarSkin_Mar_...",
-  "AdventureCharacterConfigOverrideJsonPath": "",
-  "AudioEventTag": "",
-  "DressIconPath": ""
 }
 ```
 
@@ -2187,6 +2188,19 @@
 }
 ```
 
+### ActivityModuleDemo.json (0.01 MB, 150 条)
+
+**字段** (4): `ActivityModuleID, AvatarDemoStageID, AvatarDemoType, Sort`
+
+**首条记录摘要**:
+```json
+{
+  "AvatarDemoStageID": 311020,
+  "ActivityModuleID": 2000101,
+  "Sort": 1
+}
+```
+
 ### AlleyEvent.json (0.01 MB, 24 条)
 
 **字段** (17): `EventFinishTitle, EventID, EventIcon, EventNewOrderTips, EventPic, EventPriority, EventShopContent, EventShopFinish, EventShopOrder, EventShopTitle, EventTitle, EventType, MapEntranceID, MappingInfoID, RewardID, StartMissionIDList, UnlockConditions`
@@ -2230,16 +2244,56 @@
 }
 ```
 
-### ActivityModuleDemo.json (0.01 MB, 148 条)
+### AvatarConfigLD.json (0.01 MB, 6 条)
 
-**字段** (4): `ActivityModuleID, AvatarDemoStageID, AvatarDemoType, Sort`
+**字段** (35): `AIPath, ActionAvatarHeadIconPath, AdventurePlayerID, AvatarBaseType, AvatarCutinBgImgPath, AvatarCutinFrontImgPath, AvatarCutinImgPath, AvatarCutinIntroText, AvatarFullName, AvatarGachaResultImgPath, AvatarID, AvatarMiniIconPath, AvatarName, AvatarSideIconPath, AvatarVOTag, DamageType, DamageTypeResistance, DefaultAvatarHeadIconPath, DefaultAvatarModelPath, ExpGroup, JsonPath, ManikinJsonPath, MaxPromotion, MaxRank, RankIDList, Rarity, Release, SPNeed, SideAvatarHeadIconPath, SkillList, SkilltreePrefabPath, SubAvatarTypeList, UIAvatarModelPath, UltraSkillCutInPrefabPath, WaitingAvatarHeadIconPath`
 
 **首条记录摘要**:
 ```json
 {
-  "AvatarDemoStageID": 311020,
-  "ActivityModuleID": 2000101,
-  "Sort": 1
+  "AvatarID": 1014,
+  "AvatarName": {
+    "Hash": 11292532298779825003
+  },
+  "AvatarFullName": {
+    "Hash": 8951245737780219460
+  },
+  "AdventurePlayerID": 1014,
+  "AvatarVOTag": "saber",
+  "Rarity": "CombatPowerAvatarRarityType5",
+  "JsonPath": "Config/ConfigCharacter/Avatar/Avatar_Sab...",
+  "DamageType": "Wind",
+  "SPNeed": {
+    "Value": 360
+  },
+  "ExpGroup": 1,
+  "MaxPromotion": 6,
+  "MaxRank": 6,
+  "RankIDList": "<list[6]>",
+  "SkillList": "<list[7]>",
+  "AvatarBaseType": "Warrior",
+  "SubAvatarTypeList": [],
+  "DefaultAvatarModelPath": "Characters/CharacterPrefabs/Avatar/Saber...",
+  "DefaultAvatarHeadIconPath": "SpriteOutput/AvatarIcon/Avatar/1014.png",
+  "AvatarSideIconPath": "SpriteOutput/AvatarRoundIcon/Avatar/1014...",
+  "AvatarMiniIconPath": "SpriteOutput/AvatarMiniIcon/1014.png",
+  "AvatarGachaResultImgPath": "SpriteOutput/AvatarDrawCardResult/1014.p...",
+  "ActionAvatarHeadIconPath": "SpriteOutput/AvatarIconTeam/1014B.png",
+  "UltraSkillCutInPrefabPath": "UI/Battle/UltraSkillCutIn/Avatar/UltraSk...",
+  "UIAvatarModelPath": "Characters/CharacterPrefabs/Manikin/Avat...",
+  "ManikinJsonPath": "Config/ConfigCharacter/Manikin/Avatar/Ma...",
+  "AIPath": "Config/ConfigAI/ComplexSkillAIGlobalGrou...",
+  "SkilltreePrefabPath": "UI/Avatar/Widget/WarriorSkillTreeGroup.p...",
+  "DamageTypeResistance": [],
+  "Release": true,
+  "SideAvatarHeadIconPath": "SpriteOutput/AvatarIconTeam/1014.png",
+  "WaitingAvatarHeadIconPath": "SpriteOutput/AvatarIconTeam/1014.png",
+  "AvatarCutinImgPath": "SpriteOutput/AvatarCutinFigures/1014.png",
+  "AvatarCutinBgImgPath": "SpriteOutput/AvatarCutinBg/1014.png",
+  "AvatarCutinFrontImgPath": "SpriteOutput/AvatarDrawCard/1014.png",
+  "AvatarCutinIntroText": {
+    "Hash": 4799067612581879871
+  }
 }
 ```
 
@@ -2272,112 +2326,6 @@
   "ShowType": 1,
   "BlackListKeys": [],
   "SettableInControlTypes": []
-}
-```
-
-### AvatarConfigTrial.json (0.01 MB, 5 条)
-
-**字段** (41): `AIPath, ActionAvatarHeadIconPath, AdventurePlayerID, AssistBgOffset, AssistOffset, AvatarBaseType, AvatarCutinBgImgPath, AvatarCutinFrontImgPath, AvatarCutinImgPath, AvatarCutinIntroText, AvatarDropOffset, AvatarFullName, AvatarGachaResultImgPath, AvatarID, AvatarMiniIconPath, AvatarName, AvatarSelfShowOffset, AvatarSideIconPath, AvatarTrialOffset, AvatarVOTag, DamageType, DamageTypeResistance, DefaultAvatarHeadIconPath, DefaultAvatarModelPath, ExpGroup, JsonPath, ManikinJsonPath, MaxPromotion, MaxRank, PlayerCardOffset, RankIDList, Rarity, Release, SPNeed, SideAvatarHeadIconPath, SkillList, SkilltreePrefabPath, SubAvatarTypeList, UIAvatarModelPath, UltraSkillCutInPrefabPath, WaitingAvatarHeadIconPath`
-
-**首条记录摘要**:
-```json
-{
-  "AvatarID": 7205,
-  "AvatarName": {
-    "Hash": 103726147856851960
-  },
-  "AvatarFullName": {
-    "Hash": 5073335473210565972
-  },
-  "AdventurePlayerID": 1205,
-  "AvatarVOTag": "blade",
-  "Rarity": "CombatPowerAvatarRarityType5",
-  "JsonPath": "Config/ConfigCharacter/Avatar/Avatar_Ren...",
-  "DamageType": "Wind",
-  "SPNeed": {
-    "Value": 130
-  },
-  "ExpGroup": 1,
-  "MaxPromotion": 6,
-  "MaxRank": 6,
-  "RankIDList": "<list[6]>",
-  "SkillList": "<list[7]>",
-  "AvatarBaseType": "Warrior",
-  "SubAvatarTypeList": [],
-  "DefaultAvatarModelPath": "Characters/CharacterPrefabs/Avatar/Ren_0...",
-  "DefaultAvatarHeadIconPath": "SpriteOutput/AvatarIcon/Avatar/1205.png",
-  "AvatarSideIconPath": "SpriteOutput/AvatarRoundIcon/Avatar/1205...",
-  "AvatarMiniIconPath": "SpriteOutput/AvatarMiniIcon/1205.png",
-  "AvatarGachaResultImgPath": "SpriteOutput/AvatarDrawCardResult/1205.p...",
-  "ActionAvatarHeadIconPath": "SpriteOutput/AvatarIconTeam/1205B.png",
-  "UltraSkillCutInPrefabPath": "UI/Battle/UltraSkillCutIn/Avatar/UltraSk...",
-  "UIAvatarModelPath": "Characters/CharacterPrefabs/Manikin/Avat...",
-  "ManikinJsonPath": "Config/ConfigCharacter/Manikin/Avatar/Ma...",
-  "AIPath": "Config/ConfigAI/Avatar_ComplexSkilll_Aut...",
-  "SkilltreePrefabPath": "UI/Avatar/Widget/WarriorSkillTreeGroup.p...",
-  "DamageTypeResistance": [],
-  "Release": true,
-  "SideAvatarHeadIconPath": "SpriteOutput/AvatarIconTeam/1205.png",
-  "WaitingAvatarHeadIconPath": "SpriteOutput/AvatarIconTeam/1205.png",
-  "AvatarCutinImgPath": "SpriteOutput/AvatarCutinFigures/1205.png",
-  "AvatarCutinBgImgPath": "SpriteOutput/AvatarCutinBg/1205.png",
-  "AvatarCutinFrontImgPath": "SpriteOutput/AvatarDrawCard/1205.png",
-  "AvatarCutinIntroText": {
-    "Hash": 16617459917855698582
-  },
-  "AvatarDropOffset": "<list[9]>",
-  "AvatarTrialOffset": [],
-  "PlayerCardOffset": [
-    75,
-    -379,
-    0.87
-  ],
-  "AssistOffset": [
-    63.8,
-    -242,
-    1.2
-  ],
-  "AssistBgOffset": [
-    -124,
-    -224,
-    1
-  ],
-  "AvatarSelfShowOffset": []
-}
-```
-
-### AvatarRankConfigLD.json (0.01 MB, 24 条)
-
-**字段** (11): `Desc, ExtraEffectIDList, IconPath, Name, Param, Rank, RankAbility, RankID, SkillAddLevelList, Trigger, UnlockCost`
-
-**首条记录摘要**:
-```json
-{
-  "RankID": 101401,
-  "Rank": 1,
-  "Trigger": {
-    "Hash": 2089636447
-  },
-  "Name": "AvatarRankName_101401",
-  "Desc": "AvatarRankDesc_101401",
-  "ExtraEffectIDList": [],
-  "IconPath": "SpriteOutput/SkillIcons/Avatar/1014/Skil...",
-  "SkillAddLevelList": {},
-  "RankAbility": [],
-  "UnlockCost": [
-    {
-      "ItemID": 11014,
-      "ItemNum": 1
-    }
-  ],
-  "Param": [
-    {
-      "Value": 0.6
-    },
-    {
-      "Value": 1
-    }
-  ]
 }
 ```
 
@@ -2528,7 +2476,7 @@
 **首条记录摘要**:
 ```json
 {
-  "RankID": 720501,
+  "RankID": 700501,
   "Rank": 1,
   "Trigger": {
     "Hash": 2089636447
@@ -2536,18 +2484,11 @@
   "Name": "",
   "Desc": "",
   "ExtraEffectIDList": [],
-  "IconPath": "SpriteOutput/SkillIcons/Avatar/1205/Skil...",
+  "IconPath": "SpriteOutput/SkillIcons/Avatar/1005/Skil...",
   "SkillAddLevelList": {},
   "RankAbility": [],
   "UnlockCost": [],
-  "Param": [
-    {
-      "Value": 0.2
-    },
-    {
-      "Value": 2
-    }
-  ]
+  "Param": []
 }
 ```
 
@@ -2586,6 +2527,59 @@
   "SkillParmList": "<list[4]>",
   "SimpleSkillParmList": "<list[4]>",
   "SkillIconPath": "SpriteOutput/SkillIcons/Avatar/8001/Skil..."
+}
+```
+
+### AvatarConfigTrial.json (0.01 MB, 5 条)
+
+**字段** (35): `AIPath, ActionAvatarHeadIconPath, AdventurePlayerID, AvatarBaseType, AvatarCutinBgImgPath, AvatarCutinFrontImgPath, AvatarCutinImgPath, AvatarCutinIntroText, AvatarFullName, AvatarGachaResultImgPath, AvatarID, AvatarMiniIconPath, AvatarName, AvatarSideIconPath, AvatarVOTag, DamageType, DamageTypeResistance, DefaultAvatarHeadIconPath, DefaultAvatarModelPath, ExpGroup, JsonPath, ManikinJsonPath, MaxPromotion, MaxRank, RankIDList, Rarity, Release, SPNeed, SideAvatarHeadIconPath, SkillList, SkilltreePrefabPath, SubAvatarTypeList, UIAvatarModelPath, UltraSkillCutInPrefabPath, WaitingAvatarHeadIconPath`
+
+**首条记录摘要**:
+```json
+{
+  "AvatarID": 7005,
+  "AvatarName": {
+    "Hash": 12540202913295754207
+  },
+  "AvatarFullName": {
+    "Hash": 10572658971334269700
+  },
+  "AdventurePlayerID": 1005,
+  "AvatarVOTag": "kafka",
+  "Rarity": "CombatPowerAvatarRarityType5",
+  "JsonPath": "Config/ConfigCharacter/Avatar/Avatar_Kaf...",
+  "DamageType": "Thunder",
+  "SPNeed": {
+    "Value": 120
+  },
+  "ExpGroup": 1,
+  "MaxPromotion": 6,
+  "MaxRank": 6,
+  "RankIDList": "<list[6]>",
+  "SkillList": "<list[6]>",
+  "AvatarBaseType": "Warlock",
+  "SubAvatarTypeList": [],
+  "DefaultAvatarModelPath": "Characters/CharacterPrefabs/Avatar/Kafka...",
+  "DefaultAvatarHeadIconPath": "SpriteOutput/AvatarIcon/Avatar/1005.png",
+  "AvatarSideIconPath": "SpriteOutput/AvatarRoundIcon/Avatar/1005...",
+  "AvatarMiniIconPath": "SpriteOutput/AvatarMiniIcon/1005.png",
+  "AvatarGachaResultImgPath": "SpriteOutput/AvatarDrawCardResult/1005.p...",
+  "ActionAvatarHeadIconPath": "SpriteOutput/AvatarIconTeam/1005B.png",
+  "UltraSkillCutInPrefabPath": "UI/Battle/UltraSkillCutIn/Avatar/UltraSk...",
+  "UIAvatarModelPath": "Characters/CharacterPrefabs/Manikin/Avat...",
+  "ManikinJsonPath": "Config/ConfigCharacter/Manikin/Avatar/Ma...",
+  "AIPath": "Config/ConfigAI/Avatar_ComplexSkilll_Aut...",
+  "SkilltreePrefabPath": "UI/Avatar/Widget/WarlockSkillTreeGroup.p...",
+  "DamageTypeResistance": [],
+  "Release": true,
+  "SideAvatarHeadIconPath": "SpriteOutput/AvatarIconTeam/1005.png",
+  "WaitingAvatarHeadIconPath": "SpriteOutput/AvatarIconTeam/1005.png",
+  "AvatarCutinImgPath": "SpriteOutput/AvatarCutinFigures/1005.png",
+  "AvatarCutinBgImgPath": "SpriteOutput/AvatarCutinBg/1005.png",
+  "AvatarCutinFrontImgPath": "SpriteOutput/AvatarDrawCard/1005.png",
+  "AvatarCutinIntroText": {
+    "Hash": 4410159346275660162
+  }
 }
 ```
 
@@ -2653,81 +2647,6 @@
 }
 ```
 
-### AvatarConfigLD.json (0.01 MB, 4 条)
-
-**字段** (41): `AIPath, ActionAvatarHeadIconPath, AdventurePlayerID, AssistBgOffset, AssistOffset, AvatarBaseType, AvatarCutinBgImgPath, AvatarCutinFrontImgPath, AvatarCutinImgPath, AvatarCutinIntroText, AvatarDropOffset, AvatarFullName, AvatarGachaResultImgPath, AvatarID, AvatarMiniIconPath, AvatarName, AvatarSelfShowOffset, AvatarSideIconPath, AvatarTrialOffset, AvatarVOTag, DamageType, DamageTypeResistance, DefaultAvatarHeadIconPath, DefaultAvatarModelPath, ExpGroup, JsonPath, ManikinJsonPath, MaxPromotion, MaxRank, PlayerCardOffset, RankIDList, Rarity, Release, SPNeed, SideAvatarHeadIconPath, SkillList, SkilltreePrefabPath, SubAvatarTypeList, UIAvatarModelPath, UltraSkillCutInPrefabPath, WaitingAvatarHeadIconPath`
-
-**首条记录摘要**:
-```json
-{
-  "AvatarID": 1014,
-  "AvatarName": {
-    "Hash": 11292532298779825003
-  },
-  "AvatarFullName": {
-    "Hash": 8951245737780219460
-  },
-  "AdventurePlayerID": 1014,
-  "AvatarVOTag": "saber",
-  "Rarity": "CombatPowerAvatarRarityType5",
-  "JsonPath": "Config/ConfigCharacter/Avatar/Avatar_Sab...",
-  "DamageType": "Wind",
-  "SPNeed": {
-    "Value": 360
-  },
-  "ExpGroup": 1,
-  "MaxPromotion": 6,
-  "MaxRank": 6,
-  "RankIDList": "<list[6]>",
-  "SkillList": "<list[7]>",
-  "AvatarBaseType": "Warrior",
-  "SubAvatarTypeList": [],
-  "DefaultAvatarModelPath": "Characters/CharacterPrefabs/Avatar/Saber...",
-  "DefaultAvatarHeadIconPath": "SpriteOutput/AvatarIcon/Avatar/1014.png",
-  "AvatarSideIconPath": "SpriteOutput/AvatarRoundIcon/Avatar/1014...",
-  "AvatarMiniIconPath": "SpriteOutput/AvatarMiniIcon/1014.png",
-  "AvatarGachaResultImgPath": "SpriteOutput/AvatarDrawCardResult/1014.p...",
-  "ActionAvatarHeadIconPath": "SpriteOutput/AvatarIconTeam/1014B.png",
-  "UltraSkillCutInPrefabPath": "UI/Battle/UltraSkillCutIn/Avatar/UltraSk...",
-  "UIAvatarModelPath": "Characters/CharacterPrefabs/Manikin/Avat...",
-  "ManikinJsonPath": "Config/ConfigCharacter/Manikin/Avatar/Ma...",
-  "AIPath": "Config/ConfigAI/ComplexSkillAIGlobalGrou...",
-  "SkilltreePrefabPath": "UI/Avatar/Widget/WarriorSkillTreeGroup.p...",
-  "DamageTypeResistance": [],
-  "Release": true,
-  "SideAvatarHeadIconPath": "SpriteOutput/AvatarIconTeam/1014.png",
-  "WaitingAvatarHeadIconPath": "SpriteOutput/AvatarIconTeam/1014.png",
-  "AvatarCutinImgPath": "SpriteOutput/AvatarCutinFigures/1014.png",
-  "AvatarCutinBgImgPath": "SpriteOutput/AvatarCutinBg/1014.png",
-  "AvatarCutinFrontImgPath": "SpriteOutput/AvatarDrawCard/1014.png",
-  "AvatarCutinIntroText": {
-    "Hash": 4799067612581879871
-  },
-  "AvatarDropOffset": "<list[9]>",
-  "AvatarTrialOffset": [],
-  "PlayerCardOffset": [
-    82,
-    -84,
-    0.77
-  ],
-  "AssistOffset": [
-    70,
-    -72,
-    1.1
-  ],
-  "AssistBgOffset": [
-    108,
-    -300,
-    1
-  ],
-  "AvatarSelfShowOffset": [
-    0,
-    -100,
-    5
-  ]
-}
-```
-
 ### AlleySpecialOrder.json (0.01 MB, 9 条)
 
 **字段** (11): `OrderPic, OrderTips, OrderTipsTime, SpecialOrderContent, SpecialOrderGoods, SpecialOrderID, SpecialOrderReward, SpecialOrderShip, SpecialOrderShopID, SubTitleID, UnlockMission`
@@ -2772,7 +2691,7 @@
 }
 ```
 
-### AvatarDemoGuideGroup.json (0.01 MB, 99 条)
+### AvatarDemoGuideGroup.json (0.01 MB, 101 条)
 
 **字段** (3): `AvatarID, IndexList, StageID`
 
@@ -2826,6 +2745,23 @@
   "PrepareType": "DirectStart",
   "SubMissionID": 802021301,
   "GuideID": 6064
+}
+```
+
+### ActivityAvatarDemo.json (0.01 MB, 76 条)
+
+**字段** (2): `ActivityID, TypeParam`
+
+**首条记录摘要**:
+```json
+{
+  "ActivityID": 20001,
+  "TypeParam": [
+    311020,
+    311060,
+    311090,
+    311050
+  ]
 }
 ```
 
@@ -2944,19 +2880,20 @@
 }
 ```
 
-### ActivityAvatarDemo.json (0.01 MB, 74 条)
+### ActivityQuestRewardTab.json (0.01 MB, 52 条)
 
-**字段** (2): `ActivityID, TypeParam`
+**字段** (3): `QuestTabGroupID, QuestTabGroupName, QuestTabList`
 
 **首条记录摘要**:
 ```json
 {
-  "ActivityID": 20001,
-  "TypeParam": [
-    311020,
-    311060,
-    311090,
-    311050
+  "QuestTabGroupID": 5000701,
+  "QuestTabGroupName": {
+    "Hash": 13747580877814280336
+  },
+  "QuestTabList": [
+    10001,
+    10002
   ]
 }
 ```
@@ -2968,22 +2905,21 @@
 **首条记录摘要**:
 ```json
 {
-  "ID": "Warrior",
   "BaseTypeIcon": "SpriteOutput/AvatarProfessionTattoo/Prof...",
-  "BaseTypeIconMiddle": "SpriteOutput/ProfessionIconMiddle/IconPr...",
+  "BaseTypeIconMiddle": "",
   "BaseTypeIconSmall": "SpriteOutput/ProfessionIconSmall/IconPro...",
   "EquipmentLightMatPath": "UI/UI_Texture/System/ProfessionalLight/U...",
   "Equipment3DTgaPath": "UI/UI3D/LightCone/_dependencies/Textures...",
   "BaseTypeIconPathTalk": "SpriteOutput/TalkIcon/ProfessionIcon/Ico...",
   "BgPath": "SpriteOutput/AvatarProfessionTattoo/Prof...",
-  "LightConeCardBackImagePath": "SpriteOutput/LightConeFigures/DecoLightC...",
+  "LightConeCardBackImagePath": "",
   "BaseTypeText": {
-    "Hash": 10116566940563878966
+    "Hash": 8984227249658527858
   },
   "BaseTypeDesc": {
-    "Hash": 1812126894190082015
+    "Hash": 18049476168542793520
   },
-  "FirstWordText": "Destruction"
+  "FirstWordText": ""
 }
 ```
 
@@ -3014,24 +2950,6 @@
   "FontGrowSize": 256,
   "TextureScale": 1.5,
   "RubyStrRatio": 0.65
-}
-```
-
-### ActivityQuestRewardTab.json (0.01 MB, 51 条)
-
-**字段** (3): `QuestTabGroupID, QuestTabGroupName, QuestTabList`
-
-**首条记录摘要**:
-```json
-{
-  "QuestTabGroupID": 5000701,
-  "QuestTabGroupName": {
-    "Hash": 13747580877814280336
-  },
-  "QuestTabList": [
-    10001,
-    10002
-  ]
 }
 ```
 
@@ -3115,6 +3033,19 @@
 }
 ```
 
+### AtlasUnlockData.json (0.01 MB, 52 条)
+
+**字段** (3): `Conditions, ShowCondition, UnlockID`
+
+**首条记录摘要**:
+```json
+{
+  "UnlockID": 70001,
+  "Conditions": "<list[1]>",
+  "ShowCondition": []
+}
+```
+
 ### ActivityFarmMultipleDrop.json (0.01 MB, 14 条)
 
 **字段** (15): `ActivityModuleID, ActivityPanelBannerText, ActivityThemeID, BannerText, CountRefreshType, CountValue, DropMultiple, HintText, ID, LabelText, MappingInfoBannerText, MultipleDropTypeList, NameText, Priority, Type`
@@ -3150,19 +3081,6 @@
   "MappingInfoBannerText": {
     "Hash": 5116868865959589295
   }
-}
-```
-
-### AtlasUnlockData.json (0.01 MB, 51 条)
-
-**字段** (3): `Conditions, ShowCondition, UnlockID`
-
-**首条记录摘要**:
-```json
-{
-  "UnlockID": 70001,
-  "Conditions": "<list[1]>",
-  "ShowCondition": []
 }
 ```
 
@@ -3282,7 +3200,7 @@
 }
 ```
 
-### ActivityQuestRewardConfig.json (0.01 MB, 48 条)
+### ActivityQuestRewardConfig.json (0.01 MB, 49 条)
 
 **字段** (4): `ActivityModule, ActivityRewardID, FinalRewardQuest, QuestTabGroupList`
 
@@ -3465,6 +3383,46 @@
 }
 ```
 
+### AvatarRelicRecommendLD.json (0.01 MB, 6 条)
+
+**字段** (10): `AvatarID, PropertyList, PropertyList3, PropertyList4, PropertyList5, PropertyList6, ScoreRankList, Set2IDList, Set4IDList, SubAffixPropertyList`
+
+**首条记录摘要**:
+```json
+{
+  "AvatarID": 1014,
+  "Set4IDList": [
+    126,
+    131,
+    122
+  ],
+  "Set2IDList": [
+    328,
+    306,
+    301
+  ],
+  "PropertyList3": "<list[2]>",
+  "PropertyList4": [
+    "AttackAddedRatio",
+    "SpeedDelta"
+  ],
+  "PropertyList5": [
+    "WindAddedRatio",
+    "AttackAddedRatio"
+  ],
+  "PropertyList6": [
+    "AttackAddedRatio",
+    "SPRatioBase"
+  ],
+  "PropertyList": "<list[4]>",
+  "SubAffixPropertyList": "<list[4]>",
+  "ScoreRankList": [
+    336,
+    281
+  ]
+}
+```
+
 ### ActivityRogueAreaConfig.json (0.01 MB, 5 条)
 
 **字段** (26): `ActivityModuleID, AreaEffectIDList, AreaID, BattleAreaGroupID, BattleAreaID, Describe, DisplayMapID, DisplayMonster, DisplayMonster2, Endless_GamePlay, EventID, FigurePath, FigurePath2, FloorID, GamePlay_1, GamePlay_2, GamePlay_3, MazeBuffIDList, MiracleEffectIDList, ParamList_1, ParamList_2, ParamList_3, PlaneID, QuestIDList, StageID, TargetParamList`
@@ -3535,15 +3493,15 @@
 **首条记录摘要**:
 ```json
 {
-  "AvatarID": 1212,
+  "AvatarID": 1004,
   "EnhancedID": 1,
   "JsonPath": "Config/ConfigCharacter/Avatar/Advanced/A...",
   "AIPath": "Config/ConfigAI/ComplexSkillAIGlobalGrou...",
   "SPNeed": {
-    "Value": 140
+    "Value": 120
   },
   "RankIDList": "<list[6]>",
-  "SkillList": "<list[7]>"
+  "SkillList": "<list[6]>"
 }
 ```
 
@@ -3645,6 +3603,19 @@
 }
 ```
 
+### ActivityLoginConfig.json (0.00 MB, 31 条)
+
+**字段** (3): `ActivityModuleID, ID, RewardList`
+
+**首条记录摘要**:
+```json
+{
+  "ID": 1002,
+  "RewardList": "<list[7]>",
+  "ActivityModuleID": 1001402
+}
+```
+
 ### AlleyMission.json (0.00 MB, 48 条)
 
 **字段** (5): `EventEffect, IsMissionTrack, IsUrgent, MissionID, NextMission`
@@ -3696,6 +3667,20 @@
 }
 ```
 
+### AtlasUnlockTextmap.json (0.00 MB, 52 条)
+
+**字段** (2): `UnlockDesc, UnlockID`
+
+**首条记录摘要**:
+```json
+{
+  "UnlockID": 70001,
+  "UnlockDesc": {
+    "Hash": 6465342970467533940
+  }
+}
+```
+
 ### AchievementSeries.json (0.00 MB, 9 条)
 
 **字段** (8): `CopperIconPath, GoldIconPath, IconPath, MainIconPath, Priority, SeriesID, SeriesTitle, SilverIconPath`
@@ -3713,33 +3698,6 @@
   "SilverIconPath": "SpriteOutput/Achievement/LevelTypeIcon/C...",
   "CopperIconPath": "SpriteOutput/Achievement/LevelTypeIcon/C...",
   "Priority": 9
-}
-```
-
-### ActivityLoginConfig.json (0.00 MB, 30 条)
-
-**字段** (3): `ActivityModuleID, ID, RewardList`
-
-**首条记录摘要**:
-```json
-{
-  "ID": 1002,
-  "RewardList": "<list[7]>",
-  "ActivityModuleID": 1001402
-}
-```
-
-### AtlasUnlockTextmap.json (0.00 MB, 51 条)
-
-**字段** (2): `UnlockDesc, UnlockID`
-
-**首条记录摘要**:
-```json
-{
-  "UnlockID": 70001,
-  "UnlockDesc": {
-    "Hash": 6465342970467533940
-  }
 }
 ```
 
@@ -3826,46 +3784,6 @@
   "LikeType": "Dislike",
   "UnlockCycleID": 2,
   "UnlockPhaseID": 2
-}
-```
-
-### AvatarRelicRecommendLD.json (0.00 MB, 4 条)
-
-**字段** (10): `AvatarID, PropertyList, PropertyList3, PropertyList4, PropertyList5, PropertyList6, ScoreRankList, Set2IDList, Set4IDList, SubAffixPropertyList`
-
-**首条记录摘要**:
-```json
-{
-  "AvatarID": 1014,
-  "Set4IDList": [
-    126,
-    131,
-    122
-  ],
-  "Set2IDList": [
-    328,
-    306,
-    301
-  ],
-  "PropertyList3": "<list[2]>",
-  "PropertyList4": [
-    "AttackAddedRatio",
-    "SpeedDelta"
-  ],
-  "PropertyList5": [
-    "WindAddedRatio",
-    "AttackAddedRatio"
-  ],
-  "PropertyList6": [
-    "AttackAddedRatio",
-    "SPRatioBase"
-  ],
-  "PropertyList": "<list[4]>",
-  "SubAffixPropertyList": "<list[4]>",
-  "ScoreRankList": [
-    336,
-    281
-  ]
 }
 ```
 
@@ -3958,30 +3876,6 @@
   "EventEffectID": 11,
   "EventEffectType": "UnlockShip",
   "Param1": 1
-}
-```
-
-### ActivityHotVersionStat.json (0.00 MB, 13 条)
-
-**字段** (9): `ActivityID, DesName, GotoID, ID, ImagePath, Name, ParamList, SortWeight, Type`
-
-**首条记录摘要**:
-```json
-{
-  "ID": 1,
-  "Type": "CycleScore",
-  "ParamList": [
-    40
-  ],
-  "Name": {
-    "Hash": 1454573803436608205
-  },
-  "DesName": {
-    "Hash": 15352498307069338013
-  },
-  "ImagePath": "SpriteOutput/Quest/TabIcon/BtnActivityHo...",
-  "SortWeight": 101,
-  "GotoID": 1523
 }
 ```
 
@@ -4266,6 +4160,30 @@
 {
   "ConstValueName": "AetherDivide_SpiritTypeAllIconPath",
   "Value": "<dict[1]>"
+}
+```
+
+### ActivityHotVersionStat.json (0.00 MB, 12 条)
+
+**字段** (9): `ActivityID, DesName, GotoID, ID, ImagePath, Name, ParamList, SortWeight, Type`
+
+**首条记录摘要**:
+```json
+{
+  "ID": 14,
+  "Type": "CycleScore",
+  "ParamList": [
+    46
+  ],
+  "Name": {
+    "Hash": 9077462599017176868
+  },
+  "DesName": {
+    "Hash": 4819270018576185617
+  },
+  "ImagePath": "SpriteOutput/Quest/TabIcon/BtnActivityHo...",
+  "SortWeight": 101,
+  "GotoID": 1523
 }
 ```
 
@@ -4620,6 +4538,28 @@
 }
 ```
 
+### AdventurePlayerLD.json (0.00 MB, 6 条)
+
+**字段** (7): `AvatarID, DefaultAvatarHeadIconPath, ID, MazeSkillIdList, PlayerJsonPath, PlayerName, PlayerPrefabPath`
+
+**首条记录摘要**:
+```json
+{
+  "ID": 1014,
+  "AvatarID": 1014,
+  "PlayerName": {
+    "Hash": 5352897418621401134
+  },
+  "PlayerPrefabPath": "Characters/CharacterPrefabs/Player/Saber...",
+  "PlayerJsonPath": "Config/ConfigCharacter/LocalPlayer/Local...",
+  "DefaultAvatarHeadIconPath": "SpriteOutput/AvatarIconTeam/1014.png",
+  "MazeSkillIdList": [
+    101401,
+    101402
+  ]
+}
+```
+
 ### ActivityLocalLegendGroup.json (0.00 MB, 5 条)
 
 **字段** (9): `ActivityModuleID, ChallengeStrategy, GroupID, GroupPicPath, GroupTitle, StageMechanism, StageMechanismTitle, TeamBuildTip, TutorialGuideID`
@@ -4859,6 +4799,18 @@
 }
 ```
 
+### AchievementGoogle.json (0.00 MB, 27 条)
+
+**字段** (2): `AchievementID, GoogleID`
+
+**首条记录摘要**:
+```json
+{
+  "AchievementID": 4010101,
+  "GoogleID": "CgkIj4qPpcwKEAIQjAE"
+}
+```
+
 ### AvatarDemoEntrance.json (0.00 MB, 6 条)
 
 **字段** (5): `AvatarID, StageID, TrialRoleAvatarBackPath, TrialRoleAvatarFrontPath, TrialRoleAvatarPath`
@@ -4904,12 +4856,12 @@
 **首条记录摘要**:
 ```json
 {
-  "ID": 1212,
+  "ID": 1004,
   "EnhancedID": 1,
   "PlayerJsonPath": "Config/ConfigCharacter/LocalPlayer/Local...",
   "MazeSkillIdList": [
-    1121201,
-    1121202
+    1100401,
+    1100402
   ]
 }
 ```
@@ -4921,12 +4873,12 @@
 **首条记录摘要**:
 ```json
 {
-  "AvatarID": 1308,
+  "AvatarID": 1220,
   "UltraSkillType": "SpecialSP",
   "SpecialSPSkills": [],
-  "UltraSkillResourcePath": "UI/Battle/Widget/SpecialUltraSP/UltraSPI...",
+  "UltraSkillResourcePath": "UI/Battle/Widget/SpecialUltraSP/1220/Ult...",
   "UltraSkillUse": {
-    "Hash": 11234853928351196098
+    "Hash": 1424012021662042364
   }
 }
 ```
@@ -5012,25 +4964,22 @@
 }
 ```
 
-### AdventurePlayerLD.json (0.00 MB, 4 条)
+### AvatarUseMaterialDataLD.json (0.00 MB, 6 条)
 
-**字段** (7): `AvatarID, DefaultAvatarHeadIconPath, ID, MazeSkillIdList, PlayerJsonPath, PlayerName, PlayerPrefabPath`
+**字段** (9): `AvatarID, BossMaterial, PromotionMaterial, SkillMaterialLarge, SkillMaterialMedium, SkillMaterialSmall, WorldMaterialLarge, WorldMaterialMedium, WorldMaterialSmall`
 
 **首条记录摘要**:
 ```json
 {
-  "ID": 1014,
   "AvatarID": 1014,
-  "PlayerName": {
-    "Hash": 5352897418621401134
-  },
-  "PlayerPrefabPath": "Characters/CharacterPrefabs/Player/Saber...",
-  "PlayerJsonPath": "Config/ConfigCharacter/LocalPlayer/Local...",
-  "DefaultAvatarHeadIconPath": "SpriteOutput/AvatarIconTeam/1014.png",
-  "MazeSkillIdList": [
-    101401,
-    101402
-  ]
+  "PromotionMaterial": 110425,
+  "BossMaterial": 110501,
+  "SkillMaterialSmall": 110181,
+  "SkillMaterialMedium": 110182,
+  "SkillMaterialLarge": 110183,
+  "WorldMaterialSmall": 111011,
+  "WorldMaterialMedium": 111012,
+  "WorldMaterialLarge": 111013
 }
 ```
 
@@ -5052,6 +5001,19 @@
 }
 ```
 
+### ActivityVersionBanner.json (0.00 MB, 22 条)
+
+**字段** (3): `ActivityID, ChapterID, Type`
+
+**首条记录摘要**:
+```json
+{
+  "ActivityID": 80012,
+  "Type": "Gap",
+  "ChapterID": 103005
+}
+```
+
 ### ActivityHipplenOutfit.json (0.00 MB, 17 条)
 
 **字段** (6): `ColorName, IsDefault, ItemID, MaterialID, PartID, Type`
@@ -5063,19 +5025,6 @@
   "PartID": 1,
   "IsDefault": true,
   "ColorName": "Skin1"
-}
-```
-
-### ActivityVersionBanner.json (0.00 MB, 21 条)
-
-**字段** (3): `ActivityID, ChapterID, Type`
-
-**首条记录摘要**:
-```json
-{
-  "ActivityID": 80012,
-  "Type": "Gap",
-  "ChapterID": 103005
 }
 ```
 
@@ -5200,6 +5149,25 @@
   },
   "RealProgress": 1,
   "GotoID": 6280
+}
+```
+
+### AvatarVOLD.json (0.00 MB, 6 条)
+
+**字段** (9): `ActionBegin, ActionBeginAdvantage, ActionBeginHighThreat, LightHit, ReceiveHealing, Revived, StandBy, UltraReady, VOTag`
+
+**首条记录摘要**:
+```json
+{
+  "VOTag": "archer",
+  "ActionBegin": 100,
+  "ActionBeginAdvantage": 100,
+  "ActionBeginHighThreat": 100,
+  "ReceiveHealing": 100,
+  "Revived": 100,
+  "UltraReady": 100,
+  "LightHit": 100,
+  "StandBy": 100
 }
 ```
 
@@ -5328,7 +5296,7 @@
 **首条记录摘要**:
 ```json
 {
-  "AvatarID": 1308,
+  "AvatarID": 1220,
   "ShowPropertyList": [],
   "ShowPropertyInBattleList": [],
   "HidePropertyList": [
@@ -5442,25 +5410,6 @@
 }
 ```
 
-### AvatarUseMaterialDataLD.json (0.00 MB, 4 条)
-
-**字段** (9): `AvatarID, BossMaterial, PromotionMaterial, SkillMaterialLarge, SkillMaterialMedium, SkillMaterialSmall, WorldMaterialLarge, WorldMaterialMedium, WorldMaterialSmall`
-
-**首条记录摘要**:
-```json
-{
-  "AvatarID": 1014,
-  "PromotionMaterial": 110425,
-  "BossMaterial": 110501,
-  "SkillMaterialSmall": 110181,
-  "SkillMaterialMedium": 110182,
-  "SkillMaterialLarge": 110183,
-  "WorldMaterialSmall": 111011,
-  "WorldMaterialMedium": 111012,
-  "WorldMaterialLarge": 111013
-}
-```
-
 ### ActivityReward.json (0.00 MB, 11 条)
 
 **字段** (4): `ActivityRewardID, Count, Reward, RewardIconPath`
@@ -5550,23 +5499,39 @@
 }
 ```
 
-### ActivityHotExtraItem.json (0.00 MB, 5 条)
+### AvatarComefromLD.json (0.00 MB, 6 条)
 
-**字段** (6): `ActivityID, HintDes, ID, ItemDes, ItemID, SortWeight`
+**字段** (6): `ComefromID, Desc, GotoID, GotoParam, ID, Sort`
 
 **首条记录摘要**:
 ```json
 {
-  "ID": 1,
-  "SortWeight": 1,
-  "ItemDes": {
-    "Hash": 12693231996236909825
+  "ID": 1014,
+  "ComefromID": 99,
+  "Sort": 1,
+  "Desc": {
+    "Hash": 18027043526582915644
   },
-  "ItemID": 822,
-  "ActivityID": 50146,
-  "HintDes": {
-    "Hash": 1439870659526122336
-  }
+  "GotoID": 2300,
+  "GotoParam": [
+    1014
+  ]
+}
+```
+
+### AvatarPlayerIconLD.json (0.00 MB, 6 条)
+
+**字段** (6): `AvatarID, ID, ImagePath, Sort, SortType, Type`
+
+**首条记录摘要**:
+```json
+{
+  "ID": 201014,
+  "ImagePath": "SpriteOutput/AvatarRoundIcon/Avatar/1014...",
+  "AvatarID": 1014,
+  "Type": "Avatar",
+  "SortType": 3,
+  "Sort": 340
 }
 ```
 
@@ -5605,25 +5570,6 @@
   "MazeSkillIdList": [
     890101
   ]
-}
-```
-
-### AvatarVOLD.json (0.00 MB, 4 条)
-
-**字段** (9): `ActionBegin, ActionBeginAdvantage, ActionBeginHighThreat, LightHit, ReceiveHealing, Revived, StandBy, UltraReady, VOTag`
-
-**首条记录摘要**:
-```json
-{
-  "VOTag": "saber",
-  "ActionBegin": 100,
-  "ActionBeginAdvantage": 100,
-  "ActionBeginHighThreat": 100,
-  "ReceiveHealing": 100,
-  "Revived": 100,
-  "UltraReady": 100,
-  "LightHit": 100,
-  "StandBy": 100
 }
 ```
 
@@ -5691,9 +5637,9 @@
 **首条记录摘要**:
 ```json
 {
-  "SkillID": 140703,
-  "IsSecretSkillNeed": true,
-  "ReplacePointIconPrefab": ""
+  "SkillID": 1141502,
+  "DisableIconColorHint": true,
+  "ReplacePointIconPrefab": "UI/Avatar/Widget/SkillTreeIconSmall_Over..."
 }
 ```
 
@@ -5876,26 +5822,6 @@
 }
 ```
 
-### AvatarComefromLD.json (0.00 MB, 4 条)
-
-**字段** (6): `ComefromID, Desc, GotoID, GotoParam, ID, Sort`
-
-**首条记录摘要**:
-```json
-{
-  "ID": 1014,
-  "ComefromID": 99,
-  "Sort": 1,
-  "Desc": {
-    "Hash": 18027043526582915644
-  },
-  "GotoID": 2300,
-  "GotoParam": [
-    1014
-  ]
-}
-```
-
 ### ActivityWorldUnlock.json (0.00 MB, 13 条)
 
 **字段** (2): `ActivityID, WorldID`
@@ -5905,22 +5831,6 @@
 {
   "ActivityID": 80014,
   "WorldID": 501
-}
-```
-
-### AvatarPlayerIconLD.json (0.00 MB, 4 条)
-
-**字段** (6): `AvatarID, ID, ImagePath, Sort, SortType, Type`
-
-**首条记录摘要**:
-```json
-{
-  "ID": 201014,
-  "ImagePath": "SpriteOutput/AvatarRoundIcon/Avatar/1014...",
-  "AvatarID": 1014,
-  "Type": "Avatar",
-  "SortType": 3,
-  "Sort": 340
 }
 ```
 
@@ -5936,6 +5846,27 @@
     "Hash": 9008494512777246555
   },
   "DisplayPriority": 1
+}
+```
+
+### ActivityQuestRewardDataLD.json (0.00 MB, 3 条)
+
+**字段** (4): `ActivityModuleID, QuestList, QuestTabID, QuestTabName`
+
+**首条记录摘要**:
+```json
+{
+  "QuestTabID": 10506,
+  "QuestTabName": {
+    "Hash": 16001579418441681852
+  },
+  "QuestList": [
+    6094001,
+    6094002,
+    6094003,
+    6094004
+  ],
+  "ActivityModuleID": 5014701
 }
 ```
 
@@ -6042,6 +5973,25 @@
 }
 ```
 
+### ActivityHotExtraItem.json (0.00 MB, 3 条)
+
+**字段** (6): `ActivityID, HintDes, ID, ItemDes, ItemID, SortWeight`
+
+**首条记录摘要**:
+```json
+{
+  "ID": 6,
+  "SortWeight": 1,
+  "ItemDes": {
+    "Hash": 17674061392420311996
+  },
+  "ItemID": 1515,
+  "HintDes": {
+    "Hash": 4331650688470701609
+  }
+}
+```
+
 ### AetherPassiveSkillType.json (0.00 MB, 4 条)
 
 **字段** (3): `IconPath, Name, PassiveSkillType`
@@ -6064,6 +6014,21 @@
   "ConstValueName": "AetherDivide_OverflowChunk_Recovery",
   "ConstValueType": "Int",
   "Value": "6"
+}
+```
+
+### AvatarDefaultMazeBuffLD.json (0.00 MB, 6 条)
+
+**字段** (3): `DefaultMazeBuffIDList, ID, SkillIndex`
+
+**首条记录摘要**:
+```json
+{
+  "ID": 1014,
+  "SkillIndex": 2,
+  "DefaultMazeBuffIDList": [
+    101401
+  ]
 }
 ```
 
@@ -6091,6 +6056,21 @@
 }
 ```
 
+### AvatarEquipRecommendLD.json (0.00 MB, 6 条)
+
+**字段** (2): `AvatarID, EquipmentList`
+
+**首条记录摘要**:
+```json
+{
+  "AvatarID": 1014,
+  "EquipmentList": [
+    23045,
+    24000
+  ]
+}
+```
+
 ### ActivityHot.json (0.00 MB, 3 条)
 
 **字段** (6): `ActivityID, DesName, ImgPath, RewardReceived, RewardShow, SortWeight`
@@ -6098,9 +6078,9 @@
 **首条记录摘要**:
 ```json
 {
-  "ActivityID": 50142,
+  "ActivityID": 10195,
   "DesName": {
-    "Hash": 17704187413572788112
+    "Hash": 14307763946615392263
   },
   "ImgPath": "",
   "SortWeight": 6003,
@@ -6171,6 +6151,32 @@
   "Value": {
     "IntValue": 123002
   }
+}
+```
+
+### ActivityBangbooNPCSection.json (0.00 MB, 4 条)
+
+**字段** (4): `BDGPDCKLFNF, IMDPJFEGIDF, JAJMHNDBFAF, PKMBNEBAGFG`
+
+**首条记录摘要**:
+```json
+{
+  "IMDPJFEGIDF": 1,
+  "JAJMHNDBFAF": [
+    180
+  ]
+}
+```
+
+### ActivityBangbooPerformance.json (0.00 MB, 8 条)
+
+**字段** (2): `HNPDLANHONH, LLDCHLHNADA`
+
+**首条记录摘要**:
+```json
+{
+  "LLDCHLHNADA": 180,
+  "HNPDLANHONH": 804811740
 }
 ```
 
@@ -6345,10 +6351,10 @@
 **首条记录摘要**:
 ```json
 {
-  "AvatarID": 8007,
-  "AnchorType": "Point21",
-  "AvatarImgPath": "SpriteOutput/AvatarDrawCard/8007_02.png",
-  "ShowSkill": 800708
+  "AvatarID": 1511,
+  "AnchorType": "Point23",
+  "AvatarImgPath": "",
+  "ShowSkill": 151131
 }
 ```
 
@@ -6399,21 +6405,6 @@
 }
 ```
 
-### AvatarDefaultMazeBuffLD.json (0.00 MB, 4 条)
-
-**字段** (3): `DefaultMazeBuffIDList, ID, SkillIndex`
-
-**首条记录摘要**:
-```json
-{
-  "ID": 1014,
-  "SkillIndex": 2,
-  "DefaultMazeBuffIDList": [
-    101401
-  ]
-}
-```
-
 ### AvatarDetailTabConfig.json (0.00 MB, 3 条)
 
 **字段** (3): `ID, IconPath, TabName`
@@ -6436,21 +6427,6 @@
 {
   "ConstValueName": "ActivityFindTrotter_Quest_Reward",
   "Value": "6000081"
-}
-```
-
-### AvatarEquipRecommendLD.json (0.00 MB, 4 条)
-
-**字段** (2): `AvatarID, EquipmentList`
-
-**首条记录摘要**:
-```json
-{
-  "AvatarID": 1014,
-  "EquipmentList": [
-    23045,
-    24000
-  ]
 }
 ```
 
@@ -6660,22 +6636,6 @@
 }
 ```
 
-### ActivityReCollectionConfig.json (0.00 MB, 1 条)
-
-**字段** (4): `ID, IconPath, Name, PrefabPath`
-
-**首条记录摘要**:
-```json
-{
-  "ID": 1,
-  "Name": {
-    "Hash": 4585390657367053661
-  },
-  "PrefabPath": "UI/Quest/ActivityReCollection/ActivityRe...",
-  "IconPath": ""
-}
-```
-
 ### ActivityBenefitV2Config.json (0.00 MB, 1 条)
 
 **字段** (4): `FBJNOBODCLF, JJCIOIKKJEM, LABFIMHODHC, PHFMCACHFIJ`
@@ -6699,6 +6659,25 @@
 {
   "ID": 1,
   "IconPath": "SpriteOutput/MapPics/MapTab/MapFloorTrai..."
+}
+```
+
+### ActivityQuestRewardTabLD.json (0.00 MB, 1 条)
+
+**字段** (3): `QuestTabGroupID, QuestTabGroupName, QuestTabList`
+
+**首条记录摘要**:
+```json
+{
+  "QuestTabGroupID": 5014701,
+  "QuestTabGroupName": {
+    "Hash": 4995528338591941955
+  },
+  "QuestTabList": [
+    10506,
+    10507,
+    10508
+  ]
 }
 ```
 
@@ -6756,6 +6735,22 @@
 }
 ```
 
+### ActivityQuestRewardConfigLD.json (0.00 MB, 1 条)
+
+**字段** (4): `ActivityModule, ActivityRewardID, FinalRewardQuest, QuestTabGroupList`
+
+**首条记录摘要**:
+```json
+{
+  "ActivityRewardID": 50147,
+  "QuestTabGroupList": [
+    5014701
+  ],
+  "FinalRewardQuest": 6094015,
+  "ActivityModule": 5014701
+}
+```
+
 ### AvatarExpItemConfig.json (0.00 MB, 3 条)
 
 **字段** (2): `Exp, ItemID`
@@ -6809,6 +6804,18 @@
 }
 ```
 
+### ActivityPreFarmConfig.json (0.00 MB, 1 条)
+
+**字段** (2): `BHMANHGHNNC, PDFOKODGIJO`
+
+**首条记录摘要**:
+```json
+{
+  "BHMANHGHNNC": 50158,
+  "PDFOKODGIJO": 6093000
+}
+```
+
 ### ActivityModulePunkLord.json (0.00 MB, 1 条)
 
 **字段** (2): `ActivityModuleID, ID`
@@ -6823,13 +6830,23 @@
 
 ### ActivityAvatarConfigLD.json (0.00 MB, 0 条)
 
+### ActivityConfigLD.json (0.00 MB, 0 条)
+
+### ActivityPanelConditionLD.json (0.00 MB, 0 条)
+
+### ActivityPanelLD.json (0.00 MB, 0 条)
+
 ### ActivityRaidSpecialOrder.json (0.00 MB, 0 条)
+
+### ActivityReCollectionConfig.json (0.00 MB, 0 条)
 
 ### ActivityRebateConfig.json (0.00 MB, 0 条)
 
 ### ActivityRebateTriggerConfig.json (0.00 MB, 0 条)
 
 ### ActivityRelicBoxClientConst.json (0.00 MB, 0 条)
+
+### ActivityResidentPanelLD.json (0.00 MB, 0 条)
 
 ### AdventurePlayerEnhancedTest.json (0.00 MB, 0 条)
 
@@ -6860,3 +6877,5 @@
 ### AvatarTestPropertyOverride.json (0.00 MB, 0 条)
 
 ### AvatarTestRankConfig.json (0.00 MB, 0 条)
+
+### AvatarTestUltraSkillConfig.json (0.00 MB, 0 条)
