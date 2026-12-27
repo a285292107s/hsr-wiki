@@ -1,5 +1,5 @@
 {
-  "version": 20,
+  "version": 21,
   "base": "https://act-webstatic.mihoyo.com/puzzle/hkrpg/",
   "entries": {
     "1321": {
@@ -237,6 +237,33 @@
       "textures": {
         "shajin.png": "02fa95ffae9e322b135e49a69906e329_6122537173299014319.png",
         "shajin_2.png": "7d0c51ac7fdbe6a21207587850eb7584_6704447301937375810.png"
+      }
+    },
+    "1514": {
+      "kind": "official",
+      "version": "4.8",
+      "source": "home",
+      "runtime": "4.1",
+      "dir": "pz_aRJfBdxni0/resource/puzzle/2026/12/09/",
+      "atlas": "954b987d42b75065145c3008cf7afbd2_2455295378179942738.atlas",
+      "json": "4d5c963b56d1f5f0090a4c37c23c862c_2638970547616528503.json",
+      "textures": {
+        "艾莲.png": "a54b1cd305ed72862bd4b68ac711ca9e_3936848468146441006.png",
+        "艾莲_2.png": "e8eb5c2465283ee32a100763135a4037_8739335597951385154.png"
+      }
+    },
+    "1515": {
+      "kind": "official",
+      "version": "4.8",
+      "source": "home",
+      "runtime": "4.1",
+      "dir": "pz_aRJfBdxni0/resource/puzzle/2026/12/09/",
+      "atlas": "9049f9ea292cff1df12b4839addf3f18_4567885072217390970.atlas",
+      "json": "df1921fff636857bddaedf867fe80bb6_4699035009957834577.json",
+      "textures": {
+        "耀嘉音立绘.png": "e62ecd3cb7d1b1a85f979660da8c832c_1004331877794431049.png",
+        "耀嘉音立绘_2.png": "ceddd998ec27ace9de069b8ac786d9f3_6882431254110395893.png",
+        "耀嘉音立绘_3.png": "a3c304aeb2ac999436714cfbcdfb27ac_9149696344922879933.png"
       }
     },
     "home-bg": {
