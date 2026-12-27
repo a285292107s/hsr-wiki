@@ -2,6 +2,7 @@ import { computed, onMounted, watch } from 'vue';
 import { useRoute } from 'vue-router';
 import { useAppStore } from '../stores/app';
 import { useDelayedSkeleton } from './use-delayed-skeleton';
+import { useLoadGeneration } from './use-load-generation';
 import { translate } from '../i18n';
 
 export interface DetailViewOptions {
@@ -15,6 +16,7 @@ export interface DetailViewOptions {
 export function useDetailView(options: DetailViewOptions) {
   const route = useRoute();
   const app = useAppStore();
+  const loadGen = useLoadGeneration();
 
   const phase = computed<'loading' | 'error' | 'ready'>(() =>
     options.error() !== null ? 'error' : options.hasData() ? 'ready' : 'loading',
@@ -22,10 +24,12 @@ export function useDetailView(options: DetailViewOptions) {
   const showSkeleton = useDelayedSkeleton(() => phase.value === 'loading');
 
   async function load(id: string): Promise<void> {
+    const gen = loadGen.begin();
     try {
       await options.load(id);
-      options.onLoaded?.();
+      if (loadGen.isCurrent(gen)) options.onLoaded?.();
     } catch {
+      if (!loadGen.isCurrent(gen)) return;
       app.toast('error', translate('common.loadFailed', { msg: options.error() || translate('common.unknownError') }));
     }
   }

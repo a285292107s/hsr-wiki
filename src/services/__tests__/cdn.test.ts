@@ -252,12 +252,12 @@ describe('resolveCdnUri 双源解析', () => {
 
   it('声明 official 且 OFFICIAL_BASE 非空 → 官方优先 + nanoka 回退', async () => {
     const OFF_BASE = 'https://official.example/sr';
-    vi.doMock('../cdn/base', async () => {
-      const actual = await vi.importActual<typeof import('../cdn/base')>('../cdn/base');
+    vi.doMock('../../lib/cdn/base', async () => {
+      const actual = await vi.importActual<typeof import('../../lib/cdn/base')>('../../lib/cdn/base');
       return { ...actual, OFFICIAL_BASE: OFF_BASE };
     });
     vi.resetModules();
-    const { resolveCdnUri: resolveWithOfficial } = await import('../cdn/resolve');
+    const { resolveCdnUri: resolveWithOfficial } = await import('../../lib/cdn/resolve');
     const spec = { nanoka: 'bufficon', official: 'bufficon' };
     const r = resolveWithOfficial('bufficon', 'IconBuffAttackUp.webp', spec);
     expect(r.source).toBe('official');

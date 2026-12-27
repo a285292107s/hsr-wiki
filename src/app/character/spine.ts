@@ -1,4 +1,5 @@
 import { resolveSpine, spineRuntimeFor } from '../../services/api';
+import { isCdnDown } from '../../services/cdn/health';
 import type { SpineResolved } from '../../services/types';
 import { buildOfficialConfig } from '../../spine/config';
 import { createSpinePlayer } from '../../spine/player';
@@ -35,7 +36,7 @@ export function initSpineSceneViewer(
     try {
       const entry = await resolveSpine(sceneKey);
       if (!entry || entry.kind !== 'official-scene') return;
-      const ok = await loadSpineRuntime();
+      const ok = await loadSpineRuntime(isCdnDown);
       if (!ok || cancelled || !container.isConnected) return;
       const lib = getSpineLib();
       if (!lib) return;
@@ -67,7 +68,7 @@ async function renderPlayer(
       : null;
   if (!urls) return false;
   const runtimeVersion: SpineRuntimeVersion = spineRuntimeFor(entry);
-  const ok = await loadSpineRuntime(runtimeVersion);
+  const ok = await loadSpineRuntime(isCdnDown, runtimeVersion);
   if (!ok) return false;
   const player = await createSpinePlayer(
     container,

@@ -37,6 +37,7 @@ export function createDetailCore<T>(): DetailCore<T> {
     error.value = null;
     let submitted = false;
     const submit = (d: T): void => {
+      if (!loadGen.isCurrent(gen)) return;
       data.value = d;
       const title = options?.title?.(d);
       if (title) document.title = title;
@@ -46,9 +47,7 @@ export function createDetailCore<T>(): DetailCore<T> {
       id.value = newId;
       data.value = null;
       const d = await fetch({ isCurrent: () => loadGen.isCurrent(gen), submit });
-      if (submitted) return;
-      if (!loadGen.isCurrent(gen)) return;
-      submit(d);
+      if (!submitted) submit(d);
     } catch (e) {
       if (!loadGen.isCurrent(gen)) return;
       error.value = userErrorDetail(e);
@@ -59,6 +58,7 @@ export function createDetailCore<T>(): DetailCore<T> {
   }
 
   function reset(): void {
+    loadGen.invalidate();
     id.value = '';
     data.value = null;
     loading.value = false;

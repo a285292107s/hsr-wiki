@@ -3,6 +3,7 @@ import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { join, relative, isAbsolute, sep, basename } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { DEFAULT_LOCALE, LOCALES, staticSnapshots } from './snapshot-routes.mjs';
 
 const ROOT = fileURLToPath(new URL('../', import.meta.url));
 
@@ -150,8 +151,6 @@ function pairedTagBlocks(html, tag) {
   return { blocks, all, unclosed: stack.length, orphanCloses };
 }
 
-const DETAIL_ROUTE_PREFIXES = ['character/', 'lightcone/', 'relic/', 'monster/', 'endgame/', 'currency/role/', 'currency/trait/'];
-
 function loadJson(relPath) {
   const p = join(DATA, relPath);
   try {
@@ -174,19 +173,15 @@ const SITEMAP = join(DIST, 'sitemap.xml');
 const LLMS_TXT = join(DIST, 'llms.txt');
 const sha256 = (buf) => createHash('sha256').update(buf).digest('hex');
 
+const staticByFile = new Map(staticSnapshots.map((s) => [s.file, s]));
 function routeOf(file) {
-  const p = relative(PRERENDER, file).split(sep).join('/').replace(/\.html$/i, '');
-  const layeredHome = /^([a-z]{2,3})\/home$/.exec(p);
-  if (layeredHome) return `/${layeredHome[1]}`;
-  return p === 'home' ? '/' : `/${p}`;
+  const path = relative(PRERENDER, file).split(sep).join('/');
+  return staticByFile.get(path)?.href ?? `/${path.replace(/\.html$/i, '')}`;
 }
 
-const LANG_JSON = JSON.parse(readFileSync(join(ROOT, 'tools', 'converter', 'languages.json'), 'utf-8'));
-const LOCALE_CULTURE = Object.fromEntries(
-  (LANG_JSON.languages ?? LANG_JSON).map((l) => [l.code, l.culture ?? l.code]),
-);
-const LOCALE_CULTURE_SIZE = Object.keys(LOCALE_CULTURE).length;
-const DEFAULT_LOCALE = typeof LANG_JSON.default === 'string' ? LANG_JSON.default : 'cn';
+const snapshotRoutes = new Set(snapshotFiles.map(routeOf));
+const staticByHref = new Map(staticSnapshots.map((s) => [s.href, s]));
+const localeCulture = new Map(LOCALES.map((l) => [l.code, l.culture]));
 const catalogEntryExpect = new Map();
 const hanByLocale = new Map();
 const coveredNotes = [];
@@ -297,7 +292,6 @@ const push = (id, title, details) => checks.push({ id, title, ok: details.length
 let sitemapCount = -1;
 {
   const details = [];
-  const snapshotRoutes = new Set(snapshotFiles.map(routeOf));
   if (!existsSync(SITEMAP)) {
     details.push(`sitemap.xml 不存在: ${rel(SITEMAP)}`);
   } else {
@@ -471,6 +465,8 @@ let sitemapCount = -1;
       }
     }
 
+    const page = staticByHref.get(route);
+    const locale = page?.locale ?? DEFAULT_LOCALE;
     const anchors = [...html.matchAll(/<a\b[^>]*\bhref\s*=\s*["']([^"']*)["'][^>]*>/gi)].map((m) => m[1].trim());
     const internal = anchors.filter((h) => h.startsWith('/') || (SITE_ORIGIN && h.startsWith(SITE_ORIGIN + '/')));
     if (internal.length === 0) {
@@ -478,6 +474,12 @@ let sitemapCount = -1;
     }
     const bogus = anchors.filter((h) => !h.startsWith('/') && !/^https?:\/\//i.test(h));
     if (bogus.length > 0) add(`含非法链接 href（禁止 # / JS / 相对路径）: ${bogus.slice(0, 3).join(', ')}`);
+    for (const href of internal) {
+      const path = href.replace(SITE_ORIGIN, '').split(/[?#]/)[0];
+      if (!snapshotRoutes.has(path)) add(`内链未命中快照: ${href}`);
+      const target = staticByHref.get(path);
+      if (target && target.locale !== locale) add(`静态内链语言不符: ${href}（应为 ${locale}）`);
+    }
 
     const text = visibleText(html);
     const rawScan = html
@@ -485,32 +487,24 @@ let sitemapCount = -1;
       .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, ' ')
       .replace(/<!--[\s\S]*?-->/g, ' ');
     const cjk = countCjk(text);
-    const firstSeg = relative(PRERENDER, file).split(sep)[0];
-    const isHanLocale = firstSeg === 'cht' || !/^[a-z]{2,3}$/.test(firstSeg);
-    if (isHanLocale) {
+    if (locale === DEFAULT_LOCALE || locale === 'cht') {
       if (cjk < MIN_CJK_CHARS) add(`去标签正文中文字符 ${cjk} < ${MIN_CJK_CHARS}（服务端 HTML 必须有正文）`);
     } else {
       const textLen = text.replace(/\s+/g, '').length;
       if (textLen < MIN_CJK_CHARS) add(`去标签正文长度 ${textLen} < ${MIN_CJK_CHARS}（服务端 HTML 必须有正文）`);
     }
 
-    if (!isHanLocale) {
-      const loc = firstSeg;
-      const culture = LOCALE_CULTURE[loc];
-      if (!culture) {
-        add(`未在 languages.json 中找到语言 ${loc}（前缀目录必须与语言清单同源）`);
-      } else {
-        const langAttr = (html.match(/<html[^>]*\slang="([^"]*)"/i) || [])[1];
-        if (langAttr !== culture) {
-          add(`<html lang> 为 ${langAttr ?? '(缺失)'}，应为 ${culture}（languages.json 的 culture）`);
-        }
+    if (page) {
+      const expected = new Map(staticSnapshots.filter((s) => s.route === page.route)
+        .map((s) => [localeCulture.get(s.locale), SITE_ORIGIN + s.href]));
+      expected.set('x-default', SITE_ORIGIN + page.route);
+      for (const [tag] of html.matchAll(/<link\b[^>]*\brel="alternate"[^>]*>/gi)) {
+        const code = tag.match(/\bhreflang="([^"]+)"/i)?.[1];
+        const href = linkHref(tag, 'alternate');
+        if (!expected.has(code) || expected.get(code) !== href) add(`hreflang 错误或重复: ${code} → ${href}`);
+        expected.delete(code);
       }
-      const alts = [...html.matchAll(/<link[^>]*rel="alternate"[^>]*hreflang="([^"]+)"/gi)].map((m) => m[1]);
-      if (alts.length !== LOCALE_CULTURE_SIZE + 1) {
-        add(`hreflang 有 ${alts.length} 条，应为 ${LOCALE_CULTURE_SIZE} 语言 + x-default = ${LOCALE_CULTURE_SIZE + 1} 条`);
-      } else if (!alts.includes('x-default')) {
-        add('hreflang 缺 x-default（缺省语言回退）');
-      }
+      if (expected.size) add(`缺 hreflang: ${[...expected.keys()].join(', ')}`);
     }
 
     const canonPath = (linkHref(html, 'canonical') ?? '').replace(/^https?:\/\/[^/]+/, '');
@@ -526,14 +520,15 @@ let sitemapCount = -1;
     if (canonPath && !ldPaths.includes(canonPath)) {
       add(`JSON-LD 内嵌 URL 里没有本页 canonical 路径 ${canonPath}（前缀改写疑似整份缺失）`);
     }
-    if (!isHanLocale) {
-      const outside = ldPaths.filter((p) => p !== '/' && p !== `/${firstSeg}` && !p.startsWith(`/${firstSeg}/`));
+    if (locale !== DEFAULT_LOCALE) {
+      const outside = ldPaths.filter((p) => p !== '/' && p !== `/${locale}` && !p.startsWith(`/${locale}/`));
       if (outside.length > 0) {
-        add(`JSON-LD 内嵌 URL 不在本语言 /${firstSeg} 下（站点根 / 除外）${outside.length} 处: ${outside.slice(0, 3).join(', ')}（canonical ${canonPath}）`);
+        add(`JSON-LD 内嵌 URL 不在本语言 /${locale} 下（站点根 / 除外）${outside.length} 处: ${outside.slice(0, 3).join(', ')}（canonical ${canonPath}）`);
       }
     }
 
     const langAttrAny = (html.match(/<html[^>]*\slang="([^"]*)"/i) || [])[1] || '';
+    if (langAttrAny !== localeCulture.get(locale)) add(`<html lang> 为 ${langAttrAny}，应为 ${localeCulture.get(locale)}`);
     const ogImage = (html.match(/<meta[^>]*property="og:image"[^>]*content="([^"]*)"/i) || [])[1] || '';
     if (!ogImage) add('缺 og:image（分享出去只有纯文字卡片）');
     else if (!ogImage.startsWith(`${SITE_ORIGIN}/`)) add(`og:image 非同源: ${ogImage}`);
@@ -551,10 +546,10 @@ let sitemapCount = -1;
       add('未能抽取 nk-snapshot 正文（标记缺失或正文为空）——所有基于正文的断言都会静默失效');
     }
 
-    if (!isHanLocale && !HAN_SCRIPT_LOCALES.has(firstSeg)) {
+    if (!HAN_SCRIPT_LOCALES.has(locale)) {
       const hanRuns = bodyText.match(/[\u4e00-\u9fff]+/g) ?? [];
       const hanCount = hanRuns.filter((r) => '星铁档案馆'.indexOf(r) === -1).length;
-      if (hanCount > 0) hanByLocale.set(firstSeg, (hanByLocale.get(firstSeg) ?? 0) + 1);
+      if (hanCount > 0) hanByLocale.set(locale, (hanByLocale.get(locale) ?? 0) + 1);
     }
 
     const h1 = tagText(html, /<h1\b[^>]*>([\s\S]*?)<\/h1>/i);
@@ -710,9 +705,8 @@ let sitemapCount = -1;
       add(`入口 <script src> 与 dist/index.html 不一致: [${scripts.join(', ')}] ≠ [${entryScripts.join(', ')}]`);
     }
 
-    const relNoExt = relative(PRERENDER, file).split(sep).join('/').replace(/\.html$/i, '');
     const marks = countEntryMarks(html);
-    if (DETAIL_ROUTE_PREFIXES.some((p) => relNoExt.startsWith(p))) {
+    if (!page) {
       if (marks > 0) add(`详情页出现 ${marks} 个 nk-snapshot__entry（契约 §3：该类名仅用于目录条目清单）`);
     }
   }
@@ -737,24 +731,28 @@ let sitemapCount = -1;
 {
   const details = [];
 
-  const singleFamilies = [
-    ['home', 'home.html', '/'],
-    ['character', 'character.html', '/character'],
-    ['lightcone', 'lightcone.html', '/lightcone'],
-    ['relic', 'relic.html', '/relic'],
-    ['monster', 'monster.html', '/monster'],
-    ['endgame', 'endgame.html', '/endgame'],
-    ['endgame/maze', 'endgame/maze.html', '/endgame/maze'],
-    ['endgame/story', 'endgame/story.html', '/endgame/story'],
-    ['endgame/boss', 'endgame/boss.html', '/endgame/boss'],
-    ['endgame/peak', 'endgame/peak.html', '/endgame/peak'],
-    ['currency', 'currency.html', '/currency'],
-    ['currency/role', 'currency/role.html', '/currency/role'],
-    ['currency/item', 'currency/item.html', '/currency/item'],
-    ['currency/buff', 'currency/buff.html', '/currency/buff'],
-    ['currency/augment', 'currency/augment.html', '/currency/augment'],
-    ['currency/trait', 'currency/trait.html', '/currency/trait'],
-  ];
+  const { rewrites } = JSON.parse(readFileSync(join(ROOT, 'vercel.json'), 'utf8'));
+  const fallback = rewrites.findIndex((r) => r.destination === '/prerender/_shell.html');
+  if (fallback < 0) details.push('vercel.json 缺少 SPA 外壳兜底规则');
+  const delivered = new Map();
+  for (const { source, destination } of rewrites.slice(0, fallback)) {
+    const lang = source.match(/^\/:lang\(([a-z|]+)\)(.*)$/);
+    if (lang) {
+      for (const code of lang[1].split('|')) {
+        const href = `/${code}${lang[2]}`;
+        if (delivered.has(href)) details.push(`重复 rewrite: ${href}`);
+        delivered.set(href, destination.replace(':lang', code));
+      }
+    } else if (!source.includes(':') && destination.startsWith('/prerender/')) {
+      if (delivered.has(source)) details.push(`重复 rewrite: ${source}`);
+      delivered.set(source, destination);
+    }
+  }
+  for (const { href, file } of staticSnapshots) {
+    if (delivered.get(href) !== `/prerender/${file}`) details.push(`vercel.json 缺失或错误 rewrite: ${href} → /prerender/${file}`);
+    delivered.delete(href);
+  }
+  if (delivered.size) details.push(`未登记的静态 rewrite: ${[...delivered.keys()].join(', ')}`);
 
   const idFamilyDefs = [
     ['character', 'character', 'characters.json', (j) => j.filter((x) => x && x.name).map((x) => String(x.id))],
@@ -773,7 +771,6 @@ let sitemapCount = -1;
   ];
 
   const families = [];
-  for (const [id, file, route] of singleFamilies) families.push({ kind: 'single', id, file, route });
   for (const [id, dir, dataFile, pick] of idFamilyDefs) {
     const loaded = loadJson(dataFile);
     if (!loaded.ok) {
@@ -803,20 +800,17 @@ let sitemapCount = -1;
   }
 
   const observedSingle = new Set();
-  const observedIds = new Map(families.filter((f) => f.kind === 'ids').map((f) => [f.id, new Set()]));
+  const observedIds = new Map(families.map((f) => [f.id, new Set()]));
   const strays = [];
   for (const file of snapshotFiles) {
-    const relNoExt = relative(PRERENDER, file).split(sep).join('/').replace(/\.html$/i, '');
-    if (/^(en|cht|de|es|fr|id|jp|kr|pt|ru|th|vi)\//.test(relNoExt)) {
+    const path = relative(PRERENDER, file).split(sep).join('/');
+    if (staticByFile.has(path)) {
+      observedSingle.add(path);
       continue;
     }
-    const single = families.find((f) => f.kind === 'single' && f.file.replace(/\.html$/i, '') === relNoExt);
-    if (single) {
-      observedSingle.add(single.id);
-      continue;
-    }
+    const relNoExt = path.replace(/\.html$/i, '');
     const idsFam = families.find(
-      (f) => f.kind === 'ids' && relNoExt.startsWith(f.dir + '/') && !relNoExt.slice(f.dir.length + 1).includes('/'),
+      (f) => relNoExt.startsWith(f.dir + '/') && !relNoExt.slice(f.dir.length + 1).includes('/'),
     );
     if (idsFam) {
       observedIds.get(idsFam.id).add(relNoExt.slice(idsFam.dir.length + 1));
@@ -825,16 +819,15 @@ let sitemapCount = -1;
     strays.push(relNoExt + '.html');
   }
 
-  const missingSingles = families.filter((f) => f.kind === 'single' && !observedSingle.has(f.id));
+  const missingSingles = staticSnapshots.filter((s) => !observedSingle.has(s.file));
   if (missingSingles.length > 0) {
     details.push(
-      `缺 ${missingSingles.length} 个单页快照: ${missingSingles.map((f) => `prerender/${f.file}（路由 ${f.route}）`).join(', ')}`,
+      `缺 ${missingSingles.length} 个单页快照: ${missingSingles.slice(0, 8).map((s) => `prerender/${s.file}（路由 ${s.href}）`).join(', ')}`,
     );
   }
 
   const covered = [];
   for (const f of families) {
-    if (f.kind !== 'ids') continue;
     const obs = observedIds.get(f.id);
     if (!f.expected) {
       covered.push(`${f.id}=${obs.size}(数据不可用)`);
@@ -852,41 +845,9 @@ let sitemapCount = -1;
 
   if (strays.length > 0) details.push(`未登记快照 ${strays.length} 个（不在契约 §2 路由表内）: ${strays.slice(0, 8).join(', ')}`);
 
-  const expectedTotal =
-    families.filter((f) => f.kind === 'single').length +
-    families.filter((f) => f.kind === 'ids' && f.expected).reduce((n, f) => n + f.expected.size, 0);
-  const LAYERED_LOCALES = ['en', 'cht', 'de', 'es', 'fr', 'id', 'jp', 'kr', 'pt', 'ru', 'th', 'vi'];
-  const LAYERED_FILES = [
-    'home.html', 'character.html', 'lightcone.html', 'relic.html', 'monster.html',
-    'endgame.html', 'endgame/maze.html', 'endgame/story.html', 'endgame/boss.html', 'endgame/peak.html',
-    'currency.html', 'currency/role.html', 'currency/item.html', 'currency/buff.html',
-    'currency/augment.html', 'currency/trait.html',
-  ];
-  const layeredSeen = new Set();
-  for (const f of snapshotFiles) {
-    const relNoExt = relative(PRERENDER, f).split(sep).join('/');
-    const seg = relNoExt.split('/')[0];
-    if (LAYERED_LOCALES.includes(seg)) layeredSeen.add(relNoExt);
-  }
-  if (layeredSeen.size > 0) {
-    const missingLayered = [];
-    for (const loc of LAYERED_LOCALES) {
-      for (const file of LAYERED_FILES) {
-        if (!layeredSeen.has(`${loc}/${file}`)) missingLayered.push(`${loc}/${file}`);
-      }
-    }
-    if (missingLayered.length > 0) {
-      details.push(
-        `分层快照缺 ${missingLayered.length}/${LAYERED_LOCALES.length * LAYERED_FILES.length} 个（语言 × 分层家族）: ` +
-        `${missingLayered.slice(0, 8).join(', ')}${missingLayered.length > 8 ? ' …' : ''}`,
-      );
-    }
-  }
-  const layeredTotal = layeredSeen.size > 0 ? LAYERED_LOCALES.length * LAYERED_FILES.length : 0;
-  if (details.length === 0 && snapshotFiles.length !== expectedTotal + layeredTotal) {
-    details.push(
-      `快照总数 ${snapshotFiles.length} ≠ 预期 ${expectedTotal}${layeredTotal ? ` + 分层 ${layeredTotal}` : ''}`,
-    );
+  const expectedTotal = staticSnapshots.length + families.reduce((n, f) => n + (f.expected?.size ?? 0), 0);
+  if (details.length === 0 && snapshotFiles.length !== expectedTotal) {
+    details.push(`快照总数 ${snapshotFiles.length} ≠ 预期 ${expectedTotal}`);
   }
 
   if (hanByLocale.size > 0) {
@@ -908,7 +869,7 @@ let sitemapCount = -1;
   }
 
   const title = details.length === 0
-    ? `覆盖率（数据实时统计一致：${covered.join(' ')}，单页 ${observedSingle.size}/${singleFamilies.length}）`
+    ? `覆盖率（数据实时统计一致：${covered.join(' ')}，单页 ${observedSingle.size}/${staticSnapshots.length}）`
     : '覆盖率（数据实时统计不一致 / 分层快照汉字残留回涨）';
   push('4', title, details);
 }

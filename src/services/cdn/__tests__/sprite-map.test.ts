@@ -77,9 +77,8 @@ describe('sprite-map 路由（ADR 0070）', () => {
 
 describe('sprite-map 与 CDN_CATEGORIES 对齐', () => {
   it('CDN_CATEGORIES 与 sprite-map 分类名对齐（uiart 走独立解析器，不在 CDN_CATEGORIES）', async () => {
-    const { CDN_CATEGORIES } = await import('../base');
+    const { CDN_CATEGORIES } = await import('../../../lib/cdn/base');
     const cdn = Object.keys(CDN_CATEGORIES).sort();
-    // uiart 由 services/cdn/uiart.ts 独立解析（官方 CDN 透传），不进 CDN_CATEGORIES
     const map = SPRITE_MAP_CATEGORIES.filter((c) => c !== 'uiart').sort();
     expect(map).toEqual(cdn);
     expect(SPRITE_MAP_CATEGORIES).toContain('uiart');

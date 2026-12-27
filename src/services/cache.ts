@@ -3,11 +3,11 @@ import { NkError } from '../lib/errors';
 const FETCH_TIMEOUT = 15000;
 const MEM_MAX = 80;
 
-async function requestText(url: string): Promise<string> {
+async function requestText(url: string, cache?: RequestCache): Promise<string> {
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), FETCH_TIMEOUT);
   try {
-    const r = await fetch(url, { signal: ctrl.signal });
+    const r = await fetch(url, { signal: ctrl.signal, cache });
     if (!r.ok) throw new NkError(`HTTP ${r.status}: ${url}`, true);
     return await r.text();
   } catch (e) {
@@ -21,8 +21,8 @@ async function requestText(url: string): Promise<string> {
   }
 }
 
-export async function fetchJSON<T>(url: string): Promise<T> {
-  const text = await requestText(url);
+export async function fetchJSON<T>(url: string, cache?: RequestCache): Promise<T> {
+  const text = await requestText(url, cache);
   try {
     return JSON.parse(text) as T;
   } catch {
@@ -77,6 +77,10 @@ export function memHas(key: string): boolean {
 
 export function memStore(key: string, data: unknown): void {
   memSet(key, data);
+}
+
+export function invalidateCachedValue(key: string, stale: unknown): void {
+  if (mem.get(key) === stale) mem.delete(key);
 }
 
 const pending = new Map<string, Promise<unknown>>();

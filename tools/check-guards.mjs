@@ -6,6 +6,7 @@ import { join } from 'node:path';
 const ROOT = fileURLToPath(new URL('../', import.meta.url));
 
 const GUARDS = [
+  ['check-layers.mjs'],
   ['check-colors.mjs', '--strict'],
   ['check-spine-manifest.mjs'],
   ['check-contrast.mjs', '--strict'],

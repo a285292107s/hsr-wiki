@@ -8,6 +8,7 @@ import {
 import { buildOfficialConfig } from '../../spine/config';
 import { disposePlayer, pickAnimName, spawnPlayer } from '../../spine/player';
 import { getSpineCtor, loadSpineRuntime } from '../../spine/runtime';
+import { isCdnDown } from '../../services/cdn/health';
 export { analyzePixels, type PixelAnalysis } from './pixels';
 import { analyzePixels } from './pixels';
 
@@ -98,7 +99,7 @@ export function runtimeVersionFor(resolved: SpineResolved): SpineRuntimeVersion 
 export async function ensureSpineCtor(resolved: SpineResolved): Promise<SpinePlayerCtor | null> {
   const version = runtimeVersionFor(resolved);
   if (!getSpineCtor(version)) {
-    const ok = await loadSpineRuntime(version);
+    const ok = await loadSpineRuntime(isCdnDown, version);
     if (!ok) return null;
   }
   return getSpineCtor(version);

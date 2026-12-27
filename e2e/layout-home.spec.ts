@@ -506,8 +506,8 @@ test.describe('布局验收：常规主题', () => {
 
   test('首页 /：加载期给骨架、索引全失败给错误态且可重试，都不冒充空态', { tag: ['@visual-detail', '@viewport-pinned'] }, async ({ page }) => {
     const { assertNoErrors } = collectConsoleIssues(page);
-    const INDEXES = '**/data/cn/*.json';
-    const isIndex = (url: string) => /(characters|light_cones|relics)\.json$/.test(url);
+    const INDEXES = '**/data/cn/*.json*';
+    const isIndex = (url: string) => /(characters|light_cones|relics)\.json$/.test(new URL(url).pathname);
 
     await page.setViewportSize({ width: 1440, height: 900 });
 
@@ -578,7 +578,7 @@ test.describe('布局验收：常规主题', () => {
 
   test('首页 /：三分区皆无增量时只显示一行空态', { tag: ['@visual-detail', '@viewport-pinned'] }, async ({ page }) => {
     const { assertNoErrors } = collectConsoleIssues(page);
-    await page.route('**/data/cn/version.json', (route) =>
+    await page.route('**/data/cn/version.json*', (route) =>
       route.fulfill({
         contentType: 'application/json',
         body: JSON.stringify({ game_version: '9.9.9', version_label: '9.9.9', synced_at: '2026-01-01' }),
@@ -602,16 +602,16 @@ test.describe('布局验收：常规主题', () => {
     const { assertNoErrors } = collectConsoleIssues(page);
     const index = <T extends { release_version?: string; rarity?: number }>(file: string) =>
       readJson<T[]>(file).filter((item) => String(item.release_version ?? '').trim() === '4.5' && Number(item.rarity) === 5);
-    await page.route('**/data/cn/version.json', (route) =>
+    await page.route('**/data/cn/version.json*', (route) =>
       route.fulfill({
         contentType: 'application/json',
         body: JSON.stringify({ game_version: '4.5.0', version_label: '4.5', synced_at: '2026-09-01' }),
       }),
     );
-    await page.route('**/data/cn/characters.json', (route) =>
+    await page.route('**/data/cn/characters.json*', (route) =>
       route.fulfill({ contentType: 'application/json', body: JSON.stringify(index('public/data/cn/characters.json')) }),
     );
-    await page.route('**/data/cn/light_cones.json', (route) =>
+    await page.route('**/data/cn/light_cones.json*', (route) =>
       route.fulfill({ contentType: 'application/json', body: JSON.stringify(index('public/data/cn/light_cones.json')) }),
     );
     await page.setViewportSize({ width: 1440, height: 900 });
@@ -663,16 +663,16 @@ test.describe('布局验收：常规主题', () => {
   test('首页 /：prefers-reduced-motion 下封面不自动轮换，手动切换仍可用', { tag: ['@visual-detail', '@viewport-pinned'] }, async ({ page }) => {
     const index = <T extends { release_version?: string; rarity?: number }>(file: string) =>
       readJson<T[]>(file).filter((item) => String(item.release_version ?? '').trim() === '4.5' && Number(item.rarity) === 5);
-    await page.route('**/data/cn/version.json', (route) =>
+    await page.route('**/data/cn/version.json*', (route) =>
       route.fulfill({
         contentType: 'application/json',
         body: JSON.stringify({ game_version: '4.5.0', version_label: '4.5', synced_at: '2026-09-01' }),
       }),
     );
-    await page.route('**/data/cn/characters.json', (route) =>
+    await page.route('**/data/cn/characters.json*', (route) =>
       route.fulfill({ contentType: 'application/json', body: JSON.stringify(index('public/data/cn/characters.json')) }),
     );
-    await page.route('**/data/cn/light_cones.json', (route) =>
+    await page.route('**/data/cn/light_cones.json*', (route) =>
       route.fulfill({ contentType: 'application/json', body: JSON.stringify(index('public/data/cn/light_cones.json')) }),
     );
     await page.emulateMedia({ reducedMotion: 'reduce' });

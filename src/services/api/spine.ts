@@ -1,7 +1,7 @@
 import { CDN, SPINE_MANIFEST_VERSION } from '../../lib/constants';
 import { cachedFetch } from '../cache';
 import type { SpineOfficialManifest, SpineNanokaManifest, SpineResolved, SpineRuntimeVersion, SpineSource } from '../types';
-import { LOCAL_DATA_BASE } from './base';
+import { dataUrl, LOCAL_DATA_BASE } from './base';
 
 const SPINE_OFFICIAL_KEY = `spine_manifest_official_v${SPINE_MANIFEST_VERSION}`;
 const SPINE_NANOKA_KEY = `spine_manifest_nanoka_v${SPINE_MANIFEST_VERSION}`;
@@ -11,11 +11,11 @@ export function expandSpineUrl(base: string, dir: string, file: string): string 
 }
 
 export function loadSpineOfficialManifest(): Promise<SpineOfficialManifest> {
-  return cachedFetch<SpineOfficialManifest>(`${LOCAL_DATA_BASE}/spine-manifest-official.json`, SPINE_OFFICIAL_KEY);
+  return cachedFetch<SpineOfficialManifest>(dataUrl(LOCAL_DATA_BASE, 'spine-manifest-official.json'), SPINE_OFFICIAL_KEY);
 }
 
 export function loadSpineNanokaManifest(): Promise<SpineNanokaManifest> {
-  return cachedFetch<SpineNanokaManifest>(`${LOCAL_DATA_BASE}/spine-manifest-nanoka.json`, SPINE_NANOKA_KEY);
+  return cachedFetch<SpineNanokaManifest>(dataUrl(LOCAL_DATA_BASE, 'spine-manifest-nanoka.json'), SPINE_NANOKA_KEY);
 }
 
 export async function loadSpineManifests(): Promise<{
@@ -56,7 +56,7 @@ export async function resolveSpineSource(spineKey: string): Promise<SpineSource 
 }
 
 async function resolveOfficial(spineKey: string): Promise<SpineResolved | null> {
-  const manifest = await cachedFetch<SpineOfficialManifest>(`${LOCAL_DATA_BASE}/spine-manifest-official.json`, SPINE_OFFICIAL_KEY);
+  const manifest = await loadSpineOfficialManifest();
   const entry = manifest && manifest.entries && manifest.entries[spineKey];
   if (!entry) return null;
   if (entry.kind === 'official-scene') {
@@ -76,7 +76,7 @@ async function resolveOfficial(spineKey: string): Promise<SpineResolved | null> 
 }
 
 async function resolveNanoka(spineKey: string): Promise<SpineResolved | null> {
-  const manifest = await cachedFetch<SpineNanokaManifest>(`${LOCAL_DATA_BASE}/spine-manifest-nanoka.json`, SPINE_NANOKA_KEY);
+  const manifest = await loadSpineNanokaManifest();
   const entry = manifest && manifest.entries && manifest.entries[spineKey];
   if (!entry || entry.kind !== 'skel') return null;
   const parts = String(entry.name).split('|').filter(Boolean);
@@ -103,7 +103,7 @@ function expandTextures(base: string, dir: string, textures: Record<string, stri
 
 export async function loadSpineSceneKeys(): Promise<string[]> {
   try {
-    const manifest = await cachedFetch<SpineOfficialManifest>(`${LOCAL_DATA_BASE}/spine-manifest-official.json`, SPINE_OFFICIAL_KEY);
+    const manifest = await loadSpineOfficialManifest();
     if (!manifest || !manifest.entries) return [];
     return Object.entries(manifest.entries)
       .filter(([, v]) => v.kind === 'official-scene')

@@ -3,32 +3,25 @@
 > 事实依据（检索结论 + 证据强度；**外部快照、含检索日期、会过期**）见 [docs/audit/AI检索入口事实清单.md](../audit/AI检索入口事实清单.md)；本站据此踩过的坑与判据见 [docs/memory/ai-visibility.md](../memory/ai-visibility.md)。
 > 本文是**实现契约**：产物路径、路由覆盖、生成规则、守卫断言。改动本文件即改动生成器与守卫的接口，三者必须同步。
 
-- **分层多语言快照（用户裁决 B）已落地**：非条目级页面 × 13 语言（首页 / 各目录页 / 4 个玩法枢纽共 16 条路由；缺省语言落根路径，12 个非缺省语言落 `/<locale>/` 前缀 = 192 份分层快照），条目级详情页仍只做缺省语言。生成期默认开启（无开关）；`dist/prerender` 与 `sitemap.xml` 一一对应，总数由守卫按数据实时统计（不在此固化会随 data-sync 漂移的数量）。
+[静态可索引路由清单](../../tools/indexable-routes.json)登记首页、目录和玩法枢纽的无前缀路径。[快照路径模块](../../tools/snapshot-routes.mjs)按[语言清单](../../tools/converter/languages.json)展开所有语言的 URL 和文件名。条目详情只生成缺省语言快照，ID 来自数据文件。
 
-**契约三件套（新增可索引路由必须同步）**：
-1. **快照**：`node tools/gen-ai-endpoints.mjs`（`pnpm build` 末步）；
-2. **rewrite**：`vercel.json` 在 catch-all 之前有 16 条 `/:lang(en|cht|de|es|fr|id|jp|kr|pt|ru|th|vi)<route>` → `/prerender/:lang<route>.html`（首页 → `:lang/home.html`，因为真实 URL 是 `/<lang>` 而非 `/<lang>/home`）；
-3. **sitemap**：由快照路由一一生成（守卫校验一一对应）。
+新增可索引静态页时，在清单登记路径，补齐 Vue 路由、页面生成和 `vercel.json` 中的缺省与多语言 rewrite。[路由测试](../../src/app/router/__tests__/registry.test.ts)双向比对清单和 Vue 公开静态路由（含枚举型玩法路由）。生成器从快照生成 sitemap。
 
 **守卫口径（`tools/check-ai-endpoints.mjs`，均经反向验证）**：
 - `routeOf()` 对 `<locale>/home.html` 返回 `/<locale>`（否则 sitemap/canonical 校验全错）；
 - 正文长度判据**语言感知**：缺省语言与 `cht` 看汉字数，分层非 Han 语言看去标签可见文本长度（同样拦「空壳 HTML」）；
-- `<locale>/…` 不计入「未登记快照」，其覆盖由**分层总数断言**单独校验（语言集合与 `vercel.json` 前缀改写同源，12 × 16 = 192，缺项逐个列出）；
-- 每页 `<html lang>` 必须等于 `languages.json` 的 `culture`；hreflang 必须 **13 语言 + `x-default` = 14 条**，且**取值是 `culture`（BCP 47）而不是上游 `TextLanguageKey`**——`cht` / `jp` / `kr` 不是语言码（应为 `zh-TW` / `ja-JP` / `ko-KR`），Google 对无法识别的 hreflang 值**整条忽略**，条数断言查不出这种「值非法」；
+- 预期静态快照取路由与语言的笛卡尔积。无论实际生成多少份，均逐一校验文件、兜底规则之前的静态 rewrite 及其目标，拒绝多余或缺失项。
+- 正文站内链接必须命中快照。面包屑、列表和「查看全部」指向静态页时沿用当前语言，指向详情时使用无前缀路径。例如英文首页链接到 `/en/character`，角色详情链接到 `/character/1001`。
+- 每页 `<html lang>` 取语言清单的 `culture`。每份静态页的 hreflang 必须逐项对应所有语言的 `culture` 和同一路由的绝对 URL，另有一条 `x-default` 指向缺省页。重复、遗漏和错配都阻断构建。
 - JSON-LD 内嵌 `@id`/`url` 不得指向**别的语言前缀**；
 - **汉字残留判据按脚本划界，不按「非缺省语言」**：`cn` / `cht` / `jp` / `kr` 都合法使用汉字（日文汉字；韩国官方韩文用汉字注音，如 `세검(細劍)`），对其判残留会全量误红（实测 jp 19/19、kr 5/19 命中）；其余语言的分层快照**正文**出现汉字即残留，走 `tools/ai-han-baseline.json` 棘轮（只降不升）。**边界**：jp/kr 的「合法汉字」与「中文残留」用码点范围分不开，本断言不覆盖这两种语言。
 - **正文类断言必须先证明「抽取命中了目标」**：快照正文只取 `.nk-snapshot` 之后的部分（整页 `visibleText` 含 SPA 外壳的固定中文，会把每个语言的每份快照都算成命中）。**抽取为空串即判红**——曾因正则写死三层 `</div>` 收尾而快照只有两层，抽取恒空 ⇒ 汉字断言与其棘轮长期静默失效（`tools/ai-han-baseline.json` 从未落盘，看上去反而像「残留为 0」）。
 - 取值路径一致性：语言包里的字面 `\n` 必须还原为换行（此前缺省语言路径会还原、pack 路径原样输出 ⇒ 非缺省语言正文出现字面 `\n`）。
 
-
-**当前状态**：分层语言展开**无条件全量**（曾经的 `NK_SNAPSHOT_LOCALES` 开关已去掉）：非条目级路由 × 13 语言 + 条目级详情页仅缺省语言；快照数、sitemap URL 数由守卫一一对应断言，不写死。
-
-**已完成（曾列为待办，均已落地）**：语言展开无条件全量（`NK_SNAPSHOT_LOCALES` 开关已去掉）；`vercel.json` 前缀**模式化改写**（16 条覆盖 12 个前缀）；`tools/check-ai-endpoints.mjs` 的分层断言（分层总数 / 每页 `<html lang>` / hreflang 完备性 / JSON-LD URL 与 canonical 同路径）；非汉字脚本语言的分层快照正文汉字残留**已归零**（见下「验收判据」）。
-
 **验收判据**：汉字脚本语言（`cn` / `cht` / `jp` / `kr`）以外的分层快照**正文**汉字残留为 0（品牌名 `星铁档案馆` 除外）。判据已固化为 `check-ai-endpoints.mjs` 的棘轮断言 + 「抽取非空」兜底，不再依赖临时探针。
 
 
-本站是纯 CSR：所有 URL（含详情页）返回同一份空壳 `index.html`，服务端 HTML 里 **0 个正文字符、0 条内链**。
+Vue 应用采用客户端渲染。仅投递 SPA 外壳时，服务端 HTML 缺少可读正文和内链。
 Vercel × MERJ 对 OpenAI 爬虫 5 亿请求的实测为 **零次 JS 执行**；Googlebot 与 GPTBot 的可见词数差为 0。
 结论：AI 可见性的唯一决定性因素是**服务端 HTML 里有没有正文**，与 llms.txt / schema 无关。
 
@@ -68,21 +61,21 @@ llms.txt **不是收录杠杆**（Google 明文忽略它，依据见 [AI检索�
 - **未登记路径返回 200 空壳（soft 404）是有意保留的既有语义，不得改成 404**：catch-all 是 `/settings`、`/maze` 这类客户端路由唯一的投递通道（外壳必须以 200 到达浏览器，Router 才能接手）；要改成真 404 就得把客户端路由逐条显式化并另出 `404.html`。判据与理由见 [docs/memory/ai-visibility.md](../memory/ai-visibility.md)。
   - **外壳本体带 `noindex`**：`dist/prerender/_shell.html` 由生成器注入 `<meta name="robots" content="noindex">`（`withShellNoindex`），把「不存在实体 / 垃圾路径」这类 200 空页从索引里摘出去——`robots.txt` 只登记了那几条客户端路由，管不到任意路径。**快照一份都不加**（守卫反向断言），因此 `noindex` 必须在渲染快照前从模板里剥掉，见 §6 第 3 组。
 
-## 2. 路由覆盖（唯一权威清单）
+## 2. 路由覆盖与详情取数口径
 
 `origin` 常量 = `https://myhsr.wiki`（自有域名，2026-10 迁入；旧 origin `myhsr.vercel.app` 因中国大陆可达性问题不再作为 canonical/sitemap 源；`tools/gen-ai-endpoints.mjs` 内 `SITE_ORIGIN`；`public/robots.txt` 的 `Sitemap:` 行必须与之同源，守卫断言一致）。
 
 | 路由 | 快照文件 | 数据源（`public/data/cn/` 下） | 详情条目 |
 | --- | --- | --- | --- |
 | `/` | `prerender/home.html` | version.json + characters/light_cones/relics | 版本入册页：本版本新增条目清单（判据同 ADR 0019，形态见 ADR 0063） |
-| `/character` | `prerender/character.html` | characters.json | 98（全量：跳线者性别变体**不**按 localStorage 设置过滤——设置态非构建期事实，URL 与内容均真实） |
+| `/character` | `prerender/character.html` | characters.json | 全量（开拓者性别变体**不**按 localStorage 设置过滤——设置态非构建期事实，URL 与内容均真实） |
 | `/character/:id` | `prerender/character/{id}.html` | characters/{id}.json | 同列表 id 集 |
-| `/lightcone` | `prerender/lightcone.html` | light_cones.json | 170 |
+| `/lightcone` | `prerender/lightcone.html` | light_cones.json | 列表内有名称的条目 |
 | `/lightcone/:id` | `prerender/lightcone/{id}.html` | light_cones/{id}.json | 同列表 id 集 |
-| `/relic` | `prerender/relic.html` | relics.json | 62 |
+| `/relic` | `prerender/relic.html` | relics.json | 列表内有名称的条目 |
 | `/relic/:id` | `prerender/relic/{id}.html` | relics.json 条目 | 同列表 id 集 |
-| `/monster` | `prerender/monster.html` | monsters.json | 270（`monsters.json` 已被转换器裁剪为终局敌人） |
-| `/monster/:id` | `prerender/monster/{id}.html` | monsters/{id}.json | 同列表 id 集（270；非终局模板详情不产快照） |
+| `/monster` | `prerender/monster.html` | monsters.json | 转换器裁剪后的终局敌人 |
+| `/monster/:id` | `prerender/monster/{id}.html` | monsters/{id}.json | 同列表 id 集（非终局模板详情不产快照） |
 | `/endgame` | `prerender/endgame.html` | maze*.catalog.json（四模式） | 四模式赛季并集 |
 | `/endgame/{mode}` | `prerender/endgame/{mode}.html` | endgame_guide.json + maze*.catalog.json | 四模式各 1 页（玩法页；正则白名单，`/endgame/xyz` 落 404） |
 | `/endgame/:mode/:id` | `prerender/endgame/{mode}/{id}.html` | maze.catalog / maze_extra.catalog / maze_boss.catalog / maze_peak.catalog | 按 mode 取表，且**仅 `zh` 非空白者**（`endgame.ts:190`；未发布占位行如 boss 3022 不产快照、不入 sitemap，线上落 404） |
@@ -187,6 +180,6 @@ Vercel 项目的 Domains 里**同时保留** `myhsr.wiki` 与 `myhsr.vercel.app`
 
 - **定位**：一页讲清一个**玩法**（常青规则），不随赛季轮换；赛季级内容仍在 `/endgame/{mode}/{id}`。
 - **正文来源**：`public/data/cn/endgame_guide.json`（`sections` 逐字来自 `IntroData` 分节）+ 终局产物（当期赛季的结构口径与当期增益名）。
-- **快照约定**：**不使用 `nk-snapshot__entry`**，**无条目级覆盖率断言**（`check-ai-endpoints.mjs` 把它归入 `singleFamilies`，各恰好 1 个快照文件）；正文含 h1 + 面包屑 + 规则分节 + 结构事实 + 增益体系（名/条数/选法）+ 当期增益**名称清单** + ≥3 条同玩法赛季内链 + 其它玩法内链。
+- **快照约定**：每个玩法枢纽在每种语言下各生成一份静态快照。正文含 h1、面包屑、规则分节、结构事实、增益体系（名、条数、选法）、当期增益名称清单、至少三条同玩法赛季内链及其它玩法内链。枢纽不使用 `nk-snapshot__entry`，不做条目级覆盖率断言。
 - **为什么当期增益只出名称**：`MazeBuff.desc` 含 `#N[i]` 参数占位，快照不展开参数 ⇒ 直接输出 desc 会命中守卫的「禁未展开 `#N[i]`」断言。名称清单已足够承载「本期有哪些增益」。
 

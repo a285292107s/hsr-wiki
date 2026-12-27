@@ -1,4 +1,5 @@
 import { loadSpineRuntime } from '../../spine/runtime';
+import { isCdnDown } from '../../services/cdn/health';
 
 export const preloadCatalog = () => import('../views/CatalogView.vue');
 
@@ -36,7 +37,7 @@ export function prefetchHighPriority(): void {
     void preloadCatalog();
     void preloadCharacterDetail();
     if (window.matchMedia('(min-width: 1024px)').matches) {
-      void loadSpineRuntime();
+      void loadSpineRuntime(isCdnDown);
     }
   };
   if ('requestIdleCallback' in window) {

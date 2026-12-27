@@ -1,5 +1,4 @@
 import { SPINE_RUNTIME_41_CDNS, SPINE_RUNTIME_CDNS, SPINE_RUNTIME_LOCAL } from './constants';
-import { isCdnDown } from '../services/cdn/health';
 import type { SpineLib, SpinePlayerCtor, SpineRuntimeVersion } from './types';
 
 const SCRIPT_TIMEOUT_MS = 8000;
@@ -91,7 +90,7 @@ export function getSpineLib(version: SpineRuntimeVersion = '4.2'): SpineLib | nu
   return libs.get(version) ?? null;
 }
 
-export function loadSpineRuntime(version: SpineRuntimeVersion = '4.2'): Promise<boolean> {
+export function loadSpineRuntime(isCdnDown: () => boolean, version: SpineRuntimeVersion = '4.2'): Promise<boolean> {
   if (getSpineCtor(version)) return Promise.resolve(true);
   const pending = _runtimeLoads.get(version);
   if (pending) return pending;

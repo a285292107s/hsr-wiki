@@ -1,44 +1,18 @@
-import { loadLocalProperties } from '../services/api/properties';
-import { loadLocalElements, loadLocalPaths } from '../services/api/lookups';
-import type { PropertyRow, EnumLabelRow } from '../services/types';
+import { activeLocale } from './i18n/active';
 import { labelTextOr } from './label-translator';
 
-let propLabels: Record<string, string> = {};
-let elemLabels: Record<string, string> = {};
-let pathLabels: Record<string, string> = {};
-
-export function loadEnumLabels(): Promise<void> {
-  return Promise.all([
-    loadLocalProperties().then((rows: PropertyRow[]) => {
-      const map: Record<string, string> = {};
-      for (const row of rows) if (row.name) map[row.id] = row.name;
-      propLabels = map;
-    }),
-    loadLocalElements().then((rows) => fill(elemLabels = {}, rows)),
-    loadLocalPaths().then((rows) => fill(pathLabels = {}, rows)),
-  ])
-    .then(() => undefined)
-    .catch(() => undefined);
-}
-
-function fill(target: Record<string, string>, rows: EnumLabelRow[]): void {
-  for (const row of rows) {
-    if (!row.id || !row.name) continue;
-    target[row.id] = row.name;
-    target[row.id.toLowerCase()] = row.name;
-  }
-}
+const labels: typeof __ENUM_LABELS__ = typeof __ENUM_LABELS__ === 'undefined' ? {} : __ENUM_LABELS__;
 
 export function propLabel(id: string, fallback?: string): string {
-  return propLabels[id] ?? fallback ?? id;
+  return labels[activeLocale()]?.properties[id] ?? fallback ?? id;
 }
 
 export function elemLabel(id: string): string {
-  return elemLabels[id] ?? elemLabels[id.toLowerCase()] ?? id;
+  return labels[activeLocale()]?.elements[id.toLowerCase()] ?? id;
 }
 
 export function pathLabel(id: string): string {
-  return pathLabels[id] ?? pathLabels[id.toLowerCase()] ?? id;
+  return labels[activeLocale()]?.paths[id.toLowerCase()] ?? id;
 }
 
 export function skillTypeLabel(type: string | null | undefined, fallback?: string): string {

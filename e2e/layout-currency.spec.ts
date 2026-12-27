@@ -4,8 +4,8 @@ import { collectConsoleIssues, readJson, resolveTokenColor } from './helpers';
 import { noUnknownOverflow } from './layout.shared';
 
 test.describe('布局验收：货币战争主题', () => {
-  const CURRENCY_INDEXES = '**/data/cn/currency/*.json';
-  const isSeasonIndex = (url: string): boolean => /(currency\/role|currency\/traits)\.json$/.test(url);
+  const CURRENCY_INDEXES = '**/data/cn/currency/*.json*';
+  const isSeasonIndex = (url: string): boolean => /(currency\/role|currency\/traits)\.json$/.test(new URL(url).pathname);
 
   const normalizeDesc = (s: string): string =>
     s.replace(/\\n/g, ' ').replace(/\n/g, ' ').replace(/\s+/g, ' ').trim();
@@ -299,7 +299,7 @@ test.describe('布局验收：货币战争主题', () => {
 
   test('/currency/role/1001：名册扉页 Hero、星级切换、无溢出', async ({ page }) => {
     const { assertNoErrors } = collectConsoleIssues(page);
-    await page.route('**/data/cn/currency/prop_icons.json', (route) =>
+    await page.route('**/data/cn/currency/prop_icons.json*', (route) =>
       route.fulfill({ contentType: 'application/json', body: readFileSync('public/data/cn/currency/prop_icons.json', 'utf8') }),
     );
     await page.goto('/currency/role/1001');

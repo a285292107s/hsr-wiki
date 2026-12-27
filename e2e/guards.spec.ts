@@ -40,7 +40,7 @@ async function guardRoute(page: Page, route: GuardRoute): Promise<string[]> {
 
   try {
     if (route.path === '/currency/role/1001') {
-      await page.route('**/data/cn/currency/prop_icons.json', (r) =>
+      await page.route('**/data/cn/currency/prop_icons.json*', (r) =>
         r.fulfill({
           contentType: 'application/json',
           body: readFileSync('public/data/cn/currency/prop_icons.json', 'utf8'),

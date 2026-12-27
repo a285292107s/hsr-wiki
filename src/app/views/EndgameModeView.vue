@@ -5,6 +5,7 @@ import { userErrorDetail } from '../../lib/errors';
 import { useRoute, RouterLink } from 'vue-router';
 import { useI18n } from 'vue-i18n';
 import { pageTitle } from '../seo';
+import { useLoadGeneration } from '../composables/use-load-generation';
 import {
   ENDGAME_MODES, endgamePage, mazeStatus, mazeStatusLabelKey, modeDefaultArtUrl,
 } from '../catalog/pages/endgame';
@@ -106,7 +107,10 @@ const ruleBlocks = computed<Array<{ title: string; paras: string[]; items: strin
   }),
 );
 
+const loadGen = useLoadGeneration();
+
 async function load(): Promise<void> {
+  const gen = loadGen.begin();
   const loader = MODE_LIST_LOADERS[modeKey.value];
   if (!loader) {
     phase.value = 'error';
@@ -121,12 +125,14 @@ async function load(): Promise<void> {
       loader(),
       endgamePage.fetchData?.({ version: '' }) ?? Promise.resolve([]),
     ]);
+    if (!loadGen.isCurrent(gen)) return;
     guide.value = guideDb;
     listDb.value = list;
     seasonCards.value = cards.filter((c) => c.mode === modeKey.value);
     document.title = pageTitle(mode.value ? t(mode.value.labelKey) : modeKey.value);
     phase.value = 'ready';
   } catch (e) {
+    if (!loadGen.isCurrent(gen)) return;
     error.value = userErrorDetail(e);
     phase.value = 'error';
   }

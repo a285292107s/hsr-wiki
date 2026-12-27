@@ -6,7 +6,6 @@ import { createNkRouter } from './router';
 import { installCdnImgFallback, installImageGate, startCdnHealthProbe, subscribeCdnHealth } from '../services/cdn';
 import { useAppStore } from './stores/app';
 import { initAccent } from '../lib/theme';
-import { loadEnumLabels } from '../lib/enum-labels';
 import { setLabelTranslator } from '../lib/label-translator';
 import { setActiveLocale } from '../lib/i18n/active';
 import { localeFromPath } from '../lib/i18n/locales';
@@ -23,7 +22,6 @@ export async function bootstrap(): Promise<void> {
 
   initAccent();
   setLabelTranslator(translate);
-  await loadEnumLabels();
   const app = createApp(App);
   const router = createNkRouter();
   app.use(createPinia());

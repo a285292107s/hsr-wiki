@@ -5,6 +5,8 @@ export const TEXT_TOKEN_PREFIX = '$t:';
 
 export type TextPack = Readonly<Record<string, string>>;
 
+export class MissingTextTokenError extends NkError {}
+
 export function isTextToken(value: unknown): value is string {
   return typeof value === 'string' && value.startsWith(TEXT_TOKEN_PREFIX);
 }
@@ -28,7 +30,7 @@ export function resolveTextTokens<T>(value: T, pack: TextPack, path = ''): T {
     const key = textTokenKey(value);
     const text = pack[key];
     if (text === undefined) {
-      throw new NkError(`语言包缺键 ${key}${path ? ` @ ${path}` : ''}（数据与语言包不同源）`);
+      throw new MissingTextTokenError(`Text pack missing key ${key}${path ? ` @ ${path}` : ''}`);
     }
     return text as unknown as T;
   }

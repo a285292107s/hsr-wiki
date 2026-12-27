@@ -1,5 +1,5 @@
 import { CDN } from '../../lib/constants';
-import { isLocalIconUrl } from './resolve';
+import { isLocalIconUrl } from '../../lib/cdn/resolve';
 
 export const IMAGE_GATE_MAX_INFLIGHT = 6;
 export const IMAGE_GATE_ROOT_MARGIN = '300px';

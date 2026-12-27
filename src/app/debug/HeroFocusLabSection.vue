@@ -9,7 +9,7 @@ import {
   buildHeroFocusCss, clampFocus, DEFAULT_FOCUS, FOCUS_LIMITS, HERO_FOCUS_ENDPOINT, HERO_POS_VAR,
   getFocusRoles, setFocusRoles, setRoleFocus, removeRoleFocus,
   type HeroFocus, type HeroFocusConfig,
-} from '../../services/currency-hero-focus';
+} from '../currency-hero-focus';
 import { copyText, downloadJson } from './report';
 import { toast } from './lib/toast';
 

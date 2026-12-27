@@ -4,6 +4,8 @@ import type { SpineLib, SpineRuntimeVersion } from '../types';
 
 type RuntimeModule = typeof import('../runtime');
 
+const neverDown = () => false;
+
 function fakeLib(tag: string): SpineLib {
   const SpinePlayer = class {
     static __tag = tag;
@@ -77,7 +79,7 @@ describe('spine runtime 双版本加载与 window.spine 代理', () => {
   it('加载 4.2：本地主源首先注入，捕获进 Map，window.spine 读取为主版本', async () => {
     const rt = await freshRuntime();
     mockAppend((url) => (url.includes('4.2.43') ? fakeLib('42') : null));
-    await expect(rt.loadSpineRuntime('4.2')).resolves.toBe(true);
+    await expect(rt.loadSpineRuntime(neverDown, '4.2')).resolves.toBe(true);
     expect(injected.length).toBe(1);
     expect(injected[0].src).toContain('/vendor/spine/spine-player-4.2.43');
     expect((rt.getSpineCtor('4.2') as unknown as { __tag?: string }).__tag).toBe('42');
@@ -88,8 +90,8 @@ describe('spine runtime 双版本加载与 window.spine 代理', () => {
   it('4.2 已加载后再加载 4.1：捕获进 Map，window.spine 仍为主版本 4.2', async () => {
     const rt = await freshRuntime();
     mockAppend((url) => (url.includes('4.2.43') ? fakeLib('42') : fakeLib('41')));
-    await rt.loadSpineRuntime('4.2');
-    await rt.loadSpineRuntime('4.1');
+    await rt.loadSpineRuntime(neverDown, '4.2');
+    await rt.loadSpineRuntime(neverDown, '4.1');
     expect((rt.getSpineCtor('4.1') as unknown as { __tag?: string }).__tag).toBe('41');
     expect((rt.getSpineCtor('4.2') as unknown as { __tag?: string }).__tag).toBe('42');
     expect(globalTag()).toBe('42');
@@ -98,20 +100,20 @@ describe('spine runtime 双版本加载与 window.spine 代理', () => {
   it('加载顺序无关：先 4.1 后 4.2 → 最终 window.spine 为 4.2', async () => {
     const rt = await freshRuntime();
     mockAppend((url) => (url.includes('4.1.23') ? fakeLib('41') : fakeLib('42')));
-    await rt.loadSpineRuntime('4.1');
+    await rt.loadSpineRuntime(neverDown, '4.1');
     expect(globalTag()).toBe('41');
-    await rt.loadSpineRuntime('4.2');
+    await rt.loadSpineRuntime(neverDown, '4.2');
     expect(globalTag()).toBe('42');
   });
 
   it('全部 CDN 失败：返回 false 且单例置空允许重试（重新加载可成功）', async () => {
     const rt = await freshRuntime();
     mockAppend(() => null, true);
-    await expect(rt.loadSpineRuntime('4.2')).resolves.toBe(false);
+    await expect(rt.loadSpineRuntime(neverDown, '4.2')).resolves.toBe(false);
     expect(rt.getSpineCtor('4.2')).toBeNull();
     vi.restoreAllMocks();
     mockAppend((url) => (url.includes('4.2.43') ? fakeLib('42') : null));
-    await expect(rt.loadSpineRuntime('4.2')).resolves.toBe(true);
+    await expect(rt.loadSpineRuntime(neverDown, '4.2')).resolves.toBe(true);
     expect((rt.getSpineCtor('4.2') as unknown as { __tag?: string }).__tag).toBe('42');
   });
 
@@ -119,8 +121,8 @@ describe('spine runtime 双版本加载与 window.spine 代理', () => {
     const rt = await freshRuntime();
     mockAppend((url) => (url.includes('4.2.43') ? fakeLib('42') : fakeLib('41')));
     const [ok41, ok42] = await Promise.all([
-      rt.loadSpineRuntime('4.1' as SpineRuntimeVersion),
-      rt.loadSpineRuntime('4.2' as SpineRuntimeVersion),
+      rt.loadSpineRuntime(neverDown, '4.1' as SpineRuntimeVersion),
+      rt.loadSpineRuntime(neverDown, '4.2' as SpineRuntimeVersion),
     ]);
     expect(ok41).toBe(true);
     expect(ok42).toBe(true);
@@ -132,9 +134,9 @@ describe('spine runtime 双版本加载与 window.spine 代理', () => {
   it('重复调用幂等：加载成功后再次调用直接 true，不重复注入 script', async () => {
     const rt = await freshRuntime();
     mockAppend((url) => (url.includes('4.2.43') ? fakeLib('42') : null));
-    await rt.loadSpineRuntime('4.2');
+    await rt.loadSpineRuntime(neverDown, '4.2');
     const before = injected.length;
-    await expect(rt.loadSpineRuntime('4.2')).resolves.toBe(true);
+    await expect(rt.loadSpineRuntime(neverDown, '4.2')).resolves.toBe(true);
     expect(injected.length).toBe(before);
   });
 
@@ -142,7 +144,7 @@ describe('spine runtime 双版本加载与 window.spine 代理', () => {
     vi.useFakeTimers();
     const rt = await freshRuntime();
     mockAppendHang();
-    const p = rt.loadSpineRuntime('4.2');
+    const p = rt.loadSpineRuntime(neverDown, '4.2');
     for (let i = 0; i < SPINE_RUNTIME_CDNS.length + 1; i++) {
       await vi.advanceTimersByTimeAsync(0);
       await vi.advanceTimersByTimeAsync(8000);
@@ -161,7 +163,7 @@ describe('spine runtime 双版本加载与 window.spine 代理', () => {
     expect(health.isCdnDown()).toBe(true);
     mockAppendHang();
     const rt = await import('../runtime');
-    const p = rt.loadSpineRuntime('4.2');
+    const p = rt.loadSpineRuntime(health.isCdnDown, '4.2');
     await vi.advanceTimersByTimeAsync(0);
     await vi.advanceTimersByTimeAsync(8000);
     await expect(p).resolves.toBe(false);

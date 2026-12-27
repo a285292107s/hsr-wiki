@@ -4,9 +4,10 @@
 
 ## 数据转换管线（Python）
 
-`tools/converter/` 将 `vendor/TurnBasedGameData/`（本地数据目录，**非 git 子模块**；**稀疏检出**只取转换器读取的三块 `ExcelOutput` + `TextMap` + `Config/ConfigCharacter`，丢弃 `Stages` / `Story` / `Config` 其余 ≈1.38 GB；克隆命令见 `.gitignore` 注释）转换为 `public/data/cn/` 下的 JSON。上游数据无手动流程：`data-sync.yml` 每日 04:00 UTC 自动稀疏浅克隆上游 → `convert.py --force` → `gen_catalog.py` 重建 `DATA_CATALOG.md` 总索引与 `DATA_CATALOG.parts/` 分片 → 有 diff 才提交推送 main（转换失败即 job 失败，不推送坏数据）。
+`tools/converter/` 将 `vendor/TurnBasedGameData/`（本地数据目录，**非 git 子模块**；**稀疏检出**只取转换器读取的三块 `ExcelOutput` + `TextMap` + `Config/ConfigCharacter`，丢弃 `Stages` / `Story` / `Config` 其余 ≈1.38 GB；克隆命令见 `.gitignore` 注释）转换为 `public/data/cn/` 下的 JSON。上游数据无手动流程：`data-sync.yml` 每日 04:00 UTC 自动稀疏浅克隆上游 → `convert.py --force` → `gen_catalog.py` 重建 `DATA_CATALOG.md` 总索引与 `DATA_CATALOG.parts/` 分片 → 有变更才构建、验证并提交到 main，见[自动同步](commands.md#可部署-dist直接提交进仓库)。
 
 - 入口：`convert.py` → `MODULES` 注册表驱动，支持 `--only` / `--force` / `--pretty`
+- 令牌模式的 `--only` 按 `convert.py` 的 `TOKEN_BATCHES` 补齐同批模块，去重后按 `MODULES` 顺序执行。语言包按本次登记的键整包替换，因此共享同一分组的生产者必须同批运行。终局目录从终局详情派生，敌人筛选读取终局详情并改写敌人索引、裁剪详情，相关模块也必须同批运行。新增共享分组或派生关系时合并相关批次，并在 `tools/converter/tests/test_conversion_batches.py` 验证局部产物与全量对应文件一致。`--raw` 调试模式仍只运行点名模块。
 - 模块 → 源文件映射的**唯一事实源是 `incremental.py` 的 `MODULE_SOURCES`**（由 `tools/converter/tests/test_incremental.py` AST 校验锁住，防止声明与实际读取漂移）；本文件不复述映射表，需要时读代码
 - 增量转换：`incremental.py` 基于源文件 mtime + size 签名跳过未变更模块，状态存 `.converter-state.json`（已 gitignore）
 - 文本解析：`textmap.py` 加载 `TextMapCHS.json`，同时处理 `{ "Hash": N }` 对象引用与字面量字符串键；`text_key_of()` 只取键不取文（组合器与枚举登记需要按语言各自取值）

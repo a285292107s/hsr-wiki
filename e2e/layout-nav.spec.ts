@@ -1,5 +1,6 @@
 import { test, expect, type Page } from '@playwright/test';
-import { collectConsoleIssues, waitForCatalogCards } from './helpers';
+import { collectConsoleIssues, settleAnimations, waitForCatalogCards } from './helpers';
+import { packGroupOf } from '../src/lib/i18n/pack-path';
 import { noUnknownOverflow } from './layout.shared';
 
 test.describe('布局验收：全站顶部导航', () => {
@@ -141,6 +142,43 @@ test.describe('布局验收：设置入口可收起', () => {
     await expect.poll(() => pathname(page)).toBe('/en/settings');
     await page.locator('.ui-sidebar-settings').click();
     await expect.poll(() => pathname(page), '前缀不得被收起动作吃掉').toBe('/en/character');
+  });
+
+  test('详情加载中离开后，迟到的同版本数据和语言包不能改写设置页标题', { tag: '@viewport-independent' }, async ({ page }) => {
+    const file = 'characters/1001.json';
+    const data = `/data/cn/${file}`;
+    const pack = `/data/i18n/en/${packGroupOf(file)}.json`;
+    const requests: URL[] = [];
+    page.on('request', (req) => {
+      const url = new URL(req.url());
+      if (/^\/data\/(cn|i18n)\//.test(url.pathname)) requests.push(url);
+    });
+    let release!: () => void;
+    const gate = new Promise<void>((resolve) => { release = resolve; });
+    await page.route((url) => url.pathname === data, async (route) => {
+      await gate;
+      await route.continue();
+    });
+    try {
+      await page.goto('/en/character/1001', { waitUntil: 'domcontentloaded' });
+      await expect.poll(() => requests.some((url) => url.pathname === data)).toBe(true);
+      await page.locator('.ui-sidebar-settings').click();
+      await expect(page.locator('.nk-settings')).toBeVisible();
+      const title = await page.title();
+      const finished = page.waitForEvent('requestfinished', (req) => new URL(req.url()).pathname === pack);
+      release();
+      await finished;
+      await settleAnimations(page);
+      await expect(page).toHaveTitle(title);
+      expect(requests.filter((url) => /\/(elements|paths|properties)(\.index)?\.json$/.test(url.pathname))).toEqual([]);
+      if (process.env.E2E_PREVIEW === '1') {
+        const revisions = requests.map((url) => url.searchParams.get('v'));
+        expect(revisions[0]).toMatch(/^[a-f0-9]{20}$/);
+        expect(new Set(revisions).size).toBe(1);
+      }
+    } finally {
+      release();
+    }
   });
 
   test('首屏 chunk 就绪前点设置：收起仍须回本页 URL', { tag: '@viewport-independent' }, async ({ page }) => {

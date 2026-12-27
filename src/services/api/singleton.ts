@@ -5,7 +5,11 @@ export function singletonOf<T>(load: () => Promise<T>, generation?: () => string
     const now = generation ? generation() : undefined;
     if (!p || now !== gen) {
       gen = now;
-      p = load().catch((e) => { p = null; throw e; });
+      const request = load().catch((e) => {
+        if (p === request) p = null;
+        throw e;
+      });
+      p = request;
     }
     return p;
   };

@@ -1,0 +1,18 @@
+[
+  "/",
+  "/character",
+  "/lightcone",
+  "/relic",
+  "/monster",
+  "/endgame",
+  "/endgame/maze",
+  "/endgame/story",
+  "/endgame/boss",
+  "/endgame/peak",
+  "/currency",
+  "/currency/role",
+  "/currency/item",
+  "/currency/buff",
+  "/currency/augment",
+  "/currency/trait"
+]

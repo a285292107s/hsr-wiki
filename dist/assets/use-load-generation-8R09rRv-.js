@@ -1,0 +1,1 @@
+import{J as e,K as t}from"./vendor-COSgQzOk.js";function n(){let n=0,r=()=>{n++};return t()&&e(r),{begin:()=>++n,invalidate:r,isCurrent:e=>e===n}}export{n as t};

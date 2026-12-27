@@ -18,11 +18,9 @@ function routedFetch(routes: Record<string, unknown>) {
 async function fresh() {
   vi.resetModules();
   const local = await import('../api/local');
-  const pack = await import('../i18n/pack');
   const active = await import('../../lib/i18n/active');
   active.resetActiveLocale();
-  pack.resetTextPacks();
-  return { local, pack, active };
+  return { local, active };
 }
 
 afterEach(() => {
@@ -44,6 +42,38 @@ describe('loadLocalJSON：未令牌化结构层（迁移期 / 语言无关数据
 });
 
 describe('loadLocalJSON：已令牌化结构层', () => {
+  it('结构、当前语言包和本地 Spine 清单使用同一构建版本', async () => {
+    vi.stubGlobal('__DATA_REVISION__', 'deadbeef');
+    const { local, active } = await fresh();
+    active.setActiveLocale('en');
+    const spine = await import('../api/spine');
+    const manifest = '/data/cn/spine-manifest-official.json';
+    const fetchMock = routedFetch({
+      [DATA]: { name: '$t:111' }, [PACK_EN]: { '111': 'March 7th' }, [manifest]: {},
+    });
+    vi.stubGlobal('fetch', fetchMock);
+    await local.loadLocalJSON('characters.json', 'list');
+    await spine.loadSpineOfficialManifest();
+    expect(fetchMock.mock.calls.map(([url]) => url)).toEqual(
+      [DATA, PACK_EN, manifest].map((url) => `${url}?v=deadbeef`),
+    );
+  });
+
+  it('缺键时仅重取一次同组的结构和语言包，后续请求复用新包', async () => {
+    const { local } = await fresh();
+    const fetchMock = vi.fn(async (url: string, init: RequestInit) => {
+      const body = url === DATA ? { name: '$t:2' }
+        : init.cache === 'reload' ? { '2': 'new' } : { '1': 'old' };
+      return { ok: true, text: async () => JSON.stringify(body) };
+    });
+    vi.stubGlobal('fetch', fetchMock);
+    await expect(local.loadLocalJSON('characters.json', 'a')).resolves.toEqual({ name: 'new' });
+    await expect(local.loadLocalJSON('characters.json', 'b')).resolves.toEqual({ name: 'new' });
+    expect(fetchMock.mock.calls.map(([url, init]) => [url, init.cache])).toEqual([
+      [DATA, undefined], [PACK_CN, undefined], [DATA, 'reload'], [PACK_CN, 'reload'], [DATA, undefined],
+    ]);
+  });
+
   it('取当前语言的语言包并解析令牌', async () => {
     const { local } = await fresh();
     const fetchMock = routedFetch({
@@ -76,14 +106,16 @@ describe('loadLocalJSON：已令牌化结构层', () => {
 
   it('语言包缺键 → NkError（不静默漏字）', async () => {
     const { local } = await fresh();
-    vi.stubGlobal('fetch', routedFetch({
+    const fetchMock = routedFetch({
       [DATA]: { name: '$t:999' },
       [PACK_CN]: { '111': '三月七' },
-    }));
+    });
+    vi.stubGlobal('fetch', fetchMock);
     await expect(local.loadLocalJSON(DATA.replace('/data/cn/', ''), 'char_1001')).rejects.toMatchObject({
       name: 'NkError',
       message: expect.stringContaining('999'),
     });
+    expect(fetchMock).toHaveBeenCalledTimes(4);
   });
 
   it('同一 (语言, 分组) 的包只取一次（同分片多文件共享）', async () => {
@@ -119,6 +151,24 @@ describe('loadLocalJSON：已令牌化结构层', () => {
 });
 
 describe('singletonLocalData', () => {
+  it('上一语言的迟到失败不能清空下一语言的单例', async () => {
+    const { singletonOf } = await import('../api/singleton');
+    let lang = 'cn';
+    let reject!: (error: Error) => void;
+    const loader = vi.fn(() => lang === 'cn'
+      ? new Promise<string>((_, fail) => { reject = fail; })
+      : Promise.resolve(lang));
+    const get = singletonOf(loader, () => lang);
+    const first = get();
+    lang = 'en';
+    const second = get();
+    reject(new Error('late'));
+    await expect(first).rejects.toThrow('late');
+    await expect(second).resolves.toBe('en');
+    expect(get()).toBe(second);
+    expect(loader).toHaveBeenCalledTimes(2);
+  });
+
   it('并发/重复调用只请求一次', async () => {
     const { local } = await fresh();
     const body = [{ id: 1001, name: '$t:111' }];

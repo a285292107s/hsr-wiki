@@ -30,7 +30,7 @@ pnpm build     # 构建守卫 → vue-tsc -b → vite build → AI 端点生成 
 pnpm preview   # 预览构建产物
 ```
 
-`pnpm build` 前置 `tools/check-guards.mjs`（色彩收口 / Spine 清单 / 对比度 / 语言清单 / 语言包覆盖 / UI 词典 / 界面中文 / 图片加载收口八守卫串行）；末步 `tools/gen-ai-endpoints.mjs` + `tools/check-ai-endpoints.mjs`（生成 `dist/prerender/**` 快照与 `dist/sitemap.xml`；逐份断言 title / canonical / 内链 / 中文字符数 / h1 / JSON-LD / 游戏标记 / 未展开参数占位符 `#\d+\[…\]` / **无未解析文本令牌 `$t:…`** / **无原始词典键名**（缺键时 vue-i18n 会把键名本身写进页面）/ **社交卡片**（`og:image` 同源 + `twitter:card` + `og:locale` 与 `<html lang>` 一致）/ **JSON-LD `inLanguage` 与 `<html lang>` 同源** / **数据条目页必须是 `WebPage` + `mainEntity`（不用 `Article`）**，并断言覆盖率。契约见 [ai-discoverability.md](ai-discoverability.md)）。两者可单独运行，但生成器必须在 `vite build` 之后（模板取自 `dist/index.html`）。
+`pnpm build` 前置 `tools/check-guards.mjs`（分层、样式、资源和多语言守卫，由脚本统一登记）；末步 `tools/gen-ai-endpoints.mjs` + `tools/check-ai-endpoints.mjs`（生成 `dist/prerender/**` 快照与 `dist/sitemap.xml`；逐份断言 title / canonical / 内链 / 中文字符数 / h1 / JSON-LD / 游戏标记 / 未展开参数占位符 `#\d+\[…\]` / **无未解析文本令牌 `$t:…`** / **无原始词典键名**（缺键时 vue-i18n 会把键名本身写进页面）/ **社交卡片**（`og:image` 同源 + `twitter:card` + `og:locale` 与 `<html lang>` 一致）/ **JSON-LD `inLanguage` 与 `<html lang>` 同源** / **数据条目页必须是 `WebPage` + `mainEntity`（不用 `Article`）**，并断言覆盖率。契约见 [ai-discoverability.md](ai-discoverability.md)）。两者可单独运行，但生成器必须在 `vite build` 之后（模板取自 `dist/index.html`）。
 
 图片加载收口守卫生效方式：`node tools/check-image-loading.mjs` 默认 report-only（打印命中不退出），`--strict` 命中即退出 1；`check-guards.mjs` 以 `--strict` 调用，故 `pnpm build` 阶段任何 `<img src>` / 模板串 `data-cdn-src` / 裸 `background-image: url()` / 内联 `@error` 改 src / `new Image()` 都会让构建失败。统一入口 `src/lib/image.ts` + `src/app/components/CdnImage.vue`，豁免清单见守卫脚本内 `EXEMPT`（image 模块自身 / CdnImage / services/cdn 底层回退 / 测试）。
 
@@ -201,19 +201,20 @@ python -m pytest tests/ -v               # converter 单元测试
 
 - main 分支 protection 仅保留防 force push 与防删除（required status checks / enforce_admins / PR 强制均已移除）——push main 直接通过。
 - CI 分**三档**（判据见 [testing.md](testing.md)「门禁分层」）：
-  - **push 档**：`static`（七守卫 + 视口标签机检 + `vue-tsc -b`）、`unit-tests`（`pnpm test`）与 `guards`（`e2e/guards.spec.ts --project=chromium`，唯一进 push 档的 e2e，约 30s 量级）。
+  - **push 档**：`static`（构建守卫 + 视口标签机检 + `vue-tsc -b`）、`unit-tests`（`pnpm test`）与 `guards`（`e2e/guards.spec.ts --project=chromium`，唯一进 push 档的 e2e，约 30s 量级）。
   - **PR 档**：只跑 push 档三个 job（`static` / `unit-tests` / `guards`）；夜间与 full 档不随 PR。
   - **夜间档**（`schedule` 每日 18:00 UTC + 手动 `workflow_dispatch`；**不含 PR**，~6 min）：`invariants`（shell + a11y，2 分片 `--workers=1`）、`smoke`（全语言冒烟 + 多语言长文案，风险语言子集，2 分片 10/8）。
   - **手动 full 档**（`workflow_dispatch e2e_scope=full`）：`layout`（6 分片 × 2 project）+ `i18n-full`（13 语言 × 三档长文案）。只在「动版式」与「发版前」跑。
-- **push 档 `static` 跑的就是 `pnpm build`**（守卫链 + `vue-tsc` + `vite build` + 预渲染快照与 AI 端点断言），与 `vercel.json` 的 `buildCommand` 同一条链：数据同步提交不触发 CI（bot 推送），这条是「数据换了之后页面还能不能建出来」的门。
+- **push 档 `static` 跑的就是 `pnpm build`**（守卫链 + `vue-tsc` + `vite build` + 预渲染快照与 AI 端点断言），与 `vercel.json` 的 `buildCommand` 同一条链：自动同步的机器人提交不触发常规 CI，因此数据同步工作流在推送前自行验证。
 - **全语言矩阵改手动**：原周跑工作流（ci-full.yml，已删）只产出无人读的红灯；13 语言的冒烟与三档长文案改由 `ci.yml` 的 `i18n-full` job 在 `e2e_scope=full` 时跑。取舍见 [ADR 0068](../adr/0068-门禁按低维护口径收敛.md)。
-- Vercel 生产构建（`pnpm build`，含 vue-tsc 与七守卫）是上线前最后一道守卫：构建失败不部署，可一键回滚。
+- Vercel 生产构建（`pnpm build`，含 vue-tsc 与构建守卫）是上线前最后一道守卫：构建失败不部署，可一键回滚。
 - 本地推送前先跑 `pnpm build` + `pnpm test` 自检——CI 红不会拦 push，但会留失败记录。
 
 ### 可部署 dist：直接提交进仓库
 
 构建产物 `dist/` **直接提交进 `main`**（`.gitignore` 不再忽略它），从仓库检出即可拿到完整静态站。**不改 Vercel 部署链**——Vercel 仍从源码自动构建。
 
+- **自动同步**：生成数据有变化才运行 `pnpm build` 和 `pnpm test`，通过后将 `dist/` 与生成数据同批提交。并发更新按 [ADR 0074](../adr/0074-静态数据与语言包按内容版本发布.md) 处理。
 - **刷新方式**：本地 `pnpm build` 后把新的 `dist/` 一并提交（与源码同一提交或独立提交均可，但要同源一致，别让产物与源码脱节）。
 - 产物根目录可直接作任意静态托管根目录（含 `index.html`、`prerender/`、`data/`、`sitemap.xml` 等）；`data/assets/icons` 图标含在内（约 250 MB，[ADR 0069](../adr/0069-图片加载改为本地优先.md)）。
 - **该产物不能直接丢给不认识 SPA 重写的托管**：深层路由（如 `/character/1212`）刷新依赖 `vercel.json` 里的 rewrites（快照投递 + catch-all → `prerender/_shell.html`）；非 Vercel 托管需自行实现等价重写，否则深层刷新 404。

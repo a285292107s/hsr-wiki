@@ -2,6 +2,7 @@
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { getQueryParam, setQueryParam, subscribeQueryChange } from './lib/query-state';
 import { loadSpineSceneKeys, resolveSpine } from '../../services/api';
+import { isCdnDown } from '../../services/cdn/health';
 import { SPINE_RUNTIME_VERSION } from '../../spine/constants';
 import { getSpineCtor, loadSpineRuntime } from '../../spine/runtime';
 import { nearBlackClass as blackClass } from './kv-acceptance';
@@ -63,7 +64,7 @@ async function loadScene(key: string): Promise<void> {
       return;
     }
     viewportText.value = `viewport ${entry.viewport.width}×${entry.viewport.height} @ (${entry.viewport.x}, ${entry.viewport.y})`;
-    const ok = await loadSpineRuntime();
+    const ok = await loadSpineRuntime(isCdnDown);
     if (sceneKey.value !== key) return;
     if (!ok) {
       loadError.value = 'spine-player 运行时加载失败（全部 CDN 不可达），点击「重新加载」重试';

@@ -63,4 +63,4 @@
 - 位置：`tools/converter/tests/`
 - 范围：工具函数（unwrap_value / map_icon_path / sort_by_id / resolve_text）、clean_text 标签清洗全分支、增量依赖 AST 一致性、character_detail / currency 纯函数契约、gen_catalog 索引生成、query / textmap_db 缓存查询；合成数据 + mock TextMap，不依赖真实源数据
 - 运行：`cd tools/converter && python -m pytest tests/ -v`
-- **不在 CI 常驻**：回归由 data-sync 的 Run converter 步骤兜底（转换失败即 job 失败）+ converter 变更时本机 pytest
+- **不在 CI 常驻**：转换器变更时本机执行 pytest。自动同步遇到转换失败会终止，生成数据有变化时另跑站点构建与前端单测

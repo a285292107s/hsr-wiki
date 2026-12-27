@@ -77,6 +77,20 @@ describe('fetchJSON', () => {
 });
 
 describe('L1 内存缓存', () => {
+  it('语言分片与详情共用容量上限，过期引用不能清除更新后的值', async () => {
+    const { loadTextPack } = await import('../i18n/pack');
+    const c = await import('../cache');
+    const fetchMock = okFetch({ name: 'test' });
+    vi.stubGlobal('fetch', fetchMock);
+    const first = await loadTextPack('first');
+    for (let i = 0; i < 80; i++) await loadTextPack(`extra-${i}`);
+    const freshPack = await loadTextPack('first');
+    expect(freshPack).not.toBe(first);
+    expect(await loadTextPack('first', 'cn', first)).toBe(freshPack);
+    expect(c.memHas('/data/i18n/cn/first.json')).toBe(true);
+    expect(fetchMock).toHaveBeenCalledTimes(82);
+  });
+
   it('memStore 后 memHas 为 true，cachedFetch 命中内存不发请求', async () => {
     const c = await fresh();
     const fetchMock = vi.fn();

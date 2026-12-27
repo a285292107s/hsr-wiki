@@ -6,7 +6,6 @@ import { useDetailView } from '../composables/use-detail-view';
 import { useScrollSpy } from '../composables/use-scroll-spy';
 import { useEnhancedForm } from '../composables/use-enhanced-form';
 import CharHero from '../character/CharHero.vue';
-import CharacterDeck from '../character/CharacterDeck.vue';
 import StatsPanel from '../character/StatsPanel.vue';
 import OverviewPanel from '../character/OverviewPanel.vue';
 import SkillsPanel from '../character/SkillsPanel.vue';
@@ -17,7 +16,7 @@ import EnhFormCards from '../character/EnhFormCards.vue';
 import { visibleSections, SECTION_IDX } from '../character/sections';
 import { loadSkillAnimations } from '../../services/api';
 import type { CharacterData, SkillAnimationsDb } from '../../services/types';
-import type { FormCard, FormMode } from '../composables/use-enhanced-form';
+import type { FormCard } from '../composables/use-enhanced-form';
 import '../../styles/skill-card.css';
 import '../../styles/character-hero.css';
 import '../../styles/character-skills.css';
@@ -25,13 +24,9 @@ import '../../styles/character-builds.css';
 import '../../styles/character-enhance.css';
 import '../../styles/character-compare.css';
 import '../../styles/character-skeleton.css';
-import '../../styles/character-stage-grid.css';
-import '../../styles/character-deck.css';
-import { getSavedCharacterStyle } from '../../lib/catalog-style';
 import { translate } from '../i18n';
 
 const t = translate;
-const stageStyle = getSavedCharacterStyle() === 'roster';
 
 const app = useAppStore();
 const char = useCharacterStore();
@@ -40,13 +35,6 @@ const formCards = computed<FormCard[]>(() => form.forms.value);
 const formMode = computed(() => form.mode.value);
 const formNotes = computed(() => form.notes.value);
 const formChanged = computed(() => form.changedCount.value);
-const deckForms = computed(() => formCards.value
-  .filter((f) => f.mode !== 'compare')
-  .map((f) => ({ mode: f.mode, key: f.key ?? '', label: f.label })));
-
-function onPickForm(mode: string, key: string): void {
-  form.pick(mode as FormMode, key || null);
-}
 const enhanceable = computed(() => char.enhKeys.length > 0);
 
 const { phase, showSkeleton, retry } = useDetailView({
@@ -194,7 +182,6 @@ onBeforeUnmount(() => {
   <div
     ref="pageRef"
     class="nk-page--detail nk-char-page"
-    :data-style="stageStyle ? 'roster' : undefined"
     :aria-busy="phase === 'loading'"
   >
     <main class="nk-char-main">
@@ -268,19 +255,6 @@ onBeforeUnmount(() => {
     </div>
 
     <template v-else-if="d">
-      <CharacterDeck
-        v-if="stageStyle"
-        :d="d"
-        :char-id="char.charId"
-        :name-cache="app.nameCache"
-        :item-db="app.itemDb"
-        :forms="deckForms"
-        :form-mode="formMode"
-        :anim-db="animDb"
-        @pick-form="onPickForm"
-      />
-
-      <template v-else>
       <div ref="enhBarRef" class="nk-enh-bar" :data-nav-fade="navFade">
         <div class="nk-enh-bar__inner">
           <nav class="nk-secnav" :aria-label="t('cwRole.navAria')">
@@ -406,7 +380,6 @@ onBeforeUnmount(() => {
           <OverviewPanel :d="d" :sections="['profile']" />
         </section>
       </div>
-      </template>
     </template>
     </main>
   </div>

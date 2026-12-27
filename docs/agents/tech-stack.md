@@ -47,14 +47,14 @@
 
 | 禁用 | 出处 |
 | --- | --- |
-| 引入 ESLint / Prettier / 任何 lint 工具链 | [AGENTS.md 代码约定](../../AGENTS.md) |
-| CSS 预处理器（Sass / Less / Stylus） | 同上 |
-| 裸 `fetch()`（唯一豁免见强制规则） | [AGENTS.md 强制规则](../../AGENTS.md) |
+| 引入 ESLint / Prettier / 任何 lint 工具链 | [代码约定](conventions.md) |
+| CSS 预处理器（Sass / Less / Stylus） | [样式约定](ui-design.md) |
+| 裸 `fetch()`（含豁免登记） | [请求、类型与图片](architecture.md) |
 | 抛裸 `new Error()` / 内联定义共享 interface | 同上 |
 | 页面 CSS / 组件内联裸色值、消费层直引原始层色阶 | [ui-design.md](ui-design.md) §2/§5 |
 | 未经准入的新依赖（见 AGENTS.md「依赖准入」规则） | [AGENTS.md 强制规则](../../AGENTS.md) |
 | 直读 / 直写 `vendor/TurnBasedGameData`、代码写死展示数据 | [AGENTS.md 数据边界](../../AGENTS.md) |
 | 文档引用改回 `@path` 导入写法 | [AGENTS.md「任务 → 必读」](../../AGENTS.md) |
 | 研究线（`/debug`）引用 `src/app/` 业务模块 | [architecture.md](architecture.md) |
-| 恢复全屏媒体层 / 立绘轮播 / 枢纽滚轮、按 ADR 0018 旧形态回改 | [AGENTS.md 架构节](../../AGENTS.md) / [ADR 0019](../adr/0019-枢纽页导航条回归与首页改为版本上新页.md) |
+| 恢复全屏媒体层 / 立绘轮播 / 枢纽滚轮、按 ADR 0018 旧形态回改 | [首页与赛季枢纽](architecture.md) |
 | 在叙述性文档（README / AGENTS.md / 子文件）写版本号 | 本文件头部「版本号禁入叙述性文档」 |

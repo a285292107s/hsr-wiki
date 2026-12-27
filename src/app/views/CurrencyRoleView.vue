@@ -6,7 +6,7 @@ import { useI18n } from 'vue-i18n';
 import { fmtDescWithFormat, fmtDescStar, avatarShopIconUrl, avatarDrawCardUrl, gridFightEquipIconWithFallback, gridFightTraitIconById, gridFightSkillIconSrc, gridFightPropIconUrl, lightconeIconUrl } from '../../lib/format';
 import { bgStyle, bgVar, imgAttrs, imgAttrsWith } from '../../lib/image';
 import { resolveCdnUri } from '../../services/cdn';
-import { heroFocusStyleVars, syncHeroFocusFromServer } from '../../services/currency-hero-focus';
+import { heroFocusStyleVars, syncHeroFocusFromServer } from '../currency-hero-focus';
 import { pageTitle } from '../seo';
 import { cwChargeKey, cwCostKey } from '../../lib/enum-labels';
 import { propLabel, propValue, mergeSkillGroups, buildGrowthMatrix, matrixUp, resolveRecommend, buildRecommendRows, groupTraits, buildServantAttrs, buildSkillNameMap, rankMech, rankDesc, stanceLine } from '../../lib/currency-role';

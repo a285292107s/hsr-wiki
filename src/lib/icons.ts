@@ -1,6 +1,6 @@
 
-import { cdnUri, nanokaUrl, resolveCdnUri } from '../services/cdn';
-import { uiartUri } from '../services/cdn/uiart';
+import { cdnUri, nanokaUrl, resolveCdnUri } from './cdn/resolve';
+import { uiartUri } from './cdn/uiart';
 import {
   USE_OFFICIAL_PATHS,
   OFFICIAL_ICON_BASE,

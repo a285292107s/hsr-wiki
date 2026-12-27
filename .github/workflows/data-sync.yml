@@ -8,12 +8,18 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: data-sync-main
+  cancel-in-progress: false
+
 jobs:
   sync-data:
     runs-on: ubuntu-latest
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v5
         with:
+          ref: main
           fetch-depth: 1
 
       # 上游非 git 子模块：--depth 1 但保留 .git（version 模块读 HEAD 提交标题）；上游无新提交时产物无 diff，
@@ -34,39 +40,37 @@ jobs:
           cache: pip
           cache-dependency-path: tools/converter/requirements.txt
 
-      - name: Install converter dependencies
-        run: pip install -r tools/converter/requirements.txt
+      - uses: ./.github/actions/setup
+        with:
+          browsers: ''
 
-      # 不跑 converter 单测：代码未变时每天重复同一测试；回归由本步骤兜底——转换失败即 job 失败，diff 判空则不推坏数据。
-      - name: Run converter
+      - name: Generate, verify and publish data with the matching static site
+        shell: bash
         run: |
-          cd tools/converter
-          python convert.py --force
-
-      - name: Generate DATA_CATALOG.md
-        run: |
-          cd tools/converter
-          python gen_catalog.py
-        # 全量模式产出总索引 + 分片，两者都要入库；--top / --filter 局部索引被 .gitignore 排除（本地临时产物）。
-
-      # 软门禁：main 无 required checks，直接 push 即达；push 会触发 CI 与 Vercel 构建守卫，失败可回滚。
-      # 死链审计已移出 CI：CI 数据中心 IP 对 jsDelivr 403 ⇒ 全判 env、真死链查不出，env 缓存还会让每日重测空转；
-      # 死链是静态事实，本机（真实网络）按需跑即可。
-      - name: Commit and push to main
-        run: |
+          set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          # 语言包必须与结构层同批提交：结构层里的文本是引用令牌，缺包会让前端解析报缺键；
-          # `pnpm build` 前置的 check-i18n-packs.mjs 会把这种提交拦在部署之前（见 ADR 0052）。
-          git add public/data/cn/ public/data/i18n/ tools/converter/DATA_CATALOG.md tools/converter/DATA_CATALOG.parts/
-          if git diff --cached --quiet; then
-            echo "No changes to commit."
-            exit 0
-          fi
-          git commit -m "chore: sync data from upstream update"
-          git push origin HEAD:main || {
-            echo "Non-fast-forward, rebasing onto latest main..."
-            git fetch origin main
-            git rebase origin/main
-            git push origin HEAD:main
-          }
+          for attempt in 1 2; do
+            base=$(git rev-parse HEAD)
+            python -m pip install -r tools/converter/requirements.txt
+            (
+              cd tools/converter
+              python convert.py --force
+              python gen_catalog.py
+            )
+            git add -A -- public/data/cn/ public/data/i18n/ tools/converter/DATA_CATALOG.md tools/converter/DATA_CATALOG.parts/
+            if git diff --cached --quiet; then
+              echo "No changes to commit."
+              exit 0
+            fi
+            pnpm build
+            pnpm test
+            git add -A -- dist/
+            git commit -m "chore: sync data from upstream update"
+            if git push origin HEAD:main; then exit 0; fi
+            if [ "$attempt" = 2 ]; then exit 1; fi
+            git fetch --depth=1 origin main
+            if [ "$(git rev-parse FETCH_HEAD)" = "$base" ]; then exit 1; fi
+            git switch --detach FETCH_HEAD
+            pnpm install --frozen-lockfile
+          done

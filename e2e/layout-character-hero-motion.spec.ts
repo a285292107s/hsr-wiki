@@ -50,7 +50,7 @@ test.describe('布局验收：角色详情页', () => {
     let releaseData = () => {};
     const dataGate = new Promise<void>((res) => { releaseData = res; });
     let heldRequests = 0;
-    await page.route('**/data/cn/characters/1001.json', async (r) => {
+    await page.route('**/data/cn/characters/1001.json*', async (r) => {
       heldRequests += 1;
       try {
         await dataGate;
@@ -71,7 +71,7 @@ test.describe('布局验收：角色详情页', () => {
     });
     releaseData();
     await expect.poll(() => heldRequests, { timeout: 10_000, message: '放行后主数据处理器未结算' }).toBe(0);
-    await page.unroute('**/data/cn/characters/1001.json');
+    await page.unroute('**/data/cn/characters/1001.json*');
     await page.waitForSelector('.nk-stats__stat', { timeout: 30_000 });
     await page.evaluate(() => document.fonts.ready);
     const ready = await page.locator('.nk-hero__panel').evaluate((el) => {
@@ -107,7 +107,7 @@ test.describe('布局验收：角色详情页', () => {
     let releaseData = () => {};
     const dataGate = new Promise<void>((res) => { releaseData = res; });
     let heldRequests = 0;
-    await page.route('**/data/cn/characters/1001.json', async (r) => {
+    await page.route('**/data/cn/characters/1001.json*', async (r) => {
       heldRequests += 1;
       try {
         await dataGate;
@@ -124,7 +124,7 @@ test.describe('布局验收：角色详情页', () => {
     const skel = await measure('.nk-skeleton--char');
     releaseData();
     await expect.poll(() => heldRequests, { timeout: 10_000, message: '放行后主数据处理器未结算' }).toBe(0);
-    await page.unroute('**/data/cn/characters/1001.json');
+    await page.unroute('**/data/cn/characters/1001.json*');
     await page.waitForSelector('.nk-stats__stat', { timeout: 30_000 });
     await page.evaluate(() => document.fonts.ready);
     const ready = await measure('.nk-char-page');

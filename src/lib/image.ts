@@ -1,4 +1,5 @@
-import { cdnUri, type CdnCategory } from '../services/cdn';
+import type { CdnCategory } from './cdn/base';
+import { cdnUri } from './cdn/resolve';
 import { escHtml } from './html';
 
 export interface CdnImgAttrs {

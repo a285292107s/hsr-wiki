@@ -4,8 +4,8 @@ import { translate } from '../../i18n';
 const t = translate;
 import { imgHtml } from '../../../lib/image';
 import { escHtml, stripAllTags } from '../../../lib/format';
-import { spriteOutputToRel } from '../../../services/cdn/jsdelivr';
-import { uiartUri } from '../../../services/cdn/uiart';
+import { spriteOutputToRel } from '../../../lib/cdn/jsdelivr';
+import { uiartUri } from '../../../lib/cdn/uiart';
 
 const ART_PREFIXES = [
   'TabIcon',

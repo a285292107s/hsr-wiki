@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, defineAsyncComponent, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue';
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { stripLocalePrefix } from '../../lib/i18n/locales';
 import { bgVar, cdnSrc } from '../../lib/image';
 import { userErrorDetail } from '../../lib/errors';
@@ -12,16 +12,9 @@ import { getSavedCwSeason } from '../../lib/cw-season';
 import { useScrollRestore } from '../composables/use-scroll-restore';
 import CatalogToolbar from './CatalogToolbar.vue';
 import { useVirtualGrid, vReveal } from './use-virtual-grid';
-import { getSavedCharacterStyle } from '../../lib/catalog-style';
 import type { CatalogItem, CatalogPageConfig, CatalogFilterOption } from './types';
 
-const CharacterRosterStage = defineAsyncComponent(() => import('./CharacterRosterStage.vue'));
-
 const props = defineProps<{ config: CatalogPageConfig }>();
-
-const useRoster = computed(
-  () => props.config.id === 'character' && !props.config.headless && getSavedCharacterStyle() === 'roster',
-);
 
 const groundUrl = cdnSrc('bgpic', 'BgWiki.webp');
 const app = useAppStore();
@@ -352,7 +345,6 @@ function onCardImgError(e: Event): void {
 }
 
 onMounted(() => {
-  if (useRoster.value) return;
   void load();
 });
 
@@ -366,8 +358,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <CharacterRosterStage v-if="useRoster" />
-  <div v-else
+  <div
     id="nk-catalog-app"
     ref="scrollerRef"
     :style="bgVar(groundUrl, '--nk-catalog-ground')"

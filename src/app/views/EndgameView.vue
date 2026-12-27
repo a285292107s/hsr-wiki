@@ -13,6 +13,7 @@ import type {
   EndgameGuideDb, MazeBuffInfo, MazeListDb, MazeListEntry,
 } from '../../services/types';
 import { useDelayedSkeleton } from '../composables/use-delayed-skeleton';
+import { useLoadGeneration } from '../composables/use-load-generation';
 import { useScrollSpy } from '../composables/use-scroll-spy';
 import { fallbackSystemName, seasonBuffSystemName, seasonBuffChoiceLabel } from '../endgame/guide';
 import { buildLevelTabs, defaultLevelKey, type LevelTab } from '../endgame/levels';
@@ -55,8 +56,10 @@ const seasonKeys = ref<string[]>([]);
 const guide = ref<EndgameGuideDb | null>(null);
 
 const showSkeleton = useDelayedSkeleton(() => phase.value === 'loading');
+const loadGen = useLoadGeneration();
 
 async function load(mode: string, id: string): Promise<void> {
+  const gen = loadGen.begin();
   const loader = MODE_LOADERS[mode];
   if (!loader) {
     phase.value = 'error';
@@ -67,6 +70,7 @@ async function load(mode: string, id: string): Promise<void> {
   error.value = null;
   try {
     const db = await loader();
+    if (!loadGen.isCurrent(gen)) return;
     const keys = Object.keys(db);
     seasonKeys.value = keys;
     listDb.value = db;
@@ -82,12 +86,13 @@ async function load(mode: string, id: string): Promise<void> {
     seasonIndex.value = keys.indexOf(id);
     document.title = pageTitle(`${entry.zh || `No.${id}`} - ${modeName}`);
     loadLocalEndgameGuide()
-      .then((g) => { guide.value = g; })
-      .catch(() => { guide.value = null; });
+      .then((g) => { if (loadGen.isCurrent(gen)) guide.value = g; })
+      .catch(() => { if (loadGen.isCurrent(gen)) guide.value = null; });
     const settleReady = (): void => {
+      if (!loadGen.isCurrent(gen)) return;
       phase.value = 'ready';
       pageRef.value?.scrollTo({ top: 0 });
-      void nextTick(() => { refresh(); });
+      void nextTick(() => { if (loadGen.isCurrent(gen)) refresh(); });
     };
     if (document.visibilityState === 'hidden') {
       setTimeout(settleReady, 0);
@@ -95,6 +100,7 @@ async function load(mode: string, id: string): Promise<void> {
       requestAnimationFrame(settleReady);
     }
   } catch (e) {
+    if (!loadGen.isCurrent(gen)) return;
     error.value = userErrorDetail(e);
     phase.value = 'error';
   }

@@ -3,6 +3,7 @@ import vue from '@vitejs/plugin-vue';
 import { readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { join, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { dataRevision, enumLabels } from './tools/data-build';
 
 const PUBLIC_DIR = fileURLToPath(new URL('./public', import.meta.url));
 const DATA_CN_DIR = join(PUBLIC_DIR, 'data', 'cn');
@@ -89,7 +90,11 @@ function heroFocusDevPlugin(): Plugin {
   };
 }
 
-export default defineConfig({
+export default defineConfig(({ command }) => ({
+  define: {
+    __ENUM_LABELS__: JSON.stringify(enumLabels(join(PUBLIC_DIR, 'data'))),
+    __DATA_REVISION__: JSON.stringify(command === 'build' ? dataRevision(join(PUBLIC_DIR, 'data')) : ''),
+  },
   plugins: [vue(), dataFileIndexDevPlugin(), heroFocusDevPlugin()],
   base: '/',
   server: {
@@ -121,4 +126,4 @@ export default defineConfig({
       },
     },
   },
-});
+}));

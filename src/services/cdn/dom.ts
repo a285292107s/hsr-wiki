@@ -1,5 +1,5 @@
 import { isCdnDown, subscribeCdnHealth } from './health';
-import { isLocalIconUrl, nextFallbackFrom } from './resolve';
+import { isLocalIconUrl, nextFallbackFrom } from '../../lib/cdn/resolve';
 import { MISSING_ICON_SRC } from './placeholder';
 import { gateImagesIn, replaceImageSrc } from './img-gate';
 

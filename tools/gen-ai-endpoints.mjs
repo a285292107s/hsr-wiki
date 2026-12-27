@@ -3,6 +3,7 @@
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { DEFAULT_LOCALE, LOCALES, STATIC_ROUTES, snapshotFile, snapshotHref } from './snapshot-routes.mjs';
 
 
 export const SITE_ORIGIN = 'https://myhsr.wiki';
@@ -11,9 +12,6 @@ export const OG_IMAGE = `${SITE_ORIGIN}/og.png`;
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 
-const LANG_REGISTRY = JSON.parse(readFileSync(join(ROOT, 'tools', 'converter', 'languages.json'), 'utf8'));
-const LOCALES = LANG_REGISTRY.languages.map((l) => ({ code: l.code, culture: l.culture }));
-const DEFAULT_LOCALE = LANG_REGISTRY.default;
 const DEFAULT_CULTURE = LOCALES.find((l) => l.code === DEFAULT_LOCALE)?.culture || 'zh-CN';
 let currentLocale = DEFAULT_LOCALE;
 let SNAPSHOT_SYNCED_AT = '';
@@ -333,7 +331,7 @@ function siblingsOf(list, index, count = 4) {
 
 function crumbHtml(parts) {
   const items = parts.map(([label, href]) => (href
-    ? `<a href="${esc(href)}">${esc(label)}</a>`
+    ? `<a href="${esc(snapshotHref(href, currentLocale))}">${esc(label)}</a>`
     : `<span>${esc(label)}</span>`));
   return `<nav class="nk-snapshot__crumbs" aria-label="面包屑">${items.join('<span class="nk-snapshot__sep">›</span>')}</nav>`;
 }
@@ -343,14 +341,14 @@ function snapSection(title, html) {
 }
 
 function snapMore(href, label) {
-  return `<p class="nk-snapshot__more"><a href="${esc(href)}">${esc(uiT('snapshot.viewAll', '查看全部{label}', { label }))}</a></p>`;
+  return `<p class="nk-snapshot__more"><a href="${esc(snapshotHref(href, currentLocale))}">${esc(uiT('snapshot.viewAll', '查看全部{label}', { label }))}</a></p>`;
 }
 
 function linkList(items, entry = false) {
   const open = entry ? '<li class="nk-snapshot__entry">' : '<li>';
   const rows = items.map((it) => {
     const label = it.href
-      ? `<a href="${esc(it.href)}">${esc(it.name)}</a>`
+      ? `<a href="${esc(snapshotHref(it.href, currentLocale))}">${esc(it.name)}</a>`
       : `<span>${esc(it.name)}</span>`;
     const meta = it.meta ? `<span class="nk-snapshot__itemmeta">${it.meta}</span>` : '';
     const desc = it.desc ? `<p class="nk-snapshot__itemdesc">${it.desc}</p>` : '';
@@ -611,7 +609,7 @@ function pickRelease(list, label) {
 }
 
 function makePage(family, o) {
-  return { family, route: o.route, file: o.file, title: o.title, description: o.description, ld: o.ld, body: o.body };
+  return { family, ...o };
 }
 
 
@@ -669,7 +667,6 @@ function homePages(ctx) {
   const description = cut(summaryPlain, 150);
   return [makePage('/', {
     route: '/',
-    file: 'home.html',
     title,
     description,
     ld: ldCollection('/', title, description, ldEntries),
@@ -696,7 +693,6 @@ function characterPages(ctx) {
   }));
   const pages = [makePage('character-list', {
     route: '/character',
-    file: 'character.html',
     title,
     description: cut(summaryPlain, 150),
     ld: ldCollection('/character', CATALOG_TITLE['/character'](), cut(summaryPlain, 150), items),
@@ -787,7 +783,6 @@ function characterPages(ctx) {
 
     pages.push(makePage('character-detail', {
       route,
-      file: `character/${entry.id}.html`,
       title: `${name} - ${titleTail()}`,
       description,
       ld: ldCharacter(route, name, description,
@@ -819,7 +814,6 @@ function lightconePages(ctx) {
   }));
   const pages = [makePage('lightcone-list', {
     route: '/lightcone',
-    file: 'lightcone.html',
     title: `${CATALOG_TITLE['/lightcone']()} - ${titleTail()}`,
     description: cut(summaryPlain, 150),
     ld: ldCollection('/lightcone', CATALOG_TITLE['/lightcone'](), cut(summaryPlain, 150), items),
@@ -894,7 +888,6 @@ function lightconePages(ctx) {
     });
     pages.push(makePage('lightcone-detail', {
       route,
-      file: `lightcone/${entry.id}.html`,
       title: `${name} - ${titleTail()}`,
       description,
       ld: ldDataPage(route, name, description,
@@ -917,7 +910,6 @@ function relicPages(ctx) {
   const items = ordered.map((r) => ({ name: r.name, href: `/relic/${r.id}`, meta: esc(setTag(r)) }));
   const pages = [makePage('relic-list', {
     route: '/relic',
-    file: 'relic.html',
     title: `${CATALOG_TITLE['/relic']()} - ${titleTail()}`,
     description: cut(summaryPlain, 150),
     ld: ldCollection('/relic', CATALOG_TITLE['/relic'](), cut(summaryPlain, 150), items),
@@ -967,7 +959,6 @@ function relicPages(ctx) {
     });
     pages.push(makePage('relic-detail', {
       route,
-      file: `relic/${entry.id}.html`,
       title: `${name} - ${titleTail()}`,
       description,
       ld: ldDataPage(route, name, description,
@@ -994,7 +985,6 @@ function monsterPages(ctx) {
   }));
   const pages = [makePage('monster-list', {
     route: '/monster',
-    file: 'monster.html',
     title: `${CATALOG_TITLE['/monster']()} - ${titleTail()}`,
     description: cut(summaryPlain, 150),
     ld: ldCollection('/monster', CATALOG_TITLE['/monster'](), cut(summaryPlain, 150), items),
@@ -1064,7 +1054,6 @@ function monsterPages(ctx) {
     });
     pages.push(makePage('monster-detail', {
       route,
-      file: `monster/${entry.id}.html`,
       title: `${name} - ${titleTail()}`,
       description,
       ld: ldDataPage(route, name, description,
@@ -1164,7 +1153,7 @@ function endgamePages(ctx) {
     meta: [esc(s.mode.label()), esc(dateRange(s.entry)), esc(uiT('snapshot.enemyCount', '{n} 名敌方', { n: (s.entry.monsters || []).length }, (s.entry.monsters || []).length))].filter(Boolean).join(' · '),
   }));
   const pages = [makePage('endgame-list', {
-    route: '/endgame',    file: 'endgame.html',
+    route: '/endgame',
     title: `${CATALOG_TITLE['/endgame']()} - ${titleTail()}`,
     description: cut(summaryPlain, 150),
     ld: ldCollection('/endgame', CATALOG_TITLE['/endgame'](), cut(summaryPlain, 150), items),
@@ -1225,7 +1214,6 @@ function endgamePages(ctx) {
     const route = `/endgame/${mode.key}`;
     pages.push(makePage('endgame-mode', {
       route,
-      file: `endgame/${mode.key}.html`,
       title: `${mode.label()} - ${titleTail()}`,
       description,
       ld: ldDataPage(route, mode.label(), description,
@@ -1319,7 +1307,6 @@ function endgamePages(ctx) {
       });
       pages.push(makePage('endgame-detail', {
         route,
-        file: `endgame/${mode.key}/${id}.html`,
         title: `${name} - ${mode.label()} - ${titleTail()}`,
         description,
         ld: ldDataPage(route, name, description,
@@ -1404,7 +1391,6 @@ function currencyHubPages(ctx) {
   });
   return [makePage('currency-hub', {
     route: '/currency',
-    file: 'currency.html',
     title,
     description: cut(summaryPlain, 150),
     ld: ldCollection('/currency', ui('cwHub.mastheadTitle', '赛季枢纽'), cut(summaryPlain, 150), ldEntries),
@@ -1429,7 +1415,6 @@ function currencyRolePages(ctx) {
   }));
   const pages = [makePage('currency-role-list', {
     route: '/currency/role',
-    file: 'currency/role.html',
     title: `${CATALOG_TITLE['/currency/role']()} - ${titleTail()}`,
     description: cut(summaryPlain, 150),
     ld: ldCollection('/currency/role', CATALOG_TITLE['/currency/role'](), cut(summaryPlain, 150), items),
@@ -1517,7 +1502,6 @@ function currencyRolePages(ctx) {
     });
     pages.push(makePage('currency-role-detail', {
       route,
-      file: `currency/role/${entry.id}.html`,
       title: `${titleName} - ${titleTail()}`,
       description,
       ld: ldDataPage(route, name, description,
@@ -1548,7 +1532,6 @@ function currencyListPages(ctx) {
   });
   pages.push(makePage('currency-equip-list', {
     route: '/currency/item',
-    file: 'currency/item.html',
     title: `${CATALOG_TITLE['/currency/item']()} - ${titleTail()}`,
     description: cut(equipSummary, 150),
     ld: ldCollection('/currency/item', CATALOG_TITLE['/currency/item'](), cut(equipSummary, 150), equipItems),
@@ -1567,7 +1550,6 @@ function currencyListPages(ctx) {
   const portalItems = portals.map((p) => ({ name: p.title, href: null, meta: esc(ui('nav.cwPortal', '投资环境')), desc: txtSafe(p.desc, p.params, 400, hasParamSemantics(p)) }));
   pages.push(makePage('currency-portal-list', {
     route: '/currency/buff',
-    file: 'currency/buff.html',
     title: `${CATALOG_TITLE['/currency/buff']()} - ${titleTail()}`,
     description: cut(portalSummary, 150),
     ld: ldCollection('/currency/buff', CATALOG_TITLE['/currency/buff'](), cut(portalSummary, 150), portalItems),
@@ -1591,7 +1573,6 @@ function currencyListPages(ctx) {
   }));
   pages.push(makePage('currency-augment-list', {
     route: '/currency/augment',
-    file: 'currency/augment.html',
     title: `${CATALOG_TITLE['/currency/augment']()} - ${titleTail()}`,
     description: cut(augSummary, 150),
     ld: ldCollection('/currency/augment', CATALOG_TITLE['/currency/augment'](), cut(augSummary, 150), augItems),
@@ -1623,7 +1604,6 @@ function currencyTraitPages(ctx) {
   }));
   const pages = [makePage('currency-trait-list', {
     route: '/currency/trait',
-    file: 'currency/trait.html',
     title: `${CATALOG_TITLE['/currency/trait']()} - ${titleTail()}`,
     description: cut(summaryPlain, 150),
     ld: ldCollection('/currency/trait', CATALOG_TITLE['/currency/trait'](), cut(summaryPlain, 150), items),
@@ -1695,7 +1675,6 @@ function currencyTraitPages(ctx) {
     });
     pages.push(makePage('currency-trait-detail', {
       route,
-      file: `currency/trait/${entry.id}.html`,
       title: `${titleName} - ${titleTail()}`,
       description,
       ld: ldDataPage(route, name, description,
@@ -1738,35 +1717,33 @@ function main() {
   if (shellSource === TEMPLATE_FILE && template.includes('class="nk-snapshot"')) {
     fail(`${TEMPLATE_FILE} 已是注入过的快照且缺少 ${SHELL_FILE}：请先执行 \`pnpm exec vite build\` 重建纯 shell 模板`);
   }
-  const isLayered = (family) => !family.endsWith('-detail');
   const alternatesFor = (cnRoute) => {
-    const strip = (code, route) => (route === '/' ? `/${code}` : `/${code}${route}`);
     return [
       ...LOCALES.map((l) => ({
         hreflang: l.culture,
-        href: SITE_ORIGIN + (l.code === DEFAULT_LOCALE ? cnRoute : strip(l.code, cnRoute)),
+        href: SITE_ORIGIN + snapshotHref(cnRoute, l.code),
       })),
       { hreflang: 'x-default', href: SITE_ORIGIN + cnRoute },
     ];
   };
 
-  const localeSet = LOCALES;
   const pages = [];
   let ctx;
-  for (const loc of localeSet) {
+  for (const loc of LOCALES) {
     currentLocale = loc.code;
     ctx = loadContext();
     const built = buildPages(ctx);
-    const keep = loc.code === DEFAULT_LOCALE ? built : built.filter((p) => isLayered(p.family));
     const prefix = loc.code === DEFAULT_LOCALE ? '' : `/${loc.code}`;
-    for (const p of keep) {
-      const route = prefix ? (p.route === '/' ? prefix : `${prefix}${p.route}`) : p.route;
-      const file = prefix ? `${loc.code}/${p.file}` : p.file;
+    for (const p of built) {
+      const layered = STATIC_ROUTES.has(p.route);
+      if (prefix && !layered) continue;
+      const route = snapshotHref(p.route, loc.code);
+      const file = snapshotFile(p.route, loc.code);
       const ld = prefix ? prefixLdUrls(p.ld, prefix) : p.ld;
       pages.push({
         ...p, route, file, ld,
         lang: loc.culture,
-        alternates: isLayered(p.family) ? alternatesFor(p.route) : null,
+        alternates: layered ? alternatesFor(p.route) : null,
       });
     }
   }

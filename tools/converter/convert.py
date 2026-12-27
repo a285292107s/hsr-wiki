@@ -4,7 +4,7 @@ import sys
 import time
 from pathlib import Path
 
-if sys.platform == "win32":
+if __name__ == "__main__" and sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")  # type: ignore[union-attr]
     sys.stderr.reconfigure(encoding="utf-8", errors="replace")  # type: ignore[union-attr]
 
@@ -59,13 +59,27 @@ MODULES: dict[str, list] = {
     "version": [version.convert],
 }
 
+TOKEN_BATCHES = (
+    frozenset({"currency", "currency_catalog", "currency_seasons"}),
+    frozenset({"monsters", "monster_detail", "endgame", "endgame_catalog", "monster_filter"}),
+)
+
+
+def token_modules(selected: list[str]) -> list[str]:
+    required = set(selected)
+    for batch in TOKEN_BATCHES:
+        if required.intersection(batch):
+            required.update(batch)
+    return [name for name in MODULES if name in required]
+
+
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="TurnBasedGameData → 前端 JSON 转换工具")
     parser.add_argument(
         "--only",
         type=str,
         default="",
-        help=f"仅运行指定模块（逗号分隔）。可选: {', '.join(MODULES.keys())}",
+        help=f"运行指定模块（逗号分隔），令牌模式会补齐共享语言包和派生产物所需模块。可选: {', '.join(MODULES.keys())}",
     )
     parser.add_argument(
         "--pretty",
@@ -147,6 +161,8 @@ def main() -> None:
         if unknown:
             logger.error("未知模块: %s。可选: %s", unknown, ", ".join(MODULES.keys()))
             sys.exit(1)
+        if not args.raw:
+            selected = token_modules(selected)
     else:
         selected = list(MODULES.keys())
 

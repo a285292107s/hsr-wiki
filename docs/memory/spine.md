@@ -49,8 +49,8 @@
 ## CDN 双源与占位
 
 - **占位图以 HTTP 200 下发时会绕过整条回退链，「状态码全绿」类检查（含死链审计）永远查不出来**：nanoka 圆头像 1503 的 200 响应内容是游戏内测试贴图、字节数比同类中位数小一个量级，回退源 jsDelivr 还是同一张 ⇒ 判缺失必须比内容，且比对要排除缓存（同一探针再取一个不存在的路径，确认它真 404）。`src/services/cdn/dom.ts`
-- **nanoka `assets/hsr/trace/*.webp` 全部是 146 字节的占位图**（RIFF/WEBP 头合法但不是真图标）：trace 的真源只有 jsDelivr，本地缺失时的回退必须落到 jsDelivr 而非 nanoka。`src/services/cdn/base.ts`
-- **「双源回退」必须逐分类实测两侧都有资产**：jsDelivr fork 已冻结，新角色与部分分类（如 `avatarroundicon`）在 jsDelivr 侧永久 404；故禁止切回无回退的直拼模式（`USE_OFFICIAL_PATHS=true`），新内容在直拼下必破图。`src/services/cdn/resolve.ts`
+- **nanoka `assets/hsr/trace/*.webp` 全部是 146 字节的占位图**（RIFF/WEBP 头合法但不是真图标）：trace 的真源只有 jsDelivr，本地缺失时的回退必须落到 jsDelivr 而非 nanoka。`src/lib/cdn/base.ts`
+- **「双源回退」必须逐分类实测两侧都有资产**：jsDelivr fork 已冻结，新角色与部分分类（如 `avatarroundicon`）在 jsDelivr 侧永久 404；故禁止切回无回退的直拼模式（`USE_OFFICIAL_PATHS=true`），新内容在直拼下必破图。`src/lib/cdn/resolve.ts`
 - **玩法入口图标只取玩法级默认图（`modeDefaultArtUrl`），不要改回每季 `arts.tab` 页签图**：4 类玩法图标恒定、不随新赛季漂移；fork 冻结后新赛季的页签图在回退源缺失即破图。`src/app/catalog/pages/endgame.ts` `src/app/endgame/EndgameHero.vue`
 - **终局素材白名单是「语义闸门」且有两份，装饰函数不得用宽的那份**：`ART_PREFIXES` 只放行赛季主题类前缀（开关图 `UI/Abyss/**` 落空串），`TAB_ART_PREFIXES` 在其上多放行 `UI/Abyss`、只有 `modeDefaultArtUrl` 用它——banner / 海报 / Hero 背景误用宽表就会把开关图当赛季大图渲染，且不报错。前缀与上游字段的对应关系见 `docs/audit/终局内容图标数据源审计.md` §4。`src/app/catalog/pages/endgame.ts`
 - **`<picture><source>` 的 404 不会退回 `<img>`**：不能把 picture/source 当回退链用——主源 404 就是破图，回退只能靠委托改写 `src`。`src/services/cdn/dom.ts`
@@ -59,11 +59,11 @@
 - **CDN 位图断言有两种不同失败，不能用同一个补丁糊**：慢导致的用 `expect.poll(..., { timeout: 15_000 })`；`loading="lazy"` 在视口外或横向滚动区外是「不触发」，poll 救不回来，必须逐张 `scrollIntoViewIfNeeded()`。`e2e/helpers.ts`
 - **拍含 `loading="lazy"` 图的区块前必须等块内图片 `complete`**：滚进视口后只等固定毫秒就截图，会把「还没加载」拍成「加载失败」，进而去修不存在的问题。`e2e/helpers.ts`
 - **挂起兜底不能把「还没开始拉取」当挂起**：`loading="lazy"` 且尚无 `currentSrc` 的 img 必须等 `loadstart` 后才启动 `CDN_STALL_TIMEOUT_MS` 定时器——屏外图的 `complete` 恒为 false，按它判挂起会把整屏卡片误标 `data-cdn-down` 隐藏。真挂起与真失败同解（降级 + 占位），原 URL 留 `dataset.cdnSrc` 供恢复重载。`src/services/cdn/dom.ts`
-- **分类反查靠 nanoka 前缀匹配，注册表顺序是硬约束**：`cdnFallbackFromPrimary` 用 `rest.startsWith(spec.nanoka + '/')` 找分类 ⇒ 宽前缀分类（`gridfight`）必须排在 `gridfight-equipment` / `-icon` / `-affix` 之后，否则会抢走更具体分类的 marker；新增分类先查前缀关系。`src/services/cdn/base.ts` `src/services/cdn/resolve.ts`
-- **官方仓库的命途拼写错误不能「改正」**：jsDelivr 路径用 `Pirest`（Priest）/ `Joy`（Elation），改回正确拼写即 404；正反两向映射（`PROFESSION_MAP` / `jsdelivrToNanokaFile`）必须成对维护。`src/services/cdn/jsdelivr.ts`
+- **分类反查靠 nanoka 前缀匹配，注册表顺序是硬约束**：`cdnFallbackFromPrimary` 用 `rest.startsWith(spec.nanoka + '/')` 找分类 ⇒ 宽前缀分类（`gridfight`）必须排在 `gridfight-equipment` / `-icon` / `-affix` 之后，否则会抢走更具体分类的 marker；新增分类先查前缀关系。`src/lib/cdn/base.ts` `src/lib/cdn/resolve.ts`
+- **官方仓库的命途拼写错误不能「改正」**：jsDelivr 路径用 `Pirest`（Priest）/ `Joy`（Elation），改回正确拼写即 404；正反两向映射（`PROFESSION_MAP` / `jsdelivrToNanokaFile`）必须成对维护。`src/lib/cdn/jsdelivr.ts`
 - **图标路径构造里有两处「不能归一的官方约定」**：① 源数据的怪物图标目录错拼（`MosterIcon/` / `MonsterIcon/` 两种拼法并存）必须统一重写成官方真目录 `monstermiddleicon/`——删掉这段归一即 404；② `gridfight-*` 四个分类的 file 大小写并不统一（`gridfight-asset` / `gridfight-affix` 全小写，`gridfight-equipment` / `gridfight-icon` 保留原始大小写，如 `GridFight_RoleBox1.webp`）——按「统一成一种」去改即 404，且构建与测试都不报。判据以 `public/data/assets/icons/` 的实际文件名为准。`src/lib/icons.ts`
 - **4.7 源数据 GridFight 首段大写会让 `gridFightIconUrl` 多拼一层 `gridfight/`**：`SpriteOutput/GridFight/AugmentBig/x.png` 被整条小写后成 `gridfight/augmentbig/x.png`，而库内文件在 `gridfight-asset/{augmentbig,portal}/x.webp`（无该层）⇒ 本地 404 → 回退 nanoka 也 404 → 占位（货币战争「增益/传送门」186 张全覆盖）。修法是 `m[1].replace(/^gridfight\//i,'')` 再小写，历史小写首段输出不变；判据同②，以 `public/data/assets/icons/` 实际目录为准。`src/lib/icons.ts`
 - **1503 圆头像的本地文件不是上游那张**：上游（nanoka 与 jsDelivr 两侧）该文件是游戏内「TEST No.999」占位贴图且 HTTP 200；本地入库的是官方 `avatarshopicon/1503.webp` 裁出的真珠圆像。上游修正后只替换该文件，从上游重取会退回占位图。`public/data/assets/icons/avatarroundicon/1503.webp`
-- **`spriteOutputToRel` 与 converter 的目录规则是同一规则的两份实现**：目录段小写、文件名保留（`config.py::_rule_dir_lower`）；改一侧必须同步另一侧，否则终局赛季图拼出的 jsDelivr URL 与仓库布局不再对应。`src/services/cdn/jsdelivr.ts` `tools/converter/config.py`
-- **官方源是预留插槽**：`OFFICIAL_BASE` 为空串（无确认可用的官方图床）⇒ 任何分类的 `spec.official` 都不生效，官方优先分支只在基址非空时可达。`src/services/cdn/base.ts`
+- **`spriteOutputToRel` 与 converter 的目录规则是同一规则的两份实现**：目录段小写、文件名保留（`config.py::_rule_dir_lower`）；改一侧必须同步另一侧，否则终局赛季图拼出的 jsDelivr URL 与仓库布局不再对应。`src/lib/cdn/jsdelivr.ts` `tools/converter/config.py`
+- **官方源是预留插槽**：`OFFICIAL_BASE` 为空串（无确认可用的官方图床）⇒ 任何分类的 `spec.official` 都不生效，官方优先分支只在基址非空时可达。`src/lib/cdn/base.ts`
 - **占位图形用 SVG `<path>` 而不是 `<text>`**：`<text>` 字形随宿主字体栈偏移或缺失；data URI 内不能用 `var()`，故取固定中性灰（`check-colors` 对严格中性豁免）。`src/services/cdn/placeholder.ts`
