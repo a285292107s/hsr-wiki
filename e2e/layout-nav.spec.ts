@@ -21,8 +21,8 @@ test.describe('布局验收：全站顶部导航', () => {
       await noUnknownOverflow(page);
     });
   }
-  const normalSections = ['/', '/character', '/lightcone', '/relic', '/endgame'];
-  const cwSections = ['/currency', '/currency/role', '/currency/item', '/currency/buff', '/currency/augment', '/currency/trait'];
+  const normalSections = ['/character', '/lightcone', '/relic', '/endgame'];
+  const cwSections = ['/currency/role', '/currency/item', '/currency/buff', '/currency/augment', '/currency/trait'];
   const stripLocale = (href: string | null): string => {
     const raw = href ?? '';
     if (raw === '/en') return '/';
@@ -31,8 +31,8 @@ test.describe('布局验收：全站顶部导航', () => {
 
   for (const { width, route, activeHref, sections } of [
     { width: 320, route: '/relic', activeHref: '/relic', sections: normalSections },
-    { width: 390, route: '/currency/role', activeHref: '/currency/role', sections: cwSections },
-    { width: 600, route: '/en/relic', activeHref: '/en/relic', sections: normalSections },
+    { width: 320, route: '/currency/trait', activeHref: '/currency/trait', sections: cwSections },
+    { width: 430, route: '/en/relic', activeHref: '/en/relic', sections: normalSections },
   ]) {
     test(`${width}px：${route} 当前项常显，折叠项可访问`, { tag: '@viewport-pinned' }, async ({ page }) => {
       await page.setViewportSize({ width, height: 780 });
@@ -44,12 +44,25 @@ test.describe('布局验收：全站顶部导航', () => {
       await expect(more).toHaveAttribute('aria-expanded', 'false');
       await more.click();
       await expect(more).toHaveAttribute('aria-expanded', 'true');
+      if (route === '/currency/trait') {
+        await expect.poll(() => new URL(page.url()).searchParams.has('cat')).toBe(true);
+        await expect(more).toHaveAttribute('aria-expanded', 'true');
+      }
       const dropdown = page.locator('.ui-more');
       await expect(dropdown).toBeVisible();
       await expect(dropdown.locator(`a[href="${activeHref}"]`)).toHaveCount(0);
       const headerHrefs = await nav.locator('.ui-top-nav__links a').evaluateAll((els) => els.map((el) => el.getAttribute('href')));
       const drawerHrefs = await dropdown.locator('a.ui-more__item').evaluateAll((els) => els.map((el) => el.getAttribute('href')));
       const union = [...headerHrefs, ...drawerHrefs];
+      expect(headerHrefs.length).toBeGreaterThan(1);
+      expect(headerHrefs.map(stripLocale)).toEqual(sections.filter(path => headerHrefs.map(stripLocale).includes(path)));
+      await expect(dropdown).toBeInViewport({ ratio: 1 });
+      if (drawerHrefs.length > 1) {
+        const first = await dropdown.locator('a').first().boundingBox();
+        const second = await dropdown.locator('a').nth(1).boundingBox();
+        expect(first?.y).toBe(second?.y);
+        expect(first?.x).toBeLessThan(second!.x);
+      }
       expect(new Set(union).size, '顶栏与「更多」不得重复同一路由').toBe(union.length);
       expect([...new Set(union.map(stripLocale))].sort(), '当前模式的每个章节都必须可达').toEqual([...sections].sort());
       const firstItem = dropdown.locator('.ui-more__item').first();
@@ -57,9 +70,128 @@ test.describe('布局验收：全站顶部导航', () => {
       await noUnknownOverflow(page);
       await page.keyboard.press('Escape');
       await expect(dropdown).toBeHidden();
+      await expect(more).toBeFocused();
       await expect(more).toHaveAttribute('aria-expanded', 'false');
     });
   }
+
+  test('窄屏长译文完整显示，章节和工具均在顶栏内', { tag: '@viewport-pinned' }, async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 640 });
+    await page.goto('/fr/lightcone');
+    const nav = page.locator('nav.ui-top-nav');
+    const label = nav.locator('.ui-top-nav__links [aria-current="page"] .ui-sidebar-link__label');
+    await expect(label).toBeVisible();
+    await expect.poll(() => label.evaluate(el => el.scrollWidth <= el.clientWidth && el.scrollHeight <= el.clientHeight)).toBe(true);
+    await expect.poll(() => nav.evaluate(el => {
+      const bar = el.getBoundingClientRect();
+      return [...el.querySelectorAll<HTMLElement>('.ui-top-nav__links a, .ui-sidebar-more, .ui-sidebar-swap, .ui-sidebar-settings')].every(item => {
+        const box = item.getBoundingClientRect();
+        return box.width >= 44 && box.height >= 44 && box.left >= bar.left && box.right <= bar.right &&
+          box.top >= bar.top && box.bottom <= bar.bottom && item.scrollWidth <= item.clientWidth;
+      });
+    })).toBe(true);
+    await expect(nav.locator('.ui-sidebar-more')).toBeVisible();
+    await nav.locator('.ui-sidebar-more').press('Enter');
+    await expect(page.locator('.ui-more')).toBeInViewport({ ratio: 1 });
+  });
+
+  test('鼠标直达或触摸菜单切换章节后，顶栏显示新章节', async ({ page, isMobile }) => {
+    await page.goto('/en/relic');
+    const more = page.locator('.ui-sidebar-more');
+    if (!isMobile) {
+      await page.locator('.ui-top-nav__links a[href="/en/endgame"]').click();
+    } else {
+      await more.tap();
+      await page.locator('.ui-more a[href="/en/endgame"]').tap();
+      await expect(more).toHaveAttribute('aria-expanded', 'false');
+    }
+    await expect(page.locator('.ui-top-nav__links a[href="/en/endgame"][aria-current="page"]')).toBeVisible();
+  });
+
+  test('缩放时逐步展开，全部放下时关闭菜单，缩回仍保留当前章节', { tag: '@viewport-pinned' }, async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 780 });
+    await page.goto('/endgame');
+    const links = page.locator('.ui-top-nav__links a');
+    const current = page.locator('.ui-top-nav__links [aria-current="page"]');
+    await expect(current).toHaveAttribute('href', '/endgame');
+    await expect.poll(() => links.count()).toBeGreaterThan(1);
+    const narrowCount = await links.count();
+    await page.locator('.ui-sidebar-more').click();
+    await expect(page.locator('.ui-more')).toBeVisible();
+    await page.setViewportSize({ width: 375, height: 780 });
+    await expect(links).toHaveCount(normalSections.length);
+    await expect(page.locator('.ui-more')).toBeHidden();
+    await page.setViewportSize({ width: 320, height: 780 });
+    await expect(links).toHaveCount(narrowCount);
+    await expect(current).toHaveAttribute('href', '/endgame');
+  });
+
+  test('手机首页由房屋图标直达，四个图鉴均可见', { tag: '@viewport-pinned' }, async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 780 });
+    await page.goto('/endgame');
+    const nav = page.locator('.ui-top-nav');
+    const home = nav.locator('a[href="/"]');
+    await expect(home).toHaveCount(1);
+    await expect(home.locator('.ui-sidebar-brand__home')).toBeVisible();
+    await expect(home.locator('.ui-sidebar-brand__text')).toBeHidden();
+    await expect(home).not.toHaveAttribute('aria-current', 'page');
+    await home.click();
+    await expect(home).toHaveAttribute('aria-current', 'page');
+    for (const width of [375, 378, 390]) {
+      await page.setViewportSize({ width, height: 780 });
+      await expect(nav.locator('.ui-sidebar-swap .ui-sidebar-link__label')).toBeVisible();
+      await expect(nav.locator('.ui-sidebar-more')).toBeHidden();
+      for (const path of normalSections) await expect(nav.locator(`a[href="${path}"]`)).toBeInViewport({ ratio: 1 });
+    }
+  });
+
+  test('货币战争手机顶栏五项直达，房屋返回赛季页', { tag: '@viewport-pinned' }, async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 780 });
+    await page.goto('/currency/role');
+    const nav = page.locator('.ui-top-nav');
+    const home = nav.locator('.ui-sidebar-brand');
+    await expect(home.locator('.ui-sidebar-brand__home')).toBeVisible();
+    await expect(nav.locator('a[href="/currency"]')).toHaveCount(1);
+    await home.click();
+    await expect(page).toHaveURL(/\/currency$/);
+    await expect(home).toHaveAttribute('aria-current', 'page');
+    for (const width of [375, 378, 390, 400]) {
+      await page.setViewportSize({ width, height: 780 });
+      await expect(nav.locator('.ui-sidebar-swap__short')).toBeVisible();
+      await expect(nav.locator('.ui-sidebar-more')).toBeHidden();
+      for (const path of cwSections) await expect(nav.locator(`a[href="${path}"]`)).toBeInViewport({ ratio: 1 });
+      await expect.poll(() => nav.evaluate(el => {
+        const controls = el.querySelectorAll('.ui-sidebar-brand, .ui-top-nav__links a, .ui-sidebar-swap, .ui-sidebar-settings');
+        let right = 0;
+        return [...controls].every(control => {
+          const box = control.getBoundingClientRect();
+          const fits = box.left >= right && box.right <= el.clientWidth && box.width >= 44 && box.height >= 44;
+          right = box.right;
+          return fits;
+        });
+      })).toBe(true);
+    }
+  });
+
+  test('桌面品牌返回当前语言和模式的枢纽', { tag: '@viewport-pinned' }, async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 780 });
+    await page.goto('/en/currency/role');
+    const nav = page.locator('.ui-top-nav');
+    const home = nav.locator('.ui-sidebar-brand');
+    await expect(home.locator('.ui-sidebar-brand__text')).toBeVisible();
+    await expect(home.locator('.ui-sidebar-brand__home')).toBeHidden();
+    await expect(home).toHaveAttribute('href', '/en/currency');
+    await home.click();
+    await expect(page).toHaveURL(/\/en\/currency$/);
+    await expect(home).toHaveAttribute('aria-current', 'page');
+    await expect(nav.locator('.ui-top-nav__links a')).toHaveCount(cwSections.length);
+    await nav.locator('.ui-sidebar-swap').click();
+    await expect(page).toHaveURL(/\/en\/character$/);
+    await home.click();
+    await expect(page).toHaveURL(/\/en\/?$/);
+    await expect(home).toHaveAttribute('aria-current', 'page');
+    await expect(nav.locator('.ui-top-nav__links a')).toHaveCount(normalSections.length);
+  });
 
   test('宽桌面：章节项全量平铺，不出现折叠入口', { tag: '@viewport-pinned' }, async ({ page }) => {
     await page.setViewportSize({ width: 1920, height: 900 });
@@ -73,12 +205,14 @@ test.describe('布局验收：全站顶部导航', () => {
 });
 test.describe('布局验收：跨模式入口文案', () => {
 
-  test('可见标签 = 目的地模式名（常规↔货币战争双向），点击落到对方图签页', async ({ page }) => {
+  test('可见标签 = 目的地模式名（常规↔货币战争双向），点击落到对方图签页', async ({ page, isMobile }) => {
     const { assertNoErrors } = collectConsoleIssues(page);
     const swap = page.locator('.ui-sidebar-swap');
 
     await page.goto('/character');
-    await expect(swap.locator('.ui-sidebar-link__label')).toHaveText('货币战争');
+    const icon = swap.locator('.ui-sidebar-link__icon');
+    await expect(icon).toBeVisible({ visible: !isMobile });
+    await expect(swap).toHaveText('货币战争', { useInnerText: true });
     await expect(swap).toHaveAttribute('aria-label', '前往货币战争');
     await expect(swap).toHaveAttribute('title', '前往货币战争');
 
@@ -86,13 +220,17 @@ test.describe('布局验收：跨模式入口文案', () => {
 
     await swap.click();
     await expect(page).toHaveURL(/\/currency\/role$/);
+    await expect(page.locator('.ui-sidebar-brand__text')).toHaveText('货币战争');
+    await expect(page.locator('.ui-sidebar-brand')).toHaveAttribute('href', '/currency');
 
-    await expect(swap.locator('.ui-sidebar-link__label')).toHaveText('常规模式');
+    await expect(icon).toBeVisible({ visible: !isMobile });
+    await expect(swap).toHaveText(isMobile ? '常规' : '常规模式', { useInnerText: true });
     await expect(swap).toHaveAttribute('aria-label', '前往常规模式');
     await expect(swap).toHaveAttribute('title', '前往常规模式');
 
     await swap.click();
     await expect(page).toHaveURL(/\/character$/);
+    await expect(page.locator('.ui-sidebar-brand')).toHaveAttribute('href', '/');
     await noUnknownOverflow(page);
     assertNoErrors();
   });

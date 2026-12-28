@@ -16,14 +16,14 @@ const itemLabel = (item: NavItem): string => t(item.key);
 const itemShort = (item: NavItem): string => t(item.shortKey ?? item.key);
 
 const isCw = computed(() => !!route.meta.cw);
+const hub = computed(() => isCw.value ? CW_HUB_ITEM : NORMAL_HUB_ITEM);
+const brandName = computed(() => isCw.value ? t(SWAP_ITEM.inNormal.key) : SITE_NAME);
 
 const swapLabel = computed(() => (isCw.value ? SWAP_ITEM.inCw : SWAP_ITEM.inNormal));
 const swapDest = computed(() => t(swapLabel.value.key));
 const swapAria = computed(() => t('nav.goto', { dest: swapDest.value }));
 
-const navItems = computed<NavItem[]>(() =>
-  isCw.value ? [CW_HUB_ITEM, ...CW_NAV_ITEMS] : [NORMAL_HUB_ITEM, ...NORMAL_NAV_ITEMS],
-);
+const navItems = computed(() => isCw.value ? CW_NAV_ITEMS : NORMAL_NAV_ITEMS);
 
 function onSwap(): void {
   void router.push(isCw.value ? '/character' : '/currency/role');
@@ -44,19 +44,43 @@ const moreBtnRef = ref<HTMLElement | null>(null);
 const sheetRef = ref<HTMLElement | null>(null);
 const nativePopover = typeof HTMLElement !== 'undefined' && 'popover' in HTMLElement.prototype;
 const moreOpen = ref(false);
-const fitsInline = ref(false);
+const layout = ref({ available: 0, gap: 0, more: 0, widths: [] as number[] });
 const currentItem = computed(() => navItems.value.find(isActive) ?? navItems.value[0]);
-const visibleItems = computed(() => fitsInline.value ? navItems.value : [currentItem.value]);
-const foldedItems = computed(() => fitsInline.value ? [] : navItems.value.filter(item => item !== currentItem.value));
+const visibleItems = computed(() => {
+  const items = navItems.value;
+  const { available, gap, more, widths } = layout.value;
+  if (widths.length !== items.length) return [currentItem.value];
+  const total = widths.reduce((sum, width) => sum + width, 0) + gap * (items.length - 1);
+  if (total <= available) return items;
+  const current = items.indexOf(currentItem.value);
+  const selected = new Set([current]);
+  let remaining = available - more - gap - widths[current];
+  for (let index = 0; index < items.length; index++) {
+    if (index === current || widths[index] + gap > remaining) continue;
+    selected.add(index);
+    remaining -= widths[index] + gap;
+  }
+  return items.filter((_, index) => selected.has(index));
+});
+const foldedItems = computed(() => navItems.value.filter(item => !visibleItems.value.includes(item)));
+const fitsInline = computed(() => foldedItems.value.length === 0);
 
 function recomputeFit(): void {
   const nav = navRef.value;
-  const pieces = [brandRef.value?.$el, measureRef.value, swapRef.value, toolsRef.value];
-  if (!nav || pieces.some(piece => !piece)) return;
+  const measure = measureRef.value;
+  const more = moreBtnRef.value;
+  const pieces = [brandRef.value?.$el, swapRef.value, toolsRef.value];
+  if (!nav || !measure || !more || pieces.some(piece => !piece)) return;
   const css = getComputedStyle(nav);
   const available = nav.clientWidth - parseFloat(css.paddingLeft) - parseFloat(css.paddingRight);
   const required = pieces.reduce((sum, piece) => sum + (piece?.getBoundingClientRect().width ?? 0), 0);
-  fitsInline.value = Math.ceil(required + (parseFloat(css.columnGap) || 0) * 3) <= available;
+  const gap = parseFloat(css.columnGap) || 0;
+  layout.value = {
+    available: Math.floor(available - required - gap * 3),
+    gap,
+    more: more.getBoundingClientRect().width,
+    widths: Array.from(measure.children, el => el.getBoundingClientRect().width),
+  };
 }
 
 function closeMore(): void {
@@ -85,12 +109,12 @@ function onFallbackKey(event: KeyboardEvent): void {
 }
 
 let fitObserver: ResizeObserver | undefined;
-watch(() => route.fullPath, closeMore);
+watch(() => route.path, closeMore);
 watch(fitsInline, (inline) => { if (inline) closeMore(); });
 watchPostEffect(recomputeFit);
 onMounted(() => {
   fitObserver = new ResizeObserver(recomputeFit);
-  for (const element of [navRef.value, measureRef.value, brandRef.value?.$el, swapRef.value, toolsRef.value]) {
+  for (const element of [navRef.value, measureRef.value, brandRef.value?.$el, moreBtnRef.value, swapRef.value, toolsRef.value]) {
     if (element) fitObserver.observe(element);
   }
   if (!nativePopover) {
@@ -106,7 +130,6 @@ onBeforeUnmount(() => {
   }
 });
 
-const MORE_ICON = '<svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>';
 
 const settingsPath = computed(() => (isCw.value ? '/currency/settings' : '/settings'));
 
@@ -165,12 +188,14 @@ const DEBUG_ITEM = {
 
 <template>
   <header class="ui-site-header">
-    <nav ref="navRef" class="ui-sidebar ui-top-nav" :class="{ 'ui-top-nav--compact': !fitsInline }" :aria-label="t('nav.ariaMain')">
-      <RouterLink ref="brandRef" to="/" class="ui-sidebar-brand" aria-current="false" :aria-label="`${SITE_NAME} · ${t('nav.home')}`">
+    <nav ref="navRef" class="ui-sidebar ui-top-nav" :class="{ 'ui-top-nav--compact': !fitsInline, 'ui-top-nav--cw': isCw }" :aria-label="t('nav.ariaMain')">
+      <RouterLink ref="brandRef" :to="hub.path" class="ui-sidebar-brand"
+        :aria-label="`${brandName} · ${itemLabel(hub)}`" :title="itemLabel(hub)">
+        <span class="ui-sidebar-brand__home" aria-hidden="true" v-html="hub.icon" />
         <span class="ui-sidebar-brand__mark" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 2c.7 4 2.3 7.2 4.9 8.6-2.6 1.4-4.2 4.6-4.9 8.6-.7-4-2.3-7.2-4.9-8.6C9.7 9.2 11.3 6 12 2z"/><circle cx="18.4" cy="5.6" r="1.1"/><circle cx="5.2" cy="18.6" r="0.9"/></svg>
         </span>
-        <span class="ui-sidebar-brand__text">{{ SITE_NAME }}</span>
+        <span class="ui-sidebar-brand__text">{{ brandName }}</span>
       </RouterLink>
 
       <div class="ui-top-nav__links" :class="{ 'ui-top-nav__links--compact': !fitsInline }">
@@ -188,12 +213,14 @@ const DEBUG_ITEM = {
         </span>
       </div>
 
-      <button v-show="!fitsInline" ref="moreBtnRef" type="button" class="ui-sidebar-link ui-sidebar-more"
+      <button ref="moreBtnRef" type="button" class="ui-sidebar-link ui-sidebar-more"
         :title="t('nav.titleMore')" :aria-label="t('nav.ariaMore')"
         :aria-expanded="moreOpen" aria-controls="ui-more-sheet"
         :popovertarget="nativePopover ? 'ui-more-sheet' : undefined" @click="onMoreClick">
-        <span class="ui-sidebar-link__icon" aria-hidden="true" v-html="MORE_ICON" />
         <span class="ui-sidebar-link__label">{{ t('nav.more') }}</span>
+        <span class="ui-sidebar-link__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></svg>
+        </span>
       </button>
       <div id="ui-more-sheet" ref="sheetRef" class="ui-more ui-more__sheet"
         :class="{ 'ui-more--fallback': !nativePopover }"
@@ -209,6 +236,7 @@ const DEBUG_ITEM = {
         :title="swapAria" :aria-label="swapAria" @click="onSwap">
         <span class="ui-sidebar-link__icon" aria-hidden="true" v-html="SWAP_ITEM.icon" />
         <span class="ui-sidebar-link__label">{{ swapDest }}</span>
+        <span v-if="isCw" class="ui-sidebar-swap__short">{{ t('nav.swapToNormalShort') }}</span>
       </button>
 
       <div ref="toolsRef" class="ui-sidebar-tools">

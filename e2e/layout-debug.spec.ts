@@ -31,7 +31,8 @@ test.describe('布局验收：研究线调试台 dev 入口', () => {
     await expect(page.locator('.ui-sidebar-debug')).toBeHidden();
     const anchors = await collectNavAnchors(page);
     expect(anchors.filter((a) => a.visible).length, '紧凑态至少常显当前章节').toBeGreaterThanOrEqual(1);
-    await expect(page.locator('.ui-sidebar-more')).toBeVisible();
+    await expect(page.locator('.ui-sidebar-more')).toBeHidden();
+    await expect(page.locator('.ui-top-nav__links a[href="/endgame"]')).toBeVisible();
     await noUnknownOverflow(page);
     assertNoErrors();
   });
