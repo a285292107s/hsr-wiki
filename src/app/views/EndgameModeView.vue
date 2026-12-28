@@ -3,7 +3,7 @@ import { computed, onMounted, ref, watch } from 'vue';
 import { imgAttrs } from '../../lib/image';
 import { userErrorDetail } from '../../lib/errors';
 import { useRoute, RouterLink } from 'vue-router';
-import { useI18n } from 'vue-i18n';
+import { labelText as t } from '../../lib/messages';
 import { pageTitle } from '../seo';
 import { useLoadGeneration } from '../composables/use-load-generation';
 import {
@@ -22,7 +22,6 @@ import { seasonBuffChoiceLabel, seasonBuffCount } from '../endgame/guide';
 import '../../styles/endgame.css';
 import '../../styles/endgame-mode.css';
 
-const { t } = useI18n();
 
 const route = useRoute();
 const modeKey = computed(() => String(route.params.mode || ''));

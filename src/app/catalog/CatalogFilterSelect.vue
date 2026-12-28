@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, useId } from 'vue';
 import { imgAttrs } from '../../lib/image';
-import { useI18n } from 'vue-i18n';
+import { labelText as t } from '../../lib/messages';
 import type { CatalogFilterOption } from './types';
 
 const props = withDefaults(
@@ -16,7 +16,6 @@ const props = withDefaults(
 
 const emit = defineEmits<{ change: [val: string] }>();
 
-const { t } = useI18n();
 
 const open = ref(false);
 const btnRef = ref<HTMLElement | null>(null);

@@ -18,12 +18,10 @@
 ## TextMap 与描述渲染
 
 - **`resolve_text_en` 命中英文后仍须过 `clean_text`**：否则游戏内富文本标签（`<unbreak>999</unbreak>`）原样写进 `name_en`，产出非法长串且不报错。`tools/converter/textmap.py`
-- **`clean_text` 必须拿到「该文本所属语言」的文本表**：`{NICKNAME}` 这类占位符的取值是**分语言**的（官方词条 `4036035618718239522`：Trailblazer / 開拓者 / 개척자 / Первопроходец…），而 `clean_text` 曾无条件写成中文「开拓者」⇒ 9 种语言包 568 处中文泄漏（英文页显示 `The 开拓者 Paradox`）。修法：`clean_text(text, textmap=None)` 第二参传语言表（缺省 = 缺省语言，行为不变），**语言包 writer 与所有组合器调用点都要传**（`_fill` → `cleaner(text, textmap)`；组合器内 `_expand_textjoin`/`_desc_text`/`_gridfightinfo` 等同理）——只在 writer 传而组合器漏传，泄漏会从 568 降到 9 而不归零。判据：**任何在「按语言现算」路径里的文本清洗，都必须显式带上该语言表**。
-- **属性名 `<property type=X>` 同样按语言取**：`_PROPERTY_LABEL`（32 项）是缺省语言兜底，非缺省语言先查 `_PROPERTY_HASH`（属性类型 → 官方词条键，13 语言文本表均有）——两条一起才算修完：只改占位符不改属性名，语言包仍有 2000+ 处中文（实测 3750）。
 - **官方没有词条的自造属性名是另一类，别指望文本表**：全伤害 / 护盾量 / 治疗量 / 初始战技点 / 战技点上限 / 幸运触发率 / 幸运伤害 / 量子共鸣 / 终结技伤害 / 追加攻击伤害 / 普攻伤害 / 战技伤害 / 属性伤害（15 项）在官方 CN/EN 文本表里**没有干净词条**（子串命中的都是整句，如「治疗量提高」）。这类只能走前端词典 `prop.*`，两条候选路径（converter 发 `{PROP:<键>}` 占位符由前端解析 / converter 写 `$t:prop.<键>` 并从 UI 词典取包值）都会新增跨层契约，属需用户裁决的设计选择——先别私自选一条。
 - **性别变体标记 `{M#…}{F#…}` 独占整段时只取第一支**：转换器不知道玩家性别，而前端按出现顺序把两段都拼出来 ⇒ 原样带入会得到「TrailblazerTrailblazerin」（官方 DE/FR/PT 的「开拓者」正是这种形态）。
 - **同一个 `{M#…}{F#…}` 标记在「名字面」与「描述面」的正解相反，判据不能共用**：`clean()` / `stripTags` 的 `/\{[FM]#([^}]*)\}/g → '$1'` 是把两支**拼起来**——对描述是既定口径（被 `src/lib/__tests__/format.test.ts` 钉住），对**名字**却会造出官方不存在的词（`PionnierPionnière`）。故名字必须**二选一取支**（`src/lib/trailblazer.ts` 的 `pickGenderVariant` + `tools/gen-ai-endpoints.mjs` 的 `pickGender` 双实现）。**推论**：`{M#`/`{F#` 不能加进 `check-ai-endpoints.mjs` 的 `GAME_MARKERS` 做全局断言——实测 14 个非角色快照（成就 / 物品 / 遗器的 JSON-LD 条目名）本来就带标记，属**另一种缺陷类别**；只能按**页面白名单**断言（`GENDER_MARKER_PAGE_RE`）。判据：**同一标记在不同文本面语义相反时，守卫必须按面收窄，不能全局化**。
-- **开拓者名取支的性别来源在两个域不同，不能共用一份判据**：`characters.json` **每个命途男女各一条**（8007 男 / 8008 女，共用同一个 `$t:composed:trailblazer:<命途>` 键）⇒ 按**条目自身 id** 取支（奇男偶女）恒等且缓存/构建安全（预渲染无 localStorage）；`currency/role.json` **每个命途只有一条**（`id=8007` 带 `female_avatar_id=8008`，条目 id 恒为奇数）⇒ 若照角色域按 id 判性别，选女性的玩家会看到「Pionnier」配女立绘，**必须**按 `getSavedTrailblazerGender()` 取支（与 `displayAvatarId` 同源）。判据：**同名字段在不同域的性别语义要分别核对条目基数，不能凭字段名类比**。
+- **开拓者名取支的性别来源在两个域不同，不能共用一份判据**：`characters.json` **每个命途男女各一条**（8007 男 / 8008 女，同一命途共用显示名）⇒ 按**条目自身 id** 取支（奇男偶女）恒等且缓存/构建安全（预渲染无 localStorage）；`currency/role.json` **每个命途只有一条**（`id=8007` 带 `female_avatar_id=8008`，条目 id 恒为奇数）⇒ 若照角色域按 id 判性别，选女性的玩家会看到「Pionnier」配女立绘，**必须**按 `getSavedTrailblazerGender()` 取支（与 `displayAvatarId` 同源）。判据：**同名字段在不同域的性别语义要分别核对条目基数，不能凭字段名类比**。
 - **取支必须放在「缓存之外」，否则切性别后名字不更新**：`singletonLocalData` 的代次只有语言，而 `setTrailblazerGender()` **不触发重载也不失效缓存**（`SettingsView.vue`）⇒ 取支只能写在 loader 的 `.then()` 里（每次调用现读设置、返回新对象不污染按语言共享的缓存）。判据：**凡是「按用户设置而变」的派生，都不能落在只按语言分代的缓存里**。
 - **详情类接口的取支判据不能假设响应体自带 id**：`CharacterData` 形状里**没有** `id` 字段（`public/data/cn/characters/8007.json` 首键即 `name`）⇒ 只能用手里的 `charId` 参数（它同时是文件名与条目 id）。凭「列表条目有 id」推断详情也有，会得到恒 `undefined` 而静默不取支。
 - **占位符判定必须排在 `clean_text` 之前**：顺序反了 `{NICKNAME}` 会被清洗成中文「开拓者」，产出假英文名——比留空更糟。
@@ -38,7 +36,7 @@
 - **`TextMapCHS` 未命中的 hash 禁止落空串占位名**：`endgame` 的 3034001–03 `BuffName` / `BuffDesc` 四个 hash 无中文，只能不列该字段；`zh` / `name` 为空的未发布条目整条跳过。`endgame.ts` 的 `!zh`、`item.ts` 的 `!name`
 - **新增表可能用「字面量文本键」而不是 Hash 引用，`--search` 按内容永远搜不到**：`AvatarExRankConfig` 的 `OENAMINOLLF` / `NMAHGFAPENI` 值是 `AvatarExRankName_120401` / `AvatarExRankDesc_120401` 这种键字符串，真实文本要按 `xxhash.xxh64(键)` 的十进制去 `TextMapCHS` 取（`textmap.text_key_of` 已实现，直接 `resolve_text` 即可）。用 `query.py --search "AvatarExRank"` 得 0 条是**正确结果**，别据此判字段缺失。
 - **成就描述源 JSON 的换行是字面两字符 `\\n`（双反斜杠转义）**：`achievements.py` 用 `text.replace(r"\n", "\n")` 转真换行；用真实换行构造输入永远走不到那一行，删掉该行校验仍绿。`tools/converter/converters/achievements.py`
-- **单语言 TextMap 原始文件 60–70 MB（实测最大 `TextMapVI.json` 69.7 MB）**：加载必须**一次成表 + 按分组单遍产出语言包**，别按分组重复解析或逐键回查——13 语言全量跑一遍的耗时几乎全在这里。
+- 中文文本表体积大，批量转换时一次加载，避免逐条重复解析。
 - **一切文本读写显式写 `encoding="utf-8"`**：转换器在本机（Windows）跑，`open()` 不传 encoding 时取系统默认（GBK）⇒ 含中文的索引 JSON 直接 `UnicodeDecodeError` 或静默乱码；写产物同时要 `newline="\n"`，否则会按 CRLF 落盘、把整份 JSON 变成整文件替换。
 
 ## 字段透传与登记
@@ -118,8 +116,7 @@
 - **备选队友槽的键是 `backup_list1..N`（按位编号、无数组字段可枚举）**：只收 `member_list` 会让备选槽名称永远落回退串 `#id`，图片正常、仅 `title` / `alt` 错且不报错。`loadLocalBuildNames`
 - **wiki 技能标签映射漏项会静默丢技能**：`欢愉技` → `ElationDamage`、`忆灵技` / `忆灵天赋` → `Servant` / `ServantPassive`；新增 tag 必须同时改抓取侧映射表与前端查表键（`SkillsPanel` 按 `sk.type` 查表）。
 - **「可选增强 + 失败静默」的链路必须产出覆盖报告**：按 `characters.json` 逐技能、与 `SkillsPanel` 同口径核对缺失类型与参考站侧原因，否则缺口无声累积。
-- **抓取产物的「文案字段」也要按语言落地**：`skill_animations.json` 的 `title` 曾是 wiki 中文小标题，被前端同时用于**匹配技能**（`a.title === sk.name`）与**展示** ⇒ 非中文语言下既挂错技能又露中文。修法：抓取端命中官方技能名时写名称令牌 `$t:<hash>`（**未命中则一律不写**——中文原文比回落序号更差），并**由同一脚本产出该分组的 13 语言包**（值借用 `characters` 分组）——令牌按同分组包解析，缺包时界面直接显示 `$t:…` 且 `check-i18n-packs.mjs` 报缺包。
-- **语言包质量要一条「只降不升」的棘轮**：同类泄漏在本仓复发过两次（`{NICKNAME}` 写成中文 568 处、货币战争属性名 2000+ 处），而既有守卫只看「键是否存在」⇒ 新写入的写死中文或缺词条回退中文一律静默通过。`tools/check-i18n-packs.mjs` 现按 `tools/i18n-han-baseline.json` 记录「非汉字语言包含汉字的条目数」，回涨即失败（`--write-baseline` 重写，只允许下调）。**按令牌键去重后计数**：索引包与详情包会重复收录同一键（`characters.index` 与 `characters`），按文件累加会把同一泄漏算两遍、让基线随分组变化漂移。**kr 基线偏高是合法的**：官方韩文自带汉字注音（`세검(細劍)`）。
+- 抓取脚本与转换器分开写盘。技能动画按中文技能名匹配，未匹配项由顺序兜底。
 - **合并语义要区分「身份」与「元数据」**：条目身份由 `url` 决定（媒体不变即同一条），`title` 属元数据、应随最新抓取更新；「既有优先」会让文案改造永远不生效（改标题那次实测踩到）。整表覆盖用 `--fresh`，代价是丢掉本轮 wiki 不再下发的条目（主角页实测少 6 条）。
 - **抓取产物一律「读既有 → 按 key 取并集 → 写」**：覆盖须显式 `--fresh`，静默丢键比报错更危险。`public/data/cn/skill_animations.json`
 
@@ -132,13 +129,9 @@
   - 反例警示二：**「上游有这个字段」不等于「该上屏」**。`8003060` 是可被击杀的合法敌人（7 条 `MonsterDrop`）却没有任何独立美术（三条路径全是占位图、`icon` 借 8001010）⇒ 游戏内预览不显示它。判据落在**美术资源**上而不是「有没有掉落 / 有没有技能」，才能同时覆盖 `5013090` 这种没进任何 ∞ 队列的同类载具。
   - ∞ 表的 `MaxMonsterCount` / `ParamList` / `EliteGroup` 语义未验证（`MaxMonsterCount` 与队列长度并不总相等）⇒ 不消费、不硬列，同 `PHOIICMCGIH` 的处理纪律。
 - **同版本上游会二次刷新 dump，联动角色（LD 表）的配置与技能表可能分批到齐**：4.8.0 的 `19bc5815`（build D17667796）已含 `AvatarConfigLD` / `AvatarRankConfigLD` 的 1514、1515，但 `AvatarSkillConfigLD` / `AvatarSkillTreeConfigLD` 尚无行 ⇒ 产物 `skills` / `skill_trees` 静默为空；同日后续提交 `1d1c113d`（build D17719561）才补齐。判据：`version.json` 能产出 ≠ 新角色数据完整；同步后若新角色 `skill_ids` 非空而 `skills` / `skill_trees` 为空，先重查上游是否有新提交再发版，不要直接上线「空技能」页。
-- **`--only <模块子集>` 会写出「子集语言包」，不是合并**：语言包按本次跑过的模块累积键，`--only currency_catalog` 单跑后 `public/data/i18n/cn/currency.json` 从 5176 键掉到 1451 键（值全对、只是缺键），`git diff` 表现为整行重写。改完某组转换器要重跑时，跑**该产物分组的全部模块**（如 `--only currency,currency_catalog`），或重跑后 `git checkout -- public/data/i18n` 还原，禁止提交子集语言包。全量跑（不带 `--only`）会按本次分组清单删除各语言目录里的过期包（`skill_animations.index` 由抓取脚本产出，已在白名单）；带 `--only` 时不删，避免误删未参与本次转换的分组。
-- **`group_of` 改动即全量重建**：语言包分组名写进文件名，改 `textpack.group_of`（或前端镜像 `packGroupOf`）会让所有旧包变成「过期包」——必须全量 `convert.py --force` 重生成并同步前端分组实现、`check-i18n-packs.mjs` 的 `groupOf`、相关单测，否则解析层按新分组取包恒 404。分片范围/分片数（`SHARD_DIRS` / `DETAIL_SHARD_MOD`）同理：改一项就要重跑并重写 `tools/i18n-han-baseline.json`（同一令牌键会在多个分片里重复出现，基线按 key 去重）。
+- 局部转换要按派生依赖补齐上下游，终局目录和敌人筛选必须在详情更新后重算。
 - **删数据层兜底分支前，先用全量产物量该分支是否可达**：四份产物所有期的 `floor_details` / `tierce` / `levels` 无一期全空 ⇒ 固定条与其 `v-if` 兜底永不触发，属数据层已死的分支。
 - **「重跑产物 vs 已提交产物」逐字节对比有三个恒定伪差异，先排除再下结论**：① `characters.json` / `light_cones.json` 的 `release_version` 由 `release_version.py` 读**上次产物自身**推导，临时输出目录为空时必然退化成 `''`（对比前先把这两份已提交文件预置进临时目录）；② `version.json` 的 `synced_at` / `build` 取自 vendor 的 git HEAD，本机 vendor 落后于已提交产物时会整体不同（对比时排除该文件）；③ `public/data/assets/**`（本地图标，**已移出结构层**，见 ADR 0052 修订注记）不由转换器产出，会以「已提交有、本次未产出」出现。三条排除干净后仍不一致才是真回归。
-- **转换器里 `clean_text(resolve_text(...))` 是双洗，会静默吞掉文本的 TextMap 键**：`resolve_text` 默认已 `clean=True`，再包一层 `clean_text` 会把携带键的 `TextRef` 退化成普通 `str`（见 [ADR 0052](../adr/0052-多语言站点架构-路径前缀与语言包.md) 的令牌化）。`convert.py --tokens` 结束时打印的「结构层残留中文」清单里，凡 `text` / `desc` 字段成片出现且形如游戏模板（带 `#1[i]`）的，先查这类冗余二次加工与字符串拼接，不要先怀疑 TextMap 缺键。
 
-- **联合模式保留旧值时必须配套「末尾清洗」**：`skill_animations.json` 的旧 `title`（wiki 中文小标题）会随「既有优先」一直留着，脚本末尾按不变量（`title` 只能是非令牌则删除）统一清洗后，结构层残留中文从 16 处降到 2 处（仅剩已登记的属性回退）。
-- **`convert.py --only currency` 会重写 `public/data/i18n/*/currency.json`，但只收角色侧令牌**：`currency/` 语言包同时服务 `currency.py`（角色）、`currency_catalog.py`（装备 / 环境 / 策略 / 羁绊）与 `currency_seasons.py`（赛季名 / 简介），单独跑任一子集都会把其余模块的键从包里抹掉（如仅 `currency_catalog` 会丢 `seasons.json` 的 11 个键）⇒ 必须三模块同跑 `--only currency,currency_catalog,currency_seasons`；`check-i18n-packs.mjs` 会红，别等构建才发现。
 - **S1/S2 的「主题玩法」不同构，别拿 S2 数据冒充 S1**：`GridFightChimeraInfo`（奇遇）/`GridFightSpotLight`（主角光环）是**仅 S2 有**的表（S1 冻结档也没有）；S1（零和博弈）的真实玩法是「对手阵营 / 赛季天赋 / 职级段位」。旧实现把三主题写死为「奇遇/光环/天赋」，导致 S1 主题板块空白。修法：`currency_seasons.py` 按通用—专属顺序产出 `camp → talent → division → encounter → spotlight`（缺项跳过），数据取 live dump 现有表——`GridFightCamp`+`GridFightCampSeason`（逐季阵营，S2 比 S1 多 3 家）、`GridFightSeasonTalent`、`GridFightDivisionLevelShow`。注意 `GridFightSeasonTalent` 逐季**覆盖**（冻结档是 S1=SeasonID1、live 是 S2，ID/标题同集），所以不必读冻结档。
 

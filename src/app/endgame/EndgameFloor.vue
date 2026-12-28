@@ -8,9 +8,8 @@ import type {
   MazeBuffInfo, MazeFloorDetail, MazeListEntry, MazeStageDetail,
 } from '../../services/types';
 
-import { translate } from '../i18n';
+import { labelText as t } from '../../lib/messages';
 
-const t = translate;
 const props = defineProps<{
   data: MazeListEntry;
   floor: MazeFloorDetail;

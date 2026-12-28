@@ -1,7 +1,5 @@
-import { existsSync, readFileSync, readdirSync } from 'node:fs';
-import { join } from 'node:path';
+import { readFileSync } from 'node:fs';
 import { expect, type Locator, type Page } from '@playwright/test';
-import { hasTextToken, resolveTextTokens, type TextPack } from '../src/lib/i18n/text-ref';
 
 export interface ConsoleIssues {
   pageErrors: string[];
@@ -149,36 +147,8 @@ export async function resolveTokenColor(page: Page, name: string, host = 'html')
   }, raw);
 }
 
-const packCache = new Map<string, TextPack>();
-
-export function textPackOf(locale: string): TextPack {
-  const hit = packCache.get(locale);
-  if (hit) return hit;
-  const merged: Record<string, string> = {};
-  const dir = join('public', 'data', 'i18n', locale);
-  if (existsSync(dir)) {
-    for (const f of readdirSync(dir)) {
-      if (f.endsWith('.json')) {
-        Object.assign(merged, JSON.parse(readFileSync(join(dir, f), 'utf8')) as TextPack);
-      }
-    }
-  }
-  packCache.set(locale, merged);
-  return merged;
-}
-
-export function defaultTextPack(): TextPack {
-  return textPackOf('cn');
-}
-
-export function readJsonIn<T>(locale: string, relPath: string): T {
-  const raw = JSON.parse(readFileSync(relPath, 'utf8')) as T;
-  return hasTextToken(raw) ? resolveTextTokens(raw, textPackOf(locale)) : raw;
-}
-
 export function readJson<T>(relPath: string): T {
-  const raw = JSON.parse(readFileSync(relPath, 'utf8')) as T;
-  return hasTextToken(raw) ? resolveTextTokens(raw, defaultTextPack()) : raw;
+  return JSON.parse(readFileSync(relPath, 'utf8')) as T;
 }
 
 export async function expectNoUnknownOverflow(page: Page): Promise<void> {

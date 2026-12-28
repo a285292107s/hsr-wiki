@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
-import { useI18n } from 'vue-i18n';
+import { labelText as t } from '../../lib/messages';
 import CatalogFilterSelect from './CatalogFilterSelect.vue';
 import { useScrollFade } from '../composables/use-scroll-fade';
 import type { CatalogFilter } from './types';
@@ -21,7 +21,6 @@ const emit = defineEmits<{
   select: [key: string, val: string];
 }>();
 
-const { t } = useI18n();
 
 const filtersRef = ref<HTMLElement | null>(null);
 const fade = useScrollFade(filtersRef);

@@ -1,0 +1,1 @@
+import{B as e,V as t}from"./vendor-C2RR74fH.js";function n(){let n=0,r=()=>{n++};return e()&&t(r),{begin:()=>++n,invalidate:r,isCurrent:e=>e===n}}export{n as t};

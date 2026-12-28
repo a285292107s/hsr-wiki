@@ -3,9 +3,8 @@ import { cdnSrc, imgAttrs, markImgError } from '../../lib/image';
 import { pollutionLabel } from './pollution';
 import type { MazeSummonInfo } from '../../services/types';
 
-import { translate } from '../i18n';
+import { labelText as t } from '../../lib/messages';
 
-const t = translate;
 defineProps<{ items: MazeSummonInfo[] }>();
 </script>
 

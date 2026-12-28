@@ -3,7 +3,7 @@ import { useRoute } from 'vue-router';
 import { useAppStore } from '../stores/app';
 import { useDelayedSkeleton } from './use-delayed-skeleton';
 import { useLoadGeneration } from './use-load-generation';
-import { translate } from '../i18n';
+import { labelText as t } from '../../lib/messages';
 
 export interface DetailViewOptions {
   hasData(): boolean;
@@ -30,7 +30,7 @@ export function useDetailView(options: DetailViewOptions) {
       if (loadGen.isCurrent(gen)) options.onLoaded?.();
     } catch {
       if (!loadGen.isCurrent(gen)) return;
-      app.toast('error', translate('common.loadFailed', { msg: options.error() || translate('common.unknownError') }));
+      app.toast('error', t('common.loadFailed', { msg: options.error() || t('common.unknownError') }));
     }
   }
   function retry(): void {

@@ -8,9 +8,8 @@ import { fmtDesc, fmtToughness, skillIconUrl, iconUrl } from '../../lib/format';
 import { extraTerms } from './utils';
 import { skillDefaultLevel, skillLevelTable, skillMaxLevel, skillSourceLinks } from './sections-data';
 
-import { translate } from '../i18n';
+import { labelText as t } from '../../lib/messages';
 
-const t = translate;
 
 
 const props = defineProps<{

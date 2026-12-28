@@ -1086,9 +1086,6 @@ def _group_seasons(
         entry = {
             "id": str(gid),
             "zh": group_names.get(gid, "") or resolve_text(rep.get(name_field, {})),
-            "en": "",
-            "ja": "",
-            "ko": "",
             "param": [],
             "begin": "",
             "end": "",
@@ -1304,9 +1301,6 @@ def _peak_seasons(full_monsters: bool = False) -> dict:
         result[str(gid)] = {
             "id": str(gid),
             "zh": resolve_text(g.get("Title", {})),
-            "en": "",
-            "ja": "",
-            "ko": "",
             "param": [],
             "begin": "",
             "end": "",

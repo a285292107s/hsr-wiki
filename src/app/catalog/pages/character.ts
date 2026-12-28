@@ -1,6 +1,5 @@
 
 import { elemLabel, pathLabel } from '../../../lib/enum-labels';
-import { activeHref } from '../../../lib/i18n/active';
 import { escHtml, avatarShopIconUrl, elementIconUrl, pathIconUrl } from '../../../lib/format';
 import { imgHtml } from '../../../lib/image';
 import { loadLocalCharacterList } from '../../../services/api';
@@ -27,7 +26,7 @@ export const characterPage: CatalogPageConfig = {
       items.push({
         id,
         name: info.name,
-        href: activeHref(`/character/${id}`),
+        href: `/character/${id}`,
         avatar: avatarShopIconUrl(id),
         elemImg: elementIconUrl(element),
         pathImg: pathIconUrl(path),

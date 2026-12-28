@@ -122,10 +122,9 @@ test.describe('布局验收：角色详情页', () => {
     assertNoErrors();
   });
 
-  test('/character/1001：hero 卷宗封面结构（阵营归抬头行 / 拉丁注音 = name_en / 名称族内距最紧）', async ({ page }) => {
+  test('/character/1001：hero 卷宗封面结构（阵营归抬头行 / 中文名称与字号层级）', async ({ page }) => {
     const { assertNoErrors } = collectConsoleIssues(page);
-    const d = readJson<{ name_en: string }>('public/data/cn/characters/1001.json');
-    expect(d.name_en, '1001 应有拉丁转写（否则本用例失去区分力）').not.toBe('');
+    const d = readJson<{ name: string }>('public/data/cn/characters/1001.json');
 
     await page.goto('/character/1001');
     await page.waitForSelector('.nk-hero__name');
@@ -134,16 +133,7 @@ test.describe('布局验收：角色详情页', () => {
     await expect(rubric.locator('.nk-hero__archive')).toContainText('ARCHIVE');
     await expect(rubric.locator('.nk-hero__camp')).toHaveCount(1);
     await expect(page.locator('.nk-hero__meta-row .nk-hero__camp'), '阵营已归抬头行').toHaveCount(0);
-    await expect(page.locator('.nk-hero__name-en')).toHaveText(d.name_en);
-
-    const geo = await page.evaluate(() => {
-      const fs = (s: string) => parseFloat(getComputedStyle(document.querySelector(s)!).fontSize);
-      const gap = (s: string) => parseFloat(getComputedStyle(document.querySelector(s)!).rowGap) || 0;
-      return { name: fs('.nk-hero__name'), en: fs('.nk-hero__name-en'), titleGap: gap('.nk-hero__title'), headGap: gap('.nk-hero__head') };
-    });
-    expect(geo.name, '主字字号须大于拉丁注音').toBeGreaterThan(geo.en);
-    expect(geo.titleGap, '名称族内距须小于抬头 / 规格行的行距').toBeLessThan(geo.headGap);
-    expect(geo.titleGap, '名称族内距不得归零（中文主字与注音会贴死）').toBeGreaterThan(0);
+    await expect(page.locator('.nk-hero__name')).toHaveText(d.name);
 
     const scale = await page.evaluate(() => {
       const px = (s: string) => parseFloat(getComputedStyle(document.querySelector(s)!).fontSize);
@@ -187,15 +177,14 @@ test.describe('布局验收：角色详情页', () => {
     assertNoErrors();
   });
 
-  test('/character/8001：开拓者形态无拉丁注音（占位符留空不渲染）', { tag: '@viewport-independent' }, async ({ page }) => {
+  test('/character/8001：开拓者形态显示中文名称', { tag: '@viewport-independent' }, async ({ page }) => {
     const { assertNoErrors } = collectConsoleIssues(page);
-    const d = readJson<{ name: string; name_en?: string }>('public/data/cn/characters/8001.json');
-    expect(d.name_en, '开拓者形态的 name_en 须为空串').toBe('');
+    const d = readJson<{ name: string }>('public/data/cn/characters/8001.json');
 
     await page.goto('/character/8001');
     await page.waitForSelector('.nk-hero__name');
     await expect(page.locator('.nk-hero__name')).not.toBeEmpty();
-    await expect(page.locator('.nk-hero__name-en')).toHaveCount(0);
+    await expect(page.locator('.nk-hero__name')).toHaveText(d.name);
 
     await noUnknownOverflow(page);
     assertNoErrors();

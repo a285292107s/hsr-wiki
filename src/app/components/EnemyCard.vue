@@ -11,9 +11,8 @@ import { monsterRankKey } from '../../lib/enum-labels';
 import { cdnSrc, imgAttrs, imgHtml, markImgError } from '../../lib/image';
 import { escHtml, elementIconUrl, fmtBigNumber } from '../../lib/format';
 
-import { translate } from '../i18n';
+import { labelText as t } from '../../lib/messages';
 
-const t = translate;
 
 type MonsterSkill = NonNullable<MazeMonsterInfo['skills']>[number];
 const props = defineProps<{
@@ -36,7 +35,7 @@ function elemRow(types: string[]): string {
 }
 
 function monRank(rank?: string): string {
-  return rank ? translate(monsterRankKey(rank)) : '';
+  return rank ? t(monsterRankKey(rank)) : '';
 }
 
 function resistText(m: MazeMonsterInfo): string {

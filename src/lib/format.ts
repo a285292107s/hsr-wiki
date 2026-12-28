@@ -1,8 +1,6 @@
 
 import { gameTagsToHtml } from './html';
 import { stanceTagLabel } from './enum-labels';
-import { activeLocale } from './i18n/active';
-import { BIG_NUMBER_UNITS, findLocale } from './i18n/locales';
 import { CHAR_STAGE_LEVEL_CAPS, MAX_CHAR_LEVEL, STANCE_LABEL } from './constants';
 import { NkError } from './errors';
 import type { CharacterData, CharStats, Skill } from '../services/types';
@@ -23,13 +21,9 @@ export function fmtVal(v: number | null | undefined, tag: string, isPct: boolean
   return String(n);
 }
 
-export function localeCulture(): string {
-  return findLocale(activeLocale())?.culture ?? 'en-US';
-}
-
 export function fmtNumber(v: number | string): string {
   const n = typeof v === 'number' ? v : Number(v);
-  return Number.isFinite(n) ? n.toLocaleString(localeCulture()) : String(v);
+  return Number.isFinite(n) ? n.toLocaleString('zh-CN') : String(v);
 }
 
 export function fmtStatValue(v: number | string | null | undefined): string {
@@ -43,9 +37,9 @@ export function fmtStatValue(v: number | string | null | undefined): string {
 export function fmtBigNumber(v: number | null | undefined): string {
   if (v == null) return '';
   if (!Number.isFinite(v)) return String(v);
-  const units = BIG_NUMBER_UNITS[activeLocale()];
+  const units = ['亿', '万'];
   const n = Math.round(Math.abs(v));
-  if (!units || n >= 1e12) return (v < 0 ? '-' : '') + fmtNumber(n);
+  if (n >= 1e12) return (v < 0 ? '-' : '') + fmtNumber(n);
   if (n < 1e4) return (v < 0 ? '-' : '') + String(n);
   const groups: number[] = [];
   for (let rest = n; rest > 0; rest = Math.floor(rest / 1e4)) groups.push(rest % 1e4);

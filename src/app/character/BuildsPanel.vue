@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
-import { activeHref } from '../../lib/i18n/active';
 import { loadLocalLightCones, loadLocalRelicSet } from '../../services/api';
 import { avatarRoundIconUrl, fmtDesc, itemName, pathIconUrl } from '../../lib/format';
 import { cdnSrc } from '../../lib/image';
@@ -10,9 +9,8 @@ import { propLabel, relicSlotLabel } from '../../lib/enum-labels';
 import { SECTION_IDX, hasRelics } from './sections';
 import type { CharacterData, ItemDb, NameCache, RelicSetData } from '../../services/types';
 
-import { translate } from '../i18n';
+import { labelText } from '../../lib/messages';
 
-const t = translate;
 type BuildSection = 'cones' | 'teams' | 'relics';
 
 const props = withDefaults(
@@ -52,7 +50,7 @@ const cones = computed(() =>
       stars: '★'.repeat(rarity),
       path,
       pathImg: path ? pathIconUrl(path) : '',
-      href: activeHref(`/lightcone/${id}`),
+      href: `/lightcone/${id}`,
     };
   }),
 );
@@ -150,7 +148,7 @@ function isIdFallback(name: string): boolean {
   return /^#\d+$/.test(name);
 }
 function slotLabel(name: string, id: number): string {
-  return isIdFallback(name) ? t('char.idFallback', { id }) : name;
+  return isIdFallback(name) ? labelText('char.idFallback', { id }) : name;
 }
 function setDescHtml(pc: number, data: RelicSetData | null | undefined): string {
   const info = data && data.require_num && data.require_num[String(pc)];
@@ -189,12 +187,12 @@ function setDescHtml(pc: number, data: RelicSetData | null | undefined): string 
     <div class="nk-build__teams">
       <div v-for="t in teams" :key="t.teamId" class="nk-build__team">
         <div v-if="teams.length > 1" class="nk-build__team-head">
-          {{ translate('build.team') }} <span class="nk-build__team-head__num">{{ String(t.teamId).padStart(2, '0') }}</span>
+          {{ labelText('build.team') }} <span class="nk-build__team-head__num">{{ String(t.teamId).padStart(2, '0') }}</span>
           <span class="nk-build__team-head__total">/ {{ String(teams.length).padStart(2, '0') }}</span>
         </div>
         <div class="nk-build__team-slot nk-build__team-slot--main">
-          <RouterLink :to="`/character/${charId}`" class="nk-build__team-link" :title="translate('build.currentChar')">
-            <CdnImage :src="avatarRoundIconUrl(charId)" :alt="translate('build.currentChar')" />
+          <RouterLink :to="`/character/${charId}`" class="nk-build__team-link" :title="labelText('build.currentChar')">
+            <CdnImage :src="avatarRoundIconUrl(charId)" :alt="labelText('build.currentChar')" />
             <span class="nk-build__team-name">{{ mainName }}</span>
           </RouterLink>
         </div>
@@ -231,7 +229,7 @@ function setDescHtml(pc: number, data: RelicSetData | null | undefined): string 
         </div>
       </div>
       <div v-if="relicSubs.length" class="nk-relic-sub">
-        <span class="nk-relic-sub__label">{{ t('build.recommendedSub') }}</span>
+        <span class="nk-relic-sub__label">{{ labelText('build.recommendedSub') }}</span>
         <div class="nk-relic-sub__list">
           <span v-for="s in relicSubs" :key="s" class="nk-relic-sub__chip">{{ s }}</span>
         </div>
@@ -250,5 +248,5 @@ function setDescHtml(pc: number, data: RelicSetData | null | undefined): string 
       </div>
     </div>
   </template>
-  <p v-if="buildsEmpty" style="color: var(--text3)">{{ t('build.empty') }}</p>
+  <p v-if="buildsEmpty" style="color: var(--text3)">{{ labelText('build.empty') }}</p>
 </template>

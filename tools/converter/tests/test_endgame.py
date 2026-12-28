@@ -884,6 +884,7 @@ class TestGroupSeasons:
         )
         entry = out["1001"]
         assert entry["zh"] == "名2"
+        assert {"en", "ja", "ko"}.isdisjoint(entry)
         assert entry["live_begin"] == "2023-09-04 04:00:00"
         assert entry["live_end"] == "2023-09-18 04:00:00"
         assert entry["floors"] == 2
@@ -1134,6 +1135,7 @@ class TestPeakSeasons:
         assert set(out.keys()) == {"1"}
         entry = out["1"]
         assert entry["zh"] == "名1"
+        assert {"en", "ja", "ko"}.isdisjoint(entry)
         assert entry["damage_types"] == ["Fire", "Ice", "Quantum"]
         assert len(entry["levels"]) == 4
         k1, k2, k3, king = entry["levels"]

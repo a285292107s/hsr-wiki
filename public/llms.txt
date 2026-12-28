@@ -14,9 +14,6 @@
 - [终局玩法](https://myhsr.wiki/endgame): 忘却之庭 / 虚构叙事 / 末日幻影 / 异相仲裁
 - [货币战争](https://myhsr.wiki/currency): 赛季角色、装备、增益、投资策略与羁绊
 
-## 语言
-非缺省语言走路径前缀，例如英文角色图鉴为 https://myhsr.wiki/en/character ，日文角色图鉴为 https://myhsr.wiki/jp/character ；每个非条目级页面的 hreflang 给出全部语言版本。
-
 ## Optional
 - [站点地图](https://myhsr.wiki/sitemap.xml)
 - [robots.txt](https://myhsr.wiki/robots.txt)

@@ -21,7 +21,7 @@ interface RelicEntry extends IndexEntry {
   pieces?: { type_name?: string }[];
 }
 
-const UI_TEXT = readJson<Record<string, string>>('src/lib/i18n/messages/cn.json');
+const UI_TEXT = readJson<Record<string, string>>('src/lib/messages.json');
 const KIND_LABEL: Record<HomeKind, string> = {
   character: String(UI_TEXT['nav.character'] ?? ''),
   lightcone: String(UI_TEXT['nav.lightcone'] ?? ''),

@@ -180,10 +180,7 @@ export interface MazeListEntry {
   live_end?: string;
   permanent?: boolean;
   test?: boolean;
-  en?: string;
   zh?: string;
-  ja?: string;
-  ko?: string;
   damage_types?: string[];
   floors?: number;
   stage_num?: number;

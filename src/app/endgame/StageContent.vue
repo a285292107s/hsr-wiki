@@ -4,9 +4,8 @@ import EnemyCard from '../components/EnemyCard.vue';
 import { elemRow, monCountLabel, monWaveGroups } from './renders';
 import type { MazeStageDetail, MazeStageInvasion } from '../../services/types';
 
-import { translate } from '../i18n';
+import { labelText as t } from '../../lib/messages';
 
-const t = translate;
 
 const props = defineProps<{
   stage: MazeStageDetail;

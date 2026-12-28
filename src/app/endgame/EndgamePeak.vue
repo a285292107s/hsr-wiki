@@ -5,9 +5,8 @@ import EndgameBuffGroup from './EndgameBuffGroup.vue';
 import { buffDescHtml } from './renders';
 import type { PeakLevelInfo } from '../../services/types';
 
-import { translate } from '../i18n';
+import { labelText as t } from '../../lib/messages';
 
-const t = translate;
 const props = defineProps<{
   level: PeakLevelInfo;
   hard?: boolean;

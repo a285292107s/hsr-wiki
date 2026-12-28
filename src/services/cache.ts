@@ -3,11 +3,11 @@ import { NkError } from '../lib/errors';
 const FETCH_TIMEOUT = 15000;
 const MEM_MAX = 80;
 
-async function requestText(url: string, cache?: RequestCache): Promise<string> {
+async function requestText(url: string): Promise<string> {
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), FETCH_TIMEOUT);
   try {
-    const r = await fetch(url, { signal: ctrl.signal, cache });
+    const r = await fetch(url, { signal: ctrl.signal });
     if (!r.ok) throw new NkError(`HTTP ${r.status}: ${url}`, true);
     return await r.text();
   } catch (e) {
@@ -21,8 +21,8 @@ async function requestText(url: string, cache?: RequestCache): Promise<string> {
   }
 }
 
-export async function fetchJSON<T>(url: string, cache?: RequestCache): Promise<T> {
-  const text = await requestText(url, cache);
+export async function fetchJSON<T>(url: string): Promise<T> {
+  const text = await requestText(url);
   try {
     return JSON.parse(text) as T;
   } catch {
@@ -79,21 +79,13 @@ export function memStore(key: string, data: unknown): void {
   memSet(key, data);
 }
 
-export function invalidateCachedValue(key: string, stale: unknown): void {
-  if (mem.get(key) === stale) mem.delete(key);
-}
-
 const pending = new Map<string, Promise<unknown>>();
 
-async function cachedRequest<T>(
-  url: string,
-  cacheKey: string,
-  load: (u: string) => Promise<T>,
-): Promise<T> {
+export async function cachedFetch<T>(url: string, cacheKey: string): Promise<T> {
   if (mem.has(cacheKey)) return mem.get(cacheKey) as T;
   const inflight = pending.get(cacheKey);
   if (inflight) return inflight as Promise<T>;
-  const p = load(url)
+  const p = fetchJSON<T>(url)
     .then((data) => {
       memSet(cacheKey, data);
       return data;
@@ -101,12 +93,4 @@ async function cachedRequest<T>(
     .finally(() => pending.delete(cacheKey));
   pending.set(cacheKey, p);
   return p;
-}
-
-export function cachedFetch<T>(url: string, cacheKey: string): Promise<T> {
-  return cachedRequest(url, cacheKey, (u) => fetchJSON<T>(u));
-}
-
-export function cachedLoad<T>(url: string, cacheKey: string, load: (url: string) => Promise<T>): Promise<T> {
-  return cachedRequest(url, cacheKey, load);
 }

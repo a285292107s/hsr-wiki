@@ -31,9 +31,8 @@ import '../../styles/endgame-levels.css';
 import '../../styles/endgame-breakpoints.css';
 import '../../styles/endgame-pollution.css';
 import '../../styles/endgame-type-scale.css';
-import { translate } from '../i18n';
+import { labelText as t } from '../../lib/messages';
 
-const t = translate;
 
 const route = useRoute();
 

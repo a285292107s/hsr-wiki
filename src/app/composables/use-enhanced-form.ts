@@ -2,7 +2,7 @@ import { computed } from 'vue';
 import { buildCompare } from '../../lib/compare';
 import { gameTagsToHtml } from '../../lib/format';
 import { useCharacterStore } from '../stores/character';
-import { translate } from '../i18n';
+import { labelText as t } from '../../lib/messages';
 
 export type FormMode = 'base' | 'enhanced' | 'compare';
 
@@ -15,7 +15,6 @@ export interface FormCard {
 
 export function useEnhancedForm() {
   const char = useCharacterStore();
-  const t = translate;
 
   const activeKey = computed<string | null>(
     () => char.enhKey || char.enhKeys[char.enhKeys.length - 1] || null,

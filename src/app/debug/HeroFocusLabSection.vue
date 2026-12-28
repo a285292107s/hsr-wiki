@@ -37,7 +37,6 @@ const artKeys = computed(() => {
   for (const r of roles.value) {
     const avatarId = String(r.avatar_id || r.id);
     const g = groups.get(avatarId) ?? { key: avatarId, avatarId, name: r.name, ids: [] };
-    if (g.name.startsWith('$t:') && !r.name.startsWith('$t:')) g.name = r.name;
     g.ids.push(String(r.id));
     groups.set(avatarId, g);
   }

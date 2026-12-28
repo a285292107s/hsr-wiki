@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-from typing import Any
 
 _ENUM_TEXTMAP: dict[str, dict[str, str]] = {
     "relic_slot": {
@@ -75,7 +74,7 @@ def enum_ref(kind: str, name: str) -> dict[str, int] | None:
     return {"Hash": int(key)} if key else None
 
 
-def resolve(kind: str, name: str, fallback: str = "") -> Any:
+def resolve(kind: str, name: str, fallback: str = "") -> str:
     from textmap import resolve_text
 
     ref = enum_ref(kind, name)
@@ -89,17 +88,11 @@ def registered(kind: str) -> dict[str, str]:
     return dict(_ENUM_TEXTMAP.get(kind, {}))
 
 
-def trailblazer_name_ref(base_type: str, fallback_suffix: str = "") -> Any:
-    from textmap import clean_text, current_textmap
-    from textpack import composed_ref
+def trailblazer_name_ref(base_type: str, fallback_suffix: str = "") -> str:
+    from textmap import clean_text, text_of_key
 
     left_key = textmap_key("ui_label", "trailblazer")
     right_key = textmap_key("path", base_type)
-
-    def compose(tm: Any, lk: str | None = left_key, rk: str | None = right_key,
-                fb: str = fallback_suffix) -> str:
-        left = clean_text(tm.get(lk, "")) if lk else ""
-        right = clean_text(tm.get(rk, "")) if rk else fb
-        return f"{left}·{right}" if right else left
-
-    return composed_ref(f"composed:trailblazer:{base_type}", compose, compose(current_textmap()))
+    left = clean_text(text_of_key(left_key)) if left_key else ""
+    right = clean_text(text_of_key(right_key)) if right_key else fallback_suffix
+    return f"{left}·{right}" if right else left

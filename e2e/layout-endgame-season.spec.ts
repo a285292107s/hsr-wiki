@@ -508,10 +508,10 @@ test.describe('赛季页 Hero 状态文案走词典', () => {
     const season = readJson<Record<string, { live_begin?: string; live_end?: string; begin?: string; end?: string }>>(
       'public/data/cn/maze_boss.json',
     );
-    const dict = readJson<Record<string, string>>('src/lib/i18n/messages/cn.json');
+    const dict = readJson<Record<string, string>>('src/lib/messages.json');
     const status = seasonStatus(season['3021'] ?? {});
     const label = dict[`endgame.status.${status}`];
-    expect(label, `语言包应有 endgame.status.${status}`).toBeTruthy();
+    expect(label, `词典应有 endgame.status.${status}`).toBeTruthy();
 
     await page.goto('/endgame/boss/3021');
     await expect(page.locator('.nk-egd-hero__status')).toHaveText(label);

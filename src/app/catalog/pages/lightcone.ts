@@ -1,6 +1,5 @@
 
 import { pathLabel } from '../../../lib/enum-labels';
-import { activeHref } from '../../../lib/i18n/active';
 import { escHtml, lightConeMaxFigureUrl, pathIconUrl } from '../../../lib/format';
 import { imgHtml } from '../../../lib/image';
 import { loadLocalLightCones } from '../../../services/api';
@@ -22,7 +21,7 @@ export const lightconePage: CatalogPageConfig = {
       items.push({
         id: String(info.id),
         name: info.name,
-        href: activeHref(`/lightcone/${info.id}`),
+        href: `/lightcone/${info.id}`,
         img: lightConeMaxFigureUrl(String(info.id)),
         pathImg: pathIconUrl(path),
         path,

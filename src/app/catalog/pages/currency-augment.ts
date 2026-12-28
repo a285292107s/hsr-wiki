@@ -3,7 +3,7 @@ import { escHtml, gridFightIconUrl, fmtDesc } from '../../../lib/format';
 import { loadLocalCurrencyAugments } from '../../../services/api';
 import type { CatalogItem, CatalogPageConfig, CatalogFilter } from '../types';
 import { loadCwCatalogCss } from './shared';
-import { translate } from '../../i18n';
+import { labelText as t } from '../../../lib/messages';
 
 const QUALITY_KEY: Record<string, string> = {
   Silver: 'catalog.quality.silver', Gold: 'catalog.quality.gold', Prismatic: 'catalog.quality.prismatic',
@@ -13,7 +13,7 @@ const QUALITY_ORDER = ['Silver', 'Gold', 'Prismatic'];
 function renderAugmentCard(item: CatalogItem, index = 0): string {
   const icon = gridFightIconUrl(item.icon as string) || gridFightIconUrl(item.mini_icon as string);
   const quality = (item.quality as string) || '';
-  const qLabel = QUALITY_KEY[quality] ? translate(QUALITY_KEY[quality]) : quality;
+  const qLabel = QUALITY_KEY[quality] ? t(QUALITY_KEY[quality]) : quality;
   const desc = fmtDesc(item.desc as string, item.params as number[]);
   return `<div class="nk-cw-card nk-cw-augment-card" data-quality="${escHtml(quality)}" style="--i:${index}" title="${escHtml(item.name)}">
       <div class="nk-cw-card__icon">${imgHtml(icon, { alt: item.name as string, loading: 'lazy' })}</div>

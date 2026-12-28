@@ -1,5 +1,5 @@
 import type { MazeFloorDetail, MazeListEntry, PeakLevelInfo } from '../../services/types';
-import { translate } from '../i18n';
+import { labelText as t } from '../../lib/messages';
 
 export type LevelTabKind = 'floor' | 'tierce' | 'peakNodes';
 
@@ -43,20 +43,20 @@ export function buildLevelTabs(data: MazeListEntry | null): LevelTab[] {
       tabs.push({
         key: peakKey(king.id ?? n),
         kind: 'peakNodes',
-        label: king.name || translate('egd.levelLabel', { n }),
+        label: king.name || t('egd.levelLabel', { n }),
         peakId: king.id ?? n,
       });
     }
     if (data.levels.some((level) => level.kind === 'knight')) {
-      tabs.push({ key: PEAK_KNIGHTS_KEY, kind: 'peakNodes', label: translate('egd.peak.knightTrial') });
+      tabs.push({ key: PEAK_KNIGHTS_KEY, kind: 'peakNodes', label: t('egd.peak.knightTrial') });
     }
     return tabs;
   }
   const tabs: LevelTab[] = [...(data.floor_details || [])]
     .map((f) => f.floor)
     .sort((a, b) => b - a)
-    .map((floor) => ({ key: floorKey(floor), kind: 'floor' as const, label: translate('egd.floorLabel', { n: floor }), floor }));
-  if (data.tierce) tabs.unshift({ key: 'tierce', kind: 'tierce', label: translate('egm.stat.tierce') });
+    .map((floor) => ({ key: floorKey(floor), kind: 'floor' as const, label: t('egd.floorLabel', { n: floor }), floor }));
+  if (data.tierce) tabs.unshift({ key: 'tierce', kind: 'tierce', label: t('egm.stat.tierce') });
   return tabs;
 }
 
@@ -78,7 +78,7 @@ export function levelTabPeakNodes(data: MazeListEntry | null, key: string): Peak
       .filter((level) => level.kind === 'knight')
       .map((level, i) => ({
         key: String(level.id ?? i + 1),
-        label: level.name || translate('egd.levelLabel', { n: i + 1 }),
+        label: level.name || t('egd.levelLabel', { n: i + 1 }),
         level,
         hard: false,
       }));
@@ -86,10 +86,10 @@ export function levelTabPeakNodes(data: MazeListEntry | null, key: string): Peak
   const king = levels.find((level, i) => level.kind === 'king' && peakKey(level.id ?? i + 1) === key);
   if (!king) return [];
   const nodes: PeakNodeEntry[] = [{
-    key: PEAK_KING_NODE_KEY, label: translate('egd.peak.normalDiff'), level: king, hard: false,
+    key: PEAK_KING_NODE_KEY, label: t('egd.peak.normalDiff'), level: king, hard: false,
   }];
   if (king.hard) {
-    nodes.push({ key: PEAK_HARD_NODE_KEY, label: translate('egd.peak.hardDiff'), level: king, hard: true });
+    nodes.push({ key: PEAK_HARD_NODE_KEY, label: t('egd.peak.hardDiff'), level: king, hard: true });
   }
   return nodes;
 }

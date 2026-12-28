@@ -8,9 +8,8 @@ import { propLabel } from '../../lib/enum-labels';
 import { SECTION_IDX, hasBonusNodes, hasProfile, hasStories, hasTalentNodes } from './sections';
 import type { CharacterData, SkillExtra, SkillTree } from '../../services/types';
 
-import { translate } from '../i18n';
+import { labelText as t } from '../../lib/messages';
 
-const t = translate;
 type OverviewSection = 'profile' | 'bonuses' | 'talents' | 'stories';
 
 const props = withDefaults(

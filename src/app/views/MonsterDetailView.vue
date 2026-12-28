@@ -2,8 +2,7 @@
 import { computed, onMounted, ref, watch } from 'vue';
 import { elemLabel } from '../../lib/enum-labels';
 import { useRoute } from 'vue-router';
-import { useI18n } from 'vue-i18n';
-import { translate } from '../i18n';
+import { labelText } from '../../lib/messages';
 import { pageTitle } from '../seo';
 import { monsterRankKey } from '../../lib/enum-labels';
 import { imgHtml } from '../../lib/image';
@@ -23,7 +22,6 @@ import { usePageData } from '../composables/use-page-data';
 import '../../styles/monster-detail.css';
 
 const route = useRoute();
-const { t } = useI18n();
 
 const { data, error, failed, showSkeleton, run: load, retry } = usePageData<MonsterDetail>(() =>
   loadLocalMonsterDetail(String(route.params.id)),
@@ -163,7 +161,7 @@ const figureUrl = computed(() => {
   if (!d.value) return '';
   return monsterFigureUrl(d.value.figure) || monsterIconUrl(d.value.icon);
 });
-const rankLabel = computed(() => (d.value?.rank ? t(monsterRankKey(d.value.rank)) : ''));
+const rankLabel = computed(() => (d.value?.rank ? labelText(monsterRankKey(d.value.rank)) : ''));
 
 const atlasRows = ref<LocalMonsterEntry[]>([]);
 const atlasCanonical = ref<MonsterDetail | null>(null);
@@ -202,7 +200,7 @@ const resistHtml = computed(() =>
 const introHtml = computed(() => {
   if (!d.value) return '';
   const t = fmtDesc(d.value.intro, []);
-  return t || `<span class="nk-mob-empty">${translate('mob.empty.intro')}</span>`;
+  return t || `<span class="nk-mob-empty">${labelText('mob.empty.intro')}</span>`;
 });
 function skillHtml(s: MonsterSkillDetail): string {
   return fmtDesc(s.desc, s.param_list);
@@ -231,7 +229,7 @@ const STATUS_TYPE_KEY: Record<string, string> = {
 
 function statusTypeLabel(type: string): string {
   const key = STATUS_TYPE_KEY[type];
-  return key ? t(key) : (type || t('mob.status.other'));
+  return key ? labelText(key) : (type || labelText('mob.status.other'));
 }
 
 const CN_ORDINAL = ['一', '二', '三', '四', '五', '六', '七', '八', '九', '十'];
@@ -338,10 +336,10 @@ function phaseTags(phase: MonsterPhase, kind: 'weak' | 'resist'): string {
           <path d="M12 9v4" /><path d="M12 17h.01" />
         </svg>
       </div>
-      <div class="nk-error-state__title">{{ t('mob.error.title') }}</div>
-      <div class="nk-error-state__detail">{{ t('common.loadErrorDetail') }}</div>
+      <div class="nk-error-state__title">{{ labelText('mob.error.title') }}</div>
+      <div class="nk-error-state__detail">{{ labelText('common.loadErrorDetail') }}</div>
       <div class="nk-error-state__tech">{{ error }}</div>
-      <button class="nk-error-state__retry" type="button" @click="retry">{{ t('common.retry') }}</button>
+      <button class="nk-error-state__retry" type="button" @click="retry">{{ labelText('common.retry') }}</button>
     </div>
 
     <template v-else-if="d">
@@ -354,42 +352,42 @@ function phaseTags(phase: MonsterPhase, kind: 'weak' | 'resist'): string {
             <span class="nk-mob-hero__no">ARCHIVE · № {{ d.id }}</span>
             <span v-if="rankLabel">{{ rankLabel }}</span>
             <span v-if="d.camp">{{ d.camp }}</span>
-            <span v-if="d.stance != null">{{ t('mob.stat.stance') }} {{ d.stance }}</span>
+            <span v-if="d.stance != null">{{ labelText('mob.stat.stance') }} {{ d.stance }}</span>
           </div>
           <h1 class="nk-mob-hero__name">{{ d.name }}</h1>
           <section class="nk-mob-hero__sec">
             <header class="nk-mob-sec__head">
-              <h2 class="nk-mob-sec__title">{{ t('mob.sec.weakness') }}</h2>
+              <h2 class="nk-mob-sec__title">{{ labelText('mob.sec.weakness') }}</h2>
               <span class="nk-mob-sec__en">VULNERABILITY</span>
               <span class="nk-mob-sec__rule" aria-hidden="true"></span>
             </header>
             <div class="nk-mob-resist">
               <div class="nk-mob-resist__row">
-                <span class="nk-mob-resist__label">{{ t('mob.resist.stance') }}</span>
+                <span class="nk-mob-resist__label">{{ labelText('mob.resist.stance') }}</span>
                 <span v-if="weakHtml" class="nk-mob-resist__tags" v-html="weakHtml"></span>
-                <span v-else class="nk-mob-empty">{{ t('mob.empty.weak') }}</span>
+                <span v-else class="nk-mob-empty">{{ labelText('mob.empty.weak') }}</span>
               </div>
               <div class="nk-mob-resist__row">
-                <span class="nk-mob-resist__label">{{ t('mob.resist.damage') }}</span>
+                <span class="nk-mob-resist__label">{{ labelText('mob.resist.damage') }}</span>
                 <span v-if="resistHtml" class="nk-mob-resist__tags" v-html="resistHtml"></span>
-                <span v-else class="nk-mob-empty">{{ t('mob.empty.resist') }}</span>
+                <span v-else class="nk-mob-empty">{{ labelText('mob.empty.resist') }}</span>
               </div>
             </div>
             <div v-if="atlasReady && phases.length" class="nk-mob-phases">
               <div v-for="p in phases" :key="p.phase_ids[0]" class="nk-mob-phase">
                 <div class="nk-mob-phase__head">
                   <span v-if="p.name" class="nk-mob-phase__name">{{ p.name }}</span>
-                  <span v-else class="nk-mob-phase__label">{{ t('mob.phase.other') }}</span>
+                  <span v-else class="nk-mob-phase__label">{{ labelText('mob.phase.other') }}</span>
                 </div>
                 <div class="nk-mob-resist__row">
-                  <span class="nk-mob-resist__label">{{ t('mob.resist.stance') }}</span>
+                  <span class="nk-mob-resist__label">{{ labelText('mob.resist.stance') }}</span>
                   <span v-if="(p.weak || []).length" class="nk-mob-resist__tags" v-html="phaseTags(p, 'weak')"></span>
-                  <span v-else class="nk-mob-empty">{{ t('mob.empty.weak') }}</span>
+                  <span v-else class="nk-mob-empty">{{ labelText('mob.empty.weak') }}</span>
                 </div>
                 <div class="nk-mob-resist__row">
-                  <span class="nk-mob-resist__label">{{ t('mob.resist.damage') }}</span>
+                  <span class="nk-mob-resist__label">{{ labelText('mob.resist.damage') }}</span>
                   <span v-if="Object.keys(p.resist || {}).length" class="nk-mob-resist__tags" v-html="phaseTags(p, 'resist')"></span>
-                  <span v-else class="nk-mob-empty">{{ t('mob.empty.resist') }}</span>
+                  <span v-else class="nk-mob-empty">{{ labelText('mob.empty.resist') }}</span>
                 </div>
               </div>
             </div>
@@ -401,7 +399,7 @@ function phaseTags(phase: MonsterPhase, kind: 'weak' | 'resist'): string {
         <div class="nk-panel nk-panel--active">
           <section class="nk-mob-sec">
             <header class="nk-mob-sec__head">
-              <h2 class="nk-mob-sec__title">{{ t('mob.sec.record') }}</h2>
+              <h2 class="nk-mob-sec__title">{{ labelText('mob.sec.record') }}</h2>
               <span class="nk-mob-sec__en">DOSSIER</span>
               <span class="nk-mob-sec__rule" aria-hidden="true"></span>
             </header>
@@ -410,14 +408,14 @@ function phaseTags(phase: MonsterPhase, kind: 'weak' | 'resist'): string {
 
           <section v-if="d.guide_phases?.length" class="nk-mob-sec">
             <header class="nk-mob-sec__head">
-              <h2 class="nk-mob-sec__title">{{ t('mob.sec.guide') }}</h2>
+              <h2 class="nk-mob-sec__title">{{ labelText('mob.sec.guide') }}</h2>
               <span class="nk-mob-sec__en">BOSS GUIDE</span>
               <span class="nk-mob-sec__rule" aria-hidden="true"></span>
             </header>
             <div class="nk-mob-guides">
               <article v-for="(g, i) in d.guide_phases" :key="g.id" class="nk-mob-guide">
                 <header class="nk-mob-guide__head">
-                  <span class="nk-mob-guide__no">{{ t('mob.stage', { n: i + 1 }) }}</span>
+                  <span class="nk-mob-guide__no">{{ labelText('mob.stage', { n: i + 1 }) }}</span>
                   <h3 class="nk-mob-guide__name">{{ guidePhaseName(g, i) }}</h3>
                 </header>
                 <p v-if="g.desc" class="nk-mob-guide__desc" v-html="fmtDesc(g.desc, [])"></p>
@@ -434,16 +432,16 @@ function phaseTags(phase: MonsterPhase, kind: 'weak' | 'resist'): string {
 
           <section class="nk-mob-sec">
             <header class="nk-mob-sec__head">
-              <h2 class="nk-mob-sec__title">{{ t('mob.sec.stats') }}</h2>
+              <h2 class="nk-mob-sec__title">{{ labelText('mob.sec.stats') }}</h2>
               <span class="nk-mob-sec__en">COMBAT STATS</span>
               <span class="nk-mob-sec__rule" aria-hidden="true"></span>
             </header>
             <template v-if="maxLevel > 1">
               <div class="nk-mob-level">
-                <span class="nk-mob-level__label">{{ t('mob.level', { n: combatLevel }) }}</span>
+                <span class="nk-mob-level__label">{{ labelText('mob.level', { n: combatLevel }) }}</span>
                 <input
                   type="range"
-                  :aria-label="t('mob.levelAria')"
+                  :aria-label="labelText('mob.levelAria')"
                   :min="1"
                   :max="maxLevel"
                   :value="combatLevel"
@@ -451,27 +449,27 @@ function phaseTags(phase: MonsterPhase, kind: 'weak' | 'resist'): string {
                   @input="levelOverride = Number(($event.target as HTMLInputElement).value)"
                 >
                 <span class="nk-mob-level__groups">
-                  <span class="nk-mob-level__chip">{{ t('mob.derive.levelGroup', { n: d.level_group ?? 1 }) }}</span>
-                  <span class="nk-mob-level__chip">{{ t('mob.derive.eliteGroup', { n: d.elite_group ?? 1 }) }}</span>
+                  <span class="nk-mob-level__chip">{{ labelText('mob.derive.levelGroup', { n: d.level_group ?? 1 }) }}</span>
+                  <span class="nk-mob-level__chip">{{ labelText('mob.derive.eliteGroup', { n: d.elite_group ?? 1 }) }}</span>
                 </span>
               </div>
               <div class="nk-mob-calc">
-                <p class="nk-mob-calc__lead">{{ t('mob.derive.lead') }}</p>
-                <p class="nk-mob-calc__formula">{{ t('mob.derive.formula') }}</p>
+                <p class="nk-mob-calc__lead">{{ labelText('mob.derive.lead') }}</p>
+                <p class="nk-mob-calc__formula">{{ labelText('mob.derive.formula') }}</p>
                 <div class="nk-mob-calc__wrap">
-                  <table class="nk-mob-calc__table" :aria-label="t('mob.sec.stats')">
+                  <table class="nk-mob-calc__table" :aria-label="labelText('mob.sec.stats')">
                     <thead>
                       <tr>
-                        <th scope="col" class="nk-mob-calc__h">{{ t('mob.derive.col.stat') }}</th>
-                        <th scope="col" class="nk-mob-calc__h">{{ t('mob.derive.col.base') }}</th>
-                        <th scope="col" class="nk-mob-calc__h">{{ t('mob.derive.col.ratio') }}</th>
-                        <th scope="col" class="nk-mob-calc__h">{{ t('mob.derive.col.elite') }}</th>
+                        <th scope="col" class="nk-mob-calc__h">{{ labelText('mob.derive.col.stat') }}</th>
+                        <th scope="col" class="nk-mob-calc__h">{{ labelText('mob.derive.col.base') }}</th>
+                        <th scope="col" class="nk-mob-calc__h">{{ labelText('mob.derive.col.ratio') }}</th>
+                        <th scope="col" class="nk-mob-calc__h">{{ labelText('mob.derive.col.elite') }}</th>
                         <th scope="col" class="nk-mob-calc__h">
-                          {{ t('mob.derive.col.curve') }}
-                          <span class="nk-mob-calc__h-lv">{{ t('mob.level', { n: combatLevel }) }}</span>
+                          {{ labelText('mob.derive.col.curve') }}
+                          <span class="nk-mob-calc__h-lv">{{ labelText('mob.level', { n: combatLevel }) }}</span>
                         </th>
-                        <th scope="col" class="nk-mob-calc__h">{{ t('mob.derive.col.modify') }}</th>
-                        <th scope="col" class="nk-mob-calc__h nk-mob-calc__h--final">{{ t('mob.derive.col.final') }}</th>
+                        <th scope="col" class="nk-mob-calc__h">{{ labelText('mob.derive.col.modify') }}</th>
+                        <th scope="col" class="nk-mob-calc__h nk-mob-calc__h--final">{{ labelText('mob.derive.col.final') }}</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -482,63 +480,63 @@ function phaseTags(phase: MonsterPhase, kind: 'weak' | 'resist'): string {
                         :class="{ 'nk-mob-calc__row--stance': row.key === 'stance', 'nk-mob-calc__row--blank': row.blank }"
                         :data-prop="row.key"
                       >
-                        <th scope="row" class="nk-mob-calc__name">{{ t(row.labelKey) }}</th>
-                        <td class="nk-mob-calc__cell nk-mob-calc__cell--base" :data-label="t('mob.derive.col.base')">{{ factorText(row, fmtFactor(row.base)) }}</td>
+                        <th scope="row" class="nk-mob-calc__name">{{ labelText(row.labelKey) }}</th>
+                        <td class="nk-mob-calc__cell nk-mob-calc__cell--base" :data-label="labelText('mob.derive.col.base')">{{ factorText(row, fmtFactor(row.base)) }}</td>
                         <td
                           class="nk-mob-calc__cell nk-mob-calc__cell--ratio"
                           :class="{ 'is-neutral': row.base == null || row.statRatio === 1 }"
-                          :data-label="t('mob.derive.col.ratio')"
+                          :data-label="labelText('mob.derive.col.ratio')"
                         >{{ factorText(row, fmtRatioCell(row.statRatio)) }}</td>
                         <td
                           class="nk-mob-calc__cell nk-mob-calc__cell--elite"
                           :class="{ 'is-neutral': row.base == null || row.eliteRatio === 1 }"
-                          :data-label="t('mob.derive.col.elite')"
+                          :data-label="labelText('mob.derive.col.elite')"
                         >{{ factorText(row, fmtRatioCell(row.eliteRatio)) }}</td>
                         <td
                           class="nk-mob-calc__cell nk-mob-calc__cell--curve"
-                          :data-label="t('mob.derive.col.curve')"
+                          :data-label="labelText('mob.derive.col.curve')"
                         >{{ factorText(row, fmtCurveCell(row.curve)) }}</td>
                         <td
                           class="nk-mob-calc__cell nk-mob-calc__cell--modify"
                           :class="{ 'is-neutral': row.base == null || row.modify == null || row.modify === 0 }"
-                          :data-label="t('mob.derive.col.modify')"
+                          :data-label="labelText('mob.derive.col.modify')"
                         >{{ factorText(row, fmtModifyCell(row.modify)) }}</td>
                         <td class="nk-mob-calc__val" :data-prop="row.key">{{ fmtStatCell(row.value) }}</td>
                       </tr>
                     </tbody>
                   </table>
                 </div>
-                <p v-if="d.stance != null" class="nk-mob-calc__stance">{{ t('mob.derive.stanceFormula') }}</p>
+                <p v-if="d.stance != null" class="nk-mob-calc__stance">{{ labelText('mob.derive.stanceFormula') }}</p>
                 <dl class="nk-mob-calc__terms">
                   <div v-for="term in DERIVE_TERMS" :key="term.key" class="nk-mob-calc__term">
-                    <dt class="nk-mob-calc__term-k">{{ t(term.key) }}</dt>
-                    <dd class="nk-mob-calc__term-d">{{ t(term.desc) }}</dd>
+                    <dt class="nk-mob-calc__term-k">{{ labelText(term.key) }}</dt>
+                    <dd class="nk-mob-calc__term-d">{{ labelText(term.desc) }}</dd>
                   </div>
                 </dl>
-                <p class="nk-mob-calc__caveat">{{ t('mob.derive.caveat') }}</p>
+                <p class="nk-mob-calc__caveat">{{ labelText('mob.derive.caveat') }}</p>
               </div>
             </template>
             <template v-else>
-              <p class="nk-mob-empty">{{ t('mob.levelMissing', { n: d.level_group ?? 1 }) }}</p>
+              <p class="nk-mob-empty">{{ labelText('mob.levelMissing', { n: d.level_group ?? 1 }) }}</p>
               <dl class="nk-mob-stats">
                 <div class="nk-mob-stat">
-                  <dt class="nk-mob-stat__label">{{ t('mob.stat.hp') }}</dt>
+                  <dt class="nk-mob-stat__label">{{ labelText('mob.stat.hp') }}</dt>
                   <dd class="nk-mob-stat__val" data-prop="hp">{{ fmtStatCell(d.stats.hp) }}</dd>
                 </div>
                 <div class="nk-mob-stat">
-                  <dt class="nk-mob-stat__label">{{ t('mob.stat.atk') }}</dt>
+                  <dt class="nk-mob-stat__label">{{ labelText('mob.stat.atk') }}</dt>
                   <dd class="nk-mob-stat__val" data-prop="atk">{{ fmtStatCell(d.stats.atk) }}</dd>
                 </div>
                 <div class="nk-mob-stat">
-                  <dt class="nk-mob-stat__label">{{ t('mob.stat.def') }}</dt>
+                  <dt class="nk-mob-stat__label">{{ labelText('mob.stat.def') }}</dt>
                   <dd class="nk-mob-stat__val" data-prop="def">{{ fmtStatCell(d.stats.def) }}</dd>
                 </div>
                 <div class="nk-mob-stat">
-                  <dt class="nk-mob-stat__label">{{ t('mob.stat.spd') }}</dt>
+                  <dt class="nk-mob-stat__label">{{ labelText('mob.stat.spd') }}</dt>
                   <dd class="nk-mob-stat__val" data-prop="spd">{{ fmtStatCell(d.stats.speed) }}</dd>
                 </div>
                 <div v-if="d.stance != null" class="nk-mob-stat nk-mob-stat--stance">
-                  <dt class="nk-mob-stat__label">{{ t('mob.stat.stance') }}</dt>
+                  <dt class="nk-mob-stat__label">{{ labelText('mob.stat.stance') }}</dt>
                   <dd class="nk-mob-stat__val" data-prop="stance">{{ fmtStatCell(d.stance) }}</dd>
                 </div>
               </dl>
@@ -547,7 +545,7 @@ function phaseTags(phase: MonsterPhase, kind: 'weak' | 'resist'): string {
 
           <section v-if="d.skills.length" class="nk-mob-sec">
             <header class="nk-mob-sec__head">
-              <h2 class="nk-mob-sec__title">{{ t('mob.sec.skills') }}</h2>
+              <h2 class="nk-mob-sec__title">{{ labelText('mob.sec.skills') }}</h2>
               <span class="nk-mob-sec__en">SKILLS</span>
               <span class="nk-mob-sec__rule" aria-hidden="true"></span>
             </header>
@@ -560,11 +558,11 @@ function phaseTags(phase: MonsterPhase, kind: 'weak' | 'resist'): string {
                 <div v-if="skillMeta(s)" class="nk-mob-skill__meta" v-html="skillMeta(s)"></div>
                 <div v-if="skillHtml(s)" class="nk-mob-skill__desc" v-html="skillHtml(s)"></div>
                 <div v-if="s.param_list?.length" class="nk-mob-skill__params">
-                  <span class="nk-mob-skill__paramsk">{{ t('common.param') }}</span>
+                  <span class="nk-mob-skill__paramsk">{{ labelText('common.param') }}</span>
                   <span class="nk-mob-skill__paramsvals">{{ s.param_list.map((p) => fmtStatValue(p)).join(' / ') }}</span>
                 </div>
                 <div v-if="s.extra_effects?.length" class="nk-mob-skill__fx">
-                  <span class="nk-mob-skill__fxk">{{ t('mob.fx') }}</span>
+                  <span class="nk-mob-skill__fxk">{{ labelText('mob.fx') }}</span>
                   <span v-for="fx in s.extra_effects" :key="fx.id" class="nk-mob-skill__fxitem">
                     <span class="nk-mob-skill__fxname">{{ fx.name }}</span>
                     <span v-if="fxHtml(fx)" class="nk-mob-skill__fxdesc" v-html="fxHtml(fx)"></span>
@@ -576,11 +574,11 @@ function phaseTags(phase: MonsterPhase, kind: 'weak' | 'resist'): string {
 
           <section v-if="d.statuses?.length" class="nk-mob-sec">
             <header class="nk-mob-sec__head">
-              <h2 class="nk-mob-sec__title">{{ t('mob.sec.status') }}</h2>
+              <h2 class="nk-mob-sec__title">{{ labelText('mob.sec.status') }}</h2>
               <span class="nk-mob-sec__en">STATUSES</span>
               <span class="nk-mob-sec__rule" aria-hidden="true"></span>
             </header>
-            <p class="nk-mob-status__lead">{{ t('mob.statusLead') }}</p>
+            <p class="nk-mob-status__lead">{{ labelText('mob.statusLead') }}</p>
             <div class="nk-mob-statuses">
               <article v-for="s in d.statuses" :key="s.id" class="nk-mob-status" :data-type="s.type">
                 <header class="nk-mob-status__head">
@@ -592,7 +590,7 @@ function phaseTags(phase: MonsterPhase, kind: 'weak' | 'resist'): string {
                   </span>
                   <span class="nk-mob-status__name">{{ s.name }}</span>
                   <span class="nk-mob-status__type">{{ statusTypeLabel(s.type) }}</span>
-                  <span v-if="s.dispel" class="nk-mob-status__dispel">{{ t('mob.status.dispel') }}</span>
+                  <span v-if="s.dispel" class="nk-mob-status__dispel">{{ labelText('mob.status.dispel') }}</span>
                 </header>
                 <p v-if="s.desc" class="nk-mob-status__desc" v-html="statusDesc(s.desc)"></p>
               </article>

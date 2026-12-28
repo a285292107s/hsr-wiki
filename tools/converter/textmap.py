@@ -5,30 +5,16 @@ from typing import Any
 import xxhash
 
 from utils import load_json
-from config import TEXTMAP_FILE, TEXTMAP_EN_FILE
-from textpack import TextRef, raw_variant
+from config import TEXTMAP_FILE
 
 logger = logging.getLogger("converter")
 
 _text_map: dict[str, str] = {}
-_text_map_en: dict[str, str] = {}
 
 def load_textmap() -> None:
     global _text_map
     _text_map = load_json(TEXTMAP_FILE)
     logger.info("已加载 TextMap（%s 条）", len(_text_map))
-
-def ensure_textmap_en() -> None:
-    global _text_map_en
-    if not _text_map_en:
-        _text_map_en = load_json(TEXTMAP_EN_FILE)
-        logger.info("已加载 TextMapEN（%s 条）", len(_text_map_en))
-
-def resolve_text_en(ref: Any) -> str:
-    if not isinstance(ref, dict) or "Hash" not in ref:
-        return ""
-    text = _text_map_en.get(str(ref["Hash"]), "")
-    return "" if text.startswith("{") else clean_text(text)
 
 TRAILBLAZER_KEY = "4036035618718239522"
 
@@ -198,9 +184,4 @@ def resolve_text(ref: Any, clean: bool = True) -> str:
     else:
         result = str(ref)
 
-    if clean:
-        result = clean_text(result)
-
-    if key and result:
-        return TextRef(result, key if clean else raw_variant(key))
-    return result
+    return clean_text(result) if clean else result

@@ -2,7 +2,7 @@
 import { computed, nextTick, onMounted, ref, watch } from 'vue';
 import { pathLabel } from '../../lib/enum-labels';
 import { useRoute } from 'vue-router';
-import { useI18n } from 'vue-i18n';
+import { labelText as t } from '../../lib/messages';
 import { fmtDescWithFormat, fmtDescStar, avatarShopIconUrl, avatarDrawCardUrl, gridFightEquipIconWithFallback, gridFightTraitIconById, gridFightSkillIconSrc, gridFightPropIconUrl, lightconeIconUrl } from '../../lib/format';
 import { bgStyle, bgVar, imgAttrs, imgAttrsWith } from '../../lib/image';
 import { resolveCdnUri } from '../../services/cdn';
@@ -28,7 +28,6 @@ import '../../styles/currency-role-gear.css';
 import '../../styles/currency-role-skills.css';
 
 const route = useRoute();
-const { t } = useI18n();
 const roleId = computed(() => String(route.params.id));
 
 const descMode = ref<CwSkillDescMode>(getSavedCwSkillDescMode());

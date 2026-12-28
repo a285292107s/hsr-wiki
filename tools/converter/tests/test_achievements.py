@@ -56,9 +56,9 @@ class TestExpandTextjoin:
         out = ach._expand_textjoin("归还{TEXTJOIN#54}", self.TM, {54: "404"})
         assert out == "归还{TEXTJOIN#54}"
 
-    def test_language_specific_text(self):
-        out = ach._expand_textjoin("归还{TEXTJOIN#54}", {"1": "Memory Bubble"}, {54: "1"})
-        assert out == "归还Memory Bubble"
+    def test_resolves_supplied_textmap(self):
+        out = ach._expand_textjoin("归还{TEXTJOIN#54}", {"1": "记忆气泡"}, {54: "1"})
+        assert out == "归还记忆气泡"
 
 class TestFillParams:
     def test_integer_and_percent(self):

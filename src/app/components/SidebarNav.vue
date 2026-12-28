@@ -1,16 +1,14 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref, watch, watchPostEffect } from 'vue';
 import { useRoute, useRouter, RouterLink } from 'vue-router';
-import { useI18n } from 'vue-i18n';
+import { labelText as t } from '../../lib/messages';
 import { NORMAL_NAV_ITEMS, CW_NAV_ITEMS, NORMAL_HUB_ITEM, CW_HUB_ITEM, SWAP_ITEM, type NavItem } from './nav-items';
 import { prefetchByPath } from '../router/chunks';
 import { DEBUG_PATH } from '../debug';
 import { SITE_NAME } from '../../lib/constants';
-import { localeBaseFromPath } from '../../lib/i18n/locales';
 
 const route = useRoute();
 const router = useRouter();
-const { t } = useI18n();
 
 const itemLabel = (item: NavItem): string => t(item.key);
 const itemShort = (item: NavItem): string => t(item.shortKey ?? item.key);
@@ -135,7 +133,7 @@ const settingsPath = computed(() => (isCw.value ? '/currency/settings' : '/setti
 
 function locationAppPath(): string {
   const { pathname } = window.location;
-  const stripped = `/${pathname.slice(localeBaseFromPath(pathname).length)}`.replace(/\/+$/, '');
+  const stripped = pathname.replace(/\/+$/, '');
   return stripped || '/';
 }
 

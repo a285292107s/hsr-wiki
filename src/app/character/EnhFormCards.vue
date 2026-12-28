@@ -1,8 +1,7 @@
 <script setup lang="ts">
 import type { FormCard, FormMode } from '../composables/use-enhanced-form';
-import { translate } from '../i18n';
+import { labelText as t } from '../../lib/messages';
 
-const t = translate;
 
 defineProps<{
   forms: FormCard[];

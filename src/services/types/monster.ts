@@ -6,10 +6,7 @@ export interface MonsterListEntry {
   icon?: string;
   child?: (number | string)[];
   weak?: string[];
-  en?: string;
   zh?: string;
-  ja?: string;
-  ko?: string;
   desc?: string;
 }
 

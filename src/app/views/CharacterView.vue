@@ -24,9 +24,8 @@ import '../../styles/character-builds.css';
 import '../../styles/character-enhance.css';
 import '../../styles/character-compare.css';
 import '../../styles/character-skeleton.css';
-import { translate } from '../i18n';
+import { labelText as t } from '../../lib/messages';
 
-const t = translate;
 
 const app = useAppStore();
 const char = useCharacterStore();

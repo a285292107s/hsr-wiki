@@ -7,9 +7,8 @@ import { fmtDesc, skillIconUrl, fmtToughness } from '../../lib/format';
 import type { CharacterData, Skill } from '../../services/types';
 import type { SkillDiff } from '../../lib/compare';
 
-import { translate } from '../i18n';
+import { labelText as t } from '../../lib/messages';
 
-const t = translate;
 const props = defineProps<{
   diff: SkillDiff;
   charId: string;

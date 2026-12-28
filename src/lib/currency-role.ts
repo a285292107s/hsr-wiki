@@ -1,6 +1,6 @@
 
 import { fmtDesc } from './format';
-import { labelText as tr, labelTextOr as trAuto } from './label-translator';
+import { labelText as tr, labelTextOr as trAuto } from './messages';
 import { elemLabel } from './enum-labels';
 import './constants';
 import type {

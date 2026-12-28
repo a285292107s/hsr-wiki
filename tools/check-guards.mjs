@@ -10,10 +10,7 @@ const GUARDS = [
   ['check-colors.mjs', '--strict'],
   ['check-spine-manifest.mjs'],
   ['check-contrast.mjs', '--strict'],
-  ['check-languages.mjs'],
-  ['check-i18n-packs.mjs'],
-  ['check-i18n-messages.mjs'],
-  ['check-ui-chinese.mjs'],
+  ['check-messages.mjs'],
   ['check-image-loading.mjs', '--strict'],
   ['check-icon-coverage.mjs', '--strict'],
 ];

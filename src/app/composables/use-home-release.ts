@@ -15,7 +15,7 @@ import { cdnFallbackFromPrimary } from '../../services/cdn';
 import type {
   CharacterData, LocalCharEntry, LocalLightConeEntry, LocalRelicEntry,
 } from '../../services/types';
-import { translate } from '../i18n';
+import { labelText as t } from '../../lib/messages';
 import { useAppStore } from '../stores/app';
 
 export type HomeKind = 'character' | 'lightcone' | 'relic';
@@ -77,9 +77,9 @@ export interface HomeRelease {
 }
 
 const KIND_LABEL: Record<HomeKind, string> = {
-  character: translate('nav.character'),
-  lightcone: translate('nav.lightcone'),
-  relic: translate('nav.relic'),
+  character: t('nav.character'),
+  lightcone: t('nav.lightcone'),
+  relic: t('nav.relic'),
 };
 
 export const HOME_LABELS: readonly string[] = [KIND_LABEL.character, KIND_LABEL.lightcone, KIND_LABEL.relic];

@@ -6,7 +6,7 @@ import { tabNextIndex } from './tabs';
 import type { MazeStageDetail } from '../../services/types';
 
 
-import { translate } from '../i18n';
+import { labelText } from '../../lib/messages';
 const props = defineProps<{
   items: {
     key: string;
@@ -112,15 +112,15 @@ function onKeydown(e: KeyboardEvent, i: number): void {
         <span v-if="t.boss" class="nk-egd-nodecard__boss">{{ t.boss }}</span>
         <span class="nk-egd-nodecard__rows">
           <span v-if="t.elems" class="nk-egd-nodecard__row nk-egd-nodecard__row--elems">
-            <span class="nk-egd-nodecard__label">{{ translate('egd.label.attr') }}</span>
+            <span class="nk-egd-nodecard__label">{{ labelText('egd.label.attr') }}</span>
             <span class="nk-egd-nodecard__elems" v-html="t.elems"></span>
           </span>
           <span v-if="t.level" class="nk-egd-nodecard__row nk-egd-nodecard__row--level">
-            <span class="nk-egd-nodecard__label">{{ translate('egd.label.level') }}</span>
+            <span class="nk-egd-nodecard__label">{{ labelText('egd.label.level') }}</span>
             <span class="nk-egd-nodecard__val">{{ t.level }}</span>
           </span>
           <span v-if="t.countdown" class="nk-egd-nodecard__row nk-egd-nodecard__row--level">
-            <span class="nk-egd-nodecard__label">{{ translate('egd.score.rounds') }}</span>
+            <span class="nk-egd-nodecard__label">{{ labelText('egd.score.rounds') }}</span>
             <span class="nk-egd-nodecard__val">{{ t.countdown }}</span>
           </span>
         </span>

@@ -58,7 +58,7 @@ jobs:
               python convert.py --force
               python gen_catalog.py
             )
-            git add -A -- public/data/cn/ public/data/i18n/ tools/converter/DATA_CATALOG.md tools/converter/DATA_CATALOG.parts/
+            git add -A -- public/data/cn/ tools/converter/DATA_CATALOG.md tools/converter/DATA_CATALOG.parts/
             if git diff --cached --quiet; then
               echo "No changes to commit."
               exit 0

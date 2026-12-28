@@ -3,7 +3,6 @@ import re
 
 from config import EXCEL_DIR, OUTPUT_DIR, RARITY_MAP
 from textmap import clean_text, current_textmap, resolve_text, text_key_of
-from textpack import composed_ref
 from utils import load_json, save_json, map_icon_path, sort_by_id
 
 logger = logging.getLogger("converter")
@@ -73,22 +72,12 @@ def _load_textjoin() -> dict[int, str]:
             out[row["TextJoinID"]] = key
     return out
 
-def _compose_text(key: str, textjoin: dict[int, str]):
-    def compose(tm) -> str:
-        def _expand(match: "re.Match[str]") -> str:
-            ref_key = textjoin.get(int(match.group(1)))
-            return clean_text(tm.get(ref_key, ""), dict(tm)) if ref_key else match.group(0)
-
-        return _TEXTJOIN_RE.sub(_expand, clean_text(tm.get(key, ""), dict(tm)))
-
-    return compose
-
 def _text_ref(ref: object, textjoin: dict[int, str]) -> str:
-    key = text_key_of(ref)
-    if not key or not _TEXTJOIN_RE.search(current_textmap().get(key, "")):
-        return resolve_text(ref)
-    compose = _compose_text(key, textjoin)
-    return composed_ref(f"composed:item_text:{key}", compose, compose(current_textmap()))
+    def _expand(match: "re.Match[str]") -> str:
+        key = textjoin.get(int(match.group(1)))
+        return clean_text(current_textmap().get(key, "")) if key else match.group(0)
+
+    return _TEXTJOIN_RE.sub(_expand, resolve_text(ref))
 
 def _parse_item(item: dict, purposes: dict[int, dict], textjoin: dict[int, str]) -> dict:
     item_id = item.get("ID", 0)

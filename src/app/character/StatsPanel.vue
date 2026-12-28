@@ -6,9 +6,8 @@ import { CHAR_STAGE_LEVEL_CAPS, MAX_CHAR_LEVEL } from '../../lib/constants';
 import { SECTION_IDX } from './sections';
 import type { CharacterData } from '../../services/types';
 
-import { translate } from '../i18n';
+import { labelText as t } from '../../lib/messages';
 
-const t = translate;
 
 
 const props = defineProps<{ d: CharacterData }>();

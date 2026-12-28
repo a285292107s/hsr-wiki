@@ -1,14 +1,12 @@
 import { imgHtml } from '../../../lib/image';
 import { escHtml, fmtDesc, gridFightTraitIconUrl, avatarShopIconUrl } from '../../../lib/format';
 import { propLabel, propValue } from '../../../lib/currency-role';
-import { activeHref } from '../../../lib/i18n/active';
 import { loadLocalCurrencyTraits, loadLocalCurrencyRoles } from '../../../services/api';
 import type { CatalogItem, CatalogPageConfig, CatalogFilter } from '../types';
 import { loadCwCatalogCss, loadCwTraitBrowserCss } from './shared';
 import { cwTraitCatKey, cwTraitQualityKey, cwCostKey } from '../../../lib/enum-labels';
-import { translate } from '../../i18n';
+import { labelText as t } from '../../../lib/messages';
 
-const t = translate;
 
 type TraitCat = 'faction' | 'combat' | 'special';
 
@@ -84,7 +82,7 @@ function renderTraitCard(item: CatalogItem, index = 0): string {
   const icon = gridFightTraitIconUrl(item.icon as string);
   const fullDesc = plainDesc(item.simple_desc);
 
-  return `<a class="nk-cw-trait-card" href="${escHtml(activeHref(`/currency/trait/${item.id}`))}" data-id="${escHtml(item.id)}" title="${escHtml(item.name)}：${escHtml(fullDesc)}" style="--i:${index}">
+  return `<a class="nk-cw-trait-card" href="${escHtml(`/currency/trait/${item.id}`)}" data-id="${escHtml(item.id)}" title="${escHtml(item.name)}：${escHtml(fullDesc)}" style="--i:${index}">
       <span class="nk-cw-trait-card__icon">${imgHtml(icon, { loading: 'lazy' })}</span>
       <span class="nk-cw-trait-card__body">
         <span class="nk-cw-trait-card__name">${escHtml(item.name)}</span>
@@ -128,7 +126,7 @@ function renderMembers(members: TraitMember[]): string {
   return `<div class="nk-cwtp__members">${members.map((member) => {
     const costKey = cwCostKey(String(member.rarity));
     const cost = costKey ? t(costKey) : '';
-    return `<a class="nk-cwtp__member" href="${escHtml(activeHref(`/currency/role/${member.id}`))}" title="${escHtml(member.name)}">
+    return `<a class="nk-cwtp__member" href="${escHtml(`/currency/role/${member.id}`)}" title="${escHtml(member.name)}">
         <span class="nk-cwtp__member-avatar">${imgHtml(avatarShopIconUrl(member.avatar_id || member.id), { loading: 'lazy' })}</span>
         ${cost ? `<span class="nk-cwtp__member-cost">${escHtml(cost)}</span>` : ''}
         <span class="nk-cwtp__member-name">${escHtml(member.name)}</span>
@@ -164,7 +162,7 @@ function renderTraitDetail(item: CatalogItem): string {
   const remarks = (item.remarks as TraitRemark[]) || [];
   const members = (item.members as TraitMember[]) || [];
   const id = String(item.id);
-  const detailHref = escHtml(activeHref(`/currency/trait/${id}`));
+  const detailHref = escHtml(`/currency/trait/${id}`);
   const icon = gridFightTraitIconUrl(item.icon as string);
   const thresholdLayers = special ? special.thresholds : layers;
   const thresholds = thresholdLayers.map((layer) => `<span class="nk-cwtp__threshold" data-quality="${qualityClass(layer.quality)}">${layer.layer}</span>`).join('<span class="nk-cwtp__threshold-sep">/</span>');
@@ -252,7 +250,7 @@ export const currencyTraitPage: CatalogPageConfig = {
     return scoped.map((trait) => ({
       id: String(trait.id),
       name: trait.name,
-      href: activeHref(`/currency/trait/${trait.id}`),
+      href: `/currency/trait/${trait.id}`,
       icon: trait.icon,
       mini_icon: trait.mini_icon,
       cat: trait.cat,

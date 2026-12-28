@@ -93,6 +93,8 @@ test.describe('不变量守卫（视觉改动不得让其变红）', () => {
       await page.goto('/settings', { timeout: 20_000 });
       await expect.soft(page.locator('.ui-sidebar')).toBeVisible({ timeout: SOFT_ASSERT_TIMEOUT });
       await expect.soft(page.locator('a.ui-sidebar-settings')).toHaveCount(1);
+      await expect.soft(page.locator('.nk-settings')).toBeVisible();
+      await expect.soft(page.getByRole('listbox', { name: '界面语言' })).toHaveCount(0);
     } catch (err) {
       failures.push(`/settings: ${String((err as Error)?.message ?? err).split('\n')[0]}`);
     }

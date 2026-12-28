@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       e2e_scope:
-        description: 手动跑哪一层 e2e（nightly = 冒烟 + 长文案；full = 再加布局契约 6 片与 13 语言全量）
+        description: 手动跑哪一层 e2e（nightly = 冒烟 + 长文案；full = 再加布局契约 6 片）
         type: choice
         options: [none, nightly, full]
         default: nightly
@@ -76,7 +76,7 @@ jobs:
             /tmp/hsr-wiki-e2e-results/
           retention-days: 7
 
-  # 夜间档只留两件事：语义骨架（shell + a11y）与长文案冒烟（风险语言子集 + 手机档长文案）。
+  # 夜间档只留两件事：语义骨架（shell + a11y）与长文案冒烟。
   invariants:
     if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.e2e_scope != 'none')
     runs-on: ubuntu-latest
@@ -123,19 +123,13 @@ jobs:
         with:
           browsers: chromium
 
-      # 风险语言子集（cn 缺省 / de 性别变体 / jp ruby / ru 分片）：13 语言全量在手动 full 档。
-      # 报条数必须带 `SMOKE_SCOPE`（不带是 13 语言全量，与 CI 实跑不是同一批）。
-      - name: E2E 全语言冒烟 + 多语言长文案（风险语言子集，分片 ${{ matrix.shard }}/2）
+      - name: E2E 路由冒烟与长文案（分片 ${{ matrix.shard }}/2）
         run: >-
           pnpm exec playwright test
-          e2e/layout-locales-smoke.spec.ts
-          e2e/layout-locales-sweep.spec.ts
-          e2e/layout-i18n-overflow.spec.ts
-          e2e/layout-i18n-overflow-mobile.spec.ts
+          e2e/layout-routes.spec.ts
+          e2e/layout-overflow.spec.ts
           e2e/layout-endgame-overflow.spec.ts
           --shard=${{ matrix.shard }}/2
-        env:
-          SMOKE_SCOPE: fast
 
       - name: Upload e2e artifacts
         if: failure()
@@ -163,12 +157,10 @@ jobs:
         with:
           browsers: chromium
 
-      # 冒烟族（locales-* / i18n-overflow* / endgame-overflow*）分别归 smoke 与 i18n-full，这里用 glob 排除；
-      # 漏加会退化成「跑不到用例」而非报错，新增 layout 分文件自动纳入。
       - name: E2E 布局契约（分片 ${{ matrix.shard }}/6）
         shell: bash
         run: |
-          files=$(ls e2e/layout-*.spec.ts | grep -v -e layout-locales-smoke -e layout-locales-sweep -e layout-i18n-overflow -e layout-endgame-overflow | tr '\n' ' ')
+          files=$(ls e2e/layout-*.spec.ts | grep -v -e layout-routes -e layout-overflow -e layout-endgame-overflow | tr '\n' ' ')
           echo "本分片文件集：$files"
           pnpm exec playwright test $files --shard=${{ matrix.shard }}/6 \
             --project=chromium --project=mobile-chromium
@@ -182,42 +174,3 @@ jobs:
             playwright-report/
             /tmp/hsr-wiki-e2e-results/
           retention-days: 7
-
-  # 13 语言 × 三档长文案：原先由独立的周跑工作流承担，现改为手动 full 档（周跑只带来无人读的红灯）。
-  i18n-full:
-    if: github.event_name == 'workflow_dispatch' && inputs.e2e_scope == 'full'
-    runs-on: ubuntu-latest
-    timeout-minutes: 60
-    strategy:
-      fail-fast: false
-      matrix:
-        shard: [1, 2]
-    steps:
-      - uses: actions/checkout@v5
-
-      - uses: ./.github/actions/setup
-        with:
-          browsers: chromium
-
-      - name: 全语言长文案与冒烟（13 语言，分片 ${{ matrix.shard }}/2）
-        run: >-
-          pnpm exec playwright test
-          e2e/layout-locales-smoke.spec.ts
-          e2e/layout-locales-sweep.spec.ts
-          e2e/layout-i18n-overflow.spec.ts
-          e2e/layout-i18n-overflow-mobile.spec.ts
-          e2e/layout-endgame-overflow.spec.ts
-          --shard=${{ matrix.shard }}/2
-        env:
-          SMOKE_SCOPE: all
-          I18N_OVERFLOW_ALL: '1'
-
-      - name: Upload e2e artifacts
-        if: failure()
-        uses: actions/upload-artifact@v5
-        with:
-          name: playwright-artifacts-i18n-full-${{ matrix.shard }}
-          path: |
-            playwright-report/
-            /tmp/hsr-wiki-e2e-results/
-          retention-days: 14

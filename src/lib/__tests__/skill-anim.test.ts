@@ -59,11 +59,11 @@ describe('assignAnimEntries', () => {
   });
 });
 
-describe('多语言：标题为技能名令牌（抓取端改写）', () => {
-  it('标题与译文技能名相等时仍能匹配（令牌解析后两侧同源）', () => {
-    const skills = [sk(61, 'King of Storms', 'Servant'), sk(62, 'Golden Authority', 'Servant')];
+describe('技能动画标题', () => {
+  it('按中文技能名匹配乱序标题', () => {
+    const skills = [sk(61, '风暴之王', 'Servant'), sk(62, '金色王权', 'Servant')];
     const map = assignAnimEntries(
-      [entry('b', 'Golden Authority'), entry('a', 'King of Storms')],
+      [entry('b', '金色王权'), entry('a', '风暴之王')],
       skills,
     );
     expect(map[61].map((a) => a.url)).toEqual(['a']);

@@ -12,9 +12,8 @@ import type { LightConeStats } from '../../services/types';
 import '../../styles/skill-card.css';
 import '../../styles/lightcone.css';
 import '../../styles/detail-skeleton.css';
-import { translate } from '../i18n';
+import { labelText as t } from '../../lib/messages';
 
-const t = translate;
 
 const app = useAppStore();
 const lc = useLightconeStore();

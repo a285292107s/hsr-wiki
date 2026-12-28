@@ -12,7 +12,7 @@ import { avatarCutinFigureUrl, avatarDrawCardUrl, lightConeMaxFigureUrl } from '
 import { elemLabel, pathLabel } from '../../lib/enum-labels';
 import { characterBlurb } from '../../lib/character-blurb';
 import type { CatalogContext, CatalogItem, CatalogPageConfig } from '../catalog/types';
-import { translate } from '../i18n';
+import { labelText as t } from '../../lib/messages';
 
 export type ReleaseKind = 'character' | 'lightcone' | 'relic' | 'role' | 'trait';
 
@@ -146,7 +146,7 @@ const RELEASE_SOURCES: Array<{
   loadBrief: (item: CatalogItem) => Promise<string>;
 }> = [
   {
-    kind: 'character', label: translate('nav.character'), listHref: '/character', page: characterPage, loadTagged: () => loadLocalCharacterList(),
+    kind: 'character', label: t('nav.character'), listHref: '/character', page: characterPage, loadTagged: () => loadLocalCharacterList(),
     loadBrief: characterBrief,
     leadMeta: (item) => ({
       name: String(item.name || ''),
@@ -158,7 +158,7 @@ const RELEASE_SOURCES: Array<{
     }),
   },
   {
-    kind: 'lightcone', label: translate('nav.lightcone'), listHref: '/lightcone', page: lightconePage, loadTagged: () => loadLocalLightCones(),
+    kind: 'lightcone', label: t('nav.lightcone'), listHref: '/lightcone', page: lightconePage, loadTagged: () => loadLocalLightCones(),
     loadBrief: lightconeBrief,
     leadMeta: (item) => ({
       name: String(item.name || ''),
@@ -169,7 +169,7 @@ const RELEASE_SOURCES: Array<{
     }),
   },
   {
-    kind: 'relic', label: translate('nav.relic'), listHref: '/relic', page: relicPage, loadTagged: () => loadLocalRelicSets(),
+    kind: 'relic', label: t('nav.relic'), listHref: '/relic', page: relicPage, loadTagged: () => loadLocalRelicSets(),
     loadBrief: relicBrief,
     leadMeta: (item) => ({
       name: String(item.name || ''),

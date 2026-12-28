@@ -15,7 +15,6 @@ from season_scope import (
     verify_season_ids,
 )
 from textmap import clean_text, current_textmap, resolve_text, text_key_of, text_of_key
-from textpack import composed_ref
 from utils import load_json, save_json
 from converters.currency import _build_prop_names
 
@@ -279,7 +278,7 @@ def _augment_desc(
 ) -> str:
     text = tm.get(desc_key, "") if desc_key else ""
     text = _resolve_gridfightinfo(text, item_keys, role_keys, tm)
-    return clean_text(text, dict(tm))
+    return clean_text(text, tm)
 
 def _augment_desc_ref(
     entry: dict,
@@ -287,12 +286,7 @@ def _augment_desc_ref(
     role_keys: dict[int, str],
 ) -> Any:
     desc_key = text_key_of(entry.get("HexDesc", {}))
-    composer = lambda tm, k=desc_key: _augment_desc(tm, k, item_keys, role_keys)  # noqa: E731
-    return composed_ref(
-        f"composed:cwaug:{desc_key or 'lit'}",
-        composer,
-        _augment_desc(current_textmap(), desc_key, item_keys, role_keys),
-    )
+    return _augment_desc(current_textmap(), desc_key, item_keys, role_keys)
 
 
 def _convert_augments(out_dir: Path, season: dict | None = None) -> int:

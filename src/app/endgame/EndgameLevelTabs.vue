@@ -3,9 +3,8 @@ import { nextTick, ref } from 'vue';
 import { tabNextIndex } from './tabs';
 import type { LevelTab } from './levels';
 
-import { translate } from '../i18n';
+import { labelText as t } from '../../lib/messages';
 
-const t = translate;
 const props = defineProps<{
   tabs: LevelTab[];
   active: string;

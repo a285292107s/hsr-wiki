@@ -1,22 +1,15 @@
 // @vitest-environment node
-import { describe, it, expect, beforeAll } from 'vitest';
+import { describe, it, expect } from 'vitest';
 import {
   propLabel, propValue, mergeSkillGroups, buildGrowthMatrix, matrixUp,
   resolveRecommend, buildRecommendRows, recommendPriorityKey, catOfTrait, groupTraits,
   resolveServantAttr, buildServantAttrs, buildSkillNameMap, rankMech, rankDesc,
   stanceText,
 } from '../currency-role';
-import { setLabelTranslator } from '../label-translator';
 import type {
   CharacterData, CurrencyRoleRank, CurrencyRoleRecommend, CurrencyRoleSkill,
   CurrencyRoleStar, CurrencyRoleTrait,
 } from '../../services/types';
-import cnMessages from '../../lib/i18n/messages/cn.json';
-
-beforeAll(() => {
-  const dict = cnMessages as Record<string, string>;
-  setLabelTranslator((key: string) => dict[key] ?? key);
-});
 
 const skill = (over: Partial<CurrencyRoleSkill> = {}): CurrencyRoleSkill => ({
   id: 1001,

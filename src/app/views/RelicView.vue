@@ -8,9 +8,8 @@ import { propLabel, relicSlotLabel } from '../../lib/enum-labels';
 import type { LocalRelicPiece, RelicMainAffix, RelicSubAffix } from '../../services/types';
 import { useDetailView } from '../composables/use-detail-view';
 import '../../styles/relic-stage.css';
-import { translate } from '../i18n';
+import { labelText as t } from '../../lib/messages';
 
-const t = translate;
 
 const relic = useRelicStore();
 

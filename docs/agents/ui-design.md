@@ -44,14 +44,14 @@
 | 强调色（全站唯一） | `<html data-accent>` | `olive` 橄榄青（缺省）/ `terracotta` 赤陶 / `slate` 雾霭蓝灰 / `sand` 暖沙棕 / `iris` 暮山紫 | 无 `data-accent` = `olive`：`:root` 即 olive 映射，`applyAccent()` 在缺省值时**删除**该属性。5 个 `[data-accent]` 块齐全（含 olive），olive 块当前不可达、属冗余兜底 |
 
 - **链路**：`src/lib/theme.ts` 持久化到 `HSR_WIKI_ACCENT` + `src/app/bootstrap.ts` 挂载前初始化（防首帧闪烁）；`[data-accent]` 规则重映射别名层 `--th-*`，语义层与全站自动跟随。**只有一套通道**——`--cwth-*` / `data-cw-accent` 已退场（ADR 0041；后者由 `e2e/layout-currency.spec.ts` 反向守卫），不得恢复。
-- **新增强调色 = 五处同改**（缺一处即失效）：① 原始层色阶 → ② `[data-accent="…"]` 重映射别名层 → ③ `theme.ts` 的 `ACCENTS`（`key` + `labelKey` + 三点 `swatch`）→ ④ 13 个语言包的 `theme.accent.<key>` 文案 → ⑤ `e2e/layout-currency.spec.ts` 的色板按钮计数（现为 5）。`swatch` 是色阶值的手抄副本（`theme.ts` 被 `check-colors` 跳过、无门禁），改档位必须同批核对；`:root` 缺省映射与语义层自动跟随，无需改动。
+- **新增强调色 = 五处同改**（缺一处即失效）：① 原始层色阶 → ② `[data-accent="…"]` 重映射别名层 → ③ `theme.ts` 的 `ACCENTS`（`key` + `labelKey` + 三点 `swatch`）→ ④ 中文词典的 `theme.accent.<key>` 文案 → ⑤ `e2e/layout-currency.spec.ts` 的色板按钮计数（现为 5）。`swatch` 是色阶值的手抄副本（`theme.ts` 被 `check-colors` 跳过、无门禁），改档位必须同批核对；`:root` 缺省映射与语义层自动跟随，无需改动。
 - **色阶结构**：11 级（`50`–`950`，别名层消费 `300/400/500/600/700`）。**正文类令牌对黑底 ≥4.5:1**；`--primary` 是编号/激活/焦点等非正文位，验收线 3:1（实测 3.95–4.30，**禁止当正文用**）。由 `check-contrast.mjs` 对 `:root` 与全部 5 个 `[data-accent]` 色板逐个强制。
 - **小字混色下限**：`.nk-swatch--on .nk-swatch__hex`（0.58rem≈9.3px，按正文 4.5:1 判）的 `--metric-val` 混色 ≥80%；改动前须在全部 5 套色板下按 sRGB 合成重测（`accessibility.spec.ts` 只跑缺省色，抓不到其余 4 套与未扫码页）。
 - **同一时刻只有一个强调色相**：主题层（背景/表面/强调）禁止第二色相，全站含货币战争共用同一通道（ADR 0041）；设置页默认即 `DEFAULT_ACCENT`，`--accent` 必须是当前色阶成员（禁止游离色）。
 - **领域色豁免**：星级 / 属性 / 元素 / 技能类型 / 强化角标 / 文本高亮保持游戏内约定色。
 - **机制语境色（[ADR 0027](../adr/0027-机制语境色与贪饕污染色.md)）**：`--eg-*` / `--vor-*` 是机制自己的特征色，在各自子树内局部取代强调位（终局页用 `[data-mode]` 赋 `--eg-color`；污染标记消费 `--vor-500` / `--vor-300`）。机制子树内可出现「用户强调色（外壳）+ 语境色（页内强调位）」同屏：**单强调色通道按主题层判定，不按页面判定**。污染族分工是硬约束——`--vor-500` 只承载非文字（边线 / 底纹 / 进度条 / 大面积标识），文字一律 `--vor-300`（已进 `check-contrast.mjs` 正文类清单）。
 - **导航语义豁免（当前无条目）**：`check-colors.mjs` 没有自动豁免表；跨模式入口（见 [CONTEXT.md](../../CONTEXT.md)「交换」）不构成第三色相。新增豁免须在脚本里实现判定逻辑并同步 ADR。
-- **设置页契约**：区块编号与顺序固定为 01 主题色 / 02 开拓者形态 / 03 语言，不随语境交换；可见文案只写玩家可感知语义，禁止 `data-accent` / `meta.cw` / localStorage 等架构黑话。
+- **设置页契约**：区块编号与顺序固定为 01 主题色 / 02 开拓者形态 / 03 货币战争赛季，不随语境交换；可见文案只写玩家可感知语义，禁止 `data-accent` / `meta.cw` / localStorage 等架构黑话。
 
 ## 4. 门禁（`pnpm build` 前置七守卫中的颜色两项）
 
@@ -59,7 +59,7 @@
 - **`tools/check-contrast.mjs --strict`**：读 `:root` 与**全部 `[data-accent="…"]` 色板**（每个叠在 `:root` 基底上解析），正文类 ≥4.5:1（`--text` / `--text2` / `--text3` / `--text-bright` / `--highlight` / `--gold-sem` / `--metric-val` / `--vor-300`），`--primary` ≥3:1（装饰与大字号豁免）。`--strict` 同样只控退出码；换任何一套色板都会被逐个验收。
 - **`check-contrast` 盲区（改底色/表面亮度必查）**：它只算「文字令牌 × `--bg`」；文字落在 `--surface` / `--card` / 着色片（tag·chip·激活段）上还要再降一档，这层只有 `e2e/accessibility.spec.ts`（axe，12 页 × 缺省强调色）兜底；**两处都覆盖不到的组合（其余页面、非缺省强调色、非激活态）须人工按 sRGB 合成核算**。故改底色时必须同时核 `--bg` / `--surface` / `--card` / 外壳四条。
 - **非文本对比度不在上述任何一处门禁内**：滚动条滑块验收线 3:1（WCAG 1.4.11），形状与可见性都不进 axe。故滑块唯一消费 `--primary`——它已被 `check-contrast` 按 3:1 逐套强制（实测 3.95–4.30），改滑块**不要**换用 `--border*` / `--line-*` 那类低透明边框令牌（合成后仅 1.2–1.7:1，见 [memory](../memory/ui-tokens.md)）。
-- **颜色两守卫 + 其余五项**（Spine 清单 / 语言清单 / 语言包覆盖 / UI 词典 / 界面中文）由 `tools/check-guards.mjs` 串行汇总挂到 `pnpm build`（见 [commands.md](commands.md)）。CI 只重跑七守卫与 `vue-tsc`，省掉 `vite build` 与 AI 端点两步。**守卫全绿 ≠ 语法正确**：守卫走正则，CSS 语法错误只在 build 的 postcss 阶段暴露（`tools/check-css-dup-selectors.mjs` 是未挂 build/CI 的孤儿脚本）。
+- **颜色、分层、Spine 清单、中文词典和图片守卫**由 `tools/check-guards.mjs` 串行汇总挂到 `pnpm build`（见 [commands.md](commands.md)）。CI 只重跑七守卫与 `vue-tsc`，省掉 `vite build` 与 AI 端点两步。**守卫全绿 ≠ 语法正确**：守卫走正则，CSS 语法错误只在 build 的 postcss 阶段暴露（`tools/check-css-dup-selectors.mjs` 是未挂 build/CI 的孤儿脚本）。
 
 ## 5. 新增颜色四步流程（评审闸，唯一事实源）
 

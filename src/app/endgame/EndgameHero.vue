@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 import { RouterLink } from 'vue-router';
-import { useI18n } from 'vue-i18n';
+import { labelText as t } from '../../lib/messages';
 import {
   ENDGAME_MODES, MAZE_STATUS_CLASS, mazeStatus, mazeStatusLabelKey, mazeDateRange,
   modeDefaultArtUrl, seasonBannerUrl, seasonHeroBgUrl,
@@ -16,7 +16,6 @@ const props = defineProps<{
 }>();
 
 const modeInfo = computed(() => ENDGAME_MODES.find((m) => m.key === props.modeKey));
-const { t } = useI18n();
 const modeLabel = computed(() => (modeInfo.value ? t(modeInfo.value.labelKey) : props.modeKey));
 const status = computed(() => mazeStatus(props.data));
 const statusClass = computed(() => MAZE_STATUS_CLASS[status.value] || 'unknown');
@@ -27,7 +26,7 @@ const scaleLabel = computed(() => {
   const floors = (props.data.floor_details || []).length;
   if (floors) return t('egm.value.floors', { n: floors });
   const levels = (props.data.levels || []).length;
-  if (levels) return t('vor.stageCount', { n: levels }, levels);
+  if (levels) return t('vor.stageCount', { n: levels });
   return '';
 });
 const seasonArt = computed(() => modeDefaultArtUrl(props.modeKey));

@@ -1,4 +1,4 @@
-import { labelText, labelTextOr } from './label-translator';
+import { labelText, labelTextOr } from './messages';
 
 const ESC_MAP: Record<string, string> = {
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',

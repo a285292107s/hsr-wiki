@@ -1,7 +1,5 @@
-import { activeHref } from '../../../lib/i18n/active';
-import { translate } from '../../i18n';
+import { labelText as t } from '../../../lib/messages';
 
-const t = translate;
 import { imgHtml } from '../../../lib/image';
 import { escHtml, stripAllTags } from '../../../lib/format';
 import { spriteOutputToRel } from '../../../lib/cdn/jsdelivr';
@@ -161,8 +159,8 @@ export const endgamePage: CatalogPageConfig = {
           id: `ID ${key}`,
           mode: mode.key,
           name: stripAllTags(info.zh),
-          searchText: translate(mode.labelKey),
-          href: activeHref(`/endgame/${mode.key}/${key}`),
+          searchText: t(mode.labelKey),
+          href: `/endgame/${mode.key}/${key}`,
           liveBegin: info.live_begin,
           liveEnd: info.live_end,
           status: mazeStatus(info),
@@ -189,13 +187,13 @@ export const endgamePage: CatalogPageConfig = {
     const raw = String(item.status || 'unknown');
     const st: MazeStatus = MAZE_STATUS_CLASS[raw as MazeStatus] ? (raw as MazeStatus) : 'unknown';
     const stCls = MAZE_STATUS_CLASS[st];
-    const stText = translate(mazeStatusLabelKey(st));
+    const stText = t(mazeStatusLabelKey(st));
     const no = String(item.id || '').replace(/^ID\s*/i, '');
     const noHtml = no ? `<span class="nk-eg-lrow__no">№ ${escHtml(no)}</span>` : '';
     const date = item.dateRange ? `<span class="nk-eg-lrow__date" title="${escHtml(String(item.dateRange))}">${escHtml(String(item.dateRange))}</span>` : '';
     const badge = st !== 'unknown'
       ? `<span class="nk-eg-lrow__status" data-status="${stCls}"><span class="nk-eg-lrow__dot"></span>${escHtml(stText)}</span>` : '';
-    const name = String(item.name || translate('common.unknown'));
+    const name = String(item.name || t('common.unknown'));
     const idStr = String(item.id || '');
     const pollInfo = item.pollution as { count?: number; levels?: number[] } | undefined;
     const pollLevels = (pollInfo?.levels || []).join(' / ');
@@ -219,14 +217,14 @@ export const endgamePage: CatalogPageConfig = {
     for (const m of ENDGAME_MODES) {
       const col = items.filter((it) => it.mode === m.key);
       if (!col.length) continue;
-      const modeLabel = translate(m.labelKey);
+      const modeLabel = t(m.labelKey);
       html += `<section class="nk-eg-col" data-mode="${m.key}">
         <h2 class="nk-eg-col__head">
           <span class="nk-eg-col__meta">
             <span class="nk-eg-col__name">${escHtml(modeLabel)}</span>
             <span class="nk-eg-col__en">${escHtml(m.en)}</span>
           </span>
-          <a class="nk-guide-link" href="${escHtml(activeHref(`/endgame/${m.key}`))}" aria-label="${escHtml(translate('catalog.modeGuideAria', { name: modeLabel }))}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15.5H6.5A2.5 2.5 0 0 0 4 21z"/><path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H19"/></svg>${escHtml(translate('egd.guideLabel'))}</a>
+          <a class="nk-guide-link" href="${escHtml(`/endgame/${m.key}`)}" aria-label="${escHtml(t('catalog.modeGuideAria', { name: modeLabel }))}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15.5H6.5A2.5 2.5 0 0 0 4 21z"/><path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H19"/></svg>${escHtml(t('egd.guideLabel'))}</a>
         </h2>
         <div class="nk-eg-col__list">${col.map((it, ci) => renderCard(it, ci)).join('')}</div>
       </section>`;

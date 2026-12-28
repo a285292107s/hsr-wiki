@@ -1,16 +1,16 @@
 import type { EndgameGuideDb, EndgameGuideMode, EndgameSystemChoice } from '../../services/types';
-import { translate } from '../i18n';
+import { labelText as t } from '../../lib/messages';
 
 
 export function fallbackSystemName(): string {
-  return translate('egm.sec.buffs');
+  return t('egm.sec.buffs');
 }
 
 export const CHOICE_LABEL: Record<EndgameSystemChoice, string> = {
-  fixed: translate('egd.choice.fixed'),
-  per_team: translate('egd.choice.perTeam'),
-  per_stage: translate('egd.choice.perStage'),
-  per_king: translate('egd.choice.perKing'),
+  fixed: t('egd.choice.fixed'),
+  per_team: t('egd.choice.perTeam'),
+  per_stage: t('egd.choice.perStage'),
+  per_king: t('egd.choice.perKing'),
 };
 
 export function guideMode(

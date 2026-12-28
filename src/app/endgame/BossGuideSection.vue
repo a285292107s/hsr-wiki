@@ -4,10 +4,9 @@ import { bossTraitDescHtml } from './renders';
 import { sharedPhaseAnswer } from './boss-guide';
 import { tabNextIndex } from './tabs';
 import { fmtDesc } from '../../lib/format';
-import { translate } from '../i18n';
+import { labelText as t } from '../../lib/messages';
 import type { MazeBossGuide, MazeBossPhase } from '../../services/types';
 
-const t = translate;
 const props = defineProps<{
   guide: MazeBossGuide;
   owner: string;

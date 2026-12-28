@@ -1,11 +1,9 @@
 import { escHtml, itemIconUrl } from '../../../lib/format';
-import { activeHref } from '../../../lib/i18n/active';
 import { imgHtml } from '../../../lib/image';
 import { loadLocalRelicSets } from '../../../services/api';
 import type { CatalogItem, CatalogPageConfig } from '../types';
-import { translate } from '../../i18n';
+import { labelText as t } from '../../../lib/messages';
 
-const t = translate;
 
 export const relicPage: CatalogPageConfig = {
   id: 'relic',
@@ -23,7 +21,7 @@ export const relicPage: CatalogPageConfig = {
       items.push({
         id: String(info.id),
         name: info.name,
-        href: activeHref(`/relic/${info.id}`),
+        href: `/relic/${info.id}`,
         img: itemIconUrl(info.icon),
         set_type: setType,
         set_tag: t('relic.setPieces', { n: setType === '4' ? 4 : 2 }),

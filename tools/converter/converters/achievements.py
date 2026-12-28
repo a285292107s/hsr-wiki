@@ -1,16 +1,13 @@
 from __future__ import annotations
 
-import hashlib
-import json
 import logging
 import math
 import re
 from pathlib import Path
-from typing import Any, Mapping
+from typing import Any
 
 from config import EXCEL_DIR, OUTPUT_DIR
 from textmap import clean_text, current_textmap, resolve_text, text_key_of
-from textpack import composed_ref
 from utils import load_json, save_json, unwrap_value
 
 logger = logging.getLogger("converter")
@@ -43,13 +40,13 @@ def _load_textjoin() -> dict[int, str]:
             out[tid] = key
     return out
 
-def _expand_textjoin(text: str, tm: Mapping[str, str], textjoin: dict[int, str]) -> str:
+def _expand_textjoin(text: str, tm: dict[str, str], textjoin: dict[int, str]) -> str:
     def _replace(m: "re.Match[str]") -> str:
         key = textjoin.get(int(m.group(1)))
         if not key:
             return m.group(0)
         got = tm.get(key, "")
-        return clean_text(got, dict(tm)) if got else m.group(0)
+        return clean_text(got, tm) if got else m.group(0)
 
     return _TEXTJOIN_RE.sub(_replace, text)
 
@@ -96,24 +93,17 @@ def _fill_params(text: str, param_list: list) -> str:
 
     return _PARAM_RE.sub(_replace, text)
 
-def _desc_text(tm: Mapping[str, str], desc_key: str | None, param_list: list, textjoin: dict[int, str]) -> str:
-    text = clean_text(tm.get(desc_key, ""), dict(tm)) if desc_key else ""
+def _desc_text(tm: dict[str, str], desc_key: str | None, param_list: list, textjoin: dict[int, str]) -> str:
+    text = clean_text(tm.get(desc_key, ""), tm) if desc_key else ""
     text = _expand_textjoin(text, tm, textjoin)
     text = _fill_params(text, [unwrap_value(p) for p in param_list])
     return text.replace(r"\n", "\n")
 
-def _desc_ref(item: dict, textjoin: dict[int, str]) -> Any:
+def _desc_ref(item: dict, textjoin: dict[int, str]) -> str:
     desc_ref = item.get("AchievementDesc", {})
     desc_key = text_key_of(desc_ref)
     param_list = item.get("ParamList", []) or []
-    composer = lambda tm: _desc_text(tm, desc_key, param_list, textjoin)  # noqa: E731
-    cn_text = _desc_text(current_textmap(), desc_key, param_list, textjoin)
-    sig = hashlib.sha1(
-        json.dumps(
-            [unwrap_value(p) for p in param_list], ensure_ascii=False, separators=(",", ":"),
-        ).encode("utf-8"),
-    ).hexdigest()[:12]
-    return composed_ref(f"composed:ach:{desc_key or 'lit'}:{sig}", composer, cn_text)
+    return _desc_text(current_textmap(), desc_key, param_list, textjoin)
 
 def _parse_achievement(item: dict, textjoin: dict[int, str]) -> dict:
     title = resolve_text(item.get("AchievementTitle", {}))

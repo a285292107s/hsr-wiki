@@ -137,51 +137,49 @@ test.describe('布局验收：目录引擎 · 卡片渲染', () => {
   }
 
   test.describe('角色卡副行：任何视口不折行，且信息不因视觉隐藏而丢失', () => {
-    for (const locale of ['', '/pt']) {
-      for (const width of [390, 1440]) {
-        test(`${locale || '/cn'} @${width}`, { tag: ['@visual-detail', '@viewport-pinned'] }, async ({ page }) => {
-          await page.setViewportSize({ width, height: 900 });
-          await page.goto(`${locale}/character`);
-          await expect(page.locator('a.nk-idx-card').first()).toBeVisible();
-          await page.waitForTimeout(500);
+    for (const width of [390, 1440]) {
+      test(`/character @${width}`, { tag: ['@visual-detail', '@viewport-pinned'] }, async ({ page }) => {
+        await page.setViewportSize({ width, height: 900 });
+        await page.goto('/character');
+        await expect(page.locator('a.nk-idx-card').first()).toBeVisible();
+        await page.waitForTimeout(500);
 
-          const r = await page.evaluate(() => {
-            const cards = [...document.querySelectorAll('a.nk-idx-card')].filter(
-              (c) => c.querySelectorAll('.nk-idx-card__tag').length === 2,
+        const r = await page.evaluate(() => {
+          const cards = [...document.querySelectorAll('a.nk-idx-card')].filter(
+            (c) => c.querySelectorAll('.nk-idx-card__tag').length === 2,
+          );
+          const wrapped: string[] = [];
+          for (const c of cards) {
+            const tops = [...c.querySelectorAll('.nk-idx-card__tag')].map((t) =>
+              Math.round(t.getBoundingClientRect().top),
             );
-            const wrapped: string[] = [];
-            for (const c of cards) {
-              const tops = [...c.querySelectorAll('.nk-idx-card__tag')].map((t) =>
-                Math.round(t.getBoundingClientRect().top),
-              );
-              if (new Set(tops).size > 1) {
-                wrapped.push((c.querySelector('.nk-idx-card__name')?.textContent || '').trim());
-              }
+            if (new Set(tops).size > 1) {
+              wrapped.push((c.querySelector('.nk-idx-card__name')?.textContent || '').trim());
             }
-            const t = cards[0]?.querySelector('.nk-idx-card__tag-text');
-            const cs = t ? getComputedStyle(t) : null;
-            const box = t?.getBoundingClientRect();
-            const srOnly = !!cs && cs.display !== 'none' && !!box && box.width <= 2 && box.height <= 2;
-            const vis = !!box && box.width > 2;
-            return {
-              n: cards.length,
-              wrapped,
-              text: (t?.textContent || '').trim(),
-              srOnly,
-              visible: vis,
-              a11yText: (cards[0]?.textContent || '').replace(/\s+/g, ' ').trim(),
-            };
-          });
-
-          expect(r.n, '应渲染出带两项元信息的角色卡').toBeGreaterThan(0);
-          expect(r.wrapped, '副行折成两行的卡片').toEqual([]);
-          expect(r.text.length, '副行文字必须有内容（无论是否可见）').toBeGreaterThan(0);
-          expect(r.srOnly || r.visible, '副行文字须「可见」或「sr-only 隐藏」二者之一').toBe(true);
-          expect(r.a11yText, '属性文本必须在无障碍树中').toContain(r.text);
-
-          await noUnknownOverflow(page);
+          }
+          const t = cards[0]?.querySelector('.nk-idx-card__tag-text');
+          const cs = t ? getComputedStyle(t) : null;
+          const box = t?.getBoundingClientRect();
+          const srOnly = !!cs && cs.display !== 'none' && !!box && box.width <= 2 && box.height <= 2;
+          const vis = !!box && box.width > 2;
+          return {
+            n: cards.length,
+            wrapped,
+            text: (t?.textContent || '').trim(),
+            srOnly,
+            visible: vis,
+            a11yText: (cards[0]?.textContent || '').replace(/\s+/g, ' ').trim(),
+          };
         });
-      }
+
+        expect(r.n, '应渲染出带两项元信息的角色卡').toBeGreaterThan(0);
+        expect(r.wrapped, '副行折成两行的卡片').toEqual([]);
+        expect(r.text.length, '副行文字必须有内容（无论是否可见）').toBeGreaterThan(0);
+        expect(r.srOnly || r.visible, '副行文字须「可见」或「sr-only 隐藏」二者之一').toBe(true);
+        expect(r.a11yText, '属性文本必须在无障碍树中').toContain(r.text);
+
+        await noUnknownOverflow(page);
+      });
     }
   });
 });

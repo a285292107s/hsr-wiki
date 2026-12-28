@@ -1,6 +1,5 @@
 import { test, expect, type Page } from '@playwright/test';
 import { collectConsoleIssues, settleAnimations, waitForCatalogCards } from './helpers';
-import { packGroupOf } from '../src/lib/i18n/pack-path';
 import { noUnknownOverflow } from './layout.shared';
 
 test.describe('布局验收：全站顶部导航', () => {
@@ -23,16 +22,9 @@ test.describe('布局验收：全站顶部导航', () => {
   }
   const normalSections = ['/character', '/lightcone', '/relic', '/endgame'];
   const cwSections = ['/currency/role', '/currency/item', '/currency/buff', '/currency/augment', '/currency/trait'];
-  const stripLocale = (href: string | null): string => {
-    const raw = href ?? '';
-    if (raw === '/en') return '/';
-    return raw.startsWith('/en/') ? raw.slice(3) : raw;
-  };
-
   for (const { width, route, activeHref, sections } of [
     { width: 320, route: '/relic', activeHref: '/relic', sections: normalSections },
     { width: 320, route: '/currency/trait', activeHref: '/currency/trait', sections: cwSections },
-    { width: 430, route: '/en/relic', activeHref: '/en/relic', sections: normalSections },
   ]) {
     test(`${width}px：${route} 当前项常显，折叠项可访问`, { tag: '@viewport-pinned' }, async ({ page }) => {
       await page.setViewportSize({ width, height: 780 });
@@ -55,7 +47,7 @@ test.describe('布局验收：全站顶部导航', () => {
       const drawerHrefs = await dropdown.locator('a.ui-more__item').evaluateAll((els) => els.map((el) => el.getAttribute('href')));
       const union = [...headerHrefs, ...drawerHrefs];
       expect(headerHrefs.length).toBeGreaterThan(1);
-      expect(headerHrefs.map(stripLocale)).toEqual(sections.filter(path => headerHrefs.map(stripLocale).includes(path)));
+      expect(headerHrefs).toEqual(sections.filter(path => headerHrefs.includes(path)));
       await expect(dropdown).toBeInViewport({ ratio: 1 });
       if (drawerHrefs.length > 1) {
         const first = await dropdown.locator('a').first().boundingBox();
@@ -64,7 +56,7 @@ test.describe('布局验收：全站顶部导航', () => {
         expect(first?.x).toBeLessThan(second!.x);
       }
       expect(new Set(union).size, '顶栏与「更多」不得重复同一路由').toBe(union.length);
-      expect([...new Set(union.map(stripLocale))].sort(), '当前模式的每个章节都必须可达').toEqual([...sections].sort());
+      expect([...new Set(union)].sort(), '当前模式的每个章节都必须可达').toEqual([...sections].sort());
       const firstItem = dropdown.locator('.ui-more__item').first();
       await expect(firstItem).toBeVisible();
       await noUnknownOverflow(page);
@@ -75,9 +67,9 @@ test.describe('布局验收：全站顶部导航', () => {
     });
   }
 
-  test('窄屏长译文完整显示，章节和工具均在顶栏内', { tag: '@viewport-pinned' }, async ({ page }) => {
+  test('窄屏标签完整显示，章节和工具均在顶栏内', { tag: '@viewport-pinned' }, async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 640 });
-    await page.goto('/fr/lightcone');
+    await page.goto('/lightcone');
     const nav = page.locator('nav.ui-top-nav');
     const label = nav.locator('.ui-top-nav__links [aria-current="page"] .ui-sidebar-link__label');
     await expect(label).toBeVisible();
@@ -96,16 +88,18 @@ test.describe('布局验收：全站顶部导航', () => {
   });
 
   test('鼠标直达或触摸菜单切换章节后，顶栏显示新章节', async ({ page, isMobile }) => {
-    await page.goto('/en/relic');
+    // e2e-viewport-ok: 触摸菜单需要手机仿真和折叠宽度
+    if (isMobile) await page.setViewportSize({ width: 320, height: 780 });
+    await page.goto('/relic');
     const more = page.locator('.ui-sidebar-more');
     if (!isMobile) {
-      await page.locator('.ui-top-nav__links a[href="/en/endgame"]').click();
+      await page.locator('.ui-top-nav__links a[href="/endgame"]').click();
     } else {
       await more.tap();
-      await page.locator('.ui-more a[href="/en/endgame"]').tap();
+      await page.locator('.ui-more a[href="/endgame"]').tap();
       await expect(more).toHaveAttribute('aria-expanded', 'false');
     }
-    await expect(page.locator('.ui-top-nav__links a[href="/en/endgame"][aria-current="page"]')).toBeVisible();
+    await expect(page.locator('.ui-top-nav__links a[href="/endgame"][aria-current="page"]')).toBeVisible();
   });
 
   test('缩放时逐步展开，全部放下时关闭菜单，缩回仍保留当前章节', { tag: '@viewport-pinned' }, async ({ page }) => {
@@ -173,22 +167,22 @@ test.describe('布局验收：全站顶部导航', () => {
     }
   });
 
-  test('桌面品牌返回当前语言和模式的枢纽', { tag: '@viewport-pinned' }, async ({ page }) => {
+  test('桌面品牌返回当前模式的枢纽', { tag: '@viewport-pinned' }, async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 780 });
-    await page.goto('/en/currency/role');
+    await page.goto('/currency/role');
     const nav = page.locator('.ui-top-nav');
     const home = nav.locator('.ui-sidebar-brand');
     await expect(home.locator('.ui-sidebar-brand__text')).toBeVisible();
     await expect(home.locator('.ui-sidebar-brand__home')).toBeHidden();
-    await expect(home).toHaveAttribute('href', '/en/currency');
+    await expect(home).toHaveAttribute('href', '/currency');
     await home.click();
-    await expect(page).toHaveURL(/\/en\/currency$/);
+    await expect(page).toHaveURL(/\/currency$/);
     await expect(home).toHaveAttribute('aria-current', 'page');
     await expect(nav.locator('.ui-top-nav__links a')).toHaveCount(cwSections.length);
     await nav.locator('.ui-sidebar-swap').click();
-    await expect(page).toHaveURL(/\/en\/character$/);
+    await expect(page).toHaveURL(/\/character$/);
     await home.click();
-    await expect(page).toHaveURL(/\/en\/?$/);
+    await expect(page).toHaveURL(/\/$/);
     await expect(home).toHaveAttribute('aria-current', 'page');
     await expect(nav.locator('.ui-top-nav__links a')).toHaveCount(normalSections.length);
   });
@@ -273,23 +267,12 @@ test.describe('布局验收：设置入口可收起', () => {
     await expect.poll(() => pathname(page), '兜底落点必须是本模式枢纽（/currency）而非常规首页').toBe('/currency');
   });
 
-  test('语言前缀档同判据：/en/settings 收起回 /en/character', { tag: '@viewport-independent' }, async ({ page }) => {
-    await page.goto('/en/character');
-    await waitForCatalogCards(page);
-    await page.locator('.ui-sidebar-settings').click();
-    await expect.poll(() => pathname(page)).toBe('/en/settings');
-    await page.locator('.ui-sidebar-settings').click();
-    await expect.poll(() => pathname(page), '前缀不得被收起动作吃掉').toBe('/en/character');
-  });
-
-  test('详情加载中离开后，迟到的同版本数据和语言包不能改写设置页标题', { tag: '@viewport-independent' }, async ({ page }) => {
-    const file = 'characters/1001.json';
-    const data = `/data/cn/${file}`;
-    const pack = `/data/i18n/en/${packGroupOf(file)}.json`;
+  test('详情加载中离开后，迟到的同版本数据不能改写设置页标题', { tag: '@viewport-independent' }, async ({ page }) => {
+    const data = '/data/cn/characters/1001.json';
     const requests: URL[] = [];
     page.on('request', (req) => {
       const url = new URL(req.url());
-      if (/^\/data\/(cn|i18n)\//.test(url.pathname)) requests.push(url);
+      if (url.pathname.startsWith('/data/cn/')) requests.push(url);
     });
     let release!: () => void;
     const gate = new Promise<void>((resolve) => { release = resolve; });
@@ -298,12 +281,12 @@ test.describe('布局验收：设置入口可收起', () => {
       await route.continue();
     });
     try {
-      await page.goto('/en/character/1001', { waitUntil: 'domcontentloaded' });
+      await page.goto('/character/1001', { waitUntil: 'domcontentloaded' });
       await expect.poll(() => requests.some((url) => url.pathname === data)).toBe(true);
       await page.locator('.ui-sidebar-settings').click();
       await expect(page.locator('.nk-settings')).toBeVisible();
       const title = await page.title();
-      const finished = page.waitForEvent('requestfinished', (req) => new URL(req.url()).pathname === pack);
+      const finished = page.waitForEvent('requestfinished', (req) => new URL(req.url()).pathname === data);
       release();
       await finished;
       await settleAnimations(page);
@@ -324,7 +307,7 @@ test.describe('布局验收：设置入口可收起', () => {
       await new Promise((resolve) => setTimeout(resolve, 2500));
       await route.continue();
     });
-    await page.goto('/en/character', { waitUntil: 'domcontentloaded' });
+    await page.goto('/character', { waitUntil: 'domcontentloaded' });
     const settings = page.locator('.ui-sidebar-settings');
     await expect(settings).toBeVisible();
     const shellOnly = await page.evaluate(() => {
@@ -333,10 +316,10 @@ test.describe('布局验收：设置入口可收起', () => {
     });
     expect(shellOnly, '前置条件：点进设置时首屏视图尚未挂载（延迟 chunk 生效）').toBe(true);
     await settings.click();
-    await expect.poll(() => pathname(page)).toBe('/en/settings');
+    await expect.poll(() => pathname(page)).toBe('/settings');
     await settings.click();
     await expect
-      .poll(() => pathname(page), { timeout: 15_000, message: '收起必须回本次落地的 URL（路径与语言前缀都不得被吃掉）' })
-      .toBe('/en/character');
+      .poll(() => pathname(page), { timeout: 15_000, message: '收起必须回本次落地的 URL' })
+      .toBe('/character');
   });
 });

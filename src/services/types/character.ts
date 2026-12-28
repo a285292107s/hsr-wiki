@@ -156,7 +156,6 @@ export interface ExRank {
 
 export interface CharacterData {
   name: string;
-  name_en?: string;
   chara_info?: {
     camp?: string | null;
     va?: {

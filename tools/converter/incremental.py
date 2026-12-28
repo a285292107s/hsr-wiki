@@ -5,7 +5,7 @@ import subprocess
 from pathlib import Path
 from typing import Any
 
-from config import CHARACTER_CONFIG_DIR, EXCEL_DIR, SOURCE_DIR, TEXTMAP_FILE, TEXTMAP_EN_FILE, OUTPUT_DIR
+from config import CHARACTER_CONFIG_DIR, EXCEL_DIR, SOURCE_DIR, TEXTMAP_FILE, OUTPUT_DIR
 
 logger = logging.getLogger("converter")
 
@@ -30,7 +30,6 @@ MODULE_SOURCES: dict[str, list[str]] = {
         "TeamBuildConfig.json",
         "AvatarConfigEnhanced.json", "AvatarEnhancedHintConfig.json",
         "AvatarExRankConfig.json",
-        str(TEXTMAP_EN_FILE),
     ],
     "light_cones": ["EquipmentConfig.json", "EquipmentSkillConfig.json"],
     "light_cone_detail": ["EquipmentConfig.json", "EquipmentSkillConfig.json",

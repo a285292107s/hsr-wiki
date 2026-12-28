@@ -3,8 +3,7 @@ import re
 from typing import Any
 
 from config import EXCEL_DIR
-from textmap import clean_text, current_textmap, resolve_text, text_key_of
-from textpack import composed_ref
+from textmap import resolve_text
 from utils import load_json, unwrap_value
 from converters.items import item_name_icon
 from converters.monster_common import stage_context as _stage_context
@@ -95,13 +94,8 @@ def _load_table(name: str) -> list[dict]:
         return []
 
 
-def _activity_name_ref(ref: Any) -> Any:
-    key = text_key_of(ref)
-    if not key:
-        return ""
-    composer = lambda tm, k=key: clean_text(tm.get(k, ""), dict(tm)).strip("「」")  # noqa: E731 —— 按值绑定键
-    return composed_ref(f"composed:actname:{key}", composer, composer(current_textmap()))
-
+def _activity_name_ref(ref: Any) -> str:
+    return resolve_text(ref).strip("「」")
 
 def _activity_panel_names() -> dict[int, str]:
     out: dict[int, str] = {}

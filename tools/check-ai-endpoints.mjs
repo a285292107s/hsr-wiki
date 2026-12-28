@@ -1,20 +1,19 @@
 #!/usr/bin/env node
-import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { join, relative, isAbsolute, sep, basename } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { DEFAULT_LOCALE, LOCALES, staticSnapshots } from './snapshot-routes.mjs';
+import { staticSnapshots } from './snapshot-routes.mjs';
 
 const ROOT = fileURLToPath(new URL('../', import.meta.url));
 
 const REQUIRED_ROBOTS_UAS = ['OAI-SearchBot', 'PerplexityBot', 'Claude-SearchBot', 'Googlebot', 'bingbot'];
 const SITEMAP_MAX_URLS = 50000;
 const MIN_CJK_CHARS = 80;
-const HAN_SCRIPT_LOCALES = new Set(['cn', 'cht', 'jp', 'kr']);
 const DETAIL_CAP = 20;
 const GAME_MARKERS = ['<color=', '<unbreak>', '<u>'];
 const GENDER_MARKER_RE = /\{[MF]#[^}]*\}/;
-const GENDER_MARKER_PAGE_RE = /^(?:[a-z]{2,3}\/)?(?:character(?:\.html|\/\d+\.html)|currency\/role(?:\.html|\/\d+\.html)|currency\/trait\/\d+\.html)$/;
+const GENDER_MARKER_PAGE_RE = /^(?:character(?:\.html|\/\d+\.html)|currency\/role(?:\.html|\/\d+\.html)|currency\/trait\/\d+\.html)$/;
 const PARAM_PLACEHOLDER_RE = /#\d+\[[^\]]*\]/g;
 const BARE_HASH_PAGES = ['currency/item.html', 'currency/augment.html'];
 const BARE_HASH_RE = /#\d+/g;
@@ -180,13 +179,7 @@ function routeOf(file) {
 }
 
 const snapshotRoutes = new Set(snapshotFiles.map(routeOf));
-const staticByHref = new Map(staticSnapshots.map((s) => [s.href, s]));
-const localeCulture = new Map(LOCALES.map((l) => [l.code, l.culture]));
 const catalogEntryExpect = new Map();
-const hanByLocale = new Map();
-const coveredNotes = [];
-const coveredPush = (m) => coveredNotes.push(m);
-
 const checks = [];
 const push = (id, title, details) => checks.push({ id, title, ok: details.length === 0, details });
 
@@ -398,7 +391,7 @@ let sitemapCount = -1;
   }
 
   const violations = [];
-  const cnDictFile = join(ROOT, 'src', 'lib', 'i18n', 'messages', 'cn.json');
+  const cnDictFile = join(ROOT, 'src', 'lib', 'messages.json');
   let keyRe = null;
   if (existsSync(cnDictFile)) {
     const keys = Object.keys(JSON.parse(readFileSync(cnDictFile, 'utf-8')));
@@ -465,8 +458,6 @@ let sitemapCount = -1;
       }
     }
 
-    const page = staticByHref.get(route);
-    const locale = page?.locale ?? DEFAULT_LOCALE;
     const anchors = [...html.matchAll(/<a\b[^>]*\bhref\s*=\s*["']([^"']*)["'][^>]*>/gi)].map((m) => m[1].trim());
     const internal = anchors.filter((h) => h.startsWith('/') || (SITE_ORIGIN && h.startsWith(SITE_ORIGIN + '/')));
     if (internal.length === 0) {
@@ -477,8 +468,6 @@ let sitemapCount = -1;
     for (const href of internal) {
       const path = href.replace(SITE_ORIGIN, '').split(/[?#]/)[0];
       if (!snapshotRoutes.has(path)) add(`内链未命中快照: ${href}`);
-      const target = staticByHref.get(path);
-      if (target && target.locale !== locale) add(`静态内链语言不符: ${href}（应为 ${locale}）`);
     }
 
     const text = visibleText(html);
@@ -487,25 +476,8 @@ let sitemapCount = -1;
       .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, ' ')
       .replace(/<!--[\s\S]*?-->/g, ' ');
     const cjk = countCjk(text);
-    if (locale === DEFAULT_LOCALE || locale === 'cht') {
-      if (cjk < MIN_CJK_CHARS) add(`去标签正文中文字符 ${cjk} < ${MIN_CJK_CHARS}（服务端 HTML 必须有正文）`);
-    } else {
-      const textLen = text.replace(/\s+/g, '').length;
-      if (textLen < MIN_CJK_CHARS) add(`去标签正文长度 ${textLen} < ${MIN_CJK_CHARS}（服务端 HTML 必须有正文）`);
-    }
-
-    if (page) {
-      const expected = new Map(staticSnapshots.filter((s) => s.route === page.route)
-        .map((s) => [localeCulture.get(s.locale), SITE_ORIGIN + s.href]));
-      expected.set('x-default', SITE_ORIGIN + page.route);
-      for (const [tag] of html.matchAll(/<link\b[^>]*\brel="alternate"[^>]*>/gi)) {
-        const code = tag.match(/\bhreflang="([^"]+)"/i)?.[1];
-        const href = linkHref(tag, 'alternate');
-        if (!expected.has(code) || expected.get(code) !== href) add(`hreflang 错误或重复: ${code} → ${href}`);
-        expected.delete(code);
-      }
-      if (expected.size) add(`缺 hreflang: ${[...expected.keys()].join(', ')}`);
-    }
+    if (cjk < MIN_CJK_CHARS) add(`去标签正文中文字符 ${cjk} < ${MIN_CJK_CHARS}（服务端 HTML 必须有正文）`);
+    if (/<link\b[^>]*\bhreflang\s*=/i.test(html)) add('中文快照不应包含 hreflang');
 
     const canonPath = (linkHref(html, 'canonical') ?? '').replace(/^https?:\/\/[^/]+/, '');
     const ldUrls = [];
@@ -518,17 +490,11 @@ let sitemapCount = -1;
       add(`JSON-LD 内嵌 URL 与站点源之间缺分隔符 ${glued.length} 处: ${glued.slice(0, 3).join(', ')}`);
     }
     if (canonPath && !ldPaths.includes(canonPath)) {
-      add(`JSON-LD 内嵌 URL 里没有本页 canonical 路径 ${canonPath}（前缀改写疑似整份缺失）`);
-    }
-    if (locale !== DEFAULT_LOCALE) {
-      const outside = ldPaths.filter((p) => p !== '/' && p !== `/${locale}` && !p.startsWith(`/${locale}/`));
-      if (outside.length > 0) {
-        add(`JSON-LD 内嵌 URL 不在本语言 /${locale} 下（站点根 / 除外）${outside.length} 处: ${outside.slice(0, 3).join(', ')}（canonical ${canonPath}）`);
-      }
+      add(`JSON-LD 内嵌 URL 里没有本页 canonical 路径 ${canonPath}`);
     }
 
     const langAttrAny = (html.match(/<html[^>]*\slang="([^"]*)"/i) || [])[1] || '';
-    if (langAttrAny !== localeCulture.get(locale)) add(`<html lang> 为 ${langAttrAny}，应为 ${localeCulture.get(locale)}`);
+    if (langAttrAny !== 'zh-CN') add(`<html lang> 为 ${langAttrAny}，应为 zh-CN`);
     const ogImage = (html.match(/<meta[^>]*property="og:image"[^>]*content="([^"]*)"/i) || [])[1] || '';
     if (!ogImage) add('缺 og:image（分享出去只有纯文字卡片）');
     else if (!ogImage.startsWith(`${SITE_ORIGIN}/`)) add(`og:image 非同源: ${ogImage}`);
@@ -544,12 +510,6 @@ let sitemapCount = -1;
     const bodyText = snapStart >= 0 ? visibleText(html.slice(snapStart)) : '';
     if (!bodyText) {
       add('未能抽取 nk-snapshot 正文（标记缺失或正文为空）——所有基于正文的断言都会静默失效');
-    }
-
-    if (!HAN_SCRIPT_LOCALES.has(locale)) {
-      const hanRuns = bodyText.match(/[\u4e00-\u9fff]+/g) ?? [];
-      const hanCount = hanRuns.filter((r) => '星铁档案馆'.indexOf(r) === -1).length;
-      if (hanCount > 0) hanByLocale.set(locale, (hanByLocale.get(locale) ?? 0) + 1);
     }
 
     const h1 = tagText(html, /<h1\b[^>]*>([\s\S]*?)<\/h1>/i);
@@ -658,9 +618,7 @@ let sitemapCount = -1;
           if (!Array.isArray(person.characterAttribute) || person.characterAttribute.length === 0) {
             add('角色详情 JSON-LD 的 Person 缺 characterAttribute（稀有度/命途/属性/阵营等游戏属性）');
           }
-          if ('alternateName' in person && !person.alternateName) {
-            add('角色详情 JSON-LD 的 alternateName 不许留空串（无拉丁转写名时应整键省略）');
-          }
+          if ('alternateName' in person) add('角色详情不应包含外语别名');
         }
       } catch (e) {
         add(`角色详情 JSON-LD 形状检查失败: ${e.message}`);
@@ -706,7 +664,7 @@ let sitemapCount = -1;
     }
 
     const marks = countEntryMarks(html);
-    if (!page) {
+    if (!staticByFile.has(snapPath)) {
       if (marks > 0) add(`详情页出现 ${marks} 个 nk-snapshot__entry（契约 §3：该类名仅用于目录条目清单）`);
     }
   }
@@ -736,14 +694,7 @@ let sitemapCount = -1;
   if (fallback < 0) details.push('vercel.json 缺少 SPA 外壳兜底规则');
   const delivered = new Map();
   for (const { source, destination } of rewrites.slice(0, fallback)) {
-    const lang = source.match(/^\/:lang\(([a-z|]+)\)(.*)$/);
-    if (lang) {
-      for (const code of lang[1].split('|')) {
-        const href = `/${code}${lang[2]}`;
-        if (delivered.has(href)) details.push(`重复 rewrite: ${href}`);
-        delivered.set(href, destination.replace(':lang', code));
-      }
-    } else if (!source.includes(':') && destination.startsWith('/prerender/')) {
+    if (!source.includes(':') && destination.startsWith('/prerender/')) {
       if (delivered.has(source)) details.push(`重复 rewrite: ${source}`);
       delivered.set(source, destination);
     }
@@ -850,27 +801,9 @@ let sitemapCount = -1;
     details.push(`快照总数 ${snapshotFiles.length} ≠ 预期 ${expectedTotal}`);
   }
 
-  if (hanByLocale.size > 0) {
-    const HAN_BASELINE = join(ROOT, 'tools', 'ai-han-baseline.json');
-    const measured = Object.fromEntries([...hanByLocale.entries()].sort());
-    if (!existsSync(HAN_BASELINE)) {
-      writeFileSync(HAN_BASELINE, `${JSON.stringify(measured, null, 2)}\n`, 'utf-8');
-      coveredPush(`汉字棘轮基线已写入 ${rel(HAN_BASELINE)}: ${JSON.stringify(measured)}`);
-    } else {
-      const base = JSON.parse(readFileSync(HAN_BASELINE, 'utf-8'));
-      const worse = Object.entries(measured).filter(([k, v]) => v > (base[k] ?? 0));
-      if (worse.length > 0) {
-        details.push(
-          `分层快照含中文的文件数上升: ${worse.map(([k, v]) => `${k} ${base[k] ?? 0}→${v}`).join(', ')}` +
-          `（基线 ${rel(HAN_BASELINE)}；只降不升，修好后再降基线）`,
-        );
-      }
-    }
-  }
-
   const title = details.length === 0
     ? `覆盖率（数据实时统计一致：${covered.join(' ')}，单页 ${observedSingle.size}/${staticSnapshots.length}）`
-    : '覆盖率（数据实时统计不一致 / 分层快照汉字残留回涨）';
+    : '覆盖率（数据实时统计不一致）';
   push('4', title, details);
 }
 

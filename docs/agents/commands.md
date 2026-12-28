@@ -30,29 +30,11 @@ pnpm build     # 构建守卫 → vue-tsc -b → vite build → AI 端点生成 
 pnpm preview   # 预览构建产物
 ```
 
-`pnpm build` 前置 `tools/check-guards.mjs`（分层、样式、资源和多语言守卫，由脚本统一登记）；末步 `tools/gen-ai-endpoints.mjs` + `tools/check-ai-endpoints.mjs`（生成 `dist/prerender/**` 快照与 `dist/sitemap.xml`；逐份断言 title / canonical / 内链 / 中文字符数 / h1 / JSON-LD / 游戏标记 / 未展开参数占位符 `#\d+\[…\]` / **无未解析文本令牌 `$t:…`** / **无原始词典键名**（缺键时 vue-i18n 会把键名本身写进页面）/ **社交卡片**（`og:image` 同源 + `twitter:card` + `og:locale` 与 `<html lang>` 一致）/ **JSON-LD `inLanguage` 与 `<html lang>` 同源** / **数据条目页必须是 `WebPage` + `mainEntity`（不用 `Article`）**，并断言覆盖率。契约见 [ai-discoverability.md](ai-discoverability.md)）。两者可单独运行，但生成器必须在 `vite build` 之后（模板取自 `dist/index.html`）。
+`pnpm build` 先运行 `tools/check-guards.mjs`，再做类型检查、打包、预渲染和快照校验。
 
 图片加载收口守卫生效方式：`node tools/check-image-loading.mjs` 默认 report-only（打印命中不退出），`--strict` 命中即退出 1；`check-guards.mjs` 以 `--strict` 调用，故 `pnpm build` 阶段任何 `<img src>` / 模板串 `data-cdn-src` / 裸 `background-image: url()` / 内联 `@error` 改 src / `new Image()` 都会让构建失败。统一入口 `src/lib/image.ts` + `src/app/components/CdnImage.vue`，豁免清单见守卫脚本内 `EXEMPT`（image 模块自身 / CdnImage / services/cdn 底层回退 / 测试）。
 
-多语言相关三守卫可单独运行（契约见 [ADR 0052](../adr/0052-多语言站点架构-路径前缀与语言包.md)）：
-
-```bash
-node tools/check-languages.mjs     # converter languages.json ↔ 前端 locales.ts 逐项比对 + 上游语言交叉校验 + 禁止无参 toLocaleString()（数字格式化须按站点语言）+ 非 RouterLink 内链必须经 activeHref（否则非缺省语言跳回缺省语言）
-node tools/check-i18n-packs.mjs    # 语言包覆盖：结构层令牌 ↔ 各语言语言包（含缺包与缺键；非中文包不得残留中文「开拓者」= 占位符漏按语言展开；skill_animations.index 的借值须与 characters 分组一致；非汉字语言包含汉字条目数按 tools/i18n-han-baseline.json 只降不升，`--write-baseline` 重写基线）
-node tools/check-i18n-messages.mjs # UI 词典：13 语言键集对齐 / 空值 / 漏译（非中日韩语言不得含汉字）/ 代码 t() 键拼写 / 值里的花括号只能是 {占位符} / 模板拼接键的数据取值域兜底（itemType、prop、skillType、monster.rank、endgame.status、propGroup）
-node tools/check-ui-chinese.mjs   # 界面中文：代码里不得写死面向用户的中文（品牌名 / 母语自称 / 诊断日志 / 内部校验文本 / 中文解析表经白名单放行）
-```
-
-`check-languages.mjs` 校验两侧语言代码 / culture / 母语名 / URL 前缀一致、`src/` 内无无参 `toLocaleString()`（否则数字按浏览器语言分组）、非 `RouterLink` 内链均经 `activeHref()`，并在 vendor 在场时交叉校验上游 `AllowedTextLanguage.json` 与各语言 TextMap 分片存在性（上游新增语言即失败，强制走一次「要不要支持」的决策）。`check-i18n-packs.mjs` 校验「结构层出现过的令牌 = 必须被语言包覆盖的键」——**与令牌来源无关**，兜住从已令牌化产物派生（`endgame_catalog`）这类透传场景；结构层未令牌化时该守卫恒过。`check-i18n-messages.mjs` 把「漏译」从界面可见缺陷变成构建前失败：源语言是 `cn`，其余语言缺键一律红灯（运行期只会静默回退成中文）。
-
-UI 词典里的**官方术语**（全部 / 命途 / 弱点 / 玩法名…）不要手翻，用 `tools/fill-ui-messages.py` 从官方文本表回填（值 = 官方译文，13 语言一次到位；站点自造标签写在该脚本的 `AUTHORED` 表里）：
-
-```bash
-python tools/fill-ui-messages.py           # 回填/更新词典（保留其它键、按键排序）
-python tools/fill-ui-messages.py --check   # 只检查：官方译文是否与词典现值一致（漂移即非零退出）
-```
-
-同形多义必须人工指定义项（`OVERRIDE_HASH`）：如「命途」既有剧情义 `Fate` 又有界面义 `Path`，自动取键会取错义项。该脚本需要 vendor 文本表，故不进 `pnpm build` 的守卫链（CI 构建不带 vendor）。
+单独运行 `node tools/check-messages.mjs` 可检查中文词典空值、静态引用与数据枚举覆盖。
 
 ## 字体与分享图（生成物 · 手动执行，**不进 `pnpm build`**）
 
@@ -104,12 +86,11 @@ pnpm test:watch                                      # 监听模式
 e2e（Playwright，webServer 自动起 dev server 并复用已有 6188 实例）：
 
 ```bash
-pnpm test:e2e          # 本机层：常规全集（`@visual-detail` / `@i18n-detail` 需 E2E_DETAIL=1 才收集）
+pnpm test:e2e          # 本机常规全集，@visual-detail 需 E2E_DETAIL=1
 pnpm test:e2e:guards   # CI 快层：不变量 + 外壳契约 + a11y（guards + shell + accessibility，不受 UI 迭代影响，永远可跑）
 pnpm test:e2e:layout   # 布局契约层：全部 layout-*（CI 里按 6 分片跑；本地即全量单进程）
 pnpm test:e2e:ci       # 上面两层合集（本地一次跑完 CI 的 PR + 夜间层；不含 @visual-detail 等慢档标签，收窄登记见 testing.md）
 pnpm test:e2e:affected # 受影响用例层：按 git diff 推导并直接执行（= node tools/e2e-affected.mjs --run）
-pnpm test:e2e:full     # 手动 full 档：13 语言 × 三档长文案（= tools/e2e-full.mjs，内部注入 SMOKE_SCOPE=all + I18N_OVERFLOW_ALL=1，与 ci.yml 的 i18n-full job 同集）
 
 # build 产物档（推荐用于整层/全量：同 150 条 layout 实测 717.7s → 179.4s，见 testing.md）
 pnpm test:e2e:prod                                      # vite build → vite preview(6189) → playwright（默认 --project=chromium）
@@ -125,7 +106,7 @@ node tools/e2e-prod.mjs --skip-build e2e/layout-nav.spec.ts --grep "设置入口
 
 **但「不采纳全局并行」≠「接受单文件串行」**：`fullyParallel: false` 并不禁止**文件级**并行（Playwright 始终按文件分派 worker）。layout 曾是单个 74 用例 / 469s 的大文件，等于把全量调度压成一个串行单元——实测墙钟 327s。按 `describe` 边界拆成 `e2e/layout-*.spec.ts` 后墙钟大幅下降，**但这纪律会随用例增长复发**：2026-10 实测全量 180 用例 / 361.6s，`layout-character.spec.ts` 又长回 39 用例单文件、firefox 项目只跑它、它又排在项目数组末尾 ⇒ 末段 168s（占墙钟 46%）只有 1 个 worker 在跑。故再拆成七个 `layout-character-*.spec.ts`，并把 firefox project 提到项目最前（Playwright 按项目顺序分派，最长单元先起跑）；`layout-endgame.spec.ts` 同样长回 22 用例 / 251s（占 layout 层三分之一、且是 `--shard` 切不开的单个调度单元），已按目录页 / 层级看板再拆成两个文件。**要提速就走这条路：减用例数、按域拆文件、最长的 project 放最前——禁止提高并发度**（唯一例外是先把 flake 根因修掉，见下条）。
 
-**并发提不动 dev server，但提得动 build 产物**：dev server 是单 Node 进程，2 worker 并发时互相争用——实测同一文件（`layout-locales-sweep`，13 条）dev 上 2 worker **173.8s**、1 worker **149.1s**（并行反而更慢）；同一批用例换 `vite preview` 读 `dist/` 后 2 worker **49.1s**。所以「提速」的第一选择是换服务器（`pnpm test:e2e:prod`，整层实测 717.7s → 179.4s），**不是**调 `workers`；上面「禁止提高并发度」的结论只在 dev 档成立，build 档不存在这条限制，但也**不必**调 `workers`——2 worker 已能跑满。
+批量验证优先使用 `pnpm test:e2e:prod`，复用刚构建的产物时加 `--skip-build`。
 
 
 **环境层性能取证＝可重复命令，不是当次会话的探针**：`node tools/check-ambient-perf.mjs [--url=…] [--json]`（须先起可访问实例，默认 `http://localhost:6188/`）。判据（A3.3 目标线，见 [UI质量验收标准.md](../audit/UI质量验收标准.md)）：滚动长任务最差单次 ≤50ms、掉帧率 <1%，且把 `--nk-ambient-image` 整层摘掉重跑同一路径后**中位帧时长差 ≤0.5ms、掉帧率差 ≤0.5%**——环境层是唯一常驻全站、且用 `background-attachment: fixed` 的合成层，它一旦变贵会让每页都掉帧而**不报任何错**，所以这条必须机器判。两条实现约束：掉帧阈值取**中位帧时长 × 1.5**（≈漏一次 vsync），写成固定 16.7ms 会把一半正常帧判成掉帧；chromium 只能从 `@playwright/test` re-export 取（本仓没有裸 `playwright` 包，`import 'playwright'` 会 MODULE_NOT_FOUND）。退出码 `0` 全绿 / `1` 有超线项 / `2` 环境不可用（连不上实例或无 Chromium）——`2` 不是失败，别当产物缺陷排查。
@@ -203,10 +184,9 @@ python -m pytest tests/ -v               # converter 单元测试
 - CI 分**三档**（判据见 [testing.md](testing.md)「门禁分层」）：
   - **push 档**：`static`（构建守卫 + 视口标签机检 + `vue-tsc -b`）、`unit-tests`（`pnpm test`）与 `guards`（`e2e/guards.spec.ts --project=chromium`，唯一进 push 档的 e2e，约 30s 量级）。
   - **PR 档**：只跑 push 档三个 job（`static` / `unit-tests` / `guards`）；夜间与 full 档不随 PR。
-  - **夜间档**（`schedule` 每日 18:00 UTC + 手动 `workflow_dispatch`；**不含 PR**，~6 min）：`invariants`（shell + a11y，2 分片 `--workers=1`）、`smoke`（全语言冒烟 + 多语言长文案，风险语言子集，2 分片 10/8）。
-  - **手动 full 档**（`workflow_dispatch e2e_scope=full`）：`layout`（6 分片 × 2 project）+ `i18n-full`（13 语言 × 三档长文案）。只在「动版式」与「发版前」跑。
+  - 夜间运行应用外壳、可访问性、中文路由与长文案冒烟。
+  - 手动 full 档追加布局测试。
 - **push 档 `static` 跑的就是 `pnpm build`**（守卫链 + `vue-tsc` + `vite build` + 预渲染快照与 AI 端点断言），与 `vercel.json` 的 `buildCommand` 同一条链：自动同步的机器人提交不触发常规 CI，因此数据同步工作流在推送前自行验证。
-- **全语言矩阵改手动**：原周跑工作流（ci-full.yml，已删）只产出无人读的红灯；13 语言的冒烟与三档长文案改由 `ci.yml` 的 `i18n-full` job 在 `e2e_scope=full` 时跑。取舍见 [ADR 0068](../adr/0068-门禁按低维护口径收敛.md)。
 - Vercel 生产构建（`pnpm build`，含 vue-tsc 与构建守卫）是上线前最后一道守卫：构建失败不部署，可一键回滚。
 - 本地推送前先跑 `pnpm build` + `pnpm test` 自检——CI 红不会拦 push，但会留失败记录。
 

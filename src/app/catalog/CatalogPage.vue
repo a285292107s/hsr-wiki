@@ -1,10 +1,9 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue';
-import { stripLocalePrefix } from '../../lib/i18n/locales';
 import { bgVar, cdnSrc } from '../../lib/image';
 import { userErrorDetail } from '../../lib/errors';
 import { useRouter, useRoute } from 'vue-router';
-import { useI18n } from 'vue-i18n';
+import { labelText as t } from '../../lib/messages';
 import { useAppStore } from '../stores/app';
 import { useDelayedSkeleton } from '../composables/use-delayed-skeleton';
 import { useLoadGeneration } from '../composables/use-load-generation';
@@ -20,7 +19,6 @@ const groundUrl = cdnSrc('bgpic', 'BgWiki.webp');
 const app = useAppStore();
 const router = useRouter();
 const route = useRoute();
-const { t } = useI18n();
 
 const VIRTUAL_THRESHOLD = 400;
 
@@ -334,7 +332,7 @@ function onContentClick(e: MouseEvent): void {
   const href = a.getAttribute('href') || '';
   if (!href || href === '#' || href.startsWith('http')) return;
   e.preventDefault();
-  void router.push(stripLocalePrefix(href));
+  void router.push(href);
 }
 
 function onCardImgError(e: Event): void {

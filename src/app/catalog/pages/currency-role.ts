@@ -1,13 +1,11 @@
 import { cdnSrc, imgHtml } from '../../../lib/image';
-import { activeHref } from '../../../lib/i18n/active';
 import { escHtml, avatarShopIconUrl, gridFightTraitIconById } from '../../../lib/format';
 import { loadLocalCurrencyRoles } from '../../../services/api';
 import { getSavedTrailblazerGender, shouldUseFemaleAvatar } from '../../../lib/trailblazer';
 import type { CatalogItem, CatalogPageConfig, CatalogFilter } from '../types';
 import { loadCwCatalogCss, STAR_SVG } from './shared';
-import { translate } from '../../i18n';
+import { labelText as t } from '../../../lib/messages';
 
-const t = translate;
 import { cwChargeKey, cwCostKey, cwPositionKey, cwTraitCatKey } from '../../../lib/enum-labels';
 
 type TraitCat = 'faction' | 'combat' | 'special';
@@ -26,11 +24,11 @@ function renderCurrencyRoleCard(item: CatalogItem, index = 0): string {
   const avatar = item.avatar || avatarShopIconUrl(id);
   const rarity = Number(item.rarity) || 0;
   const fbType = (item.front_back_type as string) ?? 'Both';
-  const charge = (item.charge_type || []).map((c) => { const k = cwChargeKey(c); return k ? translate(k) : c; }).join(' · ');
+  const charge = (item.charge_type || []).map((c) => { const k = cwChargeKey(c); return k ? t(k) : c; }).join(' · ');
   const expert = item.is_expert
-    ? `<span class="nk-crole-card__exp">${escHtml(translate('catalog.filter.expert'))}</span>` : '';
+    ? `<span class="nk-crole-card__exp">${escHtml(t('catalog.filter.expert'))}</span>` : '';
   const chargeEl = charge ? `<span class="nk-crole-card__charge" title="${escHtml(charge)}">${escHtml(charge)}</span>` : '';
-  const nameRowTitle = item.is_expert ? `${item.name}${translate('catalog.filter.expert')}` : item.name;
+  const nameRowTitle = item.is_expert ? `${item.name}${t('catalog.filter.expert')}` : item.name;
   const fbIcon = fbType === 'Both' ? FB_SVG_BOTH
     : fbType === 'Front' ? FB_SVG_FRONT
     : fbType === 'Back' ? FB_SVG_BACK
@@ -78,7 +76,7 @@ export const currencyRolePage: CatalogPageConfig = {
       return {
         id: String(r.id),
         name: r.name,
-        href: activeHref(`/currency/role/${r.id}`),
+        href: `/currency/role/${r.id}`,
         avatar: avatarShopIconUrl(avatarId || r.id),
         avatar_id: String(avatarId || r.id),
         rarity: r.rarity,

@@ -1,18 +1,17 @@
-import { activeLocale } from './i18n/active';
-import { labelTextOr } from './label-translator';
+import { labelTextOr } from './messages';
 
-const labels: typeof __ENUM_LABELS__ = typeof __ENUM_LABELS__ === 'undefined' ? {} : __ENUM_LABELS__;
+const labels: typeof __ENUM_LABELS__ = typeof __ENUM_LABELS__ === 'undefined' ? { properties: {}, paths: {}, elements: {} } : __ENUM_LABELS__;
 
 export function propLabel(id: string, fallback?: string): string {
-  return labels[activeLocale()]?.properties[id] ?? fallback ?? id;
+  return labels.properties[id] ?? fallback ?? id;
 }
 
 export function elemLabel(id: string): string {
-  return labels[activeLocale()]?.elements[id.toLowerCase()] ?? id;
+  return labels.elements[id.toLowerCase()] ?? id;
 }
 
 export function pathLabel(id: string): string {
-  return labels[activeLocale()]?.paths[id.toLowerCase()] ?? id;
+  return labels.paths[id.toLowerCase()] ?? id;
 }
 
 export function skillTypeLabel(type: string | null | undefined, fallback?: string): string {

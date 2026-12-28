@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue';
 import { useRoute } from 'vue-router';
-import { useI18n } from 'vue-i18n';
+import { labelText as t } from '../../lib/messages';
 import { imgAttrs } from '../../lib/image';
 import { fmtDesc, gridFightTraitIconUrl, avatarShopIconUrl } from '../../lib/format';
 import { pageTitle } from '../seo';
@@ -13,7 +13,6 @@ import type { CurrencyTraitEntry, CurrencyTraitLayer, CurrencyRoleEntry } from '
 import '../../styles/currency-trait-detail.css';
 
 const route = useRoute();
-const { t } = useI18n();
 const traitId = computed(() => String(route.params.id));
 const members = ref<CurrencyRoleEntry[]>([]);
 

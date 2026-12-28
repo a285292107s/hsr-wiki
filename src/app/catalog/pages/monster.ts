@@ -2,14 +2,12 @@
 import { imgHtml } from '../../../lib/image';
 import { elemLabel } from '../../../lib/enum-labels';
 import { elementIconUrl, escHtml, monsterIconUrl } from '../../../lib/format';
-import { activeHref } from '../../../lib/i18n/active';
 import { groupMonsterFamilies } from '../../../lib/monster-family';
-import { labelText } from '../../../lib/label-translator';
+import { labelText } from '../../../lib/messages';
 import { loadLocalMonsterList } from '../../../services/api';
 import type { CatalogItem, CatalogPageConfig } from '../types';
-import { translate } from '../../i18n';
+import { labelText as t } from '../../../lib/messages';
 
-const t = translate;
 
 const RANK_KEY: Record<string, string> = {
   BOSS: 'monster.rank.boss',
@@ -49,7 +47,7 @@ export const monsterPage: CatalogPageConfig = {
       items.push({
         id: String(info.id),
         name: info.name,
-        href: activeHref(`/monster/${info.id}`),
+        href: `/monster/${info.id}`,
         img: monsterIconUrl(info.icon),
         type,
         typeLabel: rankLabel(type),

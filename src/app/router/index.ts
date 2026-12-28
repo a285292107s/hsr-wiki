@@ -1,8 +1,7 @@
 import { createRouter, createWebHistory, type RouteRecordRaw, type Router } from 'vue-router';
 import { ref } from 'vue';
 import { pageTitle } from '../seo';
-import { localeBaseFromPath } from '../../lib/i18n/locales';
-import { translate } from '../i18n';
+import { labelText as t } from '../../lib/messages';
 
 export const navDir = ref<1 | -1 | 0>(0);
 
@@ -163,7 +162,7 @@ const routes: RouteRecordRaw[] = [
 
 export function createNkRouter(): Router {
   const router = createRouter({
-    history: createWebHistory(localeBaseFromPath(window.location.pathname)),
+    history: createWebHistory(),
     routes,
     scrollBehavior(_to, _from, savedPosition) {
       return savedPosition ?? { top: 0 };
@@ -182,8 +181,8 @@ export function createNkRouter(): Router {
     const args = to.meta.titleArgs as Record<string, string> | undefined;
     const title = key
       ? (args
-        ? translate(key, Object.fromEntries(Object.entries(args).map(([n, k]) => [n, translate(k)])))
-        : translate(key))
+        ? t(key, Object.fromEntries(Object.entries(args).map(([n, k]) => [n, t(k)])))
+        : t(key))
       : '';
     document.title = title ? pageTitle(title) : pageTitle();
   });

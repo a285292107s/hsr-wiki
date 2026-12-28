@@ -1,10 +1,9 @@
 <script setup lang="ts">
 import { watch, onBeforeUnmount, ref } from 'vue';
-import { useI18n } from 'vue-i18n';
+import { labelText as t } from '../../lib/messages';
 import { useAppStore, type ToastType } from '../stores/app';
 
 const app = useAppStore();
-const { t } = useI18n();
 
 const hostRef = ref<HTMLElement | null>(null);
 

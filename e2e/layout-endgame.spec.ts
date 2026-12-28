@@ -13,42 +13,40 @@ test.describe('布局验收：终局目录页', () => {
     assertNoErrors();
   });
 
-  test('/endgame：列头子项不越出列框（长译文语言）', { tag: ['@visual-detail', '@viewport-pinned'] }, async ({ page }) => {
+  test('/endgame：列头子项不越出列框', { tag: ['@visual-detail', '@viewport-pinned'] }, async ({ page }) => {
     test.setTimeout(180_000);
     const { assertNoErrors } = collectConsoleIssues(page);
     const failures: string[] = [];
 
-    for (const code of ['cn', 'de', 'ru', 'es', 'fr', 'pt', 'vi', 'th'] as const) {
-      await page.goto(code === 'cn' ? '/endgame' : `/${code}/endgame`);
-      await waitForCatalogCards(page);
-      await page.waitForFunction(() => document.fonts.status === 'loaded', undefined, { timeout: 5000 }).catch(() => {});
-      const bad = await page.evaluate(() => {
-        const out: string[] = [];
-        for (const col of document.querySelectorAll('.nk-eg-col')) {
-          const cr = col.getBoundingClientRect();
-          const head = col.querySelector('.nk-eg-col__head');
-          if (head) {
-            const over = head.getBoundingClientRect().right - cr.right;
-            if (over > 1) out.push(`${col.getAttribute('data-mode')} .nk-eg-col__head 越出列框 ${Math.round(over)}px`);
-          }
-          for (const sel of ['.nk-eg-col__name', '.nk-eg-col__en', '.nk-guide-link']) {
-            const el = col.querySelector(sel);
-            if (!el) continue;
-            const r = el.getBoundingClientRect();
-            const over = r.right - cr.right;
-            if (over > 1) {
-              const cs = getComputedStyle(el);
-              const clippedByEllipsis = cs.textOverflow === 'ellipsis' && (el as HTMLElement).scrollWidth > (el as HTMLElement).clientWidth + 1;
-              if (!clippedByEllipsis) {
-                out.push(`${col.getAttribute('data-mode')} ${sel} 越出列框 ${Math.round(over)}px「${(el.textContent || '').trim().slice(0, 28)}」`);
-              }
+    await page.goto('/endgame');
+    await waitForCatalogCards(page);
+    await page.waitForFunction(() => document.fonts.status === 'loaded', undefined, { timeout: 5000 }).catch(() => {});
+    const bad = await page.evaluate(() => {
+      const out: string[] = [];
+      for (const col of document.querySelectorAll('.nk-eg-col')) {
+        const cr = col.getBoundingClientRect();
+        const head = col.querySelector('.nk-eg-col__head');
+        if (head) {
+          const over = head.getBoundingClientRect().right - cr.right;
+          if (over > 1) out.push(`${col.getAttribute('data-mode')} .nk-eg-col__head 越出列框 ${Math.round(over)}px`);
+        }
+        for (const sel of ['.nk-eg-col__name', '.nk-eg-col__en', '.nk-guide-link']) {
+          const el = col.querySelector(sel);
+          if (!el) continue;
+          const r = el.getBoundingClientRect();
+          const over = r.right - cr.right;
+          if (over > 1) {
+            const cs = getComputedStyle(el);
+            const clippedByEllipsis = cs.textOverflow === 'ellipsis' && (el as HTMLElement).scrollWidth > (el as HTMLElement).clientWidth + 1;
+            if (!clippedByEllipsis) {
+              out.push(`${col.getAttribute('data-mode')} ${sel} 越出列框 ${Math.round(over)}px「${(el.textContent || '').trim().slice(0, 28)}」`);
             }
           }
         }
-        return out;
-      });
-      for (const b of bad) failures.push(`${code}: ${b}`);
-    }
+      }
+      return out;
+    });
+    for (const b of bad) failures.push(b);
 
     expect(failures, '列头子项越出列框（会压到相邻列）').toEqual([]);
     assertNoErrors();
@@ -59,108 +57,106 @@ test.describe('布局验收：终局目录页', () => {
     const { assertNoErrors } = collectConsoleIssues(page);
     const failures: string[] = [];
 
-    for (const code of ['cn', 'de', 'ru', 'es', 'fr', 'pt', 'vi', 'th'] as const) {
-      for (const width of [1024, 1280, 1440, 1920]) {
-        await page.setViewportSize({ width, height: 900 });
-        await page.goto(code === 'cn' ? '/endgame' : `/${code}/endgame`);
-        await waitForCatalogCards(page);
-        await page.waitForFunction(() => document.fonts.status === 'loaded', undefined, { timeout: 5000 }).catch(() => {});
-        const bad = await page.evaluate(() => {
-          const out: string[] = [];
-          const grid = document.querySelector('.nk-eg-grid');
-          if (!grid) return ['找不到 .nk-eg-grid'];
-          const cols = [...grid.querySelectorAll(':scope > .nk-eg-col')];
-          const bands: { top: number; cols: Element[] }[] = [];
-          for (const col of cols) {
-            const t = Math.round(col.getBoundingClientRect().top);
-            const b = bands.find((x) => Math.abs(x.top - t) <= 10);
-            if (b) b.cols.push(col); else bands.push({ top: t, cols: [col] });
-          }
-          const headOf = (c: Element) => c.querySelector('.nk-eg-col__head')!.getBoundingClientRect();
-          const linkOf = (c: Element) => c.querySelector('.nk-guide-link')!.getBoundingClientRect();
-          const listOf = (c: Element) => c.querySelector('.nk-eg-col__list')!.getBoundingClientRect();
-          for (const band of bands) {
-            if (band.cols.length < 2) continue;
-            const spread = (xs: number[]) => Math.max(...xs) - Math.min(...xs);
-            const modes = band.cols.map((c) => c.getAttribute('data-mode')).join('/');
-            const metaGeom = (c: Element) => {
-              const meta = c.querySelector('.nk-eg-col__meta')!;
-              const kids = [...meta.children].filter((el) => getComputedStyle(el).display !== 'none');
-              const boxes: { top: number; bottom: number }[] = [];
-              for (const el of kids) {
-                const r = document.createRange();
-                r.selectNodeContents(el);
-                for (const rect of r.getClientRects()) {
-                  if (rect.width > 0 && rect.height > 0) boxes.push({ top: rect.top, bottom: rect.bottom });
-                }
+    for (const width of [1024, 1280, 1440, 1920]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto('/endgame');
+      await waitForCatalogCards(page);
+      await page.waitForFunction(() => document.fonts.status === 'loaded', undefined, { timeout: 5000 }).catch(() => {});
+      const bad = await page.evaluate(() => {
+        const out: string[] = [];
+        const grid = document.querySelector('.nk-eg-grid');
+        if (!grid) return ['找不到 .nk-eg-grid'];
+        const cols = [...grid.querySelectorAll(':scope > .nk-eg-col')];
+        const bands: { top: number; cols: Element[] }[] = [];
+        for (const col of cols) {
+          const t = Math.round(col.getBoundingClientRect().top);
+          const b = bands.find((x) => Math.abs(x.top - t) <= 10);
+          if (b) b.cols.push(col); else bands.push({ top: t, cols: [col] });
+        }
+        const headOf = (c: Element) => c.querySelector('.nk-eg-col__head')!.getBoundingClientRect();
+        const linkOf = (c: Element) => c.querySelector('.nk-guide-link')!.getBoundingClientRect();
+        const listOf = (c: Element) => c.querySelector('.nk-eg-col__list')!.getBoundingClientRect();
+        for (const band of bands) {
+          if (band.cols.length < 2) continue;
+          const spread = (xs: number[]) => Math.max(...xs) - Math.min(...xs);
+          const modes = band.cols.map((c) => c.getAttribute('data-mode')).join('/');
+          const metaGeom = (c: Element) => {
+            const meta = c.querySelector('.nk-eg-col__meta')!;
+            const kids = [...meta.children].filter((el) => getComputedStyle(el).display !== 'none');
+            const boxes: { top: number; bottom: number }[] = [];
+            for (const el of kids) {
+              const r = document.createRange();
+              r.selectNodeContents(el);
+              for (const rect of r.getClientRects()) {
+                if (rect.width > 0 && rect.height > 0) boxes.push({ top: rect.top, bottom: rect.bottom });
               }
-              if (!boxes.length) return { lines: 1, lineH: 0, top: 0, bottom: 0 };
-              boxes.sort((a, b) => a.top - b.top);
-              const merged: { top: number; bottom: number }[] = [];
-              for (const b of boxes) {
-                const hit = merged.find((l) => b.top < l.bottom - 2 && b.bottom > l.top + 2);
-                if (hit) { hit.top = Math.min(hit.top, b.top); hit.bottom = Math.max(hit.bottom, b.bottom); }
-                else merged.push({ top: b.top, bottom: b.bottom });
-              }
-              return {
-                lines: merged.length,
-                lineH: merged[0].bottom - merged[0].top,
-                top: merged[0].top,
-                bottom: merged[merged.length - 1].bottom,
-              };
+            }
+            if (!boxes.length) return { lines: 1, lineH: 0, top: 0, bottom: 0 };
+            boxes.sort((a, b) => a.top - b.top);
+            const merged: { top: number; bottom: number }[] = [];
+            for (const b of boxes) {
+              const hit = merged.find((l) => b.top < l.bottom - 2 && b.bottom > l.top + 2);
+              if (hit) { hit.top = Math.min(hit.top, b.top); hit.bottom = Math.max(hit.bottom, b.bottom); }
+              else merged.push({ top: b.top, bottom: b.bottom });
+            }
+            return {
+              lines: merged.length,
+              lineH: merged[0].bottom - merged[0].top,
+              top: merged[0].top,
+              bottom: merged[merged.length - 1].bottom,
             };
-            const geoms = band.cols.map(metaGeom);
-            const maxLines = Math.max(...geoms.map((g) => g.lines));
+          };
+          const geoms = band.cols.map(metaGeom);
+          const maxLines = Math.max(...geoms.map((g) => g.lines));
 
-            if (maxLines === 1) {
-              band.cols.forEach((c, i) => {
-                const g = geoms[i];
-                const head = c.querySelector('.nk-eg-col__head')!;
-                const cs = getComputedStyle(head);
-                const pad = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom);
-                const h = headOf(c);
-                if (h.height > pad + g.lineH + 2) {
-                  out.push(`${modes} 元信息放得下却非一行（列头高 ${Math.round(h.height)}px > 内距 ${Math.round(pad)} + 行高 ${Math.round(g.lineH)}px）`);
-                }
-                const lr = linkOf(c);
-                if (!(lr.top < g.bottom && lr.bottom > g.top) && Math.abs(lr.top - g.top) > 12) {
-                  out.push(`${modes} 一行形态下徽章不在文字所在行（徽章 top ${Math.round(lr.top)} vs 文字 ${Math.round(g.top)}~${Math.round(g.bottom)}）`);
-                }
-              });
-            }
-
-            const checks: [string, number[]][] = [
-              ['列头盒高', band.cols.map((c) => headOf(c).height)],
-              ['徽章行位', band.cols.map((c) => linkOf(c).top - headOf(c).top)],
-              ['徽章底缘', band.cols.map((c) => headOf(c).bottom - linkOf(c).bottom)],
-              ['列表起点', band.cols.map((c) => listOf(c).top - headOf(c).bottom)],
-            ];
-            for (const [label, vals] of checks) {
-              const d = spread(vals);
-              if (d > 2) out.push(`${modes} 排内${label}参差 ${Math.round(d)}px（${vals.map((v) => Math.round(v)).join('/')}）`);
-            }
-            const enFlags = band.cols.map((c) => {
-              const en = c.querySelector('.nk-eg-col__en');
-              return en && getComputedStyle(en).display !== 'none' ? 1 : 0;
+          if (maxLines === 1) {
+            band.cols.forEach((c, i) => {
+              const g = geoms[i];
+              const head = c.querySelector('.nk-eg-col__head')!;
+              const cs = getComputedStyle(head);
+              const pad = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom);
+              const h = headOf(c);
+              if (h.height > pad + g.lineH + 2) {
+                out.push(`${modes} 元信息放得下却非一行（列头高 ${Math.round(h.height)}px > 内距 ${Math.round(pad)} + 行高 ${Math.round(g.lineH)}px）`);
+              }
+              const lr = linkOf(c);
+              if (!(lr.top < g.bottom && lr.bottom > g.top) && Math.abs(lr.top - g.top) > 12) {
+                out.push(`${modes} 一行形态下徽章不在文字所在行（徽章 top ${Math.round(lr.top)} vs 文字 ${Math.round(g.top)}~${Math.round(g.bottom)}）`);
+              }
             });
-            if (enFlags.some((f) => f !== enFlags[0])) {
-              out.push(`${modes} 排内英文副题显隐不一致（${enFlags.join('/')}）`);
-            }
-            for (const c of band.cols) {
-              const cw = c.getBoundingClientRect().width;
-              const hw = headOf(c).width;
-              if (Math.abs(hw - cw) > 2) out.push(`${modes} 列头盒宽 ${Math.round(hw)}px ≠ 列框宽 ${Math.round(cw)}px`);
-            }
-            const colW = band.cols[0].getBoundingClientRect().width;
-            for (const c of band.cols) {
-              const lw = linkOf(c).width;
-              if (lw > colW - 40) out.push(`${modes} 徽章被拉宽到 ${Math.round(lw)}px（列宽 ${Math.round(colW)}px）`);
-            }
           }
-          return out;
-        });
-        for (const b of bad) failures.push(`${code}@${width}: ${b}`);
-      }
+
+          const checks: [string, number[]][] = [
+            ['列头盒高', band.cols.map((c) => headOf(c).height)],
+            ['徽章行位', band.cols.map((c) => linkOf(c).top - headOf(c).top)],
+            ['徽章底缘', band.cols.map((c) => headOf(c).bottom - linkOf(c).bottom)],
+            ['列表起点', band.cols.map((c) => listOf(c).top - headOf(c).bottom)],
+          ];
+          for (const [label, vals] of checks) {
+            const d = spread(vals);
+            if (d > 2) out.push(`${modes} 排内${label}参差 ${Math.round(d)}px（${vals.map((v) => Math.round(v)).join('/')}）`);
+          }
+          const enFlags = band.cols.map((c) => {
+            const en = c.querySelector('.nk-eg-col__en');
+            return en && getComputedStyle(en).display !== 'none' ? 1 : 0;
+          });
+          if (enFlags.some((f) => f !== enFlags[0])) {
+            out.push(`${modes} 排内英文副题显隐不一致（${enFlags.join('/')}）`);
+          }
+          for (const c of band.cols) {
+            const cw = c.getBoundingClientRect().width;
+            const hw = headOf(c).width;
+            if (Math.abs(hw - cw) > 2) out.push(`${modes} 列头盒宽 ${Math.round(hw)}px ≠ 列框宽 ${Math.round(cw)}px`);
+          }
+          const colW = band.cols[0].getBoundingClientRect().width;
+          for (const c of band.cols) {
+            const lw = linkOf(c).width;
+            if (lw > colW - 40) out.push(`${modes} 徽章被拉宽到 ${Math.round(lw)}px（列宽 ${Math.round(colW)}px）`);
+          }
+        }
+        return out;
+      });
+      for (const b of bad) failures.push(`@${width}: ${b}`);
     }
 
     expect(failures, '并排列的列头结构不一致（参差即为回归）').toEqual([]);

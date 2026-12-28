@@ -1,6 +1,6 @@
 
 import { elemLabel } from '../../lib/enum-labels';
-import { translate } from '../i18n';
+import { labelText } from '../../lib/messages';
 import { monsterRankKey } from '../../lib/enum-labels';
 import { hideImgOnError, imgHtml } from '../../lib/image';
 import { elementIconUrl, fmtDesc } from '../../lib/format';
@@ -61,14 +61,14 @@ export function lastWaveBoss(mons: MazeMonsterInfo[] | undefined): MazeMonsterIn
 
 export function monTitle(m: MazeMonsterInfo): string {
   const parts = [m.name];
-  const r = m.rank ? translate(monsterRankKey(m.rank)) : '';
+  const r = m.rank ? labelText(monsterRankKey(m.rank)) : '';
   if (r) parts.push(r);
   if (m.camp) parts.push(m.camp);
-  if (m.stance) parts.push(translate('card.value.stance', { v: m.stance }));
-  if (m.speed) parts.push(translate('card.value.speed', { v: m.speed }));
-  if (m.weak?.length) parts.push(translate('card.weak', { list: m.weak.map((d) => elemLabel(d)).join(' / ') }));
+  if (m.stance) parts.push(labelText('card.value.stance', { v: m.stance }));
+  if (m.speed) parts.push(labelText('card.value.speed', { v: m.speed }));
+  if (m.weak?.length) parts.push(labelText('card.weak', { list: m.weak.map((d) => elemLabel(d)).join(' / ') }));
   const es = Object.entries(m.resist || {});
-  if (es.length) parts.push(translate('card.resist', { list: es.map(([d, v]) => `${elemLabel(d)} ${Math.round(v * 100)}%`).join(' / ') }));
+  if (es.length) parts.push(labelText('card.resist', { list: es.map(([d, v]) => `${elemLabel(d)} ${Math.round(v * 100)}%`).join(' / ') }));
   return parts.join(' · ');
 }
 
@@ -93,7 +93,7 @@ export function monWaveGroups(mons: MazeMonsterInfo[]): { wave: number; items: M
 export function monCountLabel(mons: MazeMonsterInfo[] | undefined): string {
   if (!mons?.length) return '';
   const waves = new Set(mons.map((m) => m.wave || 1)).size;
-  return translate('egd.wavesEnemies', { waves, mons: mons.length });
+  return labelText('egd.wavesEnemies', { waves, mons: mons.length });
 }
 
 

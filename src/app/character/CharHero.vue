@@ -8,9 +8,8 @@ import { bgStyle, imgAttrsWith } from '../../lib/image';
 import { characterBlurb } from '../../lib/character-blurb';
 import type { CharacterData } from '../../services/types';
 
-import { translate } from '../i18n';
+import { labelText as t } from '../../lib/messages';
 
-const t = translate;
 const props = defineProps<{
   d: CharacterData;
   charId: string;
@@ -84,7 +83,6 @@ function toggleSpine(): void {
         <div class="nk-hero__title">
           <span class="nk-hero__name-slot">
             <h1 class="nk-hero__name" :data-len="[...(d.name || '')].length">{{ d.name }}</h1>
-            <span v-if="d.name_en" class="nk-hero__name-en">{{ d.name_en }}</span>
           </span>
         </div>
       </header>

@@ -8,9 +8,8 @@ import { SECTION_IDX } from './sections';
 import type { CharacterData } from '../../services/types';
 import type { CompareResult, RankDiff, TreeDiff } from '../../lib/compare';
 
-import { translate } from '../i18n';
+import { labelText as t } from '../../lib/messages';
 
-const t = translate;
 
 
 const props = withDefaults(

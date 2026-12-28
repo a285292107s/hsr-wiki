@@ -1,10 +1,7 @@
-export function singletonOf<T>(load: () => Promise<T>, generation?: () => string): () => Promise<T> {
+export function singletonOf<T>(load: () => Promise<T>): () => Promise<T> {
   let p: Promise<T> | null = null;
-  let gen: string | undefined;
   return () => {
-    const now = generation ? generation() : undefined;
-    if (!p || now !== gen) {
-      gen = now;
+    if (!p) {
       const request = load().catch((e) => {
         if (p === request) p = null;
         throw e;

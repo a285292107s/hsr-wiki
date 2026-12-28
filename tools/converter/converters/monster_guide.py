@@ -1,21 +1,8 @@
 from collections import defaultdict
-import hashlib
-from typing import Any
 
 from config import EXCEL_DIR
-from textmap import current_textmap, resolve_text, text_key_of
-from textpack import composed_ref
+from textmap import resolve_text
 from utils import load_json, unwrap_value
-
-
-def _joined_ref(keys: list[str]) -> Any:
-    if not keys:
-        return ""
-    composer = lambda tm, ks=tuple(keys): " ".join(  # noqa: E731 —— 按值绑定键列表
-        t for t in (tm.get(k, "") for k in ks) if t
-    )
-    sig = hashlib.sha1("|".join(keys).encode("utf-8")).hexdigest()[:12]
-    return composed_ref(f"composed:guideskill:{sig}", composer, composer(current_textmap()))
 
 
 def load_guide_phases() -> dict[int, dict]:
@@ -23,18 +10,16 @@ def load_guide_phases() -> dict[int, dict]:
     for rec in load_json(EXCEL_DIR / "MonsterGuideSkillText.json"):
         tid = rec.get("SkillTextID")
         if tid is not None:
-            key = text_key_of(rec.get("SkillDescription", {}))
-            if key:
-                texts[tid] = key
+            texts[tid] = resolve_text(rec.get("SkillDescription", {}), clean=False)
     skills: dict[int, dict] = {}
     for rec in load_json(EXCEL_DIR / "MonsterGuideSkill.json"):
         sid = rec.get("SkillID")
         if sid is None:
             continue
-        keys = [texts[t] for t in (rec.get("SkillTextIDList") or []) if t in texts]
+        parts = [texts[t] for t in (rec.get("SkillTextIDList") or []) if texts.get(t)]
         skills[sid] = {
             "name": resolve_text(rec.get("SkillName", {})),
-            "desc": _joined_ref(keys),
+            "desc": " ".join(parts),
         }
     out: dict[int, dict] = {}
     for rec in load_json(EXCEL_DIR / "MonsterGuidePhase.json"):

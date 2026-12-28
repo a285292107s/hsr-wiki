@@ -1,8 +1,7 @@
 <script setup lang="ts">
 import { computed, onMounted, ref, shallowRef } from 'vue';
-import { useI18n } from 'vue-i18n';
+import { labelText as t } from '../../lib/messages';
 
-const { t } = useI18n();
 import { useCwSeason, type CwRoleCard, type CwTraitCard } from '../composables/use-cw-season';
 import { imgAttrs } from '../../lib/image';
 import '../../styles/currency-hub.css';

@@ -1,4 +1,4 @@
-import { translate } from '../i18n';
+import { labelText as t } from '../../lib/messages';
 import type { MazeBossGuide, MazeBossPhase, MazeMonsterInfo, MazeStageDetail } from '../../services/types';
 
 export interface StageBossGuide {
@@ -30,7 +30,7 @@ export type StageKey = 'stage1' | 'stage2' | 'tierce';
 export function stageOwnerLabel(key: StageKey, stage: MazeStageDetail | undefined): string {
   const name = stageBossName(stage);
   if (key === 'tierce') return name;
-  return [translate(key === 'stage1' ? 'egd.pollution.half1' : 'egd.pollution.half2'), name]
+  return [t(key === 'stage1' ? 'egd.pollution.half1' : 'egd.pollution.half2'), name]
     .filter(Boolean)
     .join(' · ');
 }

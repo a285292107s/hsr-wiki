@@ -128,22 +128,6 @@
   color: var(--text-bright); text-shadow: none; line-height: 1.12;
 }
 .nk-char-page .nk-hero__name[data-len='1'] { font-size: var(--nk-fs-title-4); }
-.nk-char-page .nk-hero__name-en {
-  font-family: var(--font-hud); font-size: var(--nk-fs-3); font-weight: 600;
-  letter-spacing: 0.3em; text-transform: uppercase; color: var(--text3);
-  white-space: nowrap; user-select: none;
-}
-.nk-char-page .nk-hero__badge {
-  display: inline-flex; align-items: center; gap: 8px;
-  padding: 0;
-  border: none; background: none;
-  font-size: var(--nk-fs-3); font-weight: 600; color: var(--text2);
-  letter-spacing: 0.04em; white-space: nowrap;
-  transition: color 0.2s var(--nk-ease-out);
-}
-.nk-char-page .nk-hero__badge:hover { color: var(--text-bright); }
-.nk-char-page .nk-hero__badge img { width: 18px; height: 18px; }
-
 .nk-char-page .nk-hero__desc {
   border-left: none; padding: 0;
   font-size: var(--nk-fs-4); line-height: 1.9; color: var(--text2);

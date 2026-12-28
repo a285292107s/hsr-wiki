@@ -13,7 +13,6 @@ import { getSavedCwSeason, setSavedCwSeason } from '../../lib/cw-season';
 import type { CurrencySeasonEntry } from '../../services/types';
 import { avatarDrawCardUrl, avatarShopIconUrl, gridFightTraitIconById } from '../../lib/icons';
 import { cwChargeKey, cwCostKey, cwPositionKey, cwTraitCatKey, cwTraitQualityKey } from '../../lib/enum-labels';
-import { activeHref } from '../../lib/i18n/active';
 import type { CatalogContext, CatalogItem, CatalogPageConfig } from '../catalog/types';
 
 export type CwTraitCat = 'faction' | 'combat' | 'special';
@@ -354,7 +353,7 @@ function toLedger(snapshot: DomainSnapshot): CwDomainStat[] {
     rows.push({
       key: 'portals',
       navKey: 'nav.cwPortal',
-      href: activeHref('/currency/buff'),
+      href: '/currency/buff',
       season: snapshot.portals.season,
       total: snapshot.portals.total,
     });
@@ -363,7 +362,7 @@ function toLedger(snapshot: DomainSnapshot): CwDomainStat[] {
     rows.push({
       key: 'augments',
       navKey: 'nav.cwAugment',
-      href: activeHref('/currency/augment'),
+      href: '/currency/augment',
       season: snapshot.augments.season,
       total: snapshot.augments.total,
     });
@@ -372,7 +371,7 @@ function toLedger(snapshot: DomainSnapshot): CwDomainStat[] {
     rows.push({
       key: 'equipment',
       navKey: 'nav.cwEquipment',
-      href: activeHref('/currency/item'),
+      href: '/currency/item',
       season: snapshot.equipment.season,
       total: snapshot.equipment.total,
     });

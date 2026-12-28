@@ -5,7 +5,7 @@ import EndgamePeak from './EndgamePeak.vue';
 import type { PeakNodeEntry } from './levels';
 import type { MazeStageDetail } from '../../services/types';
 
-import { translate } from '../i18n';
+import { labelText as t } from '../../lib/messages';
 
 const props = defineProps<{
   nodes: PeakNodeEntry[];
@@ -24,7 +24,7 @@ const cards = computed(() => props.nodes.map((n) => {
     label: n.label,
     stage,
     level: (hard ? hard.level : n.level.level) || 0,
-    danger: n.hard ? translate('egd.peak.hard') : '',
+    danger: n.hard ? t('egd.peak.hard') : '',
   };
 }));
 

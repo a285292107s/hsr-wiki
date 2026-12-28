@@ -1,25 +1,13 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
-import { useRoute } from 'vue-router';
-import { useI18n } from 'vue-i18n';
+import { labelText as t } from '../../lib/messages';
 import { ACCENTS, DEFAULT_ACCENT, getSavedAccent, setAccent, type AccentKey } from '../../lib/theme';
 import {
   DEFAULT_TRAILBLAZER_GENDER, getSavedTrailblazerGender, setTrailblazerGender,
   type TrailblazerGender,
 } from '../../lib/trailblazer';
-import { LOCALES, localizedPath } from '../../lib/i18n/locales';
 import { getSavedCwSeason, setSavedCwSeason } from '../../lib/cw-season';
 import { loadLocalCurrencyRoles } from '../../services/api';
-import { activeLocale } from '../../lib/i18n/active';
-
-const route = useRoute();
-const { t } = useI18n();
-const currentLocale = activeLocale();
-
-function chooseLocale(code: string): void {
-  if (code === currentLocale) return;
-  window.location.assign(localizedPath(code, route.fullPath));
-}
 
 const current = ref<AccentKey>(getSavedAccent());
 
@@ -167,54 +155,31 @@ const CHECK_PATH = 'M5 12.5l4.5 4.5L19 7.5';
       <p class="nk-settings__hint">{{ t('settings.genderHint') }}<template v-if="currentGender === DEFAULT_TRAILBLAZER_GENDER">{{ t('settings.genderDefaultHint') }}</template></p>
     </section>
 
-    <section class="nk-settings__section" aria-labelledby="locale-title">
-      <h2 id="locale-title" class="nk-title">
-        <span class="nk-title__idx">03</span>
-        {{ t('settings.languageTitle') }}
-      </h2>
-      <div class="nk-lang" role="listbox" :aria-label="t('settings.languageListbox')">
-        <button
-          v-for="l in LOCALES"
-          :key="l.code"
-          type="button"
-          class="nk-lang__opt"
-          :class="{ 'nk-lang__opt--on': l.code === currentLocale }"
-          :aria-pressed="l.code === currentLocale"
-          :lang="l.culture"
-          @click="chooseLocale(l.code)"
-        >
-          <span class="nk-lang__native">{{ l.native }}</span>
-          <span class="nk-lang__code">{{ l.culture }}</span>
-        </button>
-      </div>
-      <p class="nk-settings__hint">{{ t('settings.languageHint') }}</p>
-    </section>
-
     <section class="nk-settings__section" aria-labelledby="season-title">
       <h2 id="season-title" class="nk-title">
-        <span class="nk-title__idx">04</span>
+        <span class="nk-title__idx">03</span>
         {{ t('settings.seasonTitle') }}
       </h2>
-      <div class="nk-lang" role="listbox" :aria-label="t('settings.seasonListbox')">
+      <div class="nk-season-options" role="listbox" :aria-label="t('settings.seasonListbox')">
         <button
           type="button"
-          class="nk-lang__opt"
-          :class="{ 'nk-lang__opt--on': currentSeason === null }"
+          class="nk-season-options__opt"
+          :class="{ 'nk-season-options__opt--on': currentSeason === null }"
           :aria-pressed="currentSeason === null"
           @click="chooseSeason(null)"
         >
-          <span class="nk-lang__native">{{ t('settings.seasonFollow') }}</span>
+          <span class="nk-season-options__native">{{ t('settings.seasonFollow') }}</span>
         </button>
         <button
           v-for="s in seasonOptions"
           :key="s"
           type="button"
-          class="nk-lang__opt"
-          :class="{ 'nk-lang__opt--on': currentSeason === s }"
+          class="nk-season-options__opt"
+          :class="{ 'nk-season-options__opt--on': currentSeason === s }"
           :aria-pressed="currentSeason === s"
           @click="chooseSeason(s)"
         >
-          <span class="nk-lang__native">{{ t('settings.seasonOptN', { n: s }) }}</span>
+          <span class="nk-season-options__native">{{ t('settings.seasonOptN', { n: s }) }}</span>
         </button>
       </div>
       <p class="nk-settings__hint">{{ t('settings.seasonHint') }}</p>
@@ -502,13 +467,13 @@ const CHECK_PATH = 'M5 12.5l4.5 4.5L19 7.5';
   background: color-mix(in srgb, var(--primary) 70%, transparent);
 }
 
-.nk-lang {
+.nk-season-options {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(156px, 1fr));
   gap: 10px;
   max-width: 1480px;
 }
-.nk-lang__opt {
+.nk-season-options__opt {
   display: flex;
   flex-direction: column;
   gap: 4px;
@@ -523,26 +488,19 @@ const CHECK_PATH = 'M5 12.5l4.5 4.5L19 7.5';
   cursor: pointer;
   transition: border-color 0.18s var(--nk-ease-out), background 0.18s var(--nk-ease-out);
 }
-.nk-lang__opt:hover {
+.nk-season-options__opt:hover {
   border-color: var(--line-2);
   background: color-mix(in srgb, var(--primary) 6%, transparent);
 }
-.nk-lang__opt--on {
+.nk-season-options__opt--on {
   border-color: var(--nk-shell-active-border);
   background: color-mix(in srgb, var(--primary) 12%, transparent);
 }
-.nk-lang__native {
+.nk-season-options__native {
   font-size: 14px;
   font-weight: 600;
   color: var(--text-bright);
 }
-.nk-lang__opt--on .nk-lang__native { color: var(--metric-val); }
-.nk-lang__code {
-  font-family: var(--font-hud);
-  font-size: 0.55rem;
-  letter-spacing: 0.12em;
-  color: var(--text3);
-  text-transform: uppercase;
-}
+.nk-season-options__opt--on .nk-season-options__native { color: var(--metric-val); }
 
 </style>

@@ -4,9 +4,8 @@ import { imgAttrs, swapImgOnError } from '../../lib/image';
 import { BUFF_ICON_FALLBACK, buffDescHtml, buffIconUrl } from './renders';
 import type { MazeBuffInfo, MazeListEntry } from '../../services/types';
 
-import { translate } from '../i18n';
+import { labelText as t } from '../../lib/messages';
 
-const t = translate;
 const props = defineProps<{
   data: MazeListEntry;
   modeKey: string;

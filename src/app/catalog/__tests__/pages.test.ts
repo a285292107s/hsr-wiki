@@ -2,7 +2,7 @@ import { describe, it, expect, beforeAll, afterAll, vi } from 'vitest';
 import { CATALOG_PAGES } from '../pages';
 import type { CatalogFilter } from '../types';
 import { bySeasonDesc, mazeDateRange, mazeStatus, modeDefaultArtUrl, seasonBannerUrl, seasonDateParts, seasonHeroBgUrl, seasonPosterTabUrl, seasonTimeMs } from '../pages/endgame';
-import cnMessages from '../../../lib/i18n/messages/cn.json';
+import cnMessages from '../../../lib/messages.json';
 import { LOCAL_ICONS_BASE } from '../../../services/cdn';
 
 const CN_KEYS = new Set(Object.keys(cnMessages));

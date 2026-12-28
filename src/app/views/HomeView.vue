@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
-import { useI18n } from 'vue-i18n';
+import { labelText as t } from '../../lib/messages';
 import { useRouter } from 'vue-router';
 import { SITE_NAME } from '../../lib/constants';
 import { bgVar, cdnSrc, imgAttrs, imgAttrsPair } from '../../lib/image';
@@ -12,7 +12,6 @@ import {
 import { prefetchHighPriority } from '../router/chunks';
 import '../../styles/home.css';
 
-const { t } = useI18n();
 const router = useRouter();
 const { release, loaded, failedCount, labels, load } = useHomeRelease();
 

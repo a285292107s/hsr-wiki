@@ -19,12 +19,7 @@ CHARACTER_CONFIG_DIR = SOURCE_DIR / "Config" / "ConfigCharacter"
 
 OUTPUT_DIR = PROJECT_ROOT / "public" / "data" / "cn"
 
-PACK_DIR = PROJECT_ROOT / "public" / "data" / "i18n"
-"""语言包输出根目录（`<语言>/<分组>.json`）。与结构层分开：结构层目录名是历史路径，
-语言包是按语言新增的产物，见 docs/adr/0052。"""
-
 TEXTMAP_FILE = TEXTMAP_DIR / "TextMapCHS.json"
-TEXTMAP_EN_FILE = TEXTMAP_DIR / "TextMapEN.json"
 
 RARITY_MAP = {
     "CombatPowerAvatarRarityType4": 4,

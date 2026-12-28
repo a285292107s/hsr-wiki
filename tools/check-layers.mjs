@@ -5,7 +5,7 @@ import ts from 'typescript';
 
 const SRC = fileURLToPath(new URL('../src', import.meta.url));
 const LAYERS = ['lib', 'services', 'spine'];
-const FRAMEWORK = /^(?:vue(?:-router|-i18n)?|@vue|pinia)(?:\/|$)/;
+const FRAMEWORK = /^(?:vue(?:-router)?|@vue|pinia)(?:\/|$)/;
 
 function runtimeSpecifier(node) {
   if (ts.isImportDeclaration(node)) {

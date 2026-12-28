@@ -9,9 +9,8 @@ import { SECTION_IDX } from './sections';
 
 import type { CharacterData, Skill, SkillAnimEntry, SkillAnimationsDb } from '../../services/types';
 
-import { translate } from '../i18n';
+import { labelText as t } from '../../lib/messages';
 
-const t = translate;
 const props = defineProps<{
   d: CharacterData;
   charId: string;

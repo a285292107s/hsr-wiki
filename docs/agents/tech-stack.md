@@ -13,8 +13,7 @@
 | 语言 | TypeScript | <!--ver:typescript-->6.0.3 | 类型检查走 `vue-tsc -b`（`pnpm build` 内建） |
 | 构建 | Vite（rolldown-vite） | <!--ver:vite-->8.0.11 | Windows dev 缓存坑位见 [commands.md](commands.md)「dev 缓存自愈」 |
 | 状态 | Pinia | <!--ver:pinia-->4.0.2 | store 负责加载编排 / 缓存 / 错误处理 |
-| 路由 | Vue Router（`createWebHistory`） | <!--ver:vue-router-->4.6.4 | History 模式，Vercel SPA fallback；非缺省语言的 `/en/` 前缀落在 history base |
-| UI 文案 | vue-i18n（`legacy: false`） | <!--ver:vue-i18n-->11.4.13 | 词典 `src/lib/i18n/messages/*.json`（源语言 `cn`），键集由 `node tools/check-i18n-messages.mjs` 强制对齐 |
+| 路由 | Vue Router（`createWebHistory`） | <!--ver:vue-router-->4.6.4 | History 模式，Vercel SPA fallback |
 | 宿主 | Node | <!--ver:node-->22 | 权威源是 CI `node-version`；`package.json` **无** `engines` 字段，故此处由 CI 守护 |
 | 包管理 | pnpm | <!--ver:pnpm-->11.17.0 | 权威源 `packageManager`；**禁 npm / yarn**，`pnpm-lock.yaml` 为准 |
 | 部署 | Vercel | — | `vercel.json` rewrite 规则；推送 main 自动构建 |
@@ -39,7 +38,7 @@
 
 ## 四、依赖现状
 
-维护纪律：**运行时依赖只有五个**（`vue` / `pinia` / `vue-router` / `vue-i18n` / `@vercel/speed-insights`）——前端零数据 / UI / 工具类三方库。两条放开各经用户一次性批准：`vue-i18n` 为 UI 文案多语言（复数 / 插值 / 分层词典自建成本高于引入成本，见 [ADR 0052](../adr/0052-多语言站点架构-路径前缀与语言包.md) 决策 4）；`@vercel/speed-insights` 为真实用户性能取证（RUM，官方 Vue 一等公民支持、MIT 许可；团队自研等价物需自建采集端点与聚合存储，成本远高于引入成本；**免费层能力（含哪些指标 / 拆解 / 历史窗口 / 额度上限）以 [Vercel 官方 limits-and-pricing](https://vercel.com/docs/speed-insights/limits-and-pricing) 为唯一权威源，本文件不固化会随平台改版漂移的具体数字**——免费档不含全量 Core Web Vitals 分项、长历史窗口与数据导出，需付费档；且免费额度为团队级滚动上限，打满即暂停采集）。devDependencies 限于构建（`vite` / `@vitejs/plugin-vue` / `vue-tsc` / `typescript`）、测试（`vitest` / `@vitest/coverage-v8` / `happy-dom` / `@playwright/test` / `@axe-core/playwright`）。全量清单与版本以 `package.json` 为唯一权威，本文件只登记上表被引用到的那些（避免抄成第二份清单）。
+维护纪律：**运行时依赖只有四个**（`vue` / `pinia` / `vue-router` / `@vercel/speed-insights`）——前端零数据 / UI / 工具类三方库。`@vercel/speed-insights` 为真实用户性能取证（RUM，官方 Vue 一等公民支持、MIT 许可；团队自研等价物需自建采集端点与聚合存储，成本远高于引入成本；**免费层能力（含哪些指标 / 拆解 / 历史窗口 / 额度上限）以 [Vercel 官方 limits-and-pricing](https://vercel.com/docs/speed-insights/limits-and-pricing) 为唯一权威源，本文件不固化会随平台改版漂移的具体数字**——免费档不含全量 Core Web Vitals 分项、长历史窗口与数据导出，需付费档；且免费额度为团队级滚动上限，打满即暂停采集）。devDependencies 限于构建（`vite` / `@vitejs/plugin-vue` / `vue-tsc` / `typescript`）、测试（`vitest` / `@vitest/coverage-v8` / `happy-dom` / `@playwright/test` / `@axe-core/playwright`）。全量清单与版本以 `package.json` 为唯一权威，本文件只登记上表被引用到的那些（避免抄成第二份清单）。
 
 ## 五、禁用清单（负向约束索引）
 

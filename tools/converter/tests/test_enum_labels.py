@@ -33,12 +33,11 @@ class TestRegistry:
 
 
 class TestResolve:
-    def test_returns_textref_when_textmap_hits(self, monkeypatch):
+    def test_returns_chinese_label_when_textmap_hits(self, monkeypatch):
         import textmap
         monkeypatch.setattr(textmap, "_text_map", {"7629190249921340592": "头部"})
         got = enum_labels.resolve("relic_slot", "HEAD", "头部本地")
         assert got == "头部"
-        assert getattr(got, "key", None) == "7629190249921340592", "必须带键，否则无法令牌化"
 
     def test_falls_back_when_textmap_misses(self):
         assert enum_labels.resolve("relic_slot", "HEAD", "头部本地") == "头部本地"

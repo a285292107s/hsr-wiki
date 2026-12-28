@@ -6,9 +6,8 @@ import EnemyCard from '../components/EnemyCard.vue';
 import { seasonNodeBuff } from './renders';
 import type { MazeBuffInfo, MazeListEntry, MazeTierceNode } from '../../services/types';
 
-import { translate } from '../i18n';
+import { labelText as t } from '../../lib/messages';
 
-const t = translate;
 const props = defineProps<{
   data: MazeListEntry;
   systemName?: string;
@@ -20,7 +19,7 @@ const tierceNodes = computed<MazeTierceNode[]>(() => props.data.tierce?.nodes ||
 
 const NODE_KEY: Record<number, string> = { 1: 'egd.node.1', 2: 'egd.node.2', 3: 'egd.node.3' };
 function nodeLabel(nd: MazeTierceNode): string {
-  return NODE_KEY[nd.idx] ? translate(NODE_KEY[nd.idx]) : translate('egd.node.n', { n: nd.idx });
+  return NODE_KEY[nd.idx] ? t(NODE_KEY[nd.idx]) : t('egd.node.n', { n: nd.idx });
 }
 
 const cardItems = computed(() => tierceNodes.value.map((nd) => ({

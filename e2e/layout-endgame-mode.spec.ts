@@ -181,14 +181,14 @@ test.describe('终局详情页 Hero 大图口径（赛季 banner 翻转铺底）
   });
 });
 
-test.describe('玩法页赛季增益 CTA 不被裁切（长语言最坏档）', () => {
-  for (const [prefix, mode, vw] of [
-    ['/de', 'maze', 320], ['/de', 'maze', 390], ['/ru', 'story', 320], ['', 'maze', 320],
+test.describe('玩法页赛季增益 CTA 不被裁切', () => {
+  for (const [mode, vw] of [
+    ['maze', 320], ['maze', 390], ['story', 320],
   ] as const) {
-    test(`玩法页 CTA 不越出面板：${prefix}/endgame/${mode} @${vw}`, { tag: ['@visual-detail', '@viewport-pinned'] }, async ({ page }) => {
+    test(`玩法页 CTA 不越出面板：/endgame/${mode} @${vw}`, { tag: ['@visual-detail', '@viewport-pinned'] }, async ({ page }) => {
       const { assertNoErrors } = collectConsoleIssues(page);
       await page.setViewportSize({ width: vw, height: 900 });
-      await page.goto(`${prefix}/endgame/${mode}`);
+      await page.goto(`/endgame/${mode}`);
       await settleAnimations(page);
       const cta = page.locator('.nk-egm__system-cta');
       await expect(cta).toBeVisible();

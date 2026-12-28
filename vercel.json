@@ -51,6 +51,18 @@
       ]
     }
   ],
+  "redirects": [
+    {
+      "source": "/:lang(en|cht|de|es|fr|id|jp|kr|pt|ru|th|vi)",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/:lang(en|cht|de|es|fr|id|jp|kr|pt|ru|th|vi)/:path*",
+      "destination": "/:path*",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     {
       "source": "/",
@@ -143,70 +155,6 @@
     {
       "source": "/currency/trait/:id(\\d+)",
       "destination": "/prerender/currency/trait/:id.html"
-    },
-    {
-      "source": "/:lang(en|cht|de|es|fr|id|jp|kr|pt|ru|th|vi)",
-      "destination": "/prerender/:lang/home.html"
-    },
-    {
-      "source": "/:lang(en|cht|de|es|fr|id|jp|kr|pt|ru|th|vi)/character",
-      "destination": "/prerender/:lang/character.html"
-    },
-    {
-      "source": "/:lang(en|cht|de|es|fr|id|jp|kr|pt|ru|th|vi)/lightcone",
-      "destination": "/prerender/:lang/lightcone.html"
-    },
-    {
-      "source": "/:lang(en|cht|de|es|fr|id|jp|kr|pt|ru|th|vi)/relic",
-      "destination": "/prerender/:lang/relic.html"
-    },
-    {
-      "source": "/:lang(en|cht|de|es|fr|id|jp|kr|pt|ru|th|vi)/monster",
-      "destination": "/prerender/:lang/monster.html"
-    },
-    {
-      "source": "/:lang(en|cht|de|es|fr|id|jp|kr|pt|ru|th|vi)/endgame",
-      "destination": "/prerender/:lang/endgame.html"
-    },
-    {
-      "source": "/:lang(en|cht|de|es|fr|id|jp|kr|pt|ru|th|vi)/endgame/maze",
-      "destination": "/prerender/:lang/endgame/maze.html"
-    },
-    {
-      "source": "/:lang(en|cht|de|es|fr|id|jp|kr|pt|ru|th|vi)/endgame/story",
-      "destination": "/prerender/:lang/endgame/story.html"
-    },
-    {
-      "source": "/:lang(en|cht|de|es|fr|id|jp|kr|pt|ru|th|vi)/endgame/boss",
-      "destination": "/prerender/:lang/endgame/boss.html"
-    },
-    {
-      "source": "/:lang(en|cht|de|es|fr|id|jp|kr|pt|ru|th|vi)/endgame/peak",
-      "destination": "/prerender/:lang/endgame/peak.html"
-    },
-    {
-      "source": "/:lang(en|cht|de|es|fr|id|jp|kr|pt|ru|th|vi)/currency",
-      "destination": "/prerender/:lang/currency.html"
-    },
-    {
-      "source": "/:lang(en|cht|de|es|fr|id|jp|kr|pt|ru|th|vi)/currency/role",
-      "destination": "/prerender/:lang/currency/role.html"
-    },
-    {
-      "source": "/:lang(en|cht|de|es|fr|id|jp|kr|pt|ru|th|vi)/currency/item",
-      "destination": "/prerender/:lang/currency/item.html"
-    },
-    {
-      "source": "/:lang(en|cht|de|es|fr|id|jp|kr|pt|ru|th|vi)/currency/buff",
-      "destination": "/prerender/:lang/currency/buff.html"
-    },
-    {
-      "source": "/:lang(en|cht|de|es|fr|id|jp|kr|pt|ru|th|vi)/currency/augment",
-      "destination": "/prerender/:lang/currency/augment.html"
-    },
-    {
-      "source": "/:lang(en|cht|de|es|fr|id|jp|kr|pt|ru|th|vi)/currency/trait",
-      "destination": "/prerender/:lang/currency/trait.html"
     },
     {
       "source": "/((?!data/|assets/|robots\\.txt|sitemap\\.xml|prerender/_shell\\.html).*)",

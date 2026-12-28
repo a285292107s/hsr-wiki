@@ -5,7 +5,7 @@ from collections import defaultdict
 from config import EXCEL_DIR, OUTPUT_DIR, RELIC_TYPE_MAP, SKILL_TYPE_MAP, PATH_NAME_FALLBACK
 from enum_labels import resolve as resolve_label
 from enum_labels import trailblazer_name_ref
-from textmap import ensure_textmap_en, resolve_text, resolve_text_en
+from textmap import resolve_text
 from utils import load_json, save_json, map_icon_path, unwrap_value
 
 logger = logging.getLogger("converter")
@@ -414,7 +414,6 @@ def _build_ex_rank(ex_rank_config: list[dict], avatar_id: int) -> dict | None:
     }
 
 def convert() -> None:
-    ensure_textmap_en()
     avatar_config = load_json(EXCEL_DIR / "AvatarConfig.json")
     ld_path = EXCEL_DIR / "AvatarConfigLD.json"
     if ld_path.exists():
@@ -492,7 +491,6 @@ def convert() -> None:
         name = resolve_text(item.get("AvatarName", {}))
         if not name:
             continue
-        name_en = resolve_text_en(item.get("AvatarName", {}))
 
         rarity = item.get("Rarity", "")
         base_type = item.get("AvatarBaseType", "")
@@ -542,7 +540,6 @@ def convert() -> None:
 
         char_data = {
             "name": name,
-            "name_en": name_en,
             "chara_info": chara_info,
             "rarity": rarity,
             "avatar_vo_tag": avatar_vo_tag,
