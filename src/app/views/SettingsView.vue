@@ -6,8 +6,10 @@ import {
   DEFAULT_TRAILBLAZER_GENDER, getSavedTrailblazerGender, setTrailblazerGender,
   type TrailblazerGender,
 } from '../../lib/trailblazer';
-import { getSavedCwSeason, setSavedCwSeason } from '../../lib/cw-season';
-import { loadLocalCurrencyRoles } from '../../services/api';
+import { useAppStore } from '../stores/app';
+
+const app = useAppStore();
+void app.initVersion();
 
 const current = ref<AccentKey>(getSavedAccent());
 
@@ -49,22 +51,6 @@ const currentGender = ref<TrailblazerGender>(getSavedTrailblazerGender());
 function chooseGender(gender: TrailblazerGender): void {
   setTrailblazerGender(gender);
   currentGender.value = gender;
-}
-
-const currentSeason = ref<number | null>(getSavedCwSeason());
-const seasonOptions = ref<number[]>([]);
-void loadLocalCurrencyRoles()
-  .then(({ roles, season }) => {
-    const ids = new Set<number>();
-    if (season?.id != null) ids.add(season.id);
-    for (const r of roles) for (const s of r.season_ids || []) ids.add(s);
-    seasonOptions.value = [...ids].sort((a, b) => a - b);
-  })
-  .catch(() => {});
-
-function chooseSeason(s: number | null): void {
-  setSavedCwSeason(s);
-  currentSeason.value = s;
 }
 
 const activeProfile = computed(() => {
@@ -155,35 +141,10 @@ const CHECK_PATH = 'M5 12.5l4.5 4.5L19 7.5';
       <p class="nk-settings__hint">{{ t('settings.genderHint') }}<template v-if="currentGender === DEFAULT_TRAILBLAZER_GENDER">{{ t('settings.genderDefaultHint') }}</template></p>
     </section>
 
-    <section class="nk-settings__section" aria-labelledby="season-title">
-      <h2 id="season-title" class="nk-title">
-        <span class="nk-title__idx">03</span>
-        {{ t('settings.seasonTitle') }}
-      </h2>
-      <div class="nk-season-options" role="listbox" :aria-label="t('settings.seasonListbox')">
-        <button
-          type="button"
-          class="nk-season-options__opt"
-          :class="{ 'nk-season-options__opt--on': currentSeason === null }"
-          :aria-pressed="currentSeason === null"
-          @click="chooseSeason(null)"
-        >
-          <span class="nk-season-options__native">{{ t('settings.seasonFollow') }}</span>
-        </button>
-        <button
-          v-for="s in seasonOptions"
-          :key="s"
-          type="button"
-          class="nk-season-options__opt"
-          :class="{ 'nk-season-options__opt--on': currentSeason === s }"
-          :aria-pressed="currentSeason === s"
-          @click="chooseSeason(s)"
-        >
-          <span class="nk-season-options__native">{{ t('settings.seasonOptN', { n: s }) }}</span>
-        </button>
-      </div>
-      <p class="nk-settings__hint">{{ t('settings.seasonHint') }}</p>
-    </section>
+    <footer v-if="app.versionLabel || app.syncedAt" class="nk-settings__hint">
+      <span v-if="app.versionLabel">{{ t('settings.versionMark', { version: app.versionLabel }) }}</span>
+      <span v-if="app.syncedAt">{{ t('home.releaseDate', { date: app.syncedAt }) }}</span>
+    </footer>
   </div>
 </template>
 
@@ -466,41 +427,5 @@ const CHECK_PATH = 'M5 12.5l4.5 4.5L19 7.5';
   border-radius: 1.5px;
   background: color-mix(in srgb, var(--primary) 70%, transparent);
 }
-
-.nk-season-options {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(156px, 1fr));
-  gap: 10px;
-  max-width: 1480px;
-}
-.nk-season-options__opt {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  align-items: flex-start;
-  padding: 12px 14px;
-  text-align: left;
-  font-family: inherit;
-  color: var(--text);
-  background: var(--nk-sheet-item-bg);
-  border: 1px solid var(--nk-sheet-item-border);
-  border-radius: var(--nk-radius-card);
-  cursor: pointer;
-  transition: border-color 0.18s var(--nk-ease-out), background 0.18s var(--nk-ease-out);
-}
-.nk-season-options__opt:hover {
-  border-color: var(--line-2);
-  background: color-mix(in srgb, var(--primary) 6%, transparent);
-}
-.nk-season-options__opt--on {
-  border-color: var(--nk-shell-active-border);
-  background: color-mix(in srgb, var(--primary) 12%, transparent);
-}
-.nk-season-options__native {
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--text-bright);
-}
-.nk-season-options__opt--on .nk-season-options__native { color: var(--metric-val); }
 
 </style>

@@ -14,21 +14,17 @@ const onMqChange = (e: MediaQueryListEvent): void => { isMobile.value = e.matche
 mobileQuery.addEventListener('change', onMqChange);
 onBeforeUnmount(() => mobileQuery.removeEventListener('change', onMqChange));
 
-const SWAP_PATHS = new Set(['/', '/currency']);
-let lastPath = route.path;
-const isHubSwapHit = ref(false);
+const SWAP_PATHS = new Set(['/character', '/currency/role']);
+const isCatalogSwap = ref(false);
 
-watch(() => route.path, (path) => {
-  isHubSwapHit.value = SWAP_PATHS.has(lastPath) && SWAP_PATHS.has(path);
-  lastPath = path;
+watch(() => route.path, (path, lastPath) => {
+  isCatalogSwap.value = SWAP_PATHS.has(lastPath) && SWAP_PATHS.has(path);
 });
-
-const isHubSwap = computed(() => isHubSwapHit.value);
 
 const transitionName = computed(() =>
   isMobile.value
     ? 'nk-view-fade'
-    : isHubSwap.value ? 'nk-view-swap'
+    : isCatalogSwap.value ? 'nk-view-swap'
       : navDir.value > 0 ? 'nk-view-fwd' : navDir.value < 0 ? 'nk-view-back' : 'nk-view-fade',
 );
 

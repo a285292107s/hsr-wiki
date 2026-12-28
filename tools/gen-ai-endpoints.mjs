@@ -162,10 +162,6 @@ function cwRoleDetailName(entry, raw) {
   return clean(isTrailblazerId(entry.id) ? pickGender(raw, SNAPSHOT_GENDER) : raw) || cwRoleName(entry);
 }
 
-function cwSeasonLabel(seasonIds) {
-  const list = Array.isArray(seasonIds) ? seasonIds : (seasonIds == null ? [] : [seasonIds]);
-  return list.length ? ui('settings.seasonOptN', { n: list.join(' / ') }) : '';
-}
 function fmtParam(value, tag, pct) {
   if (value == null || Number.isNaN(Number(value))) return null;
   let n = Number(value);
@@ -262,10 +258,6 @@ function snapSection(title, html) {
   return html ? `<section class="nk-snapshot__section"><h2>${esc(title)}</h2>${html}</section>` : '';
 }
 
-function snapMore(href, label) {
-  return `<p class="nk-snapshot__more"><a href="${esc(href)}">${esc(ui('snapshot.viewAll', { label }))}</a></p>`;
-}
-
 function linkList(items, entry = false) {
   const open = entry ? '<li class="nk-snapshot__entry">' : '<li>';
   const rows = items.map((it) => {
@@ -342,7 +334,7 @@ function ldCollection(route, title, description, entries) {
     description,
     dateModified: SNAPSHOT_SYNCED_AT,
     inLanguage: 'zh-CN',
-    isPartOf: { '@type': 'WebSite', name: SITE_NAME, url: `${SITE_ORIGIN}/` },
+    isPartOf: { '@type': 'WebSite', name: SITE_NAME, url: `${SITE_ORIGIN}/character` },
     mainEntity: {
       '@type': 'ItemList',
       numberOfItems: entries.length,
@@ -378,7 +370,7 @@ function ldDataPage(route, name, description, crumbs, ctx) {
         url: SITE_ORIGIN + route,
         dateModified: ctx.syncedAt,
         inLanguage: 'zh-CN',
-        isPartOf: { '@type': 'WebSite', name: SITE_NAME, url: `${SITE_ORIGIN}/` },
+        isPartOf: { '@type': 'WebSite', name: SITE_NAME, url: `${SITE_ORIGIN}/character` },
         mainEntity: {
           '@type': 'Thing',
           '@id': `${SITE_ORIGIN}${route}#entry`,
@@ -410,7 +402,7 @@ function ldCharacter(route, name, description, crumbs, ctx, d) {
     additionalType: 'https://schema.org/VideoGameSeries',
     description,
     inLanguage: 'zh-CN',
-    isPartOf: { '@type': 'WebSite', name: SITE_NAME, url: `${SITE_ORIGIN}/` },
+    isPartOf: { '@type': 'WebSite', name: SITE_NAME, url: `${SITE_ORIGIN}/character` },
   };
   if (attrs.length) character.characterAttribute = attrs;
 
@@ -425,7 +417,7 @@ function ldCharacter(route, name, description, crumbs, ctx, d) {
         url: SITE_ORIGIN + route,
         dateModified: ctx.syncedAt,
         inLanguage: 'zh-CN',
-        isPartOf: { '@type': 'WebSite', name: SITE_NAME, url: `${SITE_ORIGIN}/` },
+        isPartOf: { '@type': 'WebSite', name: SITE_NAME, url: `${SITE_ORIGIN}/character` },
         mainEntity: { '@id': `${SITE_ORIGIN}${route}#character` },
       },
       character,
@@ -489,81 +481,13 @@ function loadContext() {
   SNAPSHOT_SYNCED_AT = clean(version.synced_at) || '未知';
   return {
     syncedAt: SNAPSHOT_SYNCED_AT,
-    versionLabel: clean(version.version_label),
     pathNames: new Map(readJson('paths.json').map((p) => [p.id, p.name])),
     elemNames: new Map(readJson('elements.json').map((e) => [e.id, e.name])),
   };
 }
 
-function pickRelease(list, label) {
-  const target = String(label || '').trim();
-  if (!target) return [];
-  return list.filter((item) => String(item.release_version ?? '').trim() === target);
-}
-
 function makePage(family, o) {
   return { family, ...o };
-}
-
-function homePages(ctx) {
-  const chars = readJson('characters.json').filter((c) => c.name);
-  const cones = readJson('light_cones.json').filter((c) => c.name);
-  const relics = readJson('relics.json').filter((r) => r.name);
-  const title = TITLE_TAIL;
-  const groups = [
-    {
-      label: ui('catalog.character.title'),
-      listHref: '/character',
-      rows: pickRelease(chars, ctx.versionLabel).sort((a, b) => Number(b.id) - Number(a.id)),
-      href: (c) => `/character/${c.id}`,
-      meta: (c) => `${starText(c.rarity)} · ${ctx.elemNames.get(c.element) || c.element} · ${ctx.pathNames.get(c.path) || c.path}`,
-    },
-    {
-      label: ui('catalog.lightcone.title'),
-      listHref: '/lightcone',
-      rows: pickRelease(cones, ctx.versionLabel).sort((a, b) => Number(b.id) - Number(a.id)),
-      href: (c) => `/lightcone/${c.id}`,
-      meta: (c) => `${starText(c.rarity)} · ${ctx.pathNames.get(c.path) || c.path}`,
-    },
-    {
-      label: ui('nav.relic'),
-      listHref: '/relic',
-      rows: pickRelease(relics, ctx.versionLabel).sort((a, b) => Number(b.id) - Number(a.id)),
-      href: (r) => `/relic/${r.id}`,
-      meta: (r) => (Array.isArray(r.require_num) && r.require_num.includes(4)
-        ? `${ui('relic.setType.cavern')} · ${ui('relic.setPieces', { n: 4 })}`
-        : `${ui('relic.setType.planar')} · ${ui('relic.setPieces', { n: 2 })}`),
-    },
-  ];
-  const sections = [];
-  const ldEntries = [];
-  for (const g of groups) {
-    if (!g.rows.length) continue;
-    const items = g.rows.map((row) => ({ name: row.name, href: g.href(row), meta: g.meta(row) }));
-    sections.push({ title: `${g.label}（${items.length}）`, html: linkList(items, true) + snapMore(g.listHref, g.label) });
-    for (const it of items) ldEntries.push(it);
-  }
-  const versionText = ctx.versionLabel
-    ? `${ctx.versionLabel} ${ui('home.releaseTitleNoVersion')}`
-    : ui('home.releaseTitleNoVersion');
-  const summaryPlain = ui('snapshot.sum.home', { site: GAME_NAME, extra: versionText });
-  const body = catalogBody(ctx, {
-    crumbs: crumbHtml([[ui('nav.home'), '/'], [ui('home.releaseTitleNoVersion'), null]]),
-    h1: SITE_NAME,
-    summary: esc(summaryPlain),
-    items: [],
-    sections: sections.length
-      ? sections
-      : [{ title: ui('home.releaseTitleNoVersion'), html: `<p>本版本暂无新增条目。</p>` }],
-  });
-  const description = cut(summaryPlain, 150);
-  return [makePage('/', {
-    route: '/',
-    title,
-    description,
-    ld: ldCollection('/', title, description, ldEntries),
-    body,
-  })];
 }
 
 function characterPages(ctx) {
@@ -588,10 +512,13 @@ function characterPages(ctx) {
     description: cut(summaryPlain, 150),
     ld: ldCollection('/character', CATALOG_TITLE['/character'], cut(summaryPlain, 150), items),
     body: catalogBody(ctx, {
-      crumbs: crumbHtml([[ui('nav.home'), '/'], [CATALOG_TITLE['/character'], null]]),
+      crumbs: crumbHtml([[CATALOG_TITLE['/character'], null]]),
       h1: CATALOG_TITLE['/character'],
       summary: esc(summaryPlain),
       items,
+      sections: [{ title: SITE_NAME, html: linkList(Object.keys(CATALOG_TITLE)
+        .filter((href) => href === '/currency/role' || (href !== '/character' && !href.startsWith('/currency/')))
+        .map((href) => ({ href, name: CATALOG_TITLE[href] }))) }],
     }),
   })];
 
@@ -658,7 +585,7 @@ function characterPages(ctx) {
       .join('');
 
     const body = detailBody(ctx, {
-      crumbs: crumbHtml([[ui('nav.home'), '/'], [CATALOG_TITLE['/character'], '/character'], [name, null]]),
+      crumbs: crumbHtml([[CATALOG_TITLE['/character'], '/character'], [name, null]]),
       h1: name,
       summary: sourceSummary ? esc(cut(sourceSummary, 200)) : '',
       facts,
@@ -677,7 +604,7 @@ function characterPages(ctx) {
       title: `${name} - ${TITLE_TAIL}`,
       description,
       ld: ldCharacter(route, name, description,
-        [[ui('nav.home'), '/'], [CATALOG_TITLE['/character'], '/character'], [name, route]], ctx, d),
+        [[CATALOG_TITLE['/character'], '/character'], [name, route]], ctx, d),
       body,
     }));
   });
@@ -708,7 +635,7 @@ function lightconePages(ctx) {
     description: cut(summaryPlain, 150),
     ld: ldCollection('/lightcone', CATALOG_TITLE['/lightcone'], cut(summaryPlain, 150), items),
     body: catalogBody(ctx, {
-      crumbs: crumbHtml([[ui('nav.home'), '/'], [CATALOG_TITLE['/lightcone'], null]]),
+      crumbs: crumbHtml([[SITE_NAME, '/character'], [CATALOG_TITLE['/lightcone'], null]]),
       h1: CATALOG_TITLE['/lightcone'],
       summary: esc(summaryPlain),
       items,
@@ -753,7 +680,7 @@ function lightconePages(ctx) {
       })
       .join('');
     const body = detailBody(ctx, {
-      crumbs: crumbHtml([[ui('nav.home'), '/'], [CATALOG_TITLE['/lightcone'], '/lightcone'], [name, null]]),
+      crumbs: crumbHtml([[SITE_NAME, '/character'], [CATALOG_TITLE['/lightcone'], '/lightcone'], [name, null]]),
       h1: name,
       summary: sourceSummary ? esc(cut(sourceSummary, 200)) : '',
       facts,
@@ -781,7 +708,7 @@ function lightconePages(ctx) {
       title: `${name} - ${TITLE_TAIL}`,
       description,
       ld: ldDataPage(route, name, description,
-        [[ui('nav.home'), '/'], [CATALOG_TITLE['/lightcone'], '/lightcone'], [name, route]], ctx),
+        [[SITE_NAME, '/character'], [CATALOG_TITLE['/lightcone'], '/lightcone'], [name, route]], ctx),
       body,
     }));
   });
@@ -803,7 +730,7 @@ function relicPages(ctx) {
     description: cut(summaryPlain, 150),
     ld: ldCollection('/relic', CATALOG_TITLE['/relic'], cut(summaryPlain, 150), items),
     body: catalogBody(ctx, {
-      crumbs: crumbHtml([[ui('nav.home'), '/'], [CATALOG_TITLE['/relic'], null]]),
+      crumbs: crumbHtml([[SITE_NAME, '/character'], [CATALOG_TITLE['/relic'], null]]),
       h1: CATALOG_TITLE['/relic'],
       summary: esc(summaryPlain),
       items,
@@ -830,7 +757,7 @@ function relicPages(ctx) {
       ? cut(sourceSummary, 150)
       : cut(factMeta([setTypeText], CATALOG_TITLE['/relic'], name), 150);
     const body = detailBody(ctx, {
-      crumbs: crumbHtml([[ui('nav.home'), '/'], [CATALOG_TITLE['/relic'], '/relic'], [name, null]]),
+      crumbs: crumbHtml([[SITE_NAME, '/character'], [CATALOG_TITLE['/relic'], '/relic'], [name, null]]),
       h1: name,
       summary: sourceSummary ? esc(cut(sourceSummary, 200)) : '',
       facts: [
@@ -851,7 +778,7 @@ function relicPages(ctx) {
       title: `${name} - ${TITLE_TAIL}`,
       description,
       ld: ldDataPage(route, name, description,
-        [[ui('nav.home'), '/'], [CATALOG_TITLE['/relic'], '/relic'], [name, route]], ctx),
+        [[SITE_NAME, '/character'], [CATALOG_TITLE['/relic'], '/relic'], [name, route]], ctx),
       body,
     }));
   });
@@ -877,7 +804,7 @@ function monsterPages(ctx) {
     description: cut(summaryPlain, 150),
     ld: ldCollection('/monster', CATALOG_TITLE['/monster'], cut(summaryPlain, 150), items),
     body: catalogBody(ctx, {
-      crumbs: crumbHtml([[ui('nav.home'), '/'], [CATALOG_TITLE['/monster'], null]]),
+      crumbs: crumbHtml([[SITE_NAME, '/character'], [CATALOG_TITLE['/monster'], null]]),
       h1: CATALOG_TITLE['/monster'],
       summary: esc(summaryPlain),
       items,
@@ -928,7 +855,7 @@ function monsterPages(ctx) {
       })
       .join('');
     const body = detailBody(ctx, {
-      crumbs: crumbHtml([[ui('nav.home'), '/'], [CATALOG_TITLE['/monster'], '/monster'], [name, null]]),
+      crumbs: crumbHtml([[SITE_NAME, '/character'], [CATALOG_TITLE['/monster'], '/monster'], [name, null]]),
       h1: name,
       summary: sourceSummary ? esc(cut(sourceSummary, 200)) : '',
       facts,
@@ -945,7 +872,7 @@ function monsterPages(ctx) {
       title: `${name} - ${TITLE_TAIL}`,
       description,
       ld: ldDataPage(route, name, description,
-        [[ui('nav.home'), '/'], [CATALOG_TITLE['/monster'], '/monster'], [name, route]], ctx),
+        [[SITE_NAME, '/character'], [CATALOG_TITLE['/monster'], '/monster'], [name, route]], ctx),
       body,
     }));
   });
@@ -1045,7 +972,7 @@ function endgamePages(ctx) {
     description: cut(summaryPlain, 150),
     ld: ldCollection('/endgame', CATALOG_TITLE['/endgame'], cut(summaryPlain, 150), items),
     body: catalogBody(ctx, {
-      crumbs: crumbHtml([[ui('nav.home'), '/'], [CATALOG_TITLE['/endgame'], null]]),
+      crumbs: crumbHtml([[SITE_NAME, '/character'], [CATALOG_TITLE['/endgame'], null]]),
       h1: CATALOG_TITLE['/endgame'],
       summary: esc(summaryPlain),
       items,
@@ -1102,9 +1029,9 @@ function endgamePages(ctx) {
       title: `${mode.label} - ${TITLE_TAIL}`,
       description,
       ld: ldDataPage(route, mode.label, description,
-        [[ui('nav.home'), '/'], [CATALOG_TITLE['/endgame'], '/endgame'], [mode.label, route]], ctx),
+        [[SITE_NAME, '/character'], [CATALOG_TITLE['/endgame'], '/endgame'], [mode.label, route]], ctx),
       body: detailBody(ctx, {
-        crumbs: crumbHtml([[ui('nav.home'), '/'], [CATALOG_TITLE['/endgame'], '/endgame'], [mode.label, null]]),
+        crumbs: crumbHtml([[SITE_NAME, '/character'], [CATALOG_TITLE['/endgame'], '/endgame'], [mode.label, null]]),
         h1: mode.label,
         summary: '',
         facts: [
@@ -1163,7 +1090,7 @@ function endgamePages(ctx) {
         name,
       ), 150);
       const body = detailBody(ctx, {
-        crumbs: crumbHtml([[ui('nav.home'), '/'], [CATALOG_TITLE['/endgame'], '/endgame'], [name, null]]),
+        crumbs: crumbHtml([[SITE_NAME, '/character'], [CATALOG_TITLE['/endgame'], '/endgame'], [name, null]]),
         h1: name,
         summary: '',
         facts: [
@@ -1195,7 +1122,7 @@ function endgamePages(ctx) {
         title: `${name} - ${mode.label} - ${TITLE_TAIL}`,
         description,
         ld: ldDataPage(route, name, description,
-          [[ui('nav.home'), '/'], [CATALOG_TITLE['/endgame'], '/endgame'], [name, route]], ctx),
+          [[SITE_NAME, '/character'], [CATALOG_TITLE['/endgame'], '/endgame'], [name, route]], ctx),
         body,
       }));
     }
@@ -1203,98 +1130,26 @@ function endgamePages(ctx) {
   return pages;
 }
 
-function currencyHubPages(ctx) {
-  const roleData = readJson('currency/role.json');
-  const traitData = readJson('currency/traits.json');
-  const seasonsData = readJson('currency/seasons.json');
-  const seasons = seasonsData.seasons || [];
-  const seasonId = seasonsData.current_season ?? roleData.season?.id ?? null;
-  const current = seasons.find((s) => s.id === seasonId) ?? null;
-  const roles = roleData.roles || [];
-  const traits = traitData.traits || [];
-  const listRoles = seasonId == null ? roles : roles.filter((r) => (r.season_ids || []).includes(seasonId));
-  const listTraits = seasonId == null ? traits : traits.filter((t) => t.season_id === seasonId);
-
-  const themeLabel = (key) => ({
-    camp: ui('cwHub.themeCamp'),
-    talent: ui('cwHub.themeTalent'),
-    division: ui('cwHub.themeDivision'),
-    encounter: ui('cwHub.themeEncounter'),
-    spotlight: ui('cwHub.themeSpotlight'),
-  }[key] || key);
-  const themeCount = (key, n) => {
-    if (key === 'camp') return ui('cwHub.themeCampUnit', { n });
-    if (key === 'division') return ui('cwHub.themeDivisionUnit', { n });
-    return ui('cwHub.themeCount', { n });
-  };
-  const seasonsList = seasons.map((s) => ({
-    name: s.name || ui('cwHub.seasonMark', { n: s.id }),
-    href: '/currency',
-    meta: s.id === seasonId ? esc(ui('cwHub.currentBadge')) : '',
-    desc: txtSafe(s.desc || '', null, 160),
-  }));
-
-  const sections = [];
-  const ldEntries = [];
-  if (seasonsList.length) {
-    sections.push({ title: ui('cwHub.timelineTitle'), html: linkList(seasonsList, true) });
-    ldEntries.push(...seasonsList);
-  }
-  if (current) {
-    const themeItems = (current.themes || []).map((theme) => ({
-      name: themeLabel(theme.key),
-      meta: esc(themeCount(theme.key, theme.count)),
-      desc: theme.names && theme.names.length ? txtSafe(theme.names.join(' · '), null, 200) : '',
-    }));
-    sections.push({
-      title: `${ui('cwHub.mastheadTitle')} · ${current.name}`,
-      html: current.desc ? `<p>${esc(current.desc)}</p>` : '',
-    });
-    if (themeItems.length) {
-      sections.push({ title: ui('cwHub.themeTitle'), html: linkList(themeItems, false) });
-    }
-  }
-  if (listRoles.length) {
-    const items = listRoles.map((r) => ({ name: cwRoleName(r), href: `/currency/role/${r.id}`, meta: esc(ui('snapshot.costLabel', { n: r.rarity })) }));
-    sections.push({ title: `${ui('catalog.character.title')}（${items.length}）`, html: linkList(items, true) + snapMore('/currency/role', ui('catalog.character.title')) });
-    ldEntries.push(...items);
-  }
-  if (listTraits.length) {
-    const items = listTraits.map((t) => ({ name: t.name, href: `/currency/trait/${t.id}`, meta: esc(cwCatLabel(t.cat)) }));
-    sections.push({ title: `${ui('nav.cwTrait')}（${items.length}）`, html: linkList(items, true) + snapMore('/currency/trait', ui('nav.cwTrait')) });
-    ldEntries.push(...items);
-  }
-  const summaryPlain = ui('snapshot.sum.cwHub', { site: GAME_NAME });
-  const title = `${ui('cwHub.mastheadTitle')} - ${TITLE_TAIL}`;
-  const body = catalogBody(ctx, {
-    crumbs: crumbHtml([[ui('nav.home'), '/'], [ui('catalog.currencyWar'), null]]),
-    h1: ui('cwHub.mastheadTitle'),
-    summary: esc(summaryPlain),
-    items: [],
-    sections: sections.length ? sections : [{ title: ui('cwHub.noSeason'), html: '<p></p>' }],
-  });
-  return [makePage('currency-hub', {
-    route: '/currency',
-    title,
-    description: cut(summaryPlain, 150),
-    ld: ldCollection('/currency', ui('cwHub.mastheadTitle'), cut(summaryPlain, 150), ldEntries),
-    body,
-  })];
+function currentCurrencyEntries(file, key) {
+  const data = readJson(`currency/${file}.json`);
+  const season = data.season?.id;
+  if (!Number.isInteger(season)) fail(`currency/${file}.json 缺少当前赛季 ID`);
+  return data[key].filter((item) => Array.isArray(item.season_ids)
+    ? item.season_ids.includes(season)
+    : item.season_id === season);
 }
 
-function currencyRolePages(ctx) {
-  const roleData = readJson('currency/role.json');
-  const seasonId = roleData.season?.id ?? null;
-  const roles = roleData.roles || [];
-  const listRoles = seasonId == null ? roles : roles.filter((r) => (r.season_ids || []).includes(seasonId));
+function currencyRolePages(ctx, roles, traits) {
+  const traitIds = new Set(traits.map((t) => t.id));
+  const inSeason = (trait) => traitIds.has(trait.id);
   const links = roles.map((r) => ({ name: cwRoleName(r), href: `/currency/role/${r.id}` }));
   const chargeText = (r) => (r.charge_type || []).map((c) => cwChargeLabel(c)).join(' · ');
-  const summaryPlain = ui('snapshot.sum.cwRole', { site: GAME_NAME, n: listRoles.length });
-  const items = listRoles.map((r) => ({
+  const summaryPlain = ui('snapshot.sum.cwRole', { site: GAME_NAME, n: roles.length });
+  const items = roles.map((r) => ({
     name: cwRoleName(r),
     href: `/currency/role/${r.id}`,
     meta: [esc(ui('snapshot.costLabel', { n: r.rarity })), esc(cwFbLabel(r.front_back_type)), esc(chargeText(r))].filter(Boolean).join(' · '),
-    desc: txtSafe((r.traits || []).map((t) => t.name).filter(Boolean).join('、'), null, 200),
+    desc: txtSafe((r.traits || []).filter(inSeason).map((t) => t.name).filter(Boolean).join('、'), null, 200),
   }));
   const pages = [makePage('currency-role-list', {
     route: '/currency/role',
@@ -1302,26 +1157,28 @@ function currencyRolePages(ctx) {
     description: cut(summaryPlain, 150),
     ld: ldCollection('/currency/role', CATALOG_TITLE['/currency/role'], cut(summaryPlain, 150), items),
     body: catalogBody(ctx, {
-      crumbs: crumbHtml([[ui('nav.home'), '/'], [ui('catalog.currencyWar'), '/currency'], [CATALOG_TITLE['/currency/role'], null]]),
+      crumbs: crumbHtml([[SITE_NAME, '/character'], [CATALOG_TITLE['/currency/role'], null]]),
       h1: CATALOG_TITLE['/currency/role'],
       summary: esc(summaryPlain),
       items,
+      sections: [{ title: ui('catalog.currencyWar'), html: linkList(Object.keys(CATALOG_TITLE)
+        .filter((href) => href.startsWith('/currency/') && href !== '/currency/role')
+        .map((href) => ({ href, name: CATALOG_TITLE[href] }))) }],
     }),
   })];
 
   roles.forEach((entry, idx) => {
     const d = readJson(`currency/role/${entry.id}.json`);
     const name = cwRoleDetailName(entry, d.name);
-    const seasonLabel = cwSeasonLabel(d.season_ids);
-    const titleName = seasonLabel ? `${name} · ${seasonLabel}` : name;
     const route = `/currency/role/${entry.id}`;
     const starKeys = Object.keys(d.stars || {}).sort((a, b) => Number(a) - Number(b));
     const description = cut(factMeta(
       [`${d.rarity}费`, d.front_back_type ? (cwFbLabel(d.front_back_type)) : '', chargeText(d)],
       CATALOG_TITLE['/currency/role'],
-      titleName,
+      name,
     ), 150);
-    const traitHtml = (d.traits || []).map((tr) => {
+    const roleTraits = (d.traits || []).filter(inSeason);
+    const traitHtml = roleTraits.map((tr) => {
       const layerText = (tr.layers || [])
         .map((l) => {
           const props = [...(l.member_props || []), ...(l.all_props || [])]
@@ -1362,7 +1219,7 @@ function currencyRolePages(ctx) {
       })
       .join('');
     const body = detailBody(ctx, {
-      crumbs: crumbHtml([[ui('nav.home'), '/'], [ui('catalog.currencyWar'), '/currency'], [CATALOG_TITLE['/currency/role'], '/currency/role'], [name, null]]),
+      crumbs: crumbHtml([[SITE_NAME, '/character'], [CATALOG_TITLE['/currency/role'], '/currency/role'], [name, null]]),
       h1: name,
       summary: '',
       facts: [
@@ -1370,8 +1227,7 @@ function currencyRolePages(ctx) {
         ['定位', txt(cwFbLabel(d.front_back_type), null, 40)],
         [ui('catalog.filter.chargeType'), txt(chargeText(d), null, 80)],
         [ui('catalog.filter.expert'), d.is_expert ? '是' : '否'],
-        ['赛季', esc((d.season_ids || []).join(' / '))],
-        ['羁绊数', esc(String((d.traits || []).length))],
+        ['羁绊数', esc(String(roleTraits.length))],
         ['星魂数', esc(String((d.rank || []).length))],
       ],
       sections: [
@@ -1385,10 +1241,10 @@ function currencyRolePages(ctx) {
     });
     pages.push(makePage('currency-role-detail', {
       route,
-      title: `${titleName} - ${TITLE_TAIL}`,
+      title: `${name} - ${TITLE_TAIL}`,
       description,
       ld: ldDataPage(route, name, description,
-        [[ui('nav.home'), '/'], [ui('catalog.currencyWar'), '/currency'], [CATALOG_TITLE['/currency/role'], '/currency/role'], [name, route]], ctx),
+        [[SITE_NAME, '/character'], [CATALOG_TITLE['/currency/role'], '/currency/role'], [name, route]], ctx),
       body,
     }));
   });
@@ -1398,9 +1254,7 @@ function currencyRolePages(ctx) {
 function currencyListPages(ctx) {
   const pages = [];
 
-  const equipData = readJson('currency/equipment.json');
-  const equipSeason = equipData.season?.id ?? null;
-  const equip = (equipData.items || []).filter((e) => e.name && (equipSeason == null || (e.season_ids || []).includes(equipSeason)));
+  const equip = currentCurrencyEntries('equipment', 'items').filter((e) => e.name);
   const equipSummary = ui('snapshot.sum.cwItem', { site: GAME_NAME, n: equip.length });
   const equipItems = equip.map((e) => {
     const tags = (e.tags || []).map((t) => clean(t.desc)).filter(Boolean).join('、');
@@ -1418,16 +1272,14 @@ function currencyListPages(ctx) {
     description: cut(equipSummary, 150),
     ld: ldCollection('/currency/item', CATALOG_TITLE['/currency/item'], cut(equipSummary, 150), equipItems),
     body: catalogBody(ctx, {
-      crumbs: crumbHtml([[ui('nav.home'), '/'], [ui('catalog.currencyWar'), '/currency'], [CATALOG_TITLE['/currency/item'], null]]),
+      crumbs: crumbHtml([[ui('catalog.currencyWar'), '/currency/role'], [CATALOG_TITLE['/currency/item'], null]]),
       h1: CATALOG_TITLE['/currency/item'],
       summary: esc(equipSummary),
       items: equipItems,
     }),
   }));
 
-  const portalData = readJson('currency/portals.json');
-  const portalSeason = portalData.season?.id ?? null;
-  const portals = (portalData.portals || []).filter((p) => p.in_book && p.title && (portalSeason == null || p.season_id === portalSeason));
+  const portals = currentCurrencyEntries('portals', 'portals').filter((p) => p.in_book && p.title);
   const portalSummary = ui('snapshot.sum.cwPortal', { site: GAME_NAME, n: portals.length });
   const portalItems = portals.map((p) => ({ name: p.title, href: null, meta: esc(ui('nav.cwPortal')), desc: txtSafe(p.desc, p.params, 400, hasParamSemantics(p)) }));
   pages.push(makePage('currency-portal-list', {
@@ -1436,16 +1288,14 @@ function currencyListPages(ctx) {
     description: cut(portalSummary, 150),
     ld: ldCollection('/currency/buff', CATALOG_TITLE['/currency/buff'], cut(portalSummary, 150), portalItems),
     body: catalogBody(ctx, {
-      crumbs: crumbHtml([[ui('nav.home'), '/'], [ui('catalog.currencyWar'), '/currency'], [CATALOG_TITLE['/currency/buff'], null]]),
+      crumbs: crumbHtml([[ui('catalog.currencyWar'), '/currency/role'], [CATALOG_TITLE['/currency/buff'], null]]),
       h1: CATALOG_TITLE['/currency/buff'],
       summary: esc(portalSummary),
       items: portalItems,
     }),
   }));
 
-  const augData = readJson('currency/augments.json');
-  const augSeason = augData.season?.id ?? null;
-  const augments = (augData.augments || []).filter((a) => a.name && (augSeason == null || a.season_id === augSeason));
+  const augments = currentCurrencyEntries('augments', 'augments').filter((a) => a.name);
   const augSummary = ui('snapshot.sum.cwAugment', { site: GAME_NAME, n: augments.length });
   const augItems = augments.map((a) => ({
     name: a.name,
@@ -1459,7 +1309,7 @@ function currencyListPages(ctx) {
     description: cut(augSummary, 150),
     ld: ldCollection('/currency/augment', CATALOG_TITLE['/currency/augment'], cut(augSummary, 150), augItems),
     body: catalogBody(ctx, {
-      crumbs: crumbHtml([[ui('nav.home'), '/'], [ui('catalog.currencyWar'), '/currency'], [CATALOG_TITLE['/currency/augment'], null]]),
+      crumbs: crumbHtml([[ui('catalog.currencyWar'), '/currency/role'], [CATALOG_TITLE['/currency/augment'], null]]),
       h1: CATALOG_TITLE['/currency/augment'],
       summary: esc(augSummary),
       items: augItems,
@@ -1469,15 +1319,10 @@ function currencyListPages(ctx) {
   return pages;
 }
 
-function currencyTraitPages(ctx) {
-  const traitData = readJson('currency/traits.json');
-  const seasonId = traitData.season?.id ?? null;
-  const traits = traitData.traits || [];
-  const listTraits = seasonId == null ? traits : traits.filter((t) => t.season_id === seasonId);
-  const roles = readJson('currency/role.json').roles || [];
+function currencyTraitPages(ctx, roles, traits) {
   const links = traits.map((t) => ({ name: t.name, href: `/currency/trait/${t.id}` }));
-  const summaryPlain = ui('snapshot.cwTraitSummary', { site: GAME_NAME, n: listTraits.length });
-  const items = listTraits.map((t) => ({
+  const summaryPlain = ui('snapshot.cwTraitSummary', { site: GAME_NAME, n: traits.length });
+  const items = traits.map((t) => ({
     name: t.name,
     href: `/currency/trait/${t.id}`,
     meta: [esc(cwCatLabel(t.cat)), esc(ui('egm.value.floors', { n: (t.layers || []).length }))].filter(Boolean).join(' · '),
@@ -1489,7 +1334,7 @@ function currencyTraitPages(ctx) {
     description: cut(summaryPlain, 150),
     ld: ldCollection('/currency/trait', CATALOG_TITLE['/currency/trait'], cut(summaryPlain, 150), items),
     body: catalogBody(ctx, {
-      crumbs: crumbHtml([[ui('nav.home'), '/'], [ui('catalog.currencyWar'), '/currency'], [CATALOG_TITLE['/currency/trait'], null]]),
+      crumbs: crumbHtml([[ui('catalog.currencyWar'), '/currency/role'], [CATALOG_TITLE['/currency/trait'], null]]),
       h1: CATALOG_TITLE['/currency/trait'],
       summary: esc(summaryPlain),
       items,
@@ -1498,8 +1343,6 @@ function currencyTraitPages(ctx) {
 
   traits.forEach((entry, idx) => {
     const name = clean(entry.name) || `#${entry.id}`;
-    const seasonLabel = cwSeasonLabel(entry.season_id);
-    const titleName = seasonLabel ? `${name} · ${seasonLabel}` : name;
     const route = `/currency/trait/${entry.id}`;
     const members = roles.filter((r) => (r.trait_list || []).includes(Number(entry.id)));
     const sourceSummary = plain(entry.simple_desc, entry.base_params) || plain(entry.desc, entry.base_params);
@@ -1529,7 +1372,7 @@ function currencyTraitPages(ctx) {
       .map((text) => `<li><p>${text}</p></li>`)
       .join('');
     const body = detailBody(ctx, {
-      crumbs: crumbHtml([[ui('nav.home'), '/'], [ui('catalog.currencyWar'), '/currency'], [CATALOG_TITLE['/currency/trait'], '/currency/trait'], [name, null]]),
+      crumbs: crumbHtml([[ui('catalog.currencyWar'), '/currency/role'], [CATALOG_TITLE['/currency/trait'], '/currency/trait'], [name, null]]),
       h1: name,
       summary: sourceSummary ? esc(cut(sourceSummary, 200)) : '',
       facts: [
@@ -1537,7 +1380,6 @@ function currencyTraitPages(ctx) {
         ['激活方式', txt(entry.activation_type, null, 60)],
         [astro ? '档位数' : '层级数', esc(String((entry.layers || []).length))],
         ['成员数', esc(String(members.length))],
-        ['所属赛季', entry.season_id != null ? esc(String(entry.season_id)) : ''],
       ],
       sections: [
         { title: ui('ctrait.sec.effect'), html: clean(entry.desc) ? `<p>${txt(entry.desc, entry.base_params, SNAPSHOT_TEXT_LIMIT_DETAIL)}</p>` : '' },
@@ -1556,10 +1398,10 @@ function currencyTraitPages(ctx) {
     });
     pages.push(makePage('currency-trait-detail', {
       route,
-      title: `${titleName} - ${TITLE_TAIL}`,
+      title: `${name} - ${TITLE_TAIL}`,
       description,
       ld: ldDataPage(route, name, description,
-        [[ui('nav.home'), '/'], [ui('catalog.currencyWar'), '/currency'], [CATALOG_TITLE['/currency/trait'], '/currency/trait'], [name, route]], ctx),
+        [[ui('catalog.currencyWar'), '/currency/role'], [CATALOG_TITLE['/currency/trait'], '/currency/trait'], [name, route]], ctx),
       body,
     }));
   });
@@ -1573,17 +1415,17 @@ function pctText(v) {
 }
 
 function buildPages(ctx) {
+  const roles = currentCurrencyEntries('role', 'roles');
+  const traits = currentCurrencyEntries('traits', 'traits');
   return [
-    ...homePages(ctx),
     ...characterPages(ctx),
     ...lightconePages(ctx),
     ...relicPages(ctx),
     ...monsterPages(ctx),
     ...endgamePages(ctx),
-    ...currencyHubPages(ctx),
-    ...currencyRolePages(ctx),
+    ...currencyRolePages(ctx, roles, traits),
     ...currencyListPages(ctx),
-    ...currencyTraitPages(ctx),
+    ...currencyTraitPages(ctx, roles, traits),
   ];
 }
 
@@ -1604,17 +1446,17 @@ function main() {
   writeFileSync(SHELL_FILE, withShellNoindex(template));
 
   let bytes = 0;
-  let homeHtml = null;
+  let entryHtml = null;
   for (const page of pages) {
     const out = join(PRERENDER_DIR, snapshotFile(page.route));
     mkdirSync(dirname(out), { recursive: true });
     const html = renderSnapshot(template, page);
     writeFileSync(out, html);
     bytes += Buffer.byteLength(html);
-    if (page.route === '/') homeHtml = html;
+    if (page.route === '/character') entryHtml = html;
   }
-  if (homeHtml == null) fail('未构建 route="/" 的 home 页面，无法覆盖 dist/index.html');
-  writeFileSync(TEMPLATE_FILE, homeHtml);
+  if (entryHtml == null) fail('未构建 角色图鉴，无法覆盖 dist/index.html');
+  writeFileSync(TEMPLATE_FILE, entryHtml);
   const sitemap = renderSitemap(ctx, pages);
   writeFileSync(SITEMAP_FILE, sitemap);
   bytes += Buffer.byteLength(sitemap);
@@ -1626,7 +1468,7 @@ function main() {
     console.log(`  ${family}: ${count}`);
   }
   console.log(`[OK] ${SHELL_FILE}（纯 shell，非快照，已跳过注入）`);
-  console.log(`[OK] ${TEMPLATE_FILE} = home 快照（与 prerender/home.html 字节一致，供路由 / 直接命中）`);
+  console.log(`[OK] ${TEMPLATE_FILE} = 角色图鉴快照（与 prerender/character.html 字节一致）`);
   console.log(`[OK] ${SITEMAP_FILE}（${pages.length} <loc>，origin=${SITE_ORIGIN}）`);
 
   const fileCount = countFiles(PRERENDER_DIR);

@@ -1,4 +1,5 @@
 import { test, expect, type Page } from '@playwright/test';
+import { rolePath } from './routes.shared';
 import { readFileSync } from 'node:fs';
 import { collectConsoleIssues, expectNoUnknownOverflow, waitForCatalogCards } from './helpers';
 
@@ -9,7 +10,6 @@ interface GuardRoute {
 }
 
 const ROUTES: GuardRoute[] = [
-  { path: '/', roots: ['#nk-home-app', '.nk-hub-masthead__title', '.nk-home__version'] },
   { path: '/character', roots: ['#nk-catalog-app', '.nk-cat-search'], catalog: true },
   { path: '/character/1001', roots: ['.nk-hero--char', '.nk-hero__archive'] },
   { path: '/endgame', roots: ['#nk-catalog-app', '.nk-cat-search'], catalog: true },
@@ -17,8 +17,8 @@ const ROUTES: GuardRoute[] = [
   { path: '/endgame/story', roots: ['.nk-egm__hero', '.nk-egm__rule'] },
   { path: '/endgame/boss', roots: ['.nk-egm__hero', '.nk-egm__rule'] },
   { path: '/endgame/peak', roots: ['.nk-egm__hero', '.nk-egm__rule'] },
-  { path: '/currency', roots: ['.nk-hub-masthead__title', '.nk-cwsc-act__title'] },
-  { path: '/currency/role/1001', roots: ['.nk-crole-hero__name', '.nk-crole-bar'] },
+  { path: '/currency/role', roots: ['#nk-catalog-app', '.nk-crole-grid'], catalog: true },
+  { path: rolePath, roots: ['.nk-crole-hero__name', '.nk-crole-bar'] },
   { path: '/settings', roots: ['#accent-title', '.ui-sidebar'] },
   { path: '/endgame/boss/3020', roots: ['.nk-egd-tabs', '.nk-egd-board'] },
   { path: '/endgame/peak/9', roots: ['#egd-level-tabs', '.nk-egd-peak'] },
@@ -39,7 +39,7 @@ async function guardRoute(page: Page, route: GuardRoute): Promise<string[]> {
   };
 
   try {
-    if (route.path === '/currency/role/1001') {
+    if (route.path === rolePath) {
       await page.route('**/data/cn/currency/prop_icons.json*', (r) =>
         r.fulfill({
           contentType: 'application/json',

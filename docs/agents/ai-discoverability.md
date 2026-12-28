@@ -3,7 +3,7 @@
 > 事实依据（检索结论 + 证据强度；**外部快照、含检索日期、会过期**）见 [docs/audit/AI检索入口事实清单.md](../audit/AI检索入口事实清单.md)；本站据此踩过的坑与判据见 [docs/memory/ai-visibility.md](../memory/ai-visibility.md)。
 > 本文是**实现契约**：产物路径、路由覆盖、生成规则、守卫断言。改动本文件即改动生成器与守卫的接口，三者必须同步。
 
-[静态路由清单](../../tools/indexable-routes.json)登记首页、目录和玩法枢纽。[快照路径模块](../../tools/snapshot-routes.mjs)映射无前缀路径与文件名，详情 ID 来自中文数据。
+[静态路由清单](../../tools/indexable-routes.json)登记目录和玩法枢纽。[快照路径模块](../../tools/snapshot-routes.mjs)映射无前缀路径与文件名，详情 ID 来自中文数据。
 
 新增可索引静态页时，在清单登记路径，补齐 Vue 路由、页面生成和 `vercel.json` 中的中文 rewrite。[路由测试](../../src/app/router/__tests__/registry.test.ts)双向比对清单和 Vue 公开静态路由（含枚举型玩法路由）。生成器从快照生成 sitemap。
 
@@ -45,7 +45,7 @@ llms.txt **不是收录杠杆**（Google 明文忽略它，依据见 [AI检索�
 **Vercel 投递模型（2026-09 线上实测，决定产物布局）**：Vercel **先命中文件系统、再走 rewrites**。因此：
 - 有对应静态文件的路由（`/robots.txt`、`/prerender/x.html`）直接被文件服务，rewrite 不参与；
 - 无文件的路由（`/character/1308`）才落到 rewrite → 投递 `prerender/character/1308.html`；
-- **`/` 会命中 `dist/index.html`，`{"source":"/"}` 的 rewrite 永不生效** → 因此 home 快照**必须同时写入 `dist/index.html`**（与 `prerender/home.html` 字节一致），而把**纯 SPA 外壳**放到 `dist/prerender/_shell.html`（下划线前缀 = 非快照，守卫跳过；`/prerender/` 已在 robots 里 Disallow），catch-all rewrite 指向它。
+- `/`、`/currency` 和旧路径 `/currency/seasons` 永久重定向至各模式角色图鉴，不单独收录。静态文件入口 `dist/index.html` 与 `prerender/character.html` 字节一致，未收录路由回退到 `dist/prerender/_shell.html`。
 - rewrite 目标缺文件时**回落到 catch-all**（实测 `/character/99999`、`/endgame/boss/3022` 返回 SPA 外壳而非 404）——未发布/不存在实体的 URL 行为与改造前一致，无回归。
 - **尾斜杠变体由 `trailingSlash: false` 收口**：Vercel **只在显式设置**该项时才生成归一化路由（`@vercel/routing-utils` 的 `convertTrailingSlash`：未设置时一条都不生成），故此前 `/character/1308/`、`/en/`、`/character/` 这类带尾斜杠的写法会绕过全部 rewrite 落到 catch-all，拿到 200 空壳（与规范 URL 并存的重复页）。该路由在 routes 数组里排在 `handle: filesystem` **之前**，故置 `false` 后这些变体先被 308 到无斜杠规范 URL；`/` 不受影响（归一化正则 `^/(.*)/$` 不匹配单斜杠）。
 - **未登记路径返回 200 空壳（soft 404）是有意保留的既有语义，不得改成 404**：catch-all 是 `/settings`、`/maze` 这类客户端路由唯一的投递通道（外壳必须以 200 到达浏览器，Router 才能接手）；要改成真 404 就得把客户端路由逐条显式化并另出 `404.html`。判据与理由见 [docs/memory/ai-visibility.md](../memory/ai-visibility.md)。
@@ -57,7 +57,6 @@ llms.txt **不是收录杠杆**（Google 明文忽略它，依据见 [AI检索�
 
 | 路由 | 快照文件 | 数据源（`public/data/cn/` 下） | 详情条目 |
 | --- | --- | --- | --- |
-| `/` | `prerender/home.html` | version.json + characters/light_cones/relics | 版本入册页：本版本新增条目清单（判据同 ADR 0019，形态见 ADR 0063） |
 | `/character` | `prerender/character.html` | characters.json | 全量（开拓者性别变体**不**按 localStorage 设置过滤——设置态非构建期事实，URL 与内容均真实） |
 | `/character/:id` | `prerender/character/{id}.html` | characters/{id}.json | 同列表 id 集 |
 | `/lightcone` | `prerender/lightcone.html` | light_cones.json | 列表内有名称的条目 |
@@ -69,14 +68,13 @@ llms.txt **不是收录杠杆**（Google 明文忽略它，依据见 [AI检索�
 | `/endgame` | `prerender/endgame.html` | maze*.catalog.json（四模式） | 四模式赛季并集 |
 | `/endgame/{mode}` | `prerender/endgame/{mode}.html` | endgame_guide.json + maze*.catalog.json | 四模式各 1 页（玩法页；正则白名单，`/endgame/xyz` 落 404） |
 | `/endgame/:mode/:id` | `prerender/endgame/{mode}/{id}.html` | maze.catalog / maze_extra.catalog / maze_boss.catalog / maze_peak.catalog | 按 mode 取表，且**仅 `zh` 非空白者**（`endgame.ts:190`；未发布占位行如 boss 3022 不产快照、不入 sitemap，线上落 404） |
-| `/currency` | `prerender/currency.html` | currency/role.json 等 5 表 | 枢纽 |
-| `/currency/role` | `prerender/currency/role.html` | currency/role.json | 列表长度 |
-| `/currency/role/:id` | `prerender/currency/role/{id}.html` | currency/role/{id}.json | 与 role.json 列表 id 集一致 |
-| `/currency/item` | `prerender/currency/item.html` | currency/equipment.json | 列表长度 |
-| `/currency/buff` | `prerender/currency/buff.html` | currency/portals.json | 仅 `in_book` 为真者（`currency-portal.ts:30`） |
-| `/currency/augment` | `prerender/currency/augment.html` | currency/augments.json | 列表长度 |
-| `/currency/trait` | `prerender/currency/trait.html` | currency/traits.json | 列表长度 |
-| `/currency/trait/:id` | `prerender/currency/trait/{id}.html` | currency/traits.json 条目 | 列表 id 集 |
+| `/currency/role` | `prerender/currency/role.html` | currency/role.json | 仅当季条目 |
+| `/currency/role/:id` | `prerender/currency/role/{id}.html` | currency/role/{id}.json | 仅当季条目 |
+| `/currency/item` | `prerender/currency/item.html` | currency/equipment.json | 仅当季条目 |
+| `/currency/buff` | `prerender/currency/buff.html` | currency/portals.json | 当季且 `in_book` 为真 |
+| `/currency/augment` | `prerender/currency/augment.html` | currency/augments.json | 仅当季条目 |
+| `/currency/trait` | `prerender/currency/trait.html` | currency/traits.json | 仅当季条目 |
+| `/currency/trait/:id` | `prerender/currency/trait/{id}.html` | currency/traits.json 条目 | 仅当季条目 |
 
 **不生成**：`/settings`、`/currency/settings`、`/debug`（无内容页）；旧路径重定向（`/maze` 等）由前端路由处理。
 
@@ -99,10 +97,9 @@ llms.txt **不是收录杠杆**（Google 明文忽略它，依据见 [AI检索�
 - **参数展开保真**：描述文本必须按前端 `fmtDesc`/`fmtVal` 口径展开（数值、`%` 保留、`null`→`?`）。**若源数据缺参数导致无法完整展开（可见文本残留 `#N[...]` 标记），该字段不得进入快照**——前端卡片本就不渲染该字段（如光锥目录卡片只渲染 `skill_name`）、或渲染成 `?` 残句，两者都是噪声。缺参数的实体因此少一段（**不**影响条目集合与 sitemap）。
 - **上游数据例外**：源文本里的字面 `#NN` 编号、转换器未解析的合并标记（如物品名里的 `{TEXTJOIN#61}`）与应用显示一致，属上游/转换器域，**原样保留并单独立项**，不在本域修。
 - 目录页必须含：`<h1>{路由 meta.title}</h1>`、条目清单（每条 `<a href="/…">名称</a>` + 属性摘要；无详情路由的条目输出名称 + 描述文本），`数据最后更新`。
-- **正文不得出现空列表**：`<ul class="nk-snapshot__list"></ul>` 这类空壳在语法层无法与「条目静默漏光」区分，守卫显式禁止——因此 `catalogBody()` 对空 `items` 不落 `<ul>`（分组目录页与首页把条目放进 `sections`）。
+- **正文不得出现空列表**：`<ul class="nk-snapshot__list"></ul>` 这类空壳在语法层无法与「条目静默漏光」区分，守卫显式禁止——因此 `catalogBody()` 对空 `items` 不落 `<ul>`（分组目录页把条目放进 `sections`）。
 - **页脚日期必须是机器可读的 `<time>`**：`数据最后更新：<time datetime="{version.json.synced_at}">{synced_at}</time>`。只写可见文本等于「这页没有日期」——抽取器与搜索侧只能读结构化日期。
-- **目录条目稳定标记（守卫依赖）**：**收录条目清单**里每个条目必须渲染为 `<li class="nk-snapshot__entry">…</li>`——包括与数据一一对应的目录页条目清单，以及枢纽页（`/` 版本上新三分区、`/currency` 本赛季分区）的收录条目。该类名**禁止**用于详情页的导航性列表（同图鉴/同模式内链、「羁绊成员」等）。守卫按此标记逐目录计数并断言 = 应用可见条目数——否则「生成器静默漏条目」（例如 map 中途异常、上限误用）无法被任何断言察觉；枢纽页则断言 ≥1（新版本必定有新条目，判据失效会让枢纽页静默空态，必须拦住）。
-- **枢纽页分区级列表入口**：`/` 与 `/currency` 的每个分区在快照里额外输出一条 `查看全部{X}` 内链（`<p class="nk-snapshot__more">`，目标 = 该分区对应图鉴页：`/character` `/lightcone` `/relic` / `/currency/role` `/currency/trait`），与应用分区头右端的分区入口（首页 `.nk-home__all`、货币战争 `.nk-hub-release__all`）**同源同目标**（同一份 `listHref`）。措辞属页面级 chrome（页面写「全部角色」、快照写「查看全部角色」），按 §粒度规则允许不同；该 `<p>` **不使用** `nk-snapshot__entry`（它不是收录条目）。
+- **目录条目稳定标记**：目录的收录条目使用 `li.nk-snapshot__entry`，详情内链与分区导航禁用此标记。
 - 文本处理：数据里的游戏标记（`<color=…>`、`<unbreak>`、`<u>`、`\n`）必须剥成纯文本或安全 HTML；**所有数据派生文本必须 HTML 转义**（与前端 `escHtml()` 同纪律）。守卫断言可见文本中不残留 `<color=` / `<unbreak>` / `\n`。
 - 单实体文本上限 `SNAPSHOT_TEXT_LIMIT = 4000` 字符（目录条目）/`20000`（详情页），超出截断并加 `…`——防止 `maze.json`（2.9MB）等把 dist 撑爆。截断是有意取舍，不得静默改成全量。
 
@@ -110,7 +107,7 @@ llms.txt **不是收录杠杆**（Google 明文忽略它，依据见 [AI检索�
 
 每页一个 `<script type="application/ld+json">`，`JSON.parse` 必须成功（守卫断言）：
 
-- **每种页面类型都必须带 `dateModified`**（取值 = `version.json.synced_at`，与 sitemap `<lastmod>` 同源）：`CollectionPage`（首页 / 各目录页 / 枢纽页，`ldCollection`）、数据条目页（`ldDataPage`）、角色详情页（`ldCharacter` 的 `WebPage` 节点）三类齐全。缺它的那批页面（曾恰好是首页 + 全部目录枢纽 + 98 个角色详情）等于对机器「没有发布时间」，而 JSON 完全合法、任何解析类断言都查不出来。`ldCollection` 的取值走模块级 `SNAPSHOT_SYNCED_AT`（十余处调用点都不带 `ctx`，而该值与语言无关）。
+- **每种页面类型都必须带 `dateModified`**（取值 = `version.json.synced_at`，与 sitemap `<lastmod>` 同源）：`CollectionPage`（各目录页 / 枢纽页，`ldCollection`）、数据条目页（`ldDataPage`）、角色详情页（`ldCharacter` 的 `WebPage` 节点）三类齐全。缺它的那批页面（曾恰好是首页 + 全部目录枢纽 + 98 个角色详情）等于对机器「没有发布时间」，而 JSON 完全合法、任何解析类断言都查不出来。`ldCollection` 的取值走模块级 `SNAPSHOT_SYNCED_AT`（十余处调用点都不带 `ctx`，而该值与语言无关）。
 
 - 目录页：`CollectionPage`（`name`/`url`/`inLanguage`/`isPartOf: WebSite`）+ `ItemList`（有详情路由的条目给 `url`）。
 - 角色详情页：`WebPage` + `mainEntity` = `Person`（`@id` 供页面内引用；游戏属性走 `Person.characterAttribute`）。
@@ -130,7 +127,7 @@ llms.txt **不是收录杠杆**（Google 明文忽略它，依据见 [AI检索�
 
 origin 迁至自有域名 `myhsr.wiki` 后 DNS 归站方控制：GSC 应为 `myhsr.wiki` 建 **网域** 资源（DNS TXT 验证，一次覆盖全部协议与子域）；旧 `myhsr.vercel.app` 前缀资源仅余历史数据，新域收录必须走新资源。**三个验证资产分属三条通道，都必须常驻**（token 与 HTML 文件属生成它们的 Google 账号、与域名无关，URL 前缀资源可复用），GSC 会周期性复验，删任一即失去对应资源的数据：
 
-1. `index.html` 的 `<meta name="google-site-verification" content="5PSScRDejeMnyjRVQTH2t05GY4tmJ2oG3-JMqQZL_cs" />`（随 shell 模板进入全部快照；首页由 `dist/index.html` 直接投递，GSC 抓首页即读到）；
+1. `index.html` 的 `<meta name="google-site-verification" content="5PSScRDejeMnyjRVQTH2t05GY4tmJ2oG3-JMqQZL_cs" />`（随 shell 模板进入全部快照；入口重定向目标也保留验证标签）；
 2. `public/google0415a67deffb7705.html`，内容为 `google-site-verification: google0415a67deffb7705.html`（GSC 推荐/默认自动尝试的方式；文件在 dist 根，文件系统优先命中，不受 catch-all 影响）；
 3. 网域资源的 DNS TXT：主机记录 `@`、类型 `TXT`、值 `google-site-verification=3VzU4GhUPzJQ9E26YsxS0luwxU-zfIZpREBvcHgjXNI`、TTL 600。该记录**不在仓库里**：`myhsr.wiki` 的权威 NS 是 `ns1/ns2.nameslink.com`，只在 NamesLink 控制台（域名管理 → 我的域名 → myhsr.wiki → 解析）维护，保存需安全邮箱 MFA 验证码；仓库任何改动都不会同步它，只能靠本清单留档。
 
@@ -141,13 +138,13 @@ origin 迁至自有域名 `myhsr.wiki` 后 DNS 归站方控制：GSC 应为 `myh
 Vercel 项目的 Domains 里**同时保留** `myhsr.wiki` 与 `myhsr.vercel.app`，两者都是 `Connect to an environment → Production`（直接服务、不做跳转），只有 `www.myhsr.wiki` 是 `308 → 根域`。`myhsr.vercel.app` 的存在理由是**域名到期兜底**：DNS 随域名一起失效时，旧 `.vercel.app` 域不依赖那条 A 记录，站仍可访问。
 
 - **不要顺手移除 `myhsr.vercel.app`**：它是唯一在域名失效后仍可用的入口，删掉就无法兜底；它与「域名到期后该改哪里」耦合，属于删了不报错、只在事故当天才发现的那类损失。
-- **双主机不算重复内容**：canonical / `og:url` / JSON-LD 的 URL 全部是**绝对**地址、指向 `SITE_ORIGIN`，故 `myhsr.vercel.app` 上抓到的每一页都自报正式地址为 `myhsr.wiki`。根路由也一样——`dist/index.html` 本身就是 home 快照（与 `prerender/home.html` 字节一致），不存在「相对 canonical 自指」的缺口；守卫第 3 组对每份快照断言 canonical 同源存在，写错即构建失败。
+- **双主机不算重复内容**：canonical / `og:url` / JSON-LD 的 URL 全部是**绝对**地址、指向 `SITE_ORIGIN`，故 `myhsr.vercel.app` 上抓到的每一页都自报正式地址为 `myhsr.wiki`。根路由也一样——`dist/index.html` 本身就是 角色图鉴快照（与 `prerender/character.html` 字节一致），不存在「相对 canonical 自指」的缺口；守卫第 3 组对每份快照断言 canonical 同源存在，写错即构建失败。
 - **域名到期要切兜底**：改 `tools/gen-ai-endpoints.mjs` 的 `SITE_ORIGIN` 常量 + `index.html` 的 `<meta name="google-site-verification">` 与 `og:image` 两行 + `public/robots.txt` 的 `Sitemap` 行，重新部署；GSC 侧需按新域重建资源或另配验证。origin 在本站是**代码常量**（不是环境变量），所以切换是一次提交，不是改后台。
 - 反向配置会出真故障：根域若被设成 `308 → www`，sitemap 里每条 URL 都落在重定向链上，GSC 判「不允许的网址」（2026-10 在另一站实测到该形态）。
 
 ## 6. 守卫：`tools/check-ai-endpoints.mjs`
 
-构建后运行（`pnpm build` 末步），失败即构建失败。守卫按 **7 组**汇总（`N/7`：1 入口文件 / 2 sitemap / 3 快照正文 / 4 覆盖率 / 5 条目级覆盖率 / 6 外壳与首页 / 7 汇总），下表 1–5 与分组**不是一一对应**——新增断言一律标注其实际组号。断言：
+构建后运行（`pnpm build` 末步），失败即构建失败。守卫按 **7 组**汇总（`N/7`：1 入口文件 / 2 sitemap / 3 快照正文 / 4 覆盖率 / 5 条目级覆盖率 / 6 外壳与默认入口 / 7 汇总），下表 1–5 与分组**不是一一对应**——新增断言一律标注其实际组号。断言：
 
 1. `public/robots.txt` 存在、含上表 5 个 UA 组、`Disallow: /prerender/`、`Sitemap:` 与生成器 `SITE_ORIGIN` 同源；`dist/llms.txt` 存在、有 H1、不含 HTML 标签、其中每个绝对 URL 与 `SITE_ORIGIN` 同源（**不断言清单内容**——入口清单会随目录页增减漂移，写进守卫即第二事实源）。
 2. `dist/sitemap.xml` 为合法 URL set，`<loc>` 全为绝对 URL 且同源，无重复，URL 数 = 快照数 + 0（快照与 sitemap 一一对应），单文件未超 50,000。
@@ -155,7 +152,7 @@ Vercel 项目的 Domains 里**同时保留** `myhsr.wiki` 与 `myhsr.vercel.app`
    - JSON-LD 的站内 URL 应命中现有中文页面。
    - **社交卡片与语言标注**：每页必须有 `og:image`（同源）与 `twitter:card=summary_large_image`；`og:locale` 必须等于 `<html lang>` 的下划线形；JSON-LD 的 `inLanguage` 必须等于 `<html lang>`；`prerender/_shell.html` 的静态 `og:image` 必须与 `SITE_ORIGIN` 同源；`og:image` 指向的**文件本身**必须存在且为 PNG、尺寸与 `og:image:width/height` 声明一致（只断言标签不断言文件，删掉图就是线上空卡片）。这些断言都做过「故意弄坏它」的反向验证。
    - 另：**`currency/item.html`（CW 装备）与 `currency/augment.html`（CW 投资策略）的可见文本不得含裸 `#N`**——该族数据条目携带 `params` 语义（见 §3），裸 `#N` 即占位符；**裸形态无法全局区分字面与占位符**（角色/成就/物品里的「天才俱乐部#81号会员」是上游字面，必须保留），故按页点名而非全局正则。**该断言只扫实体解码后的可见文本**（`html, body { background:#121214 }` 这类 shell 模板色值只出现在注释 / `<style>` / 内联属性里，按原始面断言会永久红）；原始面扫描须先剥 HTML 注释。**已知覆盖边界**：裸 `#N` 断言只点名上列两页——生成器侧已按「条目是否携带 `params`/`base_params`/`param_list`」通用判定（`hasParamSemantics`），若未来在**其它** params 语义族（如 `/currency/buff`）发现泄漏，须把该页加入点名表并复跑守卫。
-4. **覆盖率（文件级 + 条目级）**：① 每族生成文件数 = §2 表内**应用可见**条目数；② 与数据一一对应的目录页，快照内 `<li class="nk-snapshot__entry">` 计数 = 同一可见条目数（防「静默漏条目」——生成器 map 中途异常/上限误用不会被文件数断言发现）；③ `/`、`/currency` 枢纽页断言条目数 ≥1（新版本必定有新条目；`release_version` / 赛季代际判据失效导致的静默空态必须拦住）。期望一律从数据 + 应用可见性判据**实时统计**，禁止写死数字。**新增（P0 批次；组号 = 守卫生成的 `N/7` 汇总行，本表 1–5 与分组不是一一对应）**：④ 全站快照不得出现空 `<ul class="nk-snapshot__list"></ul>`（**第 5 组**）。
+4. **覆盖率（文件级 + 条目级）**：① 每族生成文件数 = §2 表内**应用可见**条目数；② 与数据一一对应的目录页，快照内 `<li class="nk-snapshot__entry">` 计数 = 同一可见条目数（防「静默漏条目」——生成器 map 中途异常/上限误用不会被文件数断言发现）；③ 货币战争详情 ID 集仅含当季条目。期望一律从数据 + 应用可见性判据**实时统计**，禁止写死数字。**新增（P0 批次；组号 = 守卫生成的 `N/7` 汇总行，本表 1–5 与分组不是一一对应）**：④ 全站快照不得出现空 `<ul class="nk-snapshot__list"></ul>`（**第 5 组**）。
 5. 汇总一行 `[PASS] …`/`[FAIL] …`，非零退出即失败。
 
 ## 7. 验证边界

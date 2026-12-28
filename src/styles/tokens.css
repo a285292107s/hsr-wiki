@@ -322,7 +322,6 @@
   color: var(--text-bright);
 }
 .ui-sidebar-brand__mark { display: flex; color: var(--metric-val); }
-.ui-sidebar-brand__home { display: none; }
 .ui-sidebar-brand svg { inline-size: 24px; block-size: 24px; }
 .ui-sidebar-brand[aria-current='page'] { color: var(--metric-val); }
 .ui-sidebar-brand__text { font-size: var(--nk-fs-5); font-weight: 700; white-space: nowrap; }
@@ -427,8 +426,7 @@
     overflow-wrap: anywhere;
   }
   .ui-top-nav__links--compact .ui-sidebar-link:only-child { padding-inline: 2px; }
-  .ui-sidebar-brand__mark, .ui-sidebar-brand__text { display: none; }
-  .ui-sidebar-brand__home { display: flex; }
+  .ui-sidebar-brand__text { display: none; }
   .ui-sidebar-brand:not([aria-current='page']) { color: var(--text2); }
 }
 @media (forced-colors: active) {
@@ -481,6 +479,54 @@
   }
   .ui-more__item:only-child { grid-column: 1 / -1; }
 }
+
+.ui-search {
+  inline-size: min(36rem, calc(100% - 24px));
+  max-block-size: min(70dvh, 40rem);
+  margin: min(12dvh, 100px) auto auto;
+  padding: 0;
+  border: 1px solid var(--nk-sheet-border);
+  border-radius: var(--nk-radius-3);
+  background: var(--surface);
+  color: var(--text-bright);
+  box-shadow: var(--nk-shadow-lift);
+}
+.ui-search[open] { display: flex; flex-direction: column; }
+.ui-search::backdrop { background: color-mix(in srgb, var(--blk-900) 65%, transparent); }
+.ui-search__bar, .ui-search__recent, .ui-search__result {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-block-size: 44px;
+}
+.ui-search__bar { padding: 6px 8px 6px 18px; border-bottom: 1px solid var(--line-2); }
+.ui-search__bar:focus-within { border-color: var(--primary); }
+.ui-search__bar input {
+  flex: 1;
+  min-inline-size: 0;
+  min-block-size: 44px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 1rem;
+}
+.ui-search__body { overflow: auto; overscroll-behavior: contain; padding: 6px; }
+.ui-search__recent, .ui-search__body p, .ui-search__result small {
+  color: var(--text2);
+  font-size: var(--nk-fs-4);
+}
+.ui-search__recent { padding-inline-start: 12px; }
+.ui-search__body p { padding: 16px 12px; text-align: center; }
+.ui-search__result {
+  padding: 10px 12px;
+  border-radius: var(--nk-radius-2);
+  font-size: var(--nk-fs-5);
+  overflow-wrap: anywhere;
+}
+.ui-search__result small { max-inline-size: 48%; text-align: end; }
+.ui-search__result:is(:hover, :focus-visible) { color: var(--metric-val); background: var(--nk-shell-hover); }
 
 :root {
   --nk-ambient-image:
@@ -835,37 +881,6 @@ img[data-cdn-down]:not([data-cdn-placeholder]) { visibility: hidden; }
 .nk-error-state__retry:hover { background: color-mix(in srgb, var(--primary) 86%, var(--text-bright) 14%); }
 .nk-error-state__retry:active { transform: translateY(1px); }
 .nk-error-state__retry:focus-visible { outline: 2px solid var(--text-bright); outline-offset: 2px; }
-
-.nk-hub-footer { max-width: var(--nk-content-max); margin: 0 auto; padding: 72px 40px 56px; }
-.nk-hub-footer__motto { font-family: var(--font-body); font-size: var(--nk-fs-7); font-weight: 800; letter-spacing: 0; color: var(--text-bright); }
-@media (min-width: 768px) and (max-width: 1023px) {
-  .nk-hub-footer { padding: 60px 32px 44px; }
-}
-@media (max-width: 767px) {
-  .nk-hub-footer { padding: 76px 20px calc(76px + env(safe-area-inset-bottom, 0px)); }
-}
-
-.nk-hub-masthead { display: grid; gap: 12px; }
-.nk-hub-masthead__title {
-  font-family: var(--font-body);
-  font-size: clamp(var(--nk-fs-title-1), 2.6vw, var(--nk-fs-title-2));
-  font-weight: 900;
-  letter-spacing: -0.02em;
-  line-height: 1.1;
-  text-wrap: balance;
-  color: var(--text-bright);
-  animation: nk-fade 0.8s var(--nk-ease-out) 0.2s backwards;
-}
-.nk-hub-masthead__tagline {
-  font-size: var(--nk-fs-7);
-  letter-spacing: 0;
-  line-height: 1.5;
-  color: var(--text2);
-  animation: nk-fade 0.8s var(--nk-ease-out) 0.35s backwards;
-}
-@media (prefers-reduced-motion: reduce) {
-  .nk-hub-masthead__title, .nk-hub-masthead__tagline { animation: none; }
-}
 
 @media (min-width: 768px) {
   .nk-hero__panel { padding: 28px 36px; gap: 22px; }

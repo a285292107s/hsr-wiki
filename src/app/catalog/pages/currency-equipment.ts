@@ -1,3 +1,4 @@
+import { isCurrentSeason } from '../../../lib/cw-season';
 import { imgHtml } from '../../../lib/image';
 import { escHtml, gridFightEquipIconUrl } from '../../../lib/format';
 import { propLabel, propValue } from '../../../lib/currency-role';
@@ -92,12 +93,9 @@ export const currencyEquipmentPage: CatalogPageConfig = {
   gridClass: 'nk-cat-grid nk-cw-grid nk-cw-grid--wide',
   skeleton: { variant: 'row' },
   styles: [loadCwCatalogCss],
-  async fetchData(ctx) {
+  async fetchData() {
     const { items, season } = await loadLocalCurrencyEquipment();
-    const currentSeason = ctx?.cwSeason ?? season?.id ?? null;
-    const scoped = currentSeason == null
-      ? items
-      : items.filter((it) => (it.season_ids ?? []).includes(currentSeason));
+    const scoped = items.filter(it => isCurrentSeason(it, season));
     return scoped.map((it) => ({
       id: String(it.id),
       name: it.name,

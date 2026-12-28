@@ -72,25 +72,25 @@ view / catalog 组件（模板字符串卡片 + escHtml；虚拟滚动）
 
 ## 核心架构模式
 
-1. **配置驱动目录页**：所有列表页都是 `CatalogPageConfig`——每个目录一个 `src/app/catalog/pages/<id>.ts` 子模块（`shared.ts` 提供共享常量），由 `pages.ts` 注册为注册表。目录清单**以 `pages.ts` 注册表为准**，本文件不复述清单。`CatalogView.vue` 按 `route.meta.catalog` 取配置，交由单一 `CatalogPage.vue` 渲染，无需新视图；带专属样式的目录在配置 `styles` 字段声明，路由层并行加载（`src/app/router/index.ts` 的 `catalogView` 工厂）。配置可声明 `split` 得到「左索引 + 右详情」双栏：`tabFilterKey` 指定渲染为分类页签的筛选器（同时进入 URL query），`renderDetail(item)` 产出详情 HTML；≥1024px 点左栏在页内切换详情，<1024px 隐藏详情栏、列表项直达既有详情路由。配置可声明 `headless` 隐藏整套目录头部（刊头 h1/计数 + 搜索与筛选，标题改由页内 `<h1 class="nk-sr-only">` 承接，`document.title` 与索引栏 `aria-label` 不受影响，`split` 栏贴顶）；搜索与筛选随头部一并消失，仅适用于不需要这两个能力的目录。**非列表页的例外只有枢纽页**（`/`、`/currency`）。
+1. **配置驱动目录页**：所有列表页都是 `CatalogPageConfig`——每个目录一个 `src/app/catalog/pages/<id>.ts` 子模块（`shared.ts` 提供共享常量），由 `pages.ts` 注册为注册表。目录清单**以 `pages.ts` 注册表为准**，本文件不复述清单。`CatalogView.vue` 按 `route.meta.catalog` 取配置，交由单一 `CatalogPage.vue` 渲染，无需新视图；带专属样式的目录在配置 `styles` 字段声明，路由层并行加载（`src/app/router/index.ts` 的 `catalogView` 工厂）。配置可声明 `split` 得到「左索引 + 右详情」双栏：`tabFilterKey` 指定渲染为分类页签的筛选器（同时进入 URL query），`renderDetail(item)` 产出详情 HTML；≥1024px 点左栏在页内切换详情，<1024px 隐藏详情栏、列表项直达既有详情路由。配置可声明 `headless` 隐藏整套目录头部（刊头 h1/计数 + 搜索与筛选，标题改由页内 `<h1 class="nk-sr-only">` 承接，`document.title` 与索引栏 `aria-label` 不受影响，`split` 栏贴顶）；搜索与筛选随头部一并消失，仅适用于不需要这两个能力的目录。
 2. **数据流向**：Pinia store 编排加载，`src/services/api/` 直接读取随站部署的中文 JSON。
 3. **本地优先数据**：全部目录/详情数据为预转换 JSON；图片本地优先，主源同源静态目录（`src/lib/cdn/base.ts → LOCAL_ICONS_BASE`），失败逐级回退 jsdelivr → raw.githubusercontent.com（[ADR 0069](../adr/0069-图片加载改为本地优先.md)），Spine 动画在运行期走 `src/lib/constants.ts → CDN`。
 4. **单强调色主题**：全站（含货币战争）共用一套可切换强调色（缺省橄榄青），开关为 `<html data-accent>`；货币战争的 `meta.cw` → `<html data-theme="cw">` 只作**模式标记**，不再重映射颜色（[ADR 0041](../adr/0041-主题色统一为单强调色通道.md)），CW 路由位于 `/currency/*`。令牌分层与强调色通道见 [ui-design.md](ui-design.md) §2/§3。
 5. **方向性页面过渡**：Router `beforeEach` 比较 from/to 的 `meta.depth` 得到 `navDir`（1 前进 / -1 返回 / 0 平级），`App.vue` 据此选择过渡动画。桌面/平板为**交叉过渡**（两视图重叠，离场视图在上层且起步更早，见 [CONTEXT.md](../../CONTEXT.md)「页面过渡」）；手机端（<768px）、平级导航与 `prefers-reduced-motion` 统一简单淡入淡出。
 6. **样式随路由懒加载**：页面 CSS 在对应视图组件内 `import`，由 Vite 拆为独立 CSS chunk。全局样式、命名与共享原语见 [ui-design.md](ui-design.md) §1。
-7. **应用外壳**：导航不随路由视图卸载，包括 `/` 与 `/currency`，禁止恢复 `route.meta.bareNav`。顶栏与页内贴顶控件的布局契约见 [UI 设计 §6](ui-design.md#6-断点与响应式)。
+7. **应用外壳**：导航不随路由视图卸载，禁止恢复 `route.meta.bareNav`。顶栏与页内贴顶控件的布局契约见 [UI 设计 §6](ui-design.md#6-断点与响应式)。
 8. **路由**：使用无前缀的 History 路径。旧语言链接由 Vercel 永久重定向，见 [ADR 0076](../adr/0076-仅发布简体中文.md)。
 9. **文案**：页面和快照共用 `src/lib/messages.json`。页面通过 `src/lib/messages.ts` 的 `labelText` 取值并插入具名参数。枚举名优先取官方数据，缺少独立词条时使用词典与枚举值回退。
    - 数据判定用稳定枚举，显示文本不参与比较、缓存键和 CSS 类名生成。
    - **筛选选项的 `label` 可以是 HTML 前缀**：`labelKey` 存在时渲染为 `label + t(labelKey)`，这样带星级/前后台图标的选项既能本地化文案又不丢图标（纯文本选项把 `label` 留空即可）。
 
-## 首页与赛季枢纽
+## 模式入口与货币战争图鉴
 
-跨模式只走「交换」。两页的收录口径由 converter 决定，前端只读[输出字段](../data/转换器字段映射.md)。
-
-- [版本入册页](../adr/0063-首页改为版本入册页-清单在前与分区分构图.md) `/` 按 `release_version == version_label` 收录。报头、版本钢印与同步日期后为整行链接清单、即时搜索、角色对页、光锥行、遗器双联和页脚藏书量。禁止恢复 ADR 0018 的板块索引、首屏八行断言、全屏媒体层、立绘轮播或枢纽滚轮。
-- [赛季枢纽](../adr/0067-货币战争枢纽页改为赛季枢纽页.md) `/currency` 按时间线展示官方赛季名、简介、主题玩法与当期速览，来源为 `currency_seasons` 生成的 `public/data/cn/currency/seasons.json`。五个图鉴按 `season_ids` / `season_id` 筛当前季或所选季。官方没有小版本粒度，禁止用版本增量或赛季差集 `is_season_new` 判新增。
-- 布局断言见 `e2e/layout-home.spec.ts` 与 `e2e/layout-hub.spec.ts`。
+- [模式入口](../adr/0077-角色图鉴作为模式入口.md) `/`、`/currency` 分别跳转到 `/character`、`/currency/role`。品牌链接回到本模式角色图鉴。
+- 顶栏搜索按需读取目录注册表，优先呈现当前模式。没有详情的结果使用图鉴的 `q` 查询，同页切换也要同步筛选。
+- 角色、光锥、遗器图鉴按 `release_version == version_label` 标记版本上新。
+- [货币战争仅展示当前赛季](../adr/0078-货币战争仅展示当前赛季.md)。五个图鉴按索引 `season.id` 与条目 `season_ids` 或 `season_id` 匹配，缺失当前季不展示全量。详情、相关条目、站内搜索与快照共用此口径。禁止用版本增量或赛季差集判新增。
+- 布局断言见 `e2e/layout-home.spec.ts` 与 `e2e/layout-currency.spec.ts`。
 
 ## 新增目录/模块扩展指南（端到端）
 

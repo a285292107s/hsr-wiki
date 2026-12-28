@@ -10,7 +10,7 @@ import { labelText as t } from '../../lib/messages';
       <p class="nk-notfound__rubric">404 · NOT FOUND</p>
       <h1 class="nk-notfound__title">{{ t('notfound.title') }}</h1>
       <p class="nk-notfound__desc">{{ t('notfound.desc') }}</p>
-      <RouterLink to="/" class="nk-notfound__btn">
+      <RouterLink to="/character" class="nk-notfound__btn">
         {{ t('notfound.back') }}
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M5 12h13" /><path d="M12.5 6.5 18 12l-5.5 5.5" />

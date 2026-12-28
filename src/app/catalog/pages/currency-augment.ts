@@ -1,3 +1,4 @@
+import { isCurrentSeason } from '../../../lib/cw-season';
 import { imgHtml } from '../../../lib/image';
 import { escHtml, gridFightIconUrl, fmtDesc } from '../../../lib/format';
 import { loadLocalCurrencyAugments } from '../../../services/api';
@@ -34,10 +35,9 @@ export const currencyAugmentPage: CatalogPageConfig = {
   gridClass: 'nk-cat-grid nk-cw-grid nk-cw-grid--wide',
   skeleton: { variant: 'row' },
   styles: [loadCwCatalogCss],
-  async fetchData(ctx) {
+  async fetchData() {
     const { augments, season } = await loadLocalCurrencyAugments();
-    const currentSeason = ctx?.cwSeason ?? season?.id ?? null;
-    const scoped = currentSeason == null ? augments : augments.filter((a) => a.season_id === currentSeason);
+    const scoped = augments.filter(a => isCurrentSeason(a, season));
     return scoped.map((a) => ({
       id: String(a.id),
       name: a.name,

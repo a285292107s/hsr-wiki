@@ -1,3 +1,4 @@
+import { isCurrentSeason } from '../../../lib/cw-season';
 import { imgHtml } from '../../../lib/image';
 import { escHtml, fmtDesc, gridFightTraitIconUrl, avatarShopIconUrl } from '../../../lib/format';
 import { propLabel, propValue } from '../../../lib/currency-role';
@@ -229,16 +230,16 @@ export const currencyTraitPage: CatalogPageConfig = {
   gridClass: 'nk-cw-trait-grid',
   skeleton: { variant: 'row' },
   styles: [loadCwCatalogCss, loadCwTraitBrowserCss],
-  async fetchData(ctx) {
-    const [{ traits, season }, { roles }] = await Promise.all([
+  async fetchData() {
+    const [{ traits, season }, { roles, season: roleSeason }] = await Promise.all([
       loadLocalCurrencyTraits(),
       loadLocalCurrencyRoles(),
     ]);
-    const currentSeason = ctx?.cwSeason ?? season?.id ?? null;
-    const scoped = currentSeason == null ? traits : traits.filter((t) => t.season_id === currentSeason);
+    const scoped = traits.filter(t => isCurrentSeason(t, season));
 
     const membersByTrait = new Map<number, TraitMember[]>();
     for (const role of roles) {
+      if (!isCurrentSeason(role, roleSeason)) continue;
       for (const traitId of role.trait_list) {
         const list = membersByTrait.get(traitId);
         const member = { id: role.id, name: role.name, avatar_id: role.avatar_id, rarity: role.rarity };

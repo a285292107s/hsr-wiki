@@ -1,5 +1,4 @@
 [
-  "/",
   "/character",
   "/lightcone",
   "/relic",
@@ -9,7 +8,6 @@
   "/endgame/story",
   "/endgame/boss",
   "/endgame/peak",
-  "/currency",
   "/currency/role",
   "/currency/item",
   "/currency/buff",

@@ -1,5 +1,11 @@
 import { describe, it, expect, beforeAll, afterAll, vi } from 'vitest';
 import { CATALOG_PAGES } from '../pages';
+import { isCurrentSeason } from '../../../lib/cw-season';
+import {
+  loadLocalCurrencyAugments, loadLocalCurrencyEquipment, loadLocalCurrencyPortals,
+  loadLocalCurrencyRoles, loadLocalCurrencyTraits,
+} from '../../../services/api';
+import { currentRelease } from '../pages/shared';
 import type { CatalogFilter } from '../types';
 import { bySeasonDesc, mazeDateRange, mazeStatus, modeDefaultArtUrl, seasonBannerUrl, seasonDateParts, seasonHeroBgUrl, seasonPosterTabUrl, seasonTimeMs } from '../pages/endgame';
 import cnMessages from '../../../lib/messages.json';
@@ -42,6 +48,23 @@ function matchesFilter(item: Record<string, unknown>, key: string, val: string):
 }
 
 describe('renderCard', () => {
+  it('本版本标记忽略两端空格，拒绝前缀、子串与空版本', () => {
+    expect(currentRelease(' 4.6 ', ' 4.6 ')).toBe('4.6');
+    expect(currentRelease('4.6', '4')).toBeUndefined();
+    expect(currentRelease('4', '4.6')).toBeUndefined();
+    expect(currentRelease('', ' ')).toBeUndefined();
+    expect(currentRelease(undefined, '4.6')).toBeUndefined();
+  });
+
+  it.each(['character', 'lightcone', 'relic'] as const)('%s 仅给当期条目展示版本号和上新说明', (key) => {
+    const page = CATALOG_PAGES[key];
+    const item = { name: '甲', href: `/${key}/1` };
+    expect(page.renderCard(item, 0)).not.toContain('nk-cat-release');
+    const latest = page.renderCard({ ...item, currentRelease: '4.6' }, 0);
+    expect(latest).toContain('4.6 版本上新');
+    expect(latest).toContain('v4.6');
+  });
+
   it('endgame renderCard 输出紧凑赛季行（玩法图标+编号+名称+状态+日期），不含完整档案行徽章', () => {
     const egPage = CATALOG_PAGES.endgame;
     const item = { name: '琥珀恩赐', href: '/endgame/maze/101', mode: 'maze', id: 'ID 101', status: 'live', dateRange: '2023.01.01 – 01.15' };
@@ -179,7 +202,7 @@ describe('data-driven filter contract (real data)', () => {
 
   it('currency-trait split：详情面板按数据渲染分级与队员', async () => {
     const cfg = CATALOG_PAGES['currency-trait'];
-    const items = await cfg.fetchData!({ version: '', cwSeason: 2 });
+    const items = await cfg.fetchData!({ version: '' });
     const combat = items.filter((item) => item.cat === 'combat');
     expect(combat.length).toBeGreaterThan(0);
     const item = combat[0]!;
@@ -204,16 +227,24 @@ describe('data-driven filter contract (real data)', () => {
     expect((qianHtml.match(/class="nk-cwtp__tier"/g) ?? []).length).toBe(6);
     expect(qianHtml).toContain('第 1 级');
     expect(qianHtml).not.toContain('人激活');
+  }, 30000);
 
-    const season1 = await cfg.fetchData!({ version: '', cwSeason: 1 });
-    const byId = (id: string) => season1.find((it) => it.id === id)!;
-    for (const [id, panels] of [['1010', 7], ['3007', 7]] as const) {
-      const h = cfg.split!.renderDetail(byId(id));
-      expect((h.match(/class="nk-cwtp__rule-panel"/g) ?? []).length, `${id} 变体数`).toBe(panels);
+  it('货币战争五图鉴仅收当季条目，投资环境还须入册', async () => {
+    const [roles, traits, equipment, portals, augments] = await Promise.all([
+      loadLocalCurrencyRoles(), loadLocalCurrencyTraits(), loadLocalCurrencyEquipment(),
+      loadLocalCurrencyPortals(), loadLocalCurrencyAugments(),
+    ]);
+    const expected = {
+      role: roles.roles.filter(r => r.season_ids.includes(roles.season!.id!)),
+      trait: traits.traits.filter(t => t.season_id === traits.season!.id),
+      equipment: equipment.items.filter(e => e.season_ids?.includes(equipment.season!.id!)),
+      portal: portals.portals.filter(p => p.in_book && p.season_id === portals.season!.id),
+      augment: augments.augments.filter(a => a.season_id === augments.season!.id),
+    };
+    for (const [key, rows] of Object.entries(expected)) {
+      const items = await CATALOG_PAGES[`currency-${key}`].fetchData!({ version: '' });
+      expect(items.map(item => item.id).sort(), key).toEqual(rows.map(row => String(row.id)).sort());
     }
-    const shengbei = cfg.split!.renderDetail(byId('1013'));
-    expect(shengbei).not.toContain('nk-cwtp__rule-panel');
-    expect((shengbei.match(/class="nk-cwtp__tier"/g) ?? []).length).toBe(4);
   }, 30000);
 
   it('endgame 赛季排序：单边排期参与排序，当期赛季不沉底（ADR 0038 回归）', async () => {
@@ -326,43 +357,18 @@ describe('endgame 图标 URL（白名单 + 玩法级默认兜底）', () => {
   });
 });
 
-describe('货币战争 · 赛季切换（方案B：按 ctx.cwSeason 过滤）', () => {
-  const idsOf = (items: ReadonlyArray<Record<string, unknown>>) => new Set(items.map((i) => String(i.id)));
-  const singleSeasonPages = ['currency-role', 'currency-trait', 'currency-portal', 'currency-augment'] as const;
-
-  it('单季条目列表随 cwSeason 切换：两季不相交，跟随当前季 = 赛季 2', async () => {
-    for (const key of singleSeasonPages) {
-      const cfg = CATALOG_PAGES[key];
-      expect(cfg?.fetchData, `${key} 缺少 fetchData`).toBeTruthy();
-      const [s1, s2, follow] = await Promise.all([
-        cfg.fetchData!({ version: '', cwSeason: 1 }),
-        cfg.fetchData!({ version: '', cwSeason: 2 }),
-        cfg.fetchData!({ version: '' }),
-      ]);
-      const a = idsOf(s1);
-      const b = idsOf(s2);
-      expect(a.size, `${key} 赛季1 非空`).toBeGreaterThan(0);
-      expect(b.size, `${key} 赛季2 非空`).toBeGreaterThan(0);
-      expect([...a].some((id) => b.has(id)), `${key} 两季条目不应相交`).toBe(false);
-      expect(idsOf(follow), `${key} 跟随当前季应等于赛季2`).toEqual(b);
+describe('货币战争当季归属', () => {
+  it('赛季缺失或为空时，单季与多季条目都不显示', () => {
+    for (const item of [{ season_id: null }, { season_id: 1 }, { season_ids: [1, 2] }]) {
+      expect(isCurrentSeason(item)).toBe(false);
+      expect(isCurrentSeason(item, { id: null })).toBe(false);
     }
-  }, 30000);
+  });
 
-  it('装备（可多季共有）按归属过滤：S1=166 / S2=174 / 交集=71（两季共有）', async () => {
-    const cfg = CATALOG_PAGES['currency-equipment'];
-    const s1 = idsOf(await cfg.fetchData!({ version: '', cwSeason: 1 }));
-    const s2 = idsOf(await cfg.fetchData!({ version: '', cwSeason: 2 }));
-    const follow = idsOf(await cfg.fetchData!({ version: '' }));
-    expect(s1.size).toBe(166);
-    expect(s2.size).toBe(174);
-    expect([...s1].filter((id) => s2.has(id)).length, '两季共有装备').toBe(71);
-    expect(follow).toEqual(s2);
-  }, 30000);
-
-  it('角色/羁绊数量与数据分布一致（S1=75/33，S2=62/34）', async () => {
-    expect((await CATALOG_PAGES['currency-role'].fetchData!({ version: '', cwSeason: 1 })).length).toBe(75);
-    expect((await CATALOG_PAGES['currency-role'].fetchData!({ version: '', cwSeason: 2 })).length).toBe(62);
-    expect((await CATALOG_PAGES['currency-trait'].fetchData!({ version: '', cwSeason: 1 })).length).toBe(33);
-    expect((await CATALOG_PAGES['currency-trait'].fetchData!({ version: '', cwSeason: 2 })).length).toBe(34);
-  }, 30000);
+  it('收录多季共有条目，排除往季与未标注归属的条目', () => {
+    expect(isCurrentSeason({ season_ids: [1, 2] }, { id: 2 })).toBe(true);
+    expect(isCurrentSeason({ season_id: 2 }, { id: 2 })).toBe(true);
+    expect(isCurrentSeason({ season_id: 1 }, { id: 2 })).toBe(false);
+    expect(isCurrentSeason({ season_ids: null }, { id: 2 })).toBe(false);
+  });
 });

@@ -8,7 +8,7 @@
 
 | 层 | 文件 | 放什么 | 禁止 |
 |---|---|---|---|
-| 令牌 + 全局原语 | `src/styles/tokens.css` | 四层令牌（§2）；跨页全局原语（顶栏与「更多」面板 / 详情页壳 `nk-page--detail`·Hero `nk-hero*` / `nk-tabs` / `nk-panels`·`nk-panel` / `nk-secnav` / 区块标题 `nk-title` / 回顶 `nk-top-btn` / `nk-skeleton`·`nk-sk--*` / `nk-toast` / `nk-card` / 页面过渡 `nk-view-*` / `nk-hub-footer`·`nk-hub-masthead` / 状态原语 `nk-error-state`·`nk-slot-empty`·`nk-img-error` / 视觉隐藏 `nk-sr-only`）；无障碍三件套；纸感颗粒覆层 | 页面专属规则；**页面 CSS 引用彩色原始层** |
+| 令牌 + 全局原语 | `src/styles/tokens.css` | 四层令牌（§2）；跨页全局原语（顶栏与「更多」面板 / 详情页壳 `nk-page--detail`·Hero `nk-hero*` / `nk-tabs` / `nk-panels`·`nk-panel` / `nk-secnav` / 区块标题 `nk-title` / 回顶 `nk-top-btn` / `nk-skeleton`·`nk-sk--*` / `nk-toast` / `nk-card` / 页面过渡 `nk-view-*` / 状态原语 `nk-error-state`·`nk-slot-empty`·`nk-img-error` / 视觉隐藏 `nk-sr-only`）；无障碍三件套；纸感颗粒覆层 | 页面专属规则；**页面 CSS 引用彩色原始层** |
 | 目录引擎 | `src/styles/catalog.css` | 目录卡片与网格族（`nk-idx-grid` / `nk-relic-grid` / `nk-item-grid` / `nk-mob-grid`；卡片 HTML 由模板字符串 v-html 注入，scoped 命不中） | 页面专属样式；复制该区块 |
 | 页面 | `src/styles/<page>.css` | 页面专属，由视图组件 `import`，随路由拆 chunk 懒加载 | 跨页复用（先查原语）；复制粘贴其他页面规则 |
 | 组件 | SFC `<style scoped>` | 组件专属（如 CW Hub 导航） | 污染全局命名空间 |
@@ -72,14 +72,13 @@
 
 ## 6. 断点与响应式
 
-- **全站顶栏**：导航全断点常驻页顶，不渲染左侧栏或底部 Dock。最左侧品牌链接返回当前模式的枢纽，手机显示房屋图标，桌面显示星芒和站名或货币战争模式名。按链接译文和工具位实宽逐项折叠，保留当前章节，其余空间优先给图鉴。未显示的章节由「更多」承载，手机双列、桌面单列。交换与设置仍直接可达。取舍见 [ADR 0075](../adr/0075-顶栏逐项折叠.md)。
+- **全站顶栏**：导航全断点常驻页顶，不渲染左侧栏或底部 Dock。最左侧品牌链接返回当前模式的角色图鉴，手机显示星芒图标，桌面显示星芒和站名或货币战争模式名。按链接译文和工具位实宽逐项折叠，保留当前章节，其余空间优先给图鉴。未显示的章节由「更多」承载，手机双列、桌面单列。交换与设置仍直接可达。取舍见 [ADR 0075](../adr/0075-顶栏逐项折叠.md)。
 - **档位集合**（新增值须在评审中说明理由，禁止随手新值）：`359 / 360 / 374 / 560 / 640 / 767(.98) / 768 / 1023 / 1024 / 1149 / 1280 / 1439 / 1440 / 1536 / 1600 / 2560`（`1439` 是 `1024–1440` 区间的上界补集；`1024` 作上界只有 /debug 一处特例），外加 `max-height: 500px`（Hero / 骨架再叠 `orientation: landscape`）、能力查询 `hover: hover and pointer: fine` vs `hover: none`（**交互能力用能力查询判，不用宽度代替**）。`1440` 是角色详情「宽档立绘横向偏移」的起始档（该档以下立绘着色区会压住抬头第二行与规格行）。
 - **纵向避让**：顶栏高度是页面与贴顶控件共用的避让基准，以视口为坐标系定位的页内控件须纳入该高度；已在顶栏下方的滚动容器不重复计入。禁止恢复左侧栏或底部 Dock 的占位。
 - **正文阅读列宽唯一令牌 `--nk-prose-max`（44em ≈ 44 全角字/行）**：按**字号**缩放，页面 CSS **禁止**再写 `7xch` / px 定值。消费点必须是**承载正文的那一级**——`em` 按元素自身字号解析，落在容器级会得到完全不同的每行字数。`e2e/layout-currency.spec.ts` 与 `e2e/layout-endgame-mode.spec.ts` 只锁「令牌以 `em` 结尾 + 首行 ≤ 令牌字数 + 2」（覆盖 CW trait 与终局模式两页）；**消费层级靠评审**。
-- **版心宽度只有两个消费令牌**：`--nk-content-max`（首页 / 枢纽 / 页脚，1280px，含 40px 左右内距）与 `--cat-max`（目录族，1280px）；详情页默认走 `--nk-detail-max`（1000px）。判据：≥1440 视口下版心宽 ≤1280 且左右留白对称（`e2e/layout-content-width.spec.ts`，覆盖首页 / 枢纽 / 目录三族）。
+- **目录版心**使用 `--cat-max`，详情页默认用 `--nk-detail-max`。宽屏目录版心上限与左右对称见 `e2e/layout-content-width.spec.ts`。
 - **目录页头部 = 刊头一块（`CatalogToolbar`）**：标题 / 副标 / 计数 / 搜索 / 筛选同处 `.nk-cat-masthead`——桌面为「标题行（右端搜索）+ 工具行（计数 + 筛选）」，<768 单列堆叠；**整块随内容滚走、不吸顶**，全站唯一的吸顶面是顶栏（ADR 0072），已撤除的 `.nk-cat-toolbar` 禁止恢复。`headless` 目录（`/currency/trait`）不渲染整块头部。判据：`e2e/layout-catalog.spec.ts`「搜索与筛选并入刊头，页面不设第二条吸顶条」。
-- **枢纽页报头 `.nk-hub-masthead`**（跨页共享原语，声明 tokens.css）：站名 h1（28–32px）+ 一条定位文案（20px，<768 档长文案会折行），**无底面、无固定高度、随内容滚动**；两页共用同一条原语与同一字号，使 `nk-view-swap` 互切不跳动（机制约束，不是 e2e 等高断言），**禁止在页面 CSS 重声明字号或加承载面**（面板会截断底层材质）。判据：1920×1080 档报头盒高 ≤120px（`getBoundingClientRect().height`，不含 margin）。见 [ADR 0019 决策 12](../adr/0019-枢纽页导航条回归与首页改为版本上新页.md)。**禁止用渐变补面板**。
-- **承载面必须半透明**：首页光锥字段、遗器板一律半透明，平色会把地面材料整个盖掉（读成纯色块）。半透明后同一色阶既分层又透出材质，且不引入渐变。
+- 顶栏搜索使用原生对话框，空查询呈现最近浏览。
 - **地面材料 vs 全屏媒体层**（改本页背景前必读）：禁的是**占满首屏的媒体层元素**（背景视频 / poster / KV Spine / 立绘轮播，见 §7 表）；**允许**页面地面的静态材质背景——随站本地化的真实美术图，铺在内容盒上、不占布局、不动、不滚（`#nk-home-app` 是滚动容器，默认 `background-attachment: scroll` 即贴着元素盒）。判据三条：① 是**这个主体自己的**材料（首页用 `bgpic/BgWiki`）；② 12px 模糊后**最亮区域**对 `--text2` 仍 ≥4.5:1（够用即**不叠 scrim**，scrim 是渐变）；③ 它同时算一张真实图片（图像下限）。
 - **报头旧形态（已删除，禁止回改）**：渐变底 + 暗角 scrim + 标题投影 + `__supra` 英文副标 + 210px 品牌带面板。定位行取 `--nk-fs-7`（20px）而非 13px：既是正文可读档，也让 eyebrow 候选上限（标题字号一半且 ≤18px）够不到它。
 - **调试台入口**：仅开发环境且视口宽度 ≥768px 可见；不把行内 / 紧凑态当作调试入口的可见条件。
@@ -96,7 +95,7 @@
 | 禁霓虹 glow 阴影（`0 0 Npx`）/ 禁渐变填充徽章；hover 用发丝边框 + 墨色分层阴影 + 2px 抬升 | `src/styles/currency-catalog.css` |
 | CW 详情层不设 glow 变量；阴影以物理黑投影 `rgba(0,0,0,…)` 为主；强调色以纯色 / 淡底 / 发丝线为主（例外：详情进度条 2px `primary→accent` 渐变） | `src/styles/currency-role-*.css`（hero / sections / gear / skills 四拆分块） |
 | 内容区无发光点 / 无药丸胶囊 / 无 box-shadow 堆叠；徽标走文字式（页面级状态胶囊例外，见 [ADR 0034 决策 6](../adr/0034-终局节点详情面板字阶与区块节奏.md)） | `src/styles/endgame-*.css`（frame / mode / levels / monsters / panels / type-scale） |
-| 枢纽页报头之上禁新增行情式装饰（霓虹 glow / 金币雨 / 行情板 / div 合成装饰 / 装饰字符 / em-dash / 装饰性 eyebrow）；**禁补回全屏媒体层**，恢复前必须先改 [ADR 0018](../adr/0018-枢纽页改为工具化入口页.md) 决策 2/3（继续有效） | `src/styles/currency-hub.css`（`nk-cwsc*` 四幕长卷：幕头 / 启幕 / 板块行 / 名册行 / 账房行）、`src/styles/tokens.css`（`nk-hub-masthead`） |
+| 禁止恢复全屏媒体层与枢纽滚轮 | [ADR 0018](../adr/0018-枢纽页改为工具化入口页.md) |
 | 纸感颗粒禁纤维与云斑（会生成可被眼锁定的条纹与脏 blob）；唯一收口、禁止页面级复制 | `src/styles/tokens.css` |
 | 弱化霓虹：`--primary-glow` 统一 10% 透明度，只保留隐约材质感；禁止新增 glow 类阴影 | `src/styles/tokens.css` |
 | 不做全透白描边的「苹果玻璃」吸顶工具条（目录页那条已 2026-11 整条撤除，改刊头内联，见 §6） | 通用 |

@@ -19,6 +19,7 @@ export const useAppStore = defineStore('app', () => {
   const versions = ref<string[]>([]);
   const gameVersion = ref('');
   const versionLabel = ref('');
+  const syncedAt = ref('');
   const itemDb = ref<ItemDb>({});
   const nameCache = ref<NameCache>({});
   const toasts = ref<ToastItem[]>([]);
@@ -45,6 +46,7 @@ export const useAppStore = defineStore('app', () => {
       const v = await loadLocalVersion();
       gameVersion.value = v.game_version || '';
       versionLabel.value = v.version_label || '';
+      syncedAt.value = v.synced_at || '';
     } catch {
     }
   }
@@ -72,7 +74,7 @@ export const useAppStore = defineStore('app', () => {
   }
 
   return {
-    version, latestVersion, versions, gameVersion, versionLabel, itemDb, nameCache, toasts,
+    version, latestVersion, versions, gameVersion, versionLabel, syncedAt, itemDb, nameCache, toasts,
     initManifest, initVersion, ensureItems, mergeNames, toast, dismissToast,
   };
 });

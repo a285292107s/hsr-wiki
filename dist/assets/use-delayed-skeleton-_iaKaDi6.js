@@ -1,0 +1,1 @@
+import{L as e,U as t,W as n}from"./vendor-DYq1A5x-.js";function r(r,i=150){let a=n(!1),o=null;return e(typeof r==`function`?r:()=>r.value,e=>{e?(o!==null&&clearTimeout(o),o=setTimeout(()=>{a.value=!0},i)):(o!==null&&(clearTimeout(o),o=null),a.value=!1)},{immediate:!0}),t(()=>{o!==null&&(clearTimeout(o),o=null)}),a}export{r as t};

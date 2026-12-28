@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { SITE_NAME } from '../../lib/constants';
 import { computed, onMounted, ref, watch } from 'vue';
 import { imgAttrs } from '../../lib/image';
 import { userErrorDetail } from '../../lib/errors';
@@ -150,7 +151,7 @@ function cardHtml(item: CatalogItem, i: number): string {
     <template v-if="phase === 'ready'">
       <header class="nk-egm__hero" :data-mode="modeKey">
         <nav class="nk-egm__crumbs" :aria-label="t('egm.crumbsAria')">
-          <RouterLink to="/">{{ t('nav.home') }}</RouterLink>
+          <RouterLink to="/character">{{ SITE_NAME }}</RouterLink>
           <span class="nk-egm__sep">›</span>
           <RouterLink to="/endgame">{{ t('nav.endgame') }}</RouterLink>
           <span class="nk-egm__sep">›</span>

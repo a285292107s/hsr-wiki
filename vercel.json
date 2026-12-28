@@ -53,8 +53,23 @@
   ],
   "redirects": [
     {
+      "source": "/",
+      "destination": "/character",
+      "permanent": true
+    },
+    {
+      "source": "/currency",
+      "destination": "/currency/role",
+      "permanent": true
+    },
+    {
+      "source": "/currency/seasons",
+      "destination": "/currency/role",
+      "permanent": true
+    },
+    {
       "source": "/:lang(en|cht|de|es|fr|id|jp|kr|pt|ru|th|vi)",
-      "destination": "/",
+      "destination": "/character",
       "permanent": true
     },
     {
@@ -64,10 +79,6 @@
     }
   ],
   "rewrites": [
-    {
-      "source": "/",
-      "destination": "/prerender/home.html"
-    },
     {
       "source": "/character",
       "destination": "/prerender/character.html"
@@ -123,10 +134,6 @@
     {
       "source": "/endgame/:mode/:id(\\d+)",
       "destination": "/prerender/endgame/:mode/:id.html"
-    },
-    {
-      "source": "/currency",
-      "destination": "/prerender/currency.html"
     },
     {
       "source": "/currency/role",

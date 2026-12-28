@@ -7,7 +7,6 @@ import { labelText as t } from '../../lib/messages';
 import { useAppStore } from '../stores/app';
 import { useDelayedSkeleton } from '../composables/use-delayed-skeleton';
 import { useLoadGeneration } from '../composables/use-load-generation';
-import { getSavedCwSeason } from '../../lib/cw-season';
 import { useScrollRestore } from '../composables/use-scroll-restore';
 import CatalogToolbar from './CatalogToolbar.vue';
 import { useVirtualGrid, vReveal } from './use-virtual-grid';
@@ -28,13 +27,14 @@ const showSkeleton = useDelayedSkeleton(() => phase.value === 'loading');
 const errorMsg = ref('');
 const items = ref<CatalogItem[]>([]);
 const query = ref(String(route.query.q || ''));
-const activeFilters = ref<Record<string, string>>((() => {
+function routeFilters(): Record<string, string> {
   const init: Record<string, string> = {};
   for (const [k, v] of Object.entries(route.query)) {
     if (k !== 'q' && typeof v === 'string' && v) init[k] = v;
   }
   return init;
-})());
+}
+const activeFilters = ref(routeFilters());
 const cancelled = { value: false };
 const loadGen = useLoadGeneration();
 let searchTimer: ReturnType<typeof setTimeout> | null = null;
@@ -140,11 +140,11 @@ async function load(): Promise<void> {
   void app.initManifest();
   try {
     if (!props.config.fetchData) throw new Error('配置缺少 fetchData');
-    items.value = await props.config.fetchData({ version: app.version, cwSeason: getSavedCwSeason() });
+    items.value = await props.config.fetchData({ version: app.version });
     if (!loadGen.isCurrent(gen)) return;
     phase.value = 'ready';
     scrollerRef.value?.scrollTo({ top: 0 });
-    props.config.prefetch?.({ version: app.version, cwSeason: getSavedCwSeason() });
+    props.config.prefetch?.({ version: app.version });
   } catch (e) {
     if (cancelled.value || !loadGen.isCurrent(gen)) return;
     errorMsg.value = userErrorDetail(e);
@@ -155,7 +155,7 @@ async function load(): Promise<void> {
 async function softSwitchTab(): Promise<void> {
   const gen = loadGen.begin();
   try {
-    const data = await props.config.fetchData!({ version: app.version, cwSeason: getSavedCwSeason() });
+    const data = await props.config.fetchData!({ version: app.version });
     if (!loadGen.isCurrent(gen) || cancelled.value) return;
     items.value = data;
     phase.value = 'ready';
@@ -304,6 +304,20 @@ function onSearchInput(): void {
 }
 
 let urlSyncTimer: ReturnType<typeof setTimeout> | null = null;
+watch(() => route.query, () => {
+  if (urlSyncTimer !== null) clearTimeout(urlSyncTimer);
+  if (route.meta.catalog !== props.config.id) return;
+  const nextQuery = String(route.query.q || '');
+  const nextFilters = routeFilters();
+  if (nextQuery === query.value.trim() && [...Object.keys(nextFilters), ...Object.keys(activeFilters.value)]
+    .every(key => (nextFilters[key] || '') === (activeFilters.value[key] || ''))) return;
+  query.value = nextQuery;
+  activeFilters.value = nextFilters;
+  ensureSplitTab();
+  resetSplitScroll();
+  if (useVirtual.value) void nextTick(refresh);
+});
+
 watch([activeFilters, query], () => {
   if (urlSyncTimer !== null) clearTimeout(urlSyncTimer);
   urlSyncTimer = setTimeout(() => {

@@ -150,6 +150,13 @@ function pairedTagBlocks(html, tag) {
   return { blocks, all, unclosed: stack.length, orphanCloses };
 }
 
+function cwInSeason(data, item, field) {
+  const season = data.season?.id;
+  if (!Number.isInteger(season)) throw new Error('缺少当前赛季 ID');
+  const value = item[field];
+  return Array.isArray(value) ? value.includes(season) : value === season;
+}
+
 function loadJson(relPath) {
   const p = join(DATA, relPath);
   try {
@@ -689,7 +696,12 @@ let sitemapCount = -1;
 {
   const details = [];
 
-  const { rewrites } = JSON.parse(readFileSync(join(ROOT, 'vercel.json'), 'utf8'));
+  const { redirects, rewrites } = JSON.parse(readFileSync(join(ROOT, 'vercel.json'), 'utf8'));
+  for (const [source, target] of [['/', '/character'], ['/currency', '/currency/role'], ['/currency/seasons', '/currency/role']]) {
+    const redirect = redirects?.find((r) => r.source === source);
+    if (!redirect?.permanent || redirect.destination !== target) details.push(`vercel.json 缺失或错误永久重定向: ${source} → ${target}`);
+    if (snapshotRoutes.has(source)) details.push(`重定向地址仍有独立快照: ${source}`);
+  }
   const fallback = rewrites.findIndex((r) => r.destination === '/prerender/_shell.html');
   if (fallback < 0) details.push('vercel.json 缺少 SPA 外壳兜底规则');
   const delivered = new Map();
@@ -710,8 +722,8 @@ let sitemapCount = -1;
     ['lightcone', 'lightcone', 'light_cones.json', (j) => j.filter((x) => x && x.name).map((x) => String(x.id))],
     ['relic', 'relic', 'relics.json', (j) => j.filter((x) => x && x.name).map((x) => String(x.id))],
     ['monster', 'monster', 'monsters.json', (j) => j.filter((x) => x && x.name).map((x) => String(x.id))],
-    ['currency/role', 'currency/role', 'currency/role.json', (j) => j.roles.map((x) => String(x.id))],
-    ['currency/trait', 'currency/trait', 'currency/traits.json', (j) => j.traits.map((x) => String(x.id))],
+    ['currency/role', 'currency/role', 'currency/role.json', (j) => j.roles.filter((r) => cwInSeason(j, r, 'season_ids')).map((x) => String(x.id))],
+    ['currency/trait', 'currency/trait', 'currency/traits.json', (j) => j.traits.filter((t) => cwInSeason(j, t, 'season_id')).map((x) => String(x.id))],
   ];
 
   const endgameModes = [
@@ -834,13 +846,6 @@ let sitemapCount = -1;
   addSpec('lightcone.html', '/lightcone', 'light_cones.json', (j) => j.filter(named), 'light_cones.json 非空 name（lightcone.ts:19）');
   addSpec('relic.html', '/relic', 'relics.json', (j) => j.filter(named), 'relics.json 非空 name（relic.ts:17）');
   addSpec('monster.html', '/monster', 'monsters.json', (j) => j.filter(named), 'monsters.json 非空 name（monster.ts:35）');
-  const cwSeasonId = (j) => (j && j.season && Number.isInteger(j.season.id) ? j.season.id : null);
-  const cwInSeason = (j, item, field) => {
-    const sid = cwSeasonId(j);
-    if (sid == null) return true;
-    const box = item && item[field];
-    return Array.isArray(box) ? box.includes(sid) : box === sid;
-  };
   addSpec('currency/role.html', '/currency/role', 'currency/role.json', (j) => j.roles.filter((r) => cwInSeason(j, r, 'season_ids')), 'currency/role.json roles 含当前赛季（currency-role.ts）');
   addSpec('currency/item.html', '/currency/item', 'currency/equipment.json', (j) => j.items.filter((it) => cwInSeason(j, it, 'season_ids')), 'currency/equipment.json season_ids 含当前赛季（currency-equipment.ts）');
   addSpec('currency/buff.html', '/currency/buff', 'currency/portals.json', (j) => j.portals.filter((p) => p && p.in_book && cwInSeason(j, p, 'season_id')), 'currency/portals.json in_book ∩ 当前赛季（currency-portal.ts）');
@@ -900,15 +905,6 @@ let sitemapCount = -1;
       emptyLists.slice(0, 8).join(', ')}${emptyLists.length > 8 ? ' …' : ''}`);
   }
 
-  const hubCounts = [];
-  for (const [file, route] of [['home.html', '/'], ['currency.html', '/currency']]) {
-    const html = readSnap(file);
-    if (html === null) continue;
-    const got = countEntryMarks(html);
-    if (got < 1) details.push(`${route}: 枢纽页 ${ENTRY} 条目 ${got} < 1（分区是 curated 子集，至少 1 条）`);
-    hubCounts.push(`${route === '/' ? 'home' : 'currency'}=${got}/≥1`);
-  }
-
   const sampled = [];
   for (const [dir, prefFile, prefRoute] of [
     ['character', 'character/1308.html', '/character/1308'],
@@ -932,7 +928,7 @@ let sitemapCount = -1;
   }
 
   const title = details.length === 0
-    ? `条目级覆盖率（${catCounts.join(' ')}；枢纽 ${hubCounts.join(' ')}；详情页抽样 ${sampled.join(' ')}；空 nk-snapshot__list 0 处）`
+    ? `条目级覆盖率（${catCounts.join(' ')}；详情页抽样 ${sampled.join(' ')}；空 nk-snapshot__list 0 处）`
     : '条目级覆盖率（目录条目数 ≠ 应用可见条目数 / 枢纽或详情页标记违规 / 分区结构或空清单违规）';
   push('5', title, details);
 }
@@ -948,22 +944,22 @@ let sitemapCount = -1;
   }
   if (!existsSync(DIST_INDEX)) {
     details.push(`缺 ${rel(DIST_INDEX)}（'/' 的文件系统命中目标）`);
-  } else if (!existsSync(join(PRERENDER, 'home.html'))) {
-    details.push(`缺 ${rel(join(PRERENDER, 'home.html'))}，无法与 dist/index.html 比对`);
+  } else if (!existsSync(join(PRERENDER, 'character.html'))) {
+    details.push(`缺 ${rel(join(PRERENDER, 'character.html'))}，无法与 dist/index.html 比对`);
   } else {
     const hi = sha256(readFileSync(DIST_INDEX));
-    const hh = sha256(readFileSync(join(PRERENDER, 'home.html')));
+    const hh = sha256(readFileSync(join(PRERENDER, 'character.html')));
     if (hi !== hh) {
-      details.push(`dist/index.html 与 prerender/home.html 字节不等价（sha256 ${hi.slice(0, 12)}… ≠ ${hh.slice(0, 12)}…）——'/' 由文件系统直接投递，两份必须是同一份 home 快照`);
+      details.push(`dist/index.html 与 prerender/character.html 字节不等价（sha256 ${hi.slice(0, 12)}… ≠ ${hh.slice(0, 12)}…）——'/' 由文件系统直接投递，两份必须是同一份 角色图鉴快照`);
     }
   }
   if (existsSync(DIST_INDEX)) {
     const html = readFileSync(DIST_INDEX, 'utf-8');
     const h1 = tagText(html, /<h1\b[^>]*>([\s\S]*?)<\/h1>/i);
-    if (!h1) details.push(`${rel(DIST_INDEX)}: 缺非空 <h1>（'/' 必须投递含正文的 home 快照，不能是纯外壳）`);
+    if (!h1) details.push(`${rel(DIST_INDEX)}: 缺非空 <h1>（'/' 必须投递含正文的 角色图鉴快照，不能是纯外壳）`);
     if (countCjk(visibleText(html)) === 0) details.push(`${rel(DIST_INDEX)}: 去标签中文字符 = 0（线上实测 '/' 曾返回 962 B 空壳）`);
   }
-  push('6', `外壳与首页（_shell.html 无 nk-snapshot / dist/index.html ≡ prerender/home.html / index.html 有 h1 与正文）`, details);
+  push('6', `外壳与默认入口（_shell.html 无 nk-snapshot / dist/index.html ≡ prerender/character.html / index.html 有 h1 与正文）`, details);
 }
 
 let failed = 0;

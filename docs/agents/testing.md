@@ -43,7 +43,7 @@
 - 基线：**像素基线已整体删除**（2026-11-23）——基线判定依赖于 jsDelivr 供图、字体与渲染环境，个人站点上只有维护成本；视觉验收 = 用户 RunPreview 确认 + `layout-*.spec.ts` 的可执行断言。重新引入需先开 ADR（取舍见 [ADR 0068](../adr/0068-门禁按低维护口径收敛.md)）
 - 断言能力已固化「验证流程」各级别：`toHaveCSS` / `toHaveText` / `toHaveCount`（T1b/T2）、横向溢出检测 `findHorizontalOverflow`（L3）、axe-core（a11y）、`pageerror` 硬断言（`console` error 仅收集记录：CDN 等环境性失败不硬断言，由截图 / aria 基线兜底；`ResizeObserver loop` 噪声已在收集侧过滤）。像素对比（原 L4）已退役。
 - a11y 既有缺陷登记在 `accessibility.spec.ts` 的 `KNOWN_VIOLATIONS`（命中降级 warning，新增违规仍失败；登记带超期复查提示）——修复后须人工裁决并从清单移除。**登记前必须先实测**：只有 axe impact 为 `serious`/`critical` 的违规才进入断言路径，`moderate` 级登记进去等于永不生效的白名单（曾有一条此类死条目，已删）。扫描集 = `WCAG_TAGS`（2.2 A/AA）**+ 显式开启 `target-size`**——它挂在 `wcag22aa` 标签下却 `enabled: false`，只写 `withTags` 时 2.5.8 从不执行（「声称 2.2 AA 目标尺寸」的声明曾因此长期未验证，见 [memory](../memory/ui-tokens.md)（可达名与扫描面））。
-- 枢纽页：`/` 与 `/currency` 都无 WebGL / 视频帧，像素基线直接稳定——旧的双枢纽 Hero 媒体层隐藏块已随 [ADR 0018](../adr/0018-枢纽页改为工具化入口页.md) 删除（那些元素已不存在，保留会让 `evaluate` 直接失败）。两页形态不同：`/` 是版本入册页（[ADR 0063](../adr/0063-首页改为版本入册页-清单在前与分区分构图.md)），首屏契约 = 报头 + 版本钢印 + 本期入册全部行（按上限 6 行设计、第一分区标题进首屏），由 `e2e/layout-home.spec.ts` 的可执行断言锁定；`/currency` 是本赛季新增页（赛季账头 + 角色名册 + 羁绊卡 + 存档量页脚，[ADR 0020](../adr/0020-货币战争枢纽页改为本赛季新增页.md)），断言在 `e2e/layout-hub.spec.ts`。
+- 模式入口、站内搜索与最近浏览由 `e2e/layout-home.spec.ts` 验证。当季图鉴和往季链接跳转见 `e2e/layout-currency.spec.ts`。
 
 ### e2e 断言三层归属（不变量 / 契约 / 规格；与上方 CI / 本机归属正交）
 

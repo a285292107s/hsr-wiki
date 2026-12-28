@@ -16,6 +16,7 @@ export interface CatalogFilter {
 
 export interface CatalogItem {
   name: string;
+  currentRelease?: string;
   href?: string;
   avatar?: string;
   rarity?: number | string;
@@ -28,7 +29,6 @@ export interface CatalogItem {
 
 export interface CatalogContext {
   version: string;
-  cwSeason?: number | null;
 }
 
 export interface CatalogTab {

@@ -2,6 +2,8 @@ import { createRouter, createWebHistory, type RouteRecordRaw, type Router } from
 import { ref } from 'vue';
 import { pageTitle } from '../seo';
 import { labelText as t } from '../../lib/messages';
+import { isCurrentSeason } from '../../lib/cw-season';
+import { loadLocalCurrencyRoles, loadLocalCurrencyTraits } from '../../services/api';
 
 export const navDir = ref<1 | -1 | 0>(0);
 
@@ -16,12 +18,7 @@ const catalogView = (catalogId: string): (() => Promise<typeof import('../views/
   };
 
 const routes: RouteRecordRaw[] = [
-  {
-    path: '/',
-    name: 'home',
-    component: () => import('../views/HomeView.vue'),
-    meta: { depth: 0, titleKey: 'nav.home' },
-  },
+  { path: '/', redirect: '/character' },
   {
     path: '/character',
     name: 'catalog-character',
@@ -92,12 +89,8 @@ const routes: RouteRecordRaw[] = [
   { path: '/story', redirect: '/endgame' },
   { path: '/boss', redirect: '/endgame' },
   { path: '/peak', redirect: '/endgame' },
-  {
-    path: '/currency',
-    name: 'currency-hub',
-    component: () => import('../views/CurrencyHubView.vue'),
-    meta: { depth: 0, cw: true, titleKey: 'cwHub.mastheadTitle' },
-  },
+  { path: '/currency', redirect: '/currency/role' },
+  { path: '/currency/seasons', redirect: '/currency/role' },
   {
     path: '/currency/role',
     name: 'catalog-currency-role',
@@ -167,6 +160,21 @@ export function createNkRouter(): Router {
     scrollBehavior(_to, _from, savedPosition) {
       return savedPosition ?? { top: 0 };
     },
+  });
+
+  router.beforeEach(async (to) => {
+    if (to.name === 'currency-role') {
+      const list = await loadLocalCurrencyRoles().catch(() => null);
+      if (!list?.roles.some(role => String(role.id) === to.params.id && isCurrentSeason(role, list.season))) {
+        return '/currency/role';
+      }
+    }
+    if (to.name === 'currency-trait') {
+      const list = await loadLocalCurrencyTraits().catch(() => null);
+      if (!list?.traits.some(trait => String(trait.id) === to.params.id && isCurrentSeason(trait, list.season))) {
+        return '/currency/trait';
+      }
+    }
   });
 
   router.beforeEach((to, from) => {

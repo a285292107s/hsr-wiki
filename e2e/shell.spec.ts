@@ -103,12 +103,11 @@ test.describe('应用外壳契约', () => {
 
     const SURFACE = [
       '.nk-idx-card', '.nk-relic-card__plate', '.nk-crole-card', '.nk-cw-trait-card',
-      '.nk-cwsc-role', '.nk-cwsc-trait',
     ];
     const LABEL = ['.nk-idx-card__name', '.nk-mob-card__name', '.nk-relic-card__name', '.nk-lc-card__name'];
     const surf: Array<{ prop: string; dur: number; ease: string; sel: string }> = [];
     const lbl: Array<{ prop: string; dur: number; ease: string; sel: string }> = [];
-    for (const route of ['/character', '/relic', '/currency', '/monster']) {
+    for (const route of ['/character', '/relic', '/currency/role', '/monster']) {
       await page.goto(route);
       const anyCard = SURFACE.join(', ') + ', ' + LABEL.join(', ') + ', .nk-mob-card, .nk-lc-card, .nk-relic-card';
       await expect(page.locator(anyCard).first()).toBeVisible();

@@ -1,3 +1,4 @@
+import { isCurrentSeason } from '../../../lib/cw-season';
 import { cdnSrc, imgHtml } from '../../../lib/image';
 import { escHtml, avatarShopIconUrl, gridFightTraitIconById } from '../../../lib/format';
 import { loadLocalCurrencyRoles } from '../../../services/api';
@@ -65,10 +66,9 @@ export const currencyRolePage: CatalogPageConfig = {
     await import('../../../../src/styles/currency-role-gear.css');
     await import('../../../../src/styles/currency-role-skills.css');
   }],
-  async fetchData(ctx) {
+  async fetchData() {
     const { roles, season } = await loadLocalCurrencyRoles();
-    const currentSeason = ctx?.cwSeason ?? season?.id ?? null;
-    const scoped = currentSeason == null ? roles : roles.filter((r) => r.season_ids.includes(currentSeason));
+    const scoped = roles.filter(r => isCurrentSeason(r, season));
     const gender = getSavedTrailblazerGender();
     return scoped.map((r) => {
       const traits = r.traits || [];

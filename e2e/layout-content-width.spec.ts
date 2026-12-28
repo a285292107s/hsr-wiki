@@ -3,8 +3,7 @@ import { collectConsoleIssues } from './helpers';
 
 const CONTENT_MAX = 1280;
 const FAMILIES = [
-  { path: '/', host: '#nk-home-app', box: '.nk-intake' },
-  { path: '/currency', host: '#nk-cwhub-app', box: '.nk-cwsc' },
+  { path: '/currency/role', host: '#nk-catalog-app', box: '.nk-crole-grid' },
   { path: '/character', host: '#nk-catalog-app', box: '#nk-catalog-app .nk-idx-grid' },
 ];
 

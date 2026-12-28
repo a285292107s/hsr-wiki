@@ -53,7 +53,7 @@
 - **混排字号的 flex 行里，「同一行 / 同一基线」判据不能用 top 相等表达**：`align-items: center` 会让同行两项的 top 差半个行高；应改判「纵向区间相交」。
 - **`<html lang>` 不是内容就绪判据**：它由路径前缀在**视图挂载之前**就写好，只等它就读 `body.innerText()` 拿到的是外壳文本（CI 实测「主题色名应取英文词典值」假红）；就绪门必须等视图根或具体内容。
 - **按「延迟图片」造未就绪态时，拦截只能是「按住再放行」，不能 `route.abort()`**：abort 会把页面推向 CDN 降级链，测到的是降级而不是「图还没到」。按住期间 `goto` 必须等 `domcontentloaded`（被按住的请求本身就阻塞 `load`，等 `load` 会变成用例超时），且**不能在 `setTimeout` 到点后再 `route.continue()`**——处理器会在下一次导航换掉文档之后才醒来并抛 `Route is already handled!`。正确形态：可放行闸门 + 量完立刻全部放行并解绑。`e2e/layout-home.spec.ts`
-- **`waitForSettled` 的字体等待是「有上限、不抛错」的，±1px 级容差断言不能只靠它**：字体换装会让行盒再变 2px 级（实测 187.75 → 189.75，足以越过 1px 容差），两趟比较类用例必须自己保证两趟都落在字体落定之后。`e2e/layout-hub.spec.ts`
+- **`waitForSettled` 的字体等待是「有上限、不抛错」的，±1px 级容差断言不能只靠它**：字体换装会让行盒再变 2px 级（实测 187.75 → 189.75，足以越过 1px 容差），两趟比较类用例必须自己保证两趟都落在字体落定之后。原总览布局测试（已移除）
 - **图片 `naturalWidth` 类断言在冷跑下会假红**：Chromium 靠请求缓存与靠前用例预热而不显形，Firefox 冷跑必现「立即读到 5/6 未完成、6s 后 6/6、占位图为 0」——这是**测试竞态**，不是引擎缺陷或加载失败；判据是先看占位图为 0，再轮询 `naturalWidth`；`complete` 类断言同理，前面必须有条件等待。`e2e/layout-character-skill-data.spec.ts`
 
 ## vitest 与单测环境
@@ -75,7 +75,7 @@
 - **`tools/check-contrast.mjs` 只算「文字 × `--bg`」**：文字落在 `--surface` / `--card` / 着色 tag 上时对比度更低，这层只有 e2e 的 axe 兜底。改公共令牌后必须跑 axe，不能只看 token 门禁——元素内配对（如稀有度色星标 × 信息层渐变最亮处）它同样不看，别把「守卫全绿」当成「新配色也验过了」。
 - **改公共令牌后 a11y 报红，先做 A/B 注入辨别「回归 vs 存量」**：用 `page.addStyleTag` 把重基前的令牌注回 `:root`，同页重跑 axe 对比同一节点比值。没有这一步只能靠猜，容易把存量当自己改坏的或漏掉真回归。
 - **`elementFromPoint` 对 `pointer-events: none` 的元素无效——用它验「装饰层是否遮挡/越界」必然假绿**：给飘带角标验「是否戳出卡的圆角轮廓」时用命中测试找飘带，而飘带是 `pointer-events: none`，命中测试直接跳过它 ⇒ 无论形态对错都返回宿主卡、报出「✓ 已被圆角切掉」。**装饰层（`pointer-events: none`）的几何只能用像素采样或 `getBoundingClientRect` 验，不能用命中测试。**
-- **`elementFromPoint` 也验不了 3D 深度排序，且透明像素与整块 img 盒都会骗人**：验首页「星魂碎片是否被立绘遮挡」时，把 `pointer-events` 改回 auto 再命中测试，近端碎片仍报命中遮挡物/轨道线（3D 上下文里的命中顺序不按几何 z 走，且遮挡物是整块 `<img>` 盒、透明区照样参与命中）。**正解 = 给遮挡物临时上不透明底色的差值法**：`addStyleTag` 注 `.plate{background:#f00}` 后截图，远端碎片会被整块盖住、近端碎片压在红色之上，一图定论；验完即撤，不写进源码。`src/styles/home.css`、`src/app/views/HomeView.vue`
+- **`elementFromPoint` 也验不了 3D 深度排序，且透明像素与整块 img 盒都会骗人**：验首页「星魂碎片是否被立绘遮挡」时，把 `pointer-events` 改回 auto 再命中测试，近端碎片仍报命中遮挡物/轨道线（3D 上下文里的命中顺序不按几何 z 走，且遮挡物是整块 `<img>` 盒、透明区照样参与命中）。**正解 = 给遮挡物临时上不透明底色的差值法**：`addStyleTag` 注 `.plate{background:#f00}` 后截图，远端碎片会被整块盖住、近端碎片压在红色之上，一图定论；验完即撤，不写进源码。原首页样式（已移除）、原首页视图（已移除）
 - **本地图标断言不能只看 HTTP 200**：`public/data/assets/icons/**` 是 CDN 的**局部镜像**（`CDN_CATEGORIES` 的 `localFiles` 正则只命中一部分文件名，例如遗器只镜像 `IconRelic(Body|Foot|Neck|Goods)`，逐套部位图 `IconRelic_<id>_<n>` 一律远程），未镜像的路径由 dev server 的 SPA fallback 回 `index.html` 并给 200 ⇒「200 + 体积看似正常」其实是一张 HTML。判据 = 解出图片尺寸（`img.naturalWidth > 0`）或看 `Content-Type`；接线任何图标前先查该类目的 `localFiles` 正则。`src/lib/cdn/base.ts`
 - **断言 `<img src>` 等于某 CDN 文件名，等于把「这张图对不对」押在 CDN 可达性上**：CDN 断流时 `src` 被换成内联占位 SVG（`data-cdn-placeholder="1"` / `data-cdn-down="1"`），真值只剩 `data-cdn-src`；实测 CI（数据中心 IP 对 jsDelivr 有 burst 限流）因此报「期望 ChallengeBossBanner_3020.png，实得 `data:image/svg+xml,...`」。判据：**契约是「选了哪张图」，不是「CDN 此刻通不通」**——读 `dataset.cdnSrc || getAttribute('src')`，占位期间仍能核对文件名，且不需要给用例打环境豁免。`e2e/layout-endgame-mode.spec.ts`、`src/services/cdn/dom.ts`
 - **像素探针必须有「正对照」采样点，且正对照不成立时不得下阴性结论**：同一探针连续两版失效——② 采样点比例误乘 `deviceScaleFactor`（应乘图像自身宽高），三个点全挤进图像左上角 3×3 像素，正对照读到的不是飘带色。若当时只看「角像素非飘带色 ✓」就收工，得到的是一条**没有证据支撑的阴性结论**。判据 = **先证采样点能读到目标（正对照命中），再读阴性点**；正对照未命中即「采样无效」，直接判探针失败而非命题成立。

@@ -2,8 +2,9 @@
 import { computed, onBeforeUnmount, onMounted, ref, watch, watchPostEffect } from 'vue';
 import { useRoute, useRouter, RouterLink } from 'vue-router';
 import { labelText as t } from '../../lib/messages';
-import { NORMAL_NAV_ITEMS, CW_NAV_ITEMS, NORMAL_HUB_ITEM, CW_HUB_ITEM, SWAP_ITEM, type NavItem } from './nav-items';
+import { NORMAL_NAV_ITEMS, CW_NAV_ITEMS, SWAP_ITEM, type NavItem } from './nav-items';
 import { prefetchByPath } from '../router/chunks';
+import GlobalSearch from './GlobalSearch.vue';
 import { DEBUG_PATH } from '../debug';
 import { SITE_NAME } from '../../lib/constants';
 
@@ -14,7 +15,6 @@ const itemLabel = (item: NavItem): string => t(item.key);
 const itemShort = (item: NavItem): string => t(item.shortKey ?? item.key);
 
 const isCw = computed(() => !!route.meta.cw);
-const hub = computed(() => isCw.value ? CW_HUB_ITEM : NORMAL_HUB_ITEM);
 const brandName = computed(() => isCw.value ? t(SWAP_ITEM.inNormal.key) : SITE_NAME);
 
 const swapLabel = computed(() => (isCw.value ? SWAP_ITEM.inCw : SWAP_ITEM.inNormal));
@@ -170,8 +170,8 @@ function onSettingsClick(e: MouseEvent): void {
     router.back();
     return;
   }
-  const hub = here.startsWith('/currency') ? '/currency' : '/';
-  void router.replace(settingsEntryPath ?? (typeof back === 'string' && back.length > 0 ? back : hub));
+  const destination = here.startsWith('/currency') ? '/currency/role' : '/character';
+  void router.replace(settingsEntryPath ?? (typeof back === 'string' && back.length > 0 ? back : destination));
 }
 
 const SETTINGS_ITEM = {
@@ -187,9 +187,8 @@ const DEBUG_ITEM = {
 <template>
   <header class="ui-site-header">
     <nav ref="navRef" class="ui-sidebar ui-top-nav" :class="{ 'ui-top-nav--compact': !fitsInline, 'ui-top-nav--cw': isCw }" :aria-label="t('nav.ariaMain')">
-      <RouterLink ref="brandRef" :to="hub.path" class="ui-sidebar-brand"
-        :aria-label="`${brandName} · ${itemLabel(hub)}`" :title="itemLabel(hub)">
-        <span class="ui-sidebar-brand__home" aria-hidden="true" v-html="hub.icon" />
+      <RouterLink ref="brandRef" :to="navItems[0].path" class="ui-sidebar-brand"
+        :aria-label="`${brandName} · ${itemLabel(navItems[0])}`" :title="itemLabel(navItems[0])">
         <span class="ui-sidebar-brand__mark" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 2c.7 4 2.3 7.2 4.9 8.6-2.6 1.4-4.2 4.6-4.9 8.6-.7-4-2.3-7.2-4.9-8.6C9.7 9.2 11.3 6 12 2z"/><circle cx="18.4" cy="5.6" r="1.1"/><circle cx="5.2" cy="18.6" r="0.9"/></svg>
         </span>
@@ -238,6 +237,7 @@ const DEBUG_ITEM = {
       </button>
 
       <div ref="toolsRef" class="ui-sidebar-tools">
+        <GlobalSearch @open="closeMore" />
         <RouterLink v-if="IS_DEV" :to="DEBUG_PATH" :title="t('nav.titleDebug')" :aria-label="t('nav.debug')"
           class="ui-sidebar-link ui-sidebar-debug" :class="{ 'ui-sidebar-link--active': route.path === DEBUG_PATH }"
           @pointerenter="prefetchByPath(DEBUG_PATH)">

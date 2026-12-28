@@ -12,7 +12,7 @@
 
 ## 玩法
 - [终局玩法](https://myhsr.wiki/endgame): 忘却之庭 / 虚构叙事 / 末日幻影 / 异相仲裁
-- [货币战争](https://myhsr.wiki/currency): 赛季角色、装备、增益、投资策略与羁绊
+- [货币战争角色图鉴](https://myhsr.wiki/currency/role)
 
 ## Optional
 - [站点地图](https://myhsr.wiki/sitemap.xml)

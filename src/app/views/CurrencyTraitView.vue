@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue';
 import { useRoute } from 'vue-router';
+import { isCurrentSeason } from '../../lib/cw-season';
 import { labelText as t } from '../../lib/messages';
 import { imgAttrs } from '../../lib/image';
 import { fmtDesc, gridFightTraitIconUrl, avatarShopIconUrl } from '../../lib/format';
@@ -69,13 +70,13 @@ function renderLayerProps(layer: CurrencyTraitLayer): string {
 
 
 const { data, error, failed, showSkeleton, run, retry } = usePageData<CurrencyTraitEntry>(async () => {
-  const [{ traits }, { roles }] = await Promise.all([
+  const [{ traits, season }, roleList] = await Promise.all([
     loadLocalCurrencyTraits(),
     loadLocalCurrencyRoles(),
   ]);
-  const found = traits.find((t) => String(t.id) === traitId.value);
+  const found = traits.find((t) => String(t.id) === traitId.value && isCurrentSeason(t, season));
   if (!found) throw new Error(t('ctrait.notFound'));
-  members.value = roles.filter((r) => r.trait_list.includes(Number(traitId.value)));
+  members.value = roleList.roles.filter((r) => isCurrentSeason(r, roleList.season) && r.trait_list.includes(found.id));
   return found;
 });
 watch(
@@ -85,8 +86,7 @@ watch(
 );
 watch(data, (d) => {
   if (!d) return;
-  const seasonLabel = d.season_id != null ? t('settings.seasonOptN', { n: d.season_id }) : '';
-  document.title = pageTitle(seasonLabel ? `${d.name} · ${seasonLabel}` : d.name);
+  document.title = pageTitle(d.name);
 }, { immediate: true });
 
 const special = computed(() => data.value?.special || null);

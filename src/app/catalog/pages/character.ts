@@ -5,7 +5,7 @@ import { imgHtml } from '../../../lib/image';
 import { loadLocalCharacterList } from '../../../services/api';
 import { getSavedTrailblazerGender, isTrailblazerId, trailblazerGenderOfId } from '../../../lib/trailblazer';
 import type { CatalogItem, CatalogPageConfig } from '../types';
-import { STAR_SVG } from './shared';
+import { currentRelease, loadVersionLabel, releaseMark, STAR_SVG } from './shared';
 
 export const characterPage: CatalogPageConfig = {
   id: 'character',
@@ -14,7 +14,7 @@ export const characterPage: CatalogPageConfig = {
   searchKey: 'catalog.character.search',
   gridClass: 'nk-idx-grid',
   async fetchData() {
-    const list = await loadLocalCharacterList();
+    const [list, label] = await Promise.all([loadLocalCharacterList(), loadVersionLabel()]);
     const gender = getSavedTrailblazerGender();
     const items: CatalogItem[] = [];
     for (const info of list) {
@@ -26,6 +26,7 @@ export const characterPage: CatalogPageConfig = {
       items.push({
         id,
         name: info.name,
+        currentRelease: currentRelease(info.release_version, label),
         href: `/character/${id}`,
         avatar: avatarShopIconUrl(id),
         elemImg: elementIconUrl(element),
@@ -86,6 +87,7 @@ export const characterPage: CatalogPageConfig = {
     return `<a class="nk-idx-card" href="${escHtml(item.href)}" data-rarity="${escHtml(item.rarity)}" title="${escHtml(item.name)}" style="--i:${i}">
     <span class="nk-idx-card__portrait">
       ${avatar}
+      ${releaseMark(item.currentRelease)}
     </span>
     <span class="nk-idx-card__body">
       <span class="nk-idx-card__name-row">

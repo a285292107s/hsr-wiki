@@ -1,3 +1,4 @@
+import { isCurrentSeason } from '../../../lib/cw-season';
 import { imgHtml } from '../../../lib/image';
 import { escHtml, gridFightIconUrl, fmtDesc } from '../../../lib/format';
 import { loadLocalCurrencyPortals } from '../../../services/api';
@@ -25,12 +26,10 @@ export const currencyPortalPage: CatalogPageConfig = {
   gridClass: 'nk-cat-grid nk-cw-grid nk-cw-grid--wide',
   skeleton: { variant: 'row' },
   styles: [loadCwCatalogCss],
-  async fetchData(ctx) {
+  async fetchData() {
     const { portals, season } = await loadLocalCurrencyPortals();
-    const currentSeason = ctx?.cwSeason ?? season?.id ?? null;
     return portals
-      .filter((p) => p.in_book)
-      .filter((p) => currentSeason == null || p.season_id === currentSeason)
+      .filter(p => p.in_book && isCurrentSeason(p, season))
       .map((p) => ({
         id: String(p.id),
         name: p.title,

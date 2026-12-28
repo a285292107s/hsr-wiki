@@ -163,27 +163,6 @@ export interface CurrencySeasonMeta {
   sub_season_ids: number[];
 }
 
-export type CurrencySeasonThemeKey = 'camp' | 'talent' | 'division' | 'encounter' | 'spotlight';
-
-export interface CurrencySeasonTheme {
-  key: CurrencySeasonThemeKey;
-  count: number;
-  names: string[];
-}
-
-export interface CurrencySeasonEntry {
-  id: number;
-  name: string;
-  desc: string;
-  sub_season_ids: number[];
-  themes: CurrencySeasonTheme[];
-}
-
-export interface CurrencySeasons {
-  current_season: number | null;
-  seasons: CurrencySeasonEntry[];
-}
-
 export interface CurrencyRoleList {
   roles: CurrencyRoleEntry[];
   season?: CurrencySeasonMeta;

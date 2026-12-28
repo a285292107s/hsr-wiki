@@ -135,6 +135,17 @@
   .nk-idx-card:hover::after { border-color: color-mix(in srgb, var(--metric-val) 46%, transparent); }
   .nk-idx-card:hover .nk-idx-card__name { color: var(--metric-val); }
 }
+.nk-cat-release {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  z-index: 4;
+  padding: 2px 5px;
+  background: var(--blk-900);
+  color: var(--metric-val);
+  font: 600 var(--nk-fs-3)/1.3 var(--font-hud);
+}
+
 .nk-idx-card__portrait {
   display: block;
   position: relative;
@@ -403,8 +414,6 @@
 .nk-mob-card[data-type="BOSS"] .nk-mob-card__type { color: var(--accent); }
 .nk-mob-card[data-type="ELITE"] .nk-mob-card__type { color: var(--text2); }
 
-#nk-home-app { position: absolute; inset: var(--nk-nav-bar-size) 0 0; font-family: var(--font-body); color: var(--text); overflow-y: auto; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
-#nk-home-app * { box-sizing: border-box; }
 
 @media (hover: none) {
   .nk-idx-card:hover::after { border-color: transparent; }

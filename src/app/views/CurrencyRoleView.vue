@@ -13,7 +13,8 @@ import { propLabel, propValue, mergeSkillGroups, buildGrowthMatrix, matrixUp, re
 import type { MergedSkill } from '../../lib/currency-role';
 import { usePageData } from '../composables/use-page-data';
 import { useScrollSpy } from '../composables/use-scroll-spy';
-import { loadLocalCurrencyRole, loadLocalCharacter, loadLocalCurrencyPropIcons, loadLocalLightCones } from '../../services/api';
+import { loadLocalCurrencyRole, loadLocalCurrencyTraits, loadLocalCharacter, loadLocalCurrencyPropIcons, loadLocalLightCones } from '../../services/api';
+import { isCurrentSeason } from '../../lib/cw-season';
 import { recommendPriorityKey } from '../../lib/currency-role';
 import { getSavedTrailblazerGender, shouldUseFemaleAvatar } from '../../lib/trailblazer';
 import { getSavedCwSkillDescMode, setCwSkillDescMode } from '../../lib/cw-skill-desc';
@@ -36,9 +37,16 @@ function setDescMode(mode: CwSkillDescMode): void {
   setCwSkillDescMode(mode);
 }
 
-const { data, error, failed, loading, showSkeleton, run: load } = usePageData<CurrencyRoleDetail>(() =>
-  loadLocalCurrencyRole(roleId.value),
-);
+const { data, error, failed, loading, showSkeleton, run: load } = usePageData<CurrencyRoleDetail>(async () => {
+  const [role, list] = await Promise.all([
+    loadLocalCurrencyRole(roleId.value),
+    loadLocalCurrencyTraits().catch(() => null),
+  ]);
+  const traits = role.traits.filter(trait =>
+    list?.traits.some(entry => entry.id === trait.id && isCurrentSeason(entry, list.season)),
+  );
+  return { ...role, traits };
+});
 
 const starKeys = computed(() =>
   data.value ? Object.keys(data.value.stars).sort((a, b) => Number(a) - Number(b)) : [],
@@ -139,10 +147,7 @@ const servantAttrs = computed(() => buildServantAttrs(star.value?.servant, charD
 watch(
   data,
   (d) => {
-    if (d) {
-      const seasonLabel = d.season_ids && d.season_ids.length ? t('settings.seasonOptN', { n: d.season_ids.join(' / ') }) : '';
-      document.title = pageTitle(seasonLabel ? `${d.name} · ${seasonLabel}` : d.name);
-    }
+    if (d) document.title = pageTitle(d.name);
   },
   { immediate: true },
 );
@@ -278,7 +283,6 @@ function hideOnError(e: Event) {
           <div class="nk-crole-hero__info">
             <div class="nk-crole-hero__line">
               <span class="nk-crole-hero__id">NO.{{ data.id }}</span>
-              <span v-if="data.season_ids && data.season_ids.length" class="nk-crole-hero__season">{{ t('cwRole.season', { list: data.season_ids.join(' / ') }) }}</span>
               <span v-if="data.rarity >= 1" class="nk-crole-hero__fee">{{ cwCostKey(String(data.rarity)) ? t(cwCostKey(String(data.rarity))!) : data.rarity }}</span>
             </div>
             <h1 class="nk-crole-hero__name">{{ data.name }}</h1>

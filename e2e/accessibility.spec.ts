@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test';
 import type { Page } from '@playwright/test';
+import { rolePath } from './routes.shared';
 import AxeBuilder from '@axe-core/playwright';
 import { waitForCatalogCards, waitForSettled } from './helpers';
 
@@ -19,7 +20,6 @@ const KNOWN_VIOLATION_REVIEW_DAYS = 30;
 const KNOWN_VIOLATIONS: KnownViolation[] = [];
 
 const PAGES = [
-  { path: '/', label: '首页', wait: () => (page: Page) => page.waitForSelector('.nk-home__ledger-item a[href], .nk-home__empty, .nk-error-state', { timeout: 15_000 }) },
   { path: '/character', label: '角色图鉴', wait: () => waitForCatalogCards },
   { path: '/character/1001', label: '角色详情', wait: () => (page: Page) => waitForCatalogCards(page, '.nk-hero--char') },
   { path: '/lightcone/20000', label: '光锥详情', wait: () => (page: Page) => page.waitForSelector('.nk-hero--lc', { timeout: 15_000 }) },
@@ -37,7 +37,7 @@ const PAGES = [
     await page.locator('#egd-peak-node-tab-hard').click();
     await page.waitForSelector('#egd-peak-board[aria-labelledby="egd-peak-node-tab-hard"]', { state: 'attached', timeout: 15_000 });
   } },
-  { path: '/currency', label: '货币战争 Hub', wait: null },
+  { path: '/currency/role', label: '货币战争角色图鉴', wait: () => waitForCatalogCards },
 ] as const;
 
 const isKnown = (id: string, target: string): KnownViolation | undefined =>
@@ -136,7 +136,7 @@ test('a11y 扫描：终局赛季页 390×844 + 全部关架子 tab', { tag: '@vi
 });
 
 test.describe('prefers-reduced-motion：动画必须立即结束', () => {
-  const ROUTES = ['/', '/character', '/monster', '/currency/role/1001'] as const;
+  const ROUTES = ['/', '/character', '/monster', rolePath] as const;
 
   for (const route of ROUTES) {
     test(`${route}：无仍在跑的动画`, async ({ page }) => {

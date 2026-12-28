@@ -6,13 +6,13 @@ test.describe('布局验收：全站顶部导航', () => {
   for (const width of [390, 800, 1600]) {
     test(`${width}px：顶部导航随页面滚动保持可见`, { tag: '@viewport-pinned' }, async ({ page }) => {
       await page.setViewportSize({ width, height: 780 });
-      await page.goto('/');
+      await page.goto('/character');
       const nav = page.locator('nav.ui-top-nav');
       await expect(nav).toBeVisible();
       await expect(page.locator('.ui-site-header')).toHaveCSS('position', 'sticky');
-      await expect(page.locator('.nk-hub-footer')).toBeVisible();
+      await waitForCatalogCards(page);
       const top = await nav.evaluate((el) => el.getBoundingClientRect().top);
-      const scroller = page.locator('#nk-home-app');
+      const scroller = page.locator('#nk-catalog-app');
       await expect.poll(() => scroller.evaluate((el) => el.scrollHeight - el.clientHeight)).toBeGreaterThan(0);
       await scroller.evaluate((el) => el.scrollTo({ top: el.scrollHeight, behavior: 'instant' }));
       await expect.poll(() => scroller.evaluate((el) => el.scrollTop)).toBeGreaterThan(0);
@@ -46,7 +46,7 @@ test.describe('布局验收：全站顶部导航', () => {
       const headerHrefs = await nav.locator('.ui-top-nav__links a').evaluateAll((els) => els.map((el) => el.getAttribute('href')));
       const drawerHrefs = await dropdown.locator('a.ui-more__item').evaluateAll((els) => els.map((el) => el.getAttribute('href')));
       const union = [...headerHrefs, ...drawerHrefs];
-      expect(headerHrefs.length).toBeGreaterThan(1);
+      expect(headerHrefs.length).toBeGreaterThanOrEqual(1);
       expect(headerHrefs).toEqual(sections.filter(path => headerHrefs.includes(path)));
       await expect(dropdown).toBeInViewport({ ratio: 1 });
       if (drawerHrefs.length > 1) {
@@ -76,7 +76,7 @@ test.describe('布局验收：全站顶部导航', () => {
     await expect.poll(() => label.evaluate(el => el.scrollWidth <= el.clientWidth && el.scrollHeight <= el.clientHeight)).toBe(true);
     await expect.poll(() => nav.evaluate(el => {
       const bar = el.getBoundingClientRect();
-      return [...el.querySelectorAll<HTMLElement>('.ui-top-nav__links a, .ui-sidebar-more, .ui-sidebar-swap, .ui-sidebar-settings')].every(item => {
+      return [...el.querySelectorAll<HTMLElement>('.ui-top-nav__links a, .ui-sidebar-more, .ui-sidebar-swap, .ui-sidebar-search, .ui-sidebar-settings')].every(item => {
         const box = item.getBoundingClientRect();
         return box.width >= 44 && box.height >= 44 && box.left >= bar.left && box.right <= bar.right &&
           box.top >= bar.top && box.bottom <= bar.bottom && item.scrollWidth <= item.clientWidth;
@@ -108,11 +108,11 @@ test.describe('布局验收：全站顶部导航', () => {
     const links = page.locator('.ui-top-nav__links a');
     const current = page.locator('.ui-top-nav__links [aria-current="page"]');
     await expect(current).toHaveAttribute('href', '/endgame');
-    await expect.poll(() => links.count()).toBeGreaterThan(1);
+    await expect.poll(() => links.count()).toBeGreaterThanOrEqual(1);
     const narrowCount = await links.count();
     await page.locator('.ui-sidebar-more').click();
     await expect(page.locator('.ui-more')).toBeVisible();
-    await page.setViewportSize({ width: 375, height: 780 });
+    await page.setViewportSize({ width: 520, height: 780 });
     await expect(links).toHaveCount(normalSections.length);
     await expect(page.locator('.ui-more')).toBeHidden();
     await page.setViewportSize({ width: 320, height: 780 });
@@ -120,13 +120,13 @@ test.describe('布局验收：全站顶部导航', () => {
     await expect(current).toHaveAttribute('href', '/endgame');
   });
 
-  test('手机首页由房屋图标直达，四个图鉴均可见', { tag: '@viewport-pinned' }, async ({ page }) => {
+  test('手机品牌直达角色图鉴，搜索始终可见', { tag: '@viewport-pinned' }, async ({ page }) => {
     await page.setViewportSize({ width: 375, height: 780 });
     await page.goto('/endgame');
     const nav = page.locator('.ui-top-nav');
-    const home = nav.locator('a[href="/"]');
+    const home = nav.locator('.ui-sidebar-brand');
     await expect(home).toHaveCount(1);
-    await expect(home.locator('.ui-sidebar-brand__home')).toBeVisible();
+    await expect(home.locator('.ui-sidebar-brand__mark')).toBeVisible();
     await expect(home.locator('.ui-sidebar-brand__text')).toBeHidden();
     await expect(home).not.toHaveAttribute('aria-current', 'page');
     await home.click();
@@ -134,28 +134,28 @@ test.describe('布局验收：全站顶部导航', () => {
     for (const width of [375, 378, 390]) {
       await page.setViewportSize({ width, height: 780 });
       await expect(nav.locator('.ui-sidebar-swap .ui-sidebar-link__label')).toBeVisible();
-      await expect(nav.locator('.ui-sidebar-more')).toBeHidden();
-      for (const path of normalSections) await expect(nav.locator(`a[href="${path}"]`)).toBeInViewport({ ratio: 1 });
+      await expect(nav.locator('.ui-sidebar-search')).toBeInViewport({ ratio: 1 });
+      await expect(nav.locator('.ui-top-nav__links [aria-current]')).toBeInViewport({ ratio: 1 });
     }
   });
 
-  test('货币战争手机顶栏五项直达，房屋返回赛季页', { tag: '@viewport-pinned' }, async ({ page }) => {
+  test('货币战争手机顶栏直达角色图鉴与搜索', { tag: '@viewport-pinned' }, async ({ page }) => {
     await page.setViewportSize({ width: 375, height: 780 });
     await page.goto('/currency/role');
     const nav = page.locator('.ui-top-nav');
     const home = nav.locator('.ui-sidebar-brand');
-    await expect(home.locator('.ui-sidebar-brand__home')).toBeVisible();
-    await expect(nav.locator('a[href="/currency"]')).toHaveCount(1);
+    await expect(home.locator('.ui-sidebar-brand__mark')).toBeVisible();
+    await expect(home).toHaveAttribute('href', '/currency/role');
     await home.click();
-    await expect(page).toHaveURL(/\/currency$/);
+    await expect(page).toHaveURL(/\/currency\/role(?:\?.*)?$/);
     await expect(home).toHaveAttribute('aria-current', 'page');
     for (const width of [375, 378, 390, 400]) {
       await page.setViewportSize({ width, height: 780 });
       await expect(nav.locator('.ui-sidebar-swap__short')).toBeVisible();
-      await expect(nav.locator('.ui-sidebar-more')).toBeHidden();
-      for (const path of cwSections) await expect(nav.locator(`a[href="${path}"]`)).toBeInViewport({ ratio: 1 });
+      await expect(nav.locator('.ui-sidebar-search')).toBeInViewport({ ratio: 1 });
+      await expect(nav.locator('.ui-top-nav__links [aria-current]')).toBeInViewport({ ratio: 1 });
       await expect.poll(() => nav.evaluate(el => {
-        const controls = el.querySelectorAll('.ui-sidebar-brand, .ui-top-nav__links a, .ui-sidebar-swap, .ui-sidebar-settings');
+        const controls = el.querySelectorAll('.ui-sidebar-brand, .ui-top-nav__links a, .ui-sidebar-swap, .ui-sidebar-search, .ui-sidebar-settings');
         let right = 0;
         return [...controls].every(control => {
           const box = control.getBoundingClientRect();
@@ -167,22 +167,22 @@ test.describe('布局验收：全站顶部导航', () => {
     }
   });
 
-  test('桌面品牌返回当前模式的枢纽', { tag: '@viewport-pinned' }, async ({ page }) => {
+  test('桌面品牌返回当前模式的角色图鉴', { tag: '@viewport-pinned' }, async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 780 });
     await page.goto('/currency/role');
     const nav = page.locator('.ui-top-nav');
     const home = nav.locator('.ui-sidebar-brand');
     await expect(home.locator('.ui-sidebar-brand__text')).toBeVisible();
-    await expect(home.locator('.ui-sidebar-brand__home')).toBeHidden();
-    await expect(home).toHaveAttribute('href', '/currency');
+    await expect(home.locator('.ui-sidebar-brand__mark')).toBeVisible();
+    await expect(home).toHaveAttribute('href', '/currency/role');
     await home.click();
-    await expect(page).toHaveURL(/\/currency$/);
+    await expect(page).toHaveURL(/\/currency\/role(?:\?.*)?$/);
     await expect(home).toHaveAttribute('aria-current', 'page');
     await expect(nav.locator('.ui-top-nav__links a')).toHaveCount(cwSections.length);
     await nav.locator('.ui-sidebar-swap').click();
     await expect(page).toHaveURL(/\/character$/);
     await home.click();
-    await expect(page).toHaveURL(/\/$/);
+    await expect(page).toHaveURL(/\/character$/);
     await expect(home).toHaveAttribute('aria-current', 'page');
     await expect(nav.locator('.ui-top-nav__links a')).toHaveCount(normalSections.length);
   });
@@ -192,7 +192,7 @@ test.describe('布局验收：全站顶部导航', () => {
     await page.goto('/relic');
     const nav = page.locator('nav.ui-top-nav');
     await expect(nav.locator('a[href="/relic"][aria-current="page"]')).toBeVisible();
-    await expect(nav.locator('a[href="/character"]')).toBeVisible();
+    await expect(nav.locator('.ui-top-nav__links a[href="/character"]')).toBeVisible();
     await expect(nav.locator('.ui-sidebar-more')).toBeHidden();
     await noUnknownOverflow(page);
   });
@@ -215,7 +215,7 @@ test.describe('布局验收：跨模式入口文案', () => {
     await swap.click();
     await expect(page).toHaveURL(/\/currency\/role$/);
     await expect(page.locator('.ui-sidebar-brand__text')).toHaveText('货币战争');
-    await expect(page.locator('.ui-sidebar-brand')).toHaveAttribute('href', '/currency');
+    await expect(page.locator('.ui-sidebar-brand')).toHaveAttribute('href', '/currency/role');
 
     await expect(icon).toBeVisible({ visible: !isMobile });
     await expect(swap).toHaveText(isMobile ? '常规' : '常规模式', { useInnerText: true });
@@ -224,7 +224,7 @@ test.describe('布局验收：跨模式入口文案', () => {
 
     await swap.click();
     await expect(page).toHaveURL(/\/character$/);
-    await expect(page.locator('.ui-sidebar-brand')).toHaveAttribute('href', '/');
+    await expect(page.locator('.ui-sidebar-brand')).toHaveAttribute('href', '/character');
     await noUnknownOverflow(page);
     assertNoErrors();
   });
@@ -245,15 +245,15 @@ test.describe('布局验收：设置入口可收起', () => {
     assertNoErrors();
   });
 
-  test('直达设置页（无站内历史），再点设置 → 兜底回本模式首页', { tag: '@viewport-independent' }, async ({ page }) => {
+  test('直达设置页（无站内历史），再点设置 → 兜底回本模式角色图鉴', { tag: '@viewport-independent' }, async ({ page }) => {
     await page.goto('/settings');
     await page.waitForSelector('.nk-settings', { state: 'attached', timeout: 15_000 });
     await page.locator('.ui-sidebar-settings').click();
-    await expect.poll(() => pathname(page), '无站内历史时应兜底回 / 而不是留在设置页').toBe('/');
+    await expect.poll(() => pathname(page), '直达设置页返回角色图鉴').toBe('/character');
     await expect(page.locator('.nk-settings')).toHaveCount(0);
   });
 
-  test('货币战争模式：站内进入再点回原页；直达则兜底回货币战争枢纽', { tag: '@viewport-independent' }, async ({ page }) => {
+  test('货币战争模式：站内进入再点回原页；直达则兜底回货币战争角色图鉴', { tag: '@viewport-independent' }, async ({ page }) => {
     await page.goto('/currency/role');
     await waitForCatalogCards(page);
     await page.locator('.ui-sidebar-settings').click();
@@ -264,7 +264,7 @@ test.describe('布局验收：设置入口可收起', () => {
     await page.goto('/currency/settings');
     await page.waitForSelector('.nk-settings', { state: 'attached', timeout: 15_000 });
     await page.locator('.ui-sidebar-settings').click();
-    await expect.poll(() => pathname(page), '兜底落点必须是本模式枢纽（/currency）而非常规首页').toBe('/currency');
+    await expect.poll(() => pathname(page), '兜底落点必须是本模式角色图鉴').toBe('/currency/role');
   });
 
   test('详情加载中离开后，迟到的同版本数据不能改写设置页标题', { tag: '@viewport-independent' }, async ({ page }) => {

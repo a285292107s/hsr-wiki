@@ -141,11 +141,11 @@
 
 | 模式 | 页面 | 路由 |
 | --- | --- | --- |
-| 常规 | 首页 | `/` |
+| 常规 | 默认入口跳转 | `/` → `/character` |
 | 常规 | 角色图鉴 + 详情 | `/character` · `/character/:id` |
 | 常规 | 光锥图鉴 + 详情 | `/lightcone` · `/lightcone/:id` |
 | 常规 | 遗器图鉴 + 详情 | `/relic` · `/relic/:id` |
-| 货币战争 | 枢纽（tab 容器） | `/currency` |
+| 货币战争 | 默认入口跳转 | `/currency` → `/currency/role` |
 | 货币战争 | 角色图鉴 tab + 详情 | `/currency/role` · `/currency/role/:id` |
 | 货币战争 | 装备图鉴 tab | `/currency/item` |
 | 货币战争 | 投资环境 tab | `/currency/buff` |

@@ -3,6 +3,7 @@ import { imgHtml } from '../../../lib/image';
 import { loadLocalRelicSets } from '../../../services/api';
 import type { CatalogItem, CatalogPageConfig } from '../types';
 import { labelText as t } from '../../../lib/messages';
+import { currentRelease, loadVersionLabel, releaseMark } from './shared';
 
 
 export const relicPage: CatalogPageConfig = {
@@ -12,7 +13,7 @@ export const relicPage: CatalogPageConfig = {
   searchKey: 'catalog.relic.search',
   gridClass: 'nk-cat-grid nk-relic-grid',
   async fetchData() {
-    const list = await loadLocalRelicSets();
+    const [list, label] = await Promise.all([loadLocalRelicSets(), loadVersionLabel()]);
     const items: CatalogItem[] = [];
     for (const info of list) {
       if (!info.name) continue;
@@ -21,6 +22,7 @@ export const relicPage: CatalogPageConfig = {
       items.push({
         id: String(info.id),
         name: info.name,
+        currentRelease: currentRelease(info.release_version, label),
         href: `/relic/${info.id}`,
         img: itemIconUrl(info.icon),
         set_type: setType,
@@ -44,6 +46,7 @@ export const relicPage: CatalogPageConfig = {
     const tag = typeof item.set_tag === 'string' ? item.set_tag : '';
     return `<a class="nk-relic-card" href="${escHtml(item.href)}" data-name="${escHtml(item.name)}" data-set="${escHtml(String(item.set_type))}" title="${escHtml(item.name)}" style="--i:${i}">
       <div class="nk-relic-card__plate">
+        ${releaseMark(item.currentRelease)}
         ${imgHtml(String(item.img || ''), { className: 'nk-relic-card__img', alt: item.name as string, loading: 'lazy' })}
         ${tag ? `<span class="nk-relic-card__tag">${escHtml(tag)}</span>` : ''}
       </div>

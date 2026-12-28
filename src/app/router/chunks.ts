@@ -5,12 +5,9 @@ export const preloadCatalog = () => import('../views/CatalogView.vue');
 
 export const preloadCharacterDetail = () => import('../views/CharacterView.vue');
 
-export const preloadHome = () => import('../views/HomeView.vue');
-export const preloadCurrencyHub = () => import('../views/CurrencyHubView.vue');
 export const preloadEndgameMode = () => import('../views/EndgameModeView.vue');
 
 const PREFETCH_MAP: Record<string, () => Promise<unknown>> = {
-  '/': preloadHome,
   '/character': preloadCatalog,
   '/lightcone': preloadCatalog,
   '/relic': preloadCatalog,
@@ -19,7 +16,6 @@ const PREFETCH_MAP: Record<string, () => Promise<unknown>> = {
   '/endgame/story': preloadEndgameMode,
   '/endgame/boss': preloadEndgameMode,
   '/endgame/peak': preloadEndgameMode,
-  '/currency': preloadCurrencyHub,
   '/currency/role': preloadCatalog,
   '/currency/item': preloadCatalog,
   '/currency/buff': preloadCatalog,

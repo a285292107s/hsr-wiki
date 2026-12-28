@@ -33,14 +33,14 @@ test('路由冒烟：中文页面内容、标题及横向溢出', { tag: '@viewp
   assertNoErrors();
 });
 
-test('设置页只保留主题色、开拓者形态和赛季', async ({ page }) => {
+test('设置页只保留主题色和开拓者形态', async ({ page }) => {
   const dict = readJson<Record<string, string>>('src/lib/messages.json');
-  const titles = ['accent', 'trailblazer', 'season'].map((key) => dict[`settings.${key}Title`]!);
+  const titles = ['accent', 'trailblazer'].map((key) => dict[`settings.${key}Title`]!);
   await page.goto('/settings');
   const sections = page.locator('.nk-settings__section h2');
   await expect(sections).toContainText(titles);
   await expect(sections).toHaveCount(titles.length);
-  await expect(sections.locator('.nk-title__idx')).toHaveText(['01', '02', '03']);
+  await expect(sections.locator('.nk-title__idx')).toHaveText(['01', '02']);
 });
 
 test('路由冒烟：货币战争角色属性名及描述正常显示', { tag: '@viewport-independent' }, async ({ page }) => {

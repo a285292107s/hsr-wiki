@@ -14,16 +14,6 @@ export const SWAP_ITEM = {
   icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8h13"/><path d="M16 4l4 4-4 4"/><path d="M17 16H4"/><path d="M8 12l-4 4 4 4"/></svg>',
 } as const;
 
-export const NORMAL_HUB_ITEM: NavItem = {
-  key: 'nav.home', en: 'HOME', path: '/', exact: true,
-  icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 9.5V21h5v-6h4v6h5V9.5"/></svg>',
-};
-
-export const CW_HUB_ITEM: NavItem = {
-  key: 'nav.currencyHub', shortKey: 'nav.currencyHubShort', en: 'SEASON', path: '/currency', exact: true,
-  icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 9.5V21h5v-6h4v6h5V9.5"/></svg>',
-};
-
 export const NORMAL_NAV_ITEMS: NavItem[] = [
   {
     key: 'nav.character', en: 'CHARACTERS', path: '/character',

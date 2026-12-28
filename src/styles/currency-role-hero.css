@@ -493,13 +493,6 @@
   letter-spacing: 0.08em;
   color: rgba(255, 255, 255, 0.55);
 }
-.nk-crole-hero__season {
-  font-family: var(--font-hud);
-  font-size: var(--nk-fs-3);
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  color: rgba(255, 255, 255, 0.62);
-}
 .nk-crole-slot {
   display: inline-grid;
   place-items: center;
