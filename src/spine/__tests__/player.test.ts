@@ -29,6 +29,19 @@ afterEach(() => {
 });
 
 describe('createSpinePlayer 兜底结算', () => {
+  it('等待首帧时取消，立即释放播放器且不再触发超时', async () => {
+    vi.useFakeTimers();
+    const controller = new AbortController();
+    const dispose = vi.spyOn(fakeCtor.prototype, 'dispose');
+    const result = createSpinePlayer(document.createElement('div'), 'player:1003',
+      { skelUrl: 's.skel', atlasUrl: 's.atlas' }, '4.2', { signal: controller.signal });
+    controller.abort();
+    await expect(result).resolves.toBeNull();
+    expect(dispose).toHaveBeenCalledTimes(1);
+    expect(vi.getTimerCount()).toBe(0);
+    dispose.mockRestore();
+  });
+
   it('资源加载挂起（success/error 均不触发）：20s 整体超时按失败结算返回 null', async () => {
     vi.useFakeTimers();
     const el = document.createElement('div');

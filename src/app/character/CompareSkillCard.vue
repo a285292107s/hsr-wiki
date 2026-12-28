@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
+import CompareDescriptions from './CompareDescriptions.vue';
+import { skillDefaultLevel, skillMaxLevel } from './sections-data';
 import { elemLabel, skillTypeLabel } from '../../lib/enum-labels';
 import { imgAttrs } from '../../lib/image';
 import { fmtDesc, skillIconUrl, fmtToughness } from '../../lib/format';
@@ -15,14 +17,8 @@ const props = defineProps<{
   charData: CharacterData | null;
 }>();
 
-function lvCount(sk: Skill | undefined): number {
-  return sk && sk.level ? Object.keys(sk.level).length : 0;
-}
-const maxLv = computed(() => Math.max(1, lvCount(props.diff.base), lvCount(props.diff.enh)));
-const defaultLv = computed(() =>
-  props.diff.enh.type === 'Normal' ? Math.min(6, maxLv.value) : Math.min(10, maxLv.value),
-);
-const lv = ref(defaultLv.value);
+const maxLv = computed(() => Math.max(1, skillMaxLevel(props.diff.base), skillMaxLevel(props.diff.enh)));
+const lv = ref(skillDefaultLevel(props.diff.enh));
 function onSlider(e: Event): void {
   lv.value = Number((e.target as HTMLInputElement).value);
 }
@@ -41,7 +37,7 @@ const enhHtml = computed(() => sideHtml(props.diff.enh));
 
 
 const typeName = computed(() => props.diff.enh.type_name || skillTypeLabel(props.diff.enh.type ?? '', ''));
-const tagLabel = computed(() => props.diff.enh.tag || '');
+const tagChanged = computed(() => props.diff.kinds.includes('tag'));
 const icon = computed(() => skillIconUrl(props.diff.base, props.charId, props.charData));
 const typeKey = computed(() => props.diff.enh.type || '');
 
@@ -49,7 +45,7 @@ interface MetricDiff { label: string; base: string; enh: string }
 const metricDiffs = computed<MetricDiff[]>(() => {
   const { base: b, enh: e, kinds } = props.diff;
   const out: MetricDiff[] = [];
-  const has = (k: string): boolean => kinds.includes(k as never);
+  const has = (k: SkillDiff['kinds'][number]): boolean => kinds.includes(k);
   const fmt = (v: number | null | undefined): string => (v == null ? '—' : String(v));
   const fmtTough = (sk: Skill): string => {
     const stType = sk.stance_damage_type;
@@ -72,31 +68,20 @@ const metricDiffs = computed<MetricDiff[]>(() => {
 
 <template>
   <div class="nk-skill" :data-type="typeKey">
-    <div class="nk-skill__head">
-      <span class="nk-skill__type-dot" :title="typeName"></span>
-      <div class="nk-skill__slider">
-        <span class="nk-slider__val">Lv.{{ lv }}<template v-if="maxLv > 1">/{{ maxLv }}</template></span>
-        <input type="range" :min="maxLv <= 1 ? 0 : 1" :max="maxLv" :value="lv" :disabled="maxLv <= 1" :aria-label="t('skill.levelAria', { name: diff.enh.name })" :style="{ '--fill': fillPct + '%' }" @input="onSlider">
-      </div>
-    </div>
-    <div class="nk-skill__body">
+    <div class="nk-skill__body nk-skill__content">
       <div class="nk-skill__title-row">
         <img v-if="icon" class="nk-skill__icon" v-bind="imgAttrs(icon)" alt="">
         <div class="nk-skill__title">
-          <span class="nk-skill__name">{{ diff.enh.name }}</span>
+          <h3 class="nk-skill__name">{{ diff.enh.name }}</h3>
           <span class="nk-skill__meta">
             <span class="nk-skill__type">{{ typeName }}</span>
-            <span v-if="tagLabel" class="nk-skill__tag">{{ tagLabel }}</span>
+            <span v-if="!tagChanged && diff.enh.tag" class="nk-skill__tag">{{ diff.enh.tag }}</span>
           </span>
         </div>
-      </div>
-      <div class="nk-cmp-row">
-        <span class="nk-cmp-tag">{{ t('char.state.original') }}</span>
-        <div class="nk-skill__desc nk-cmp__orig" v-html="baseHtml"></div>
-      </div>
-      <div class="nk-cmp-row">
-        <span class="nk-cmp-tag">{{ t('cmp.enhanced') }}</span>
-        <div class="nk-skill__desc nk-cmp__enh" v-html="enhHtml"></div>
+        <div class="nk-skill__slider">
+          <span class="nk-slider__val">Lv.{{ lv }}<template v-if="maxLv > 1">/{{ maxLv }}</template></span>
+          <input type="range" :min="maxLv <= 1 ? 0 : 1" :max="maxLv" :value="lv" :disabled="maxLv <= 1" :aria-label="t('skill.levelAria', { name: diff.enh.name })" :style="{ '--fill': fillPct + '%' }" @input="onSlider">
+        </div>
       </div>
       <div v-if="metricDiffs.length" class="nk-cmp-metrics">
         <dl v-for="m in metricDiffs" :key="m.label" class="nk-cmp-metric">
@@ -108,6 +93,12 @@ const metricDiffs = computed<MetricDiff[]>(() => {
           </dd>
         </dl>
       </div>
+      <CompareDescriptions
+        :base-html="baseHtml"
+        :enh-html="enhHtml"
+        :base-tag="tagChanged ? diff.base.tag || '' : ''"
+        :enh-tag="tagChanged ? diff.enh.tag || '' : ''"
+      />
     </div>
   </div>
 </template>

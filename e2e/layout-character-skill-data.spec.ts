@@ -78,7 +78,7 @@ test.describe('布局验收：角色详情页', () => {
     for (const target of ['父卡', '首张子卡'] as const) {
       const host = target === '父卡' ? card : card.locator('.nk-skill--child').first();
       const wrap = host.locator(':scope > .nk-skill__body > .nk-skill__table-wrap');
-      await wrap.getByRole('button', { name: '技能数据' }).click();
+      await host.locator(':scope > .nk-skill__body .nk-skill__actions').getByRole('button', { name: '技能数据' }).click();
       await expect(wrap.locator('.nk-table tbody tr').first()).toBeVisible();
 
       const railX = await skillRailX(host);

@@ -12,6 +12,51 @@ import {
 
 test.describe('布局验收：角色详情页', () => {
 
+  test('/character/1212：章节目录与章标同序，手机跳转和对比态同步', async ({ page, isMobile }) => {
+    const { assertNoErrors } = collectConsoleIssues(page);
+    await page.goto('/character/1212', { waitUntil: 'domcontentloaded' });
+    const nav = page.locator('.nk-secnav__btn');
+    const toggle = page.getByRole('button', { name: '章节目录' });
+    const titles = page.locator('.nk-panel h2.nk-title');
+    await expect(nav).toHaveCount(9);
+    const labels = (await nav.allTextContents()).map(s => s.replace(/\s/g, ''));
+    await expect(titles.locator('[lang="en"]')).toHaveCount(9);
+    expect(await titles.evaluateAll(els => els.map(el =>
+      [...el.querySelectorAll('span:not([lang])')].map(s => s.textContent).join(''),
+    ))).toEqual(labels);
+    const skill = page.getByRole('button', { name: '战技 无罅飞光' });
+    await expect(skill).toHaveText(/无罅飞光/);
+    const layout = page.locator('.nk-char-page, .nk-enh-bar, .nk-title, .nk-idxstrip');
+    expect(await layout.evaluateAll(els => els.filter(el => el.scrollWidth > el.clientWidth + 1)
+      .map(el => el.className))).toEqual([]);
+    if (isMobile) {
+      await expect(skill).toHaveText('战技', { useInnerText: true });
+      expect(await page.locator('.nk-idxstrip__item').evaluateAll(els =>
+        els.every(el => el.getBoundingClientRect().width >= 44 && el.getBoundingClientRect().height >= 44),
+      )).toBe(true);
+      await toggle.tap();
+      const directory = page.getByRole('navigation', { name: '章节目录' });
+      const links = directory.getByRole('button');
+      await expect(links).toHaveCount(labels.length);
+      expect(await directory.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
+      expect((await links.allTextContents()).map(s => s.replace(/\s/g, ''))).toEqual(labels);
+      await links.last().tap();
+      await expect(directory).toBeHidden();
+      await expect(titles.last()).toBeInViewport();
+      await expect(nav.last()).toHaveAttribute('aria-current', 'true');
+      await page.locator('.nk-forms__card').last().tap();
+      await toggle.tap();
+      await expect(links).toHaveCount(3);
+      await links.first().tap();
+      await expect(titles.filter({ hasText: 'SKILLS' })).toBeInViewport();
+      await expect(directory).toBeHidden();
+    } else {
+      await expect(toggle).toBeHidden();
+      await expect(skill).toContainText('无罅飞光', { useInnerText: true });
+    }
+    assertNoErrors();
+  });
+
   test('/character/1204：技能 / 星魂区块内索引（锚点一一对应 + 跳转落点在吸顶条之下 + 触控 44）', { tag: ['@visual-detail', '@viewport-pinned'] }, async ({ page }) => {
     const { assertNoErrors } = collectConsoleIssues(page);
     await page.setViewportSize({ width: 1440, height: 900 });
@@ -19,7 +64,7 @@ test.describe('布局验收：角色详情页', () => {
     await page.waitForSelector('.nk-idxstrip__item');
     await page.waitForSelector('.nk-stats__stat');
 
-    const barH = await page.locator('.nk-enh-bar').evaluate((el) => el.getBoundingClientRect().height);
+    const barBottom = await page.locator('.nk-enh-bar').evaluate(el => el.getBoundingClientRect().bottom);
 
     for (const panelKey of ['skills', 'eidolons'] as const) {
       const nav = page.locator(`.nk-panel[data-panel="${panelKey}"] .nk-idxstrip`);
@@ -43,8 +88,10 @@ test.describe('布局验收：角色详情页', () => {
       });
       await first.click();
       const targetY = () => page.locator(`#${targetId}`).evaluate((el) => el.getBoundingClientRect().y);
-      await expect.poll(targetY, { timeout: 4_000 }).toBeLessThan(barH + 80);
-      expect(await targetY(), `${panelKey} 首个索引项的落点须在吸顶条之下`).toBeGreaterThanOrEqual(barH);
+      await expect.poll(targetY, { timeout: 4_000 }).toBeLessThan(barBottom + 80);
+      expect(await targetY(), `${panelKey} 首个索引项的落点须在吸顶条之下`).toBeGreaterThanOrEqual(barBottom);
+      await expect.poll(() => nav.evaluate(el => Math.round(el.getBoundingClientRect().top))).toBe(Math.round(barBottom));
+      expect(await targetY()).toBeGreaterThanOrEqual(await nav.evaluate(el => el.getBoundingClientRect().bottom));
       expect(await page.locator(`#${targetId}`).isVisible()).toBe(true);
     }
 
@@ -107,6 +154,68 @@ test.describe('布局验收：角色详情页', () => {
     expect(wide.mask, '无溢出档不得出现渐隐提示').toBe('none');
 
     await noUnknownOverflow(page);
+    assertNoErrors();
+  });
+
+  test('光锥推荐按数量等分，手机单列，长名称完整且整卡可跳转', async ({ page, isMobile }) => {
+    const { assertNoErrors } = collectConsoleIssues(page);
+    for (const id of [1008, 1511]) {
+      const { lightcones } = readJson<{ lightcones: number[] }>(`public/data/cn/characters/${id}.json`);
+      await page.goto(`/character/${id}`, { waitUntil: 'domcontentloaded' });
+      const cards = page.locator('.nk-build__cones a');
+      await expect(cards).toHaveCount(lightcones.length);
+      await expect(cards.locator('.nk-build__cone-path')).toHaveCount(lightcones.length);
+      await settleAnimations(page);
+      const geometry = await cards.evaluateAll(links => links.map(link => {
+        const box = link.getBoundingClientRect();
+        const title = link.querySelector('.nk-lc-card__name')!;
+        const cover = link.querySelector('.nk-lc-card__img')!.getBoundingClientRect();
+        return {
+          x: Math.round(box.x), y: Math.round(box.y), width: Math.round(box.width),
+          readable: title.getBoundingClientRect().left >= cover.right && title.scrollHeight <= title.clientHeight + 1
+            && link.scrollWidth <= link.clientWidth + 1 && box.height >= 44,
+        };
+      }));
+      expect(geometry.every(item => item.readable && Math.abs(item.width - geometry[0]!.width) <= 1)).toBe(true);
+      expect(new Set(geometry.map(item => item.x)).size).toBe(isMobile ? 1 : lightcones.length);
+      expect(new Set(geometry.map(item => item.y)).size).toBe(isMobile ? lightcones.length : 1);
+      expect(await cards.evaluateAll(links => links.map(a => a.getAttribute('href'))))
+        .toEqual(lightcones.map(cone => `/lightcone/${cone}`));
+    }
+    const first = page.locator('.nk-build__cones a').first();
+    const name = await first.locator('.nk-lc-card__name').innerText();
+    if (isMobile) await first.tap();
+    else await first.click();
+    await expect(page.getByRole('heading', { name, level: 1, exact: true })).toBeVisible();
+    await expect(page.locator('h1')).toHaveCount(1);
+    assertNoErrors();
+  });
+
+  test('/character/1212：CDN 清单和物品库挂起时光锥、队友和替补仍显示本地名称', async ({ page }) => {
+    const { assertNoErrors } = collectConsoleIssues(page);
+    const pending = new Set<string>();
+    await page.route(/\/(manifest|items)\.json(?:\?|$)/, (route) => {
+      const request = route.request();
+      if (request.method() === 'HEAD') return route.fulfill({ status: 200 });
+      pending.add(new URL(request.url()).pathname.split('/').pop()!);
+    });
+    await page.goto('/character/1212', { waitUntil: 'domcontentloaded' });
+    await expect(page.locator('.nk-lc-card__name')).toHaveText(['此身为剑', '血火啊，燃烧前路', '秘密誓心']);
+    await expect(page.locator('.nk-build__cone-rank')).toHaveText(['01', '02', '03']);
+    await expect(page.locator('.nk-build__cone-path')).toHaveText(['毁灭', '毁灭', '毁灭']);
+    await expect(page.locator('.nk-build__cones .nk-lc-card__stars-row [aria-hidden]')).toHaveText(['★★★★★', '★★★★★', '★★★★']);
+    await expect(page.locator('.nk-build__team-name')).toHaveText(['镜流', '星期日', '缇宝', '风堇']);
+    const backups = page.locator('.nk-build__team-alt a');
+    await expect(backups).toHaveCount(10);
+    const catalog = readJson<{ id: number; name: string }[]>('public/data/cn/characters.json');
+    for (const link of await backups.all()) {
+      const id = (await link.getAttribute('href'))?.split('/').pop();
+      const name = catalog.find((c) => String(c.id) === id)?.name;
+      expect(name).toBeTruthy();
+      await expect(link).toHaveAttribute('title', name!);
+      await expect(link).toHaveText(name!);
+    }
+    expect(pending).toEqual(new Set(['manifest.json', 'items.json']));
     assertNoErrors();
   });
 
@@ -180,7 +289,7 @@ test.describe('布局验收：角色详情页', () => {
         const nb = name.getBoundingClientRect();
         const lh = parseFloat(getComputedStyle(name).lineHeight);
         const titleFs = parseFloat(getComputedStyle(q('.nk-title')).fontSize);
-        const bodyMax = Math.max(...['.nk-stats__val', '.nk-eidolon__name', '.nk-build__team-name']
+        const bodyMax = Math.max(...['.nk-stats__tier--param .nk-stats__val', '.nk-skill__content .nk-skill__name', '.nk-eidolon__name', '.nk-build__team-name']
           .map((s) => { const e = document.querySelector(s); return e ? parseFloat(getComputedStyle(e).fontSize) : 0; }));
         return {
           panelInside: panel.left >= hero.left - 0.5 && panel.right <= hero.right + 0.5
@@ -207,7 +316,7 @@ test.describe('布局验收：角色详情页', () => {
 
     const btns = page.locator('.nk-secnav__btn');
     const n = await btns.count();
-    expect(n, '该角色应有 10 个区块（否则本契约失去区分力）').toBe(10);
+    expect(n, '该角色应有 9 个区块（否则本契约失去区分力）').toBe(9);
     for (let i = 0; i < n; i++) {
       const label = ((await btns.nth(i).innerText()) || '').replace(/\s+/g, '');
       await btns.nth(i).click();

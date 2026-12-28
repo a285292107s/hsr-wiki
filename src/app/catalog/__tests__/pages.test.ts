@@ -5,13 +5,18 @@ import {
   loadLocalCurrencyAugments, loadLocalCurrencyEquipment, loadLocalCurrencyPortals,
   loadLocalCurrencyRoles, loadLocalCurrencyTraits,
 } from '../../../services/api';
-import { currentRelease } from '../pages/shared';
+import { byReleaseDesc, currentRelease } from '../pages/shared';
 import type { CatalogFilter } from '../types';
 import { bySeasonDesc, mazeDateRange, mazeStatus, modeDefaultArtUrl, seasonBannerUrl, seasonDateParts, seasonHeroBgUrl, seasonPosterTabUrl, seasonTimeMs } from '../pages/endgame';
 import cnMessages from '../../../lib/messages.json';
 import { LOCAL_ICONS_BASE } from '../../../services/cdn';
 
 const CN_KEYS = new Set(Object.keys(cnMessages));
+
+it('上线版本按数字降序排列，未知版本置后', () => {
+  const items = [{ name: 'A', releaseVersion: '4.9' }, { name: 'B' }, { name: 'C', releaseVersion: '4.10' }];
+  expect(items.sort(byReleaseDesc).map(item => item.name)).toEqual(['C', 'A', 'B']);
+});
 
 declare const process: { cwd(): string };
 
@@ -169,6 +174,12 @@ describe('data-driven filter contract (real data)', () => {
 
   afterAll(() => {
     vi.unstubAllGlobals();
+  });
+
+  it.each(['character', 'lightcone'] as const)('%s 默认按上线版本从新到旧排列', async (key) => {
+    const items = await CATALOG_PAGES[key].fetchData!({ version: '' });
+    expect(items.length).toBeGreaterThan(1);
+    expect(items).toEqual([...items].sort(byReleaseDesc));
   });
 
   it('every filter.key resolves on real fetchData items', async () => {

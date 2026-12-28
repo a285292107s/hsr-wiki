@@ -11,6 +11,24 @@ import {
 } from './layout.shared';
 
 test.describe('布局验收：角色详情页', () => {
+  test('/character/1515：属性与命途图标保持徽标尺寸', async ({ page }) => {
+    await page.goto('/character/1515');
+    const badges = page.locator('.nk-hero--char .nk-hero__badge');
+    await expect(badges).toHaveText(['量子', '同谐']);
+    const size = await page.evaluate(() => matchMedia('(max-width: 767px)').matches ? '17px' : '18px');
+    for (const badge of await badges.all()) {
+      await expect(badge).toHaveCSS('align-items', 'center');
+      await expect(badge).toHaveCSS('column-gap', '8px');
+      await expect(badge.locator('img')).toHaveCSS('width', size);
+      await expect(badge.locator('img')).toHaveCSS('height', size);
+    }
+    expect(await badges.evaluateAll(nodes => nodes.every(node => {
+      const rect = node.getBoundingClientRect();
+      return rect.left >= 0 && rect.right <= innerWidth && node.scrollWidth <= node.clientWidth;
+    }))).toBe(true);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  });
+
   test('/character/1001：hero、概览面板、无溢出', async ({ page }) => {
     const { assertNoErrors } = collectConsoleIssues(page);
     await page.goto('/character/1001');

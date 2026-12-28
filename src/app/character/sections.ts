@@ -1,29 +1,20 @@
+import { labelText as t } from '../../lib/messages';
 import type { CharacterData } from '../../services/types';
 
-export type SectionId =
-  | 'stats'
-  | 'skills'
-  | 'talents'
-  | 'eidolons'
-  | 'bonuses'
-  | 'cones'
-  | 'teams'
-  | 'relics'
-  | 'stories'
-  | 'profile';
+export const SECTIONS = {
+  stats: { label: t('char.sec.stats'), en: 'BASE STATS' },
+  skills: { label: t('catalog.sig.skills'), en: 'SKILLS' },
+  talents: { label: t('char.sec.traces'), en: 'TRACES' },
+  eidolons: { label: t('char.sec.eidolons'), en: 'EIDOLONS' },
+  cones: { label: t('nav.lightcone'), en: 'LIGHT CONES' },
+  teams: { label: t('char.sec.teams'), en: 'TEAMS' },
+  relics: { label: t('nav.relic'), en: 'RELICS' },
+  stories: { label: t('char.sec.stories'), en: 'STORIES' },
+  profile: { label: t('char.sec.profile'), en: 'PROFILE' },
+} as const;
 
-export const SECTION_ORDER: SectionId[] = [
-  'stats',
-  'skills',
-  'talents',
-  'eidolons',
-  'bonuses',
-  'cones',
-  'teams',
-  'relics',
-  'stories',
-  'profile',
-];
+export type SectionId = keyof typeof SECTIONS;
+export const SECTION_ORDER = Object.keys(SECTIONS) as SectionId[];
 
 export const SECTION_IDX: Record<SectionId, string> = Object.fromEntries(
   SECTION_ORDER.map((id, i) => [id, String(i).padStart(2, '0')]),
@@ -54,7 +45,8 @@ export function hasStories(d: CharacterData): boolean {
 }
 
 export function hasProfile(d: CharacterData): boolean {
-  const va = d.chara_info && d.chara_info.va;
+  if (d.chara_info?.camp || d.base_type || d.damage_type || d.rarity) return true;
+  const va = d.chara_info?.va;
   return !!(va && (va.chinese || va.japanese || va.korean || va.english));
 }
 
@@ -74,8 +66,7 @@ export function visibleSections(d: CharacterData | null): SectionId[] {
   const vis: SectionId[] = [];
   if (hasStats(d)) vis.push('stats');
   vis.push('skills', 'eidolons');
-  if (hasTalentNodes(d)) vis.push('talents');
-  if (hasBonusNodes(d)) vis.push('bonuses');
+  if (hasTalentNodes(d) || hasBonusNodes(d)) vis.push('talents');
   if (d.lightcones && d.lightcones.length) vis.push('cones');
   if (d.teams && d.teams.length) vis.push('teams');
   if (hasRelics(d)) vis.push('relics');

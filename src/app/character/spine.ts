@@ -10,16 +10,32 @@ import type { SpineRuntimeVersion } from '../../spine/types';
 
 const PLAYER_KEY = (spineKey: string): string => `player:${spineKey}`;
 
+interface ViewerOptions {
+  fit?: 'contain' | 'cover';
+  onError?: () => void;
+}
+
+type Playback = ViewerOptions & { signal: AbortSignal };
+
 export function initSpineViewer(
   container: HTMLElement,
   spineKey: string,
   onReady: () => void,
-  opts?: { fit?: 'contain' | 'cover' },
+  opts?: ViewerOptions,
 ): () => void {
+  const controller = new AbortController();
   renderSpineSelf(container, spineKey, (ok) => {
-    if (ok && container.isConnected) onReady();
-  }, opts);
+    if (ok && !controller.signal.aborted && container.isConnected) onReady();
+  }, {
+    ...opts,
+    signal: controller.signal,
+    onError() {
+      controller.abort();
+      opts?.onError?.();
+    },
+  });
   return () => {
+    controller.abort();
     disposeSpineEntry(PLAYER_KEY(spineKey));
   };
 }
@@ -59,7 +75,7 @@ async function renderPlayer(
   container: HTMLElement,
   key: string,
   entry: SpineResolved,
-  opts?: { fit?: 'contain' | 'cover' },
+  opts: Playback,
 ): Promise<boolean> {
   const urls = entry.kind === 'skel'
     ? { skelUrl: `${entry.base}.skel`, atlasUrl: `${entry.base}.atlas` }
@@ -69,7 +85,7 @@ async function renderPlayer(
   if (!urls) return false;
   const runtimeVersion: SpineRuntimeVersion = spineRuntimeFor(entry);
   const ok = await loadSpineRuntime(isCdnDown, runtimeVersion);
-  if (!ok) return false;
+  if (!ok || opts.signal.aborted) return false;
   const player = await createSpinePlayer(
     container,
     key,
@@ -78,6 +94,7 @@ async function renderPlayer(
       ...(opts?.fit ? { fit: opts.fit } : {}),
     },
     runtimeVersion,
+    opts,
   );
   return player !== null;
 }
@@ -86,7 +103,7 @@ function renderSpineSelf(
   container: HTMLElement,
   charId: string,
   onDone: (ok: boolean) => void,
-  opts?: { fit?: 'contain' | 'cover' },
+  opts: Playback,
 ): void {
   if (!charId) {
     onDone(false);
@@ -97,12 +114,12 @@ function renderSpineSelf(
     try {
       disposeSpineEntry(key);
       const entry = await resolveSpine(charId);
-      if (!entry || entry.kind === 'official-scene') return onDone(false);
+      if (opts.signal.aborted || !entry || entry.kind === 'official-scene') return onDone(false);
       const ok = await renderPlayer(container, key, entry, opts);
-      if (!ok && entry.kind === 'official') {
+      if (!ok && !opts.signal.aborted && entry.kind === 'official') {
         console.warn('[nk-wiki] 官方源渲染失败，回退 nanoka 源');
         const fallback = await resolveSpine(charId, 'nanoka');
-        if (fallback && fallback.kind === 'skel') {
+        if (!opts.signal.aborted && fallback && fallback.kind === 'skel') {
           disposeSpineEntry(key);
           return onDone(await renderPlayer(container, key, fallback, opts));
         }

@@ -4,7 +4,7 @@ import { escHtml, lightConeMaxFigureUrl, pathIconUrl } from '../../../lib/format
 import { imgHtml } from '../../../lib/image';
 import { loadLocalLightCones } from '../../../services/api';
 import type { CatalogItem, CatalogPageConfig } from '../types';
-import { currentRelease, loadVersionLabel, releaseMark, STAR_SVG } from './shared';
+import { byReleaseDesc, currentRelease, loadVersionLabel, releaseMark, STAR_SVG } from './shared';
 
 export const lightconePage: CatalogPageConfig = {
   id: 'lightcone',
@@ -21,6 +21,7 @@ export const lightconePage: CatalogPageConfig = {
       items.push({
         id: String(info.id),
         name: info.name,
+        releaseVersion: info.release_version?.trim(),
         currentRelease: currentRelease(info.release_version, label),
         href: `/lightcone/${info.id}`,
         img: lightConeMaxFigureUrl(String(info.id)),
@@ -31,6 +32,8 @@ export const lightconePage: CatalogPageConfig = {
       });
     }
     items.sort((a, b) => {
+      const order = byReleaseDesc(a, b);
+      if (order) return order;
       const aId = Number(a.id);
       const bId = Number(b.id);
       const aHerta = aId >= 24000 ? 1 : 0;

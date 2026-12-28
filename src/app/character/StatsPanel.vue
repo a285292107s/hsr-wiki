@@ -3,7 +3,7 @@ import { computed, ref } from 'vue';
 import { cdnSrc, imgAttrs } from '../../lib/image';
 import { charStageForLevel, fmtStatValue, levelStatValue, maxLevelStat } from '../../lib/format';
 import { CHAR_STAGE_LEVEL_CAPS, MAX_CHAR_LEVEL } from '../../lib/constants';
-import { SECTION_IDX } from './sections';
+import SectionTitle from './SectionTitle.vue';
 import type { CharacterData } from '../../services/types';
 
 import { labelText as t } from '../../lib/messages';
@@ -73,9 +73,7 @@ function fmtAdd(n: number): string {
 
 <template>
   <section class="nk-stats">
-    <h2 class="nk-title">
-      <span class="nk-title__idx">{{ SECTION_IDX.stats }}</span>BASE STATS
-    </h2>
+    <SectionTitle section="stats" />
     <div v-if="sliderEnabled" class="nk-stats__level">
       <div class="nk-skill__slider">
         <span class="nk-slider__val nk-stats__level-val">Lv.{{ level }}/{{ MAX_CHAR_LEVEL }}</span>

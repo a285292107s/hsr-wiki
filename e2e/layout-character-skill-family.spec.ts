@@ -56,11 +56,16 @@ test.describe('布局验收：角色详情页', () => {
     }
     expect(Math.abs(childIcons[0].left - childIcons[1].left)).toBeLessThanOrEqual(1);
 
-    const dotLeft = await firstCard
-      .locator('.nk-skill__type-dot')
-      .first()
-      .evaluate((el) => el.getBoundingClientRect().left);
-    expect(Math.abs(parentIcon.left - dotLeft), '图标左缘 = 卡头左轴（gutter 必须为 0）').toBeLessThanOrEqual(1);
+    const header = await firstCard.evaluate(el => {
+      const title = el.querySelector('.nk-skill__title')!.getBoundingClientRect();
+      const slider = el.querySelector('.nk-skill__slider')!.getBoundingClientRect();
+      const body = el.querySelector('.nk-skill__body')!.getBoundingClientRect();
+      return { left: body.left, gap: slider.left - title.right, aligned: slider.top < title.bottom && slider.bottom > title.top };
+    });
+    expect(Math.abs(parentIcon.left - header.left), '图标左缘 = 卡内容左缘').toBeLessThanOrEqual(1);
+    expect(header.aligned, '桌面端等级与标题同行').toBe(true);
+    expect(header.gap).toBeGreaterThan(0);
+    await expect(children.locator('input[type=range]')).toHaveCount(0);
 
     const parentRailX = await skillRailX(firstCard);
     expect(Math.abs(parentRailX - (parentIcon.left + parentIcon.right) / 2), '竖轨 = 父图标中线').toBeLessThanOrEqual(1);
@@ -208,17 +213,20 @@ test.describe('布局验收：角色详情页', () => {
 
     const axis = await firstCard.evaluate((el) => {
       const icon = el.querySelector('.nk-skill__icon')!;
-      const dot = el.querySelector(':scope > .nk-skill__head > .nk-skill__type-dot')!;
+      const slider = el.querySelector('.nk-skill__slider')!.getBoundingClientRect();
       const cs = getComputedStyle(el);
       const r = el.getBoundingClientRect();
       return {
         iconLeft: icon.getBoundingClientRect().left,
-        dotLeft: dot.getBoundingClientRect().left,
+        sliderLeft: slider.left,
+        sliderTop: slider.top,
+        titleBottom: el.querySelector('.nk-skill__title')!.getBoundingClientRect().bottom,
         contentLeft: r.left + (parseFloat(cs.paddingLeft) || 0),
       };
     });
     expect(Math.abs(axis.iconLeft - axis.contentLeft), '图标左缘 = 卡内容左缘').toBeLessThanOrEqual(1);
-    expect(Math.abs(axis.dotLeft - axis.contentLeft), '类型竖条左缘 = 卡内容左缘（左轴唯一）').toBeLessThanOrEqual(1);
+    expect(Math.abs(axis.sliderLeft - axis.contentLeft), '滑条左缘 = 卡内容左缘').toBeLessThanOrEqual(1);
+    expect(axis.sliderTop).toBeGreaterThanOrEqual(axis.titleBottom);
 
     await expectNoSkillsOverflow(page);
     assertNoErrors();

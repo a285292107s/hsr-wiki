@@ -26,10 +26,8 @@ export const useCharacterStore = defineStore('character', () => {
       submit(d);
       const keys = getEnhancedKeys(d);
       enhKey.value = keys.length ? keys[keys.length - 1] : null;
-      const [, names] = await Promise.all([
-        app.ensureItems(),
-        loadLocalBuildNames(d, app.nameCache),
-      ]);
+      void app.ensureItems();
+      const names = await loadLocalBuildNames(d, app.nameCache);
       if (!isCurrent()) return d;
       app.mergeNames(names);
       return d;

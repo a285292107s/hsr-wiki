@@ -4,7 +4,7 @@ import SectionIndex from './SectionIndex.vue';
 import { extraTerms } from './utils';
 import { eidolonIconUrl, fmtDesc, iconUrl, itemIconUrl, itemName } from '../../lib/format';
 import { imgAttrs } from '../../lib/image';
-import { SECTION_IDX } from './sections';
+import SectionTitle from './SectionTitle.vue';
 import type { CharacterData, ItemDb, NameCache, SkillExtra } from '../../services/types';
 
 import '../../styles/character-exrank.css';
@@ -63,7 +63,7 @@ const indexItems = computed(() =>
 </script>
 
 <template>
-  <h2 class="nk-title"><span class="nk-title__idx">{{ SECTION_IDX.eidolons }}</span>EIDOLONS</h2>
+  <SectionTitle section="eidolons" />
   <SectionIndex v-if="indexItems.length > 1" :items="indexItems" :label="t('char.eidolonIndex')" />
   <div v-if="exRank" :id="EX_RANK_ANCHOR" class="nk-eidolon nk-eidolon--ex">
     <div class="nk-exrank__kicker">{{ exRank.title }}</div>
@@ -75,11 +75,11 @@ const indexItems = computed(() =>
         loading="lazy"
       >
       <div class="nk-eidolon__info">
-        <div class="nk-eidolon__meta">
+        <h3 class="nk-eidolon__meta">
           <span class="nk-eidolon__num">EX</span>
           <span class="nk-eidolon__name">{{ exRank.name }}</span>
           <span v-if="exRank.tag" class="nk-exrank__tag">{{ exRank.tag }}</span>
-        </div>
+        </h3>
         <div class="nk-skill__desc" v-html="exDescHtml"></div>
         <div v-if="exMaterial" class="nk-exrank__mat">
           <img class="nk-exrank__maticon" v-bind="imgAttrs(exMaterial.icon)" alt="" loading="lazy">
@@ -96,12 +96,12 @@ const indexItems = computed(() =>
     class="nk-eidolon"
   >
     <div class="nk-eidolon__head">
-      <img class="nk-eidolon__icon" v-bind="imgAttrs(e.img)" :alt="e.name" loading="lazy">
+      <img class="nk-eidolon__icon" v-bind="imgAttrs(e.img)" alt="" loading="lazy">
       <div class="nk-eidolon__info">
-        <div class="nk-eidolon__meta">
+        <h3 class="nk-eidolon__meta">
           <span class="nk-eidolon__num">E{{ e.num }}</span>
           <span class="nk-eidolon__name">{{ e.name }}</span>
-        </div>
+        </h3>
         <div class="nk-skill__desc" v-html="e.descHtml"></div>
         <div v-if="e.terms.length" class="nk-skill__terms">
           <div v-for="t in e.terms" :key="t.name" class="nk-term">

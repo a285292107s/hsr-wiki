@@ -16,7 +16,7 @@ if sys.platform == "win32":
     sys.stderr.reconfigure(encoding="utf-8", errors="replace")
 
 from config import OUTPUT_DIR, PROJECT_ROOT  # noqa: E402
-from release_version import apply_release_versions, tag_release_versions  # noqa: E402
+from release_version import apply_release_versions, load_release_history, tag_release_versions  # noqa: E402
 from utils import save_json  # noqa: E402
 
 VERSION_JSON = "public/data/cn/version.json"
@@ -79,7 +79,7 @@ def parse_args(argv: Sequence[str] | None = None) -> argparse.Namespace:
     parser.add_argument(
         "--overwrite",
         action="store_true",
-        help="按快照推导值全量重写（含清空推导不出的条目）；默认只补空串",
+        help="公告记录始终优先。其余条目按快照重写，无法推导则清空；默认只补空串",
     )
     return parser.parse_args(argv)
 
@@ -115,21 +115,16 @@ def main(argv: Sequence[str] | None = None) -> int:
         entries = json.loads(out_path.read_text(encoding="utf-8"))
 
         seen = first_seen_versions(per_file[name])
-        derived = tag_release_versions(
-            [entry["id"] for entry in entries if entry.get("id") is not None],
-            seen,
-            current_version="",
+        snapshot_hits = len(seen.keys() & {str(entry["id"]) for entry in entries if entry.get("id") is not None})
+        if not args.overwrite:
+            seen.update({
+                str(entry["id"]): entry["release_version"] for entry in entries
+                if entry.get("id") is not None and entry.get("release_version")
+            })
+        versions = tag_release_versions(
+            (entry["id"] for entry in entries if entry.get("id") is not None),
+            seen, current_version="", confirmed=load_release_history(name),
         )
-        versions: dict[str, str] = {}
-        for entry in entries:
-            if entry.get("id") is None:
-                continue
-            key = str(entry["id"])
-            versions[key] = (
-                derived.get(key, "")
-                if args.overwrite
-                else (entry.get("release_version") or "") or derived.get(key, "")
-            )
 
         changed = sum(
             1
@@ -138,7 +133,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             and entry.get("release_version") != versions[str(entry["id"])]
         )
         dist = Counter(value or "(空串)" for value in versions.values())
-        print(f"{name}: {len(entries)} 条，命中快照 {len(seen)} 个 id，将改写 {changed} 条；分布 {dict(sorted(dist.items()))}")
+        print(f"{name}: {len(entries)} 条，命中快照 {snapshot_hits} 个 id，将改写 {changed} 条；分布 {dict(sorted(dist.items()))}")
 
         if args.dry_run or changed == 0:
             continue

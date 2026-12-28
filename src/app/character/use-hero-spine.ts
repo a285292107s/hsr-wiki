@@ -11,19 +11,22 @@ export function useHeroSpine(charId: () => string) {
     host = (el as HTMLElement | null) ?? null;
   }
 
-  function start(id: string): void {
-    if (cleanup) {
-      cleanup();
-      cleanup = null;
-    }
+  function showStatic(): void {
     spineReady.value = false;
     spineVisible.value = false;
+  }
+
+  function start(id: string): void {
+    cleanup?.();
+    cleanup = null;
+    showStatic();
     if (!id || !host) return;
     host.innerHTML = '';
     cleanup = initSpineViewer(host, id, () => {
+      if (charId() !== id) return;
       spineReady.value = true;
       spineVisible.value = true;
-    });
+    }, { onError: showStatic });
   }
 
   function toggle(): void {
@@ -48,5 +51,5 @@ export function useHeroSpine(charId: () => string) {
     }
   });
 
-  return { spineReady, spineVisible, toggle, setSpineEl };
+  return { spineReady, spineVisible, toggle, setSpineEl, showStatic };
 }

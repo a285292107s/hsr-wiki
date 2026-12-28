@@ -1,0 +1,267 @@
+[
+  {
+    "version": "1.0",
+    "sources": [
+      "https://hsr.hoyoverse.com/en-us/news/111258"
+    ],
+    "characters": [1001, 1002, 1003, 1004, 1008, 1009, 1013, 1101, 1102, 1103, 1104, 1105, 1106, 1107, 1108, 1109, 1201, 1202, 1204, 1206, 1209, 1211, 8001, 8002, 8003, 8004],
+    "light_cones": [20000, 20001, 20002, 20003, 20004, 20005, 20006, 20007, 20008, 20009, 20010, 20011, 20012, 20013, 20014, 20015, 20016, 20017, 20018, 20019, 20020, 21000, 21001, 21002, 21003, 21004, 21005, 21006, 21007, 21008, 21009, 21010, 21011, 21012, 21013, 21014, 21015, 21016, 21017, 21018, 21019, 21020, 21021, 21022, 21023, 21024, 21025, 21026, 21027, 21028, 21029, 21030, 21031, 21032, 21033, 21034, 23000, 23001, 23002, 23003, 23004, 23005, 23010, 23012, 23013, 24000, 24001, 24002]
+  },
+  {
+    "version": "1.1",
+    "sources": [
+      "https://www.taptap.cn/moment/415386124119182201"
+    ],
+    "characters": [1006, 1203, 1207],
+    "light_cones": [22000, 23007, 23008]
+  },
+  {
+    "version": "1.2",
+    "sources": [
+      "https://www.taptap.cn/moment/430624175082703655"
+    ],
+    "characters": [1005, 1111, 1205],
+    "light_cones": [23006, 23009]
+  },
+  {
+    "version": "1.3",
+    "sources": [
+      "https://www.taptap.cn/moment/445646115283403070"
+    ],
+    "characters": [1110, 1208, 1213],
+    "light_cones": [23011, 23015, 24003]
+  },
+  {
+    "version": "1.4",
+    "sources": [
+      "https://www.taptap.cn/moment/460882480228994540"
+    ],
+    "characters": [1112, 1210, 1212],
+    "light_cones": [23014, 23016]
+  },
+  {
+    "version": "1.5",
+    "sources": [
+      "https://www.taptap.cn/moment/473565857423821847"
+    ],
+    "characters": [1215, 1217, 1302],
+    "light_cones": [22001, 23017, 23018]
+  },
+  {
+    "version": "1.6",
+    "sources": [
+      "https://www.taptap.cn/moment/488787187228214453"
+    ],
+    "characters": [1214, 1303, 1305],
+    "light_cones": [23019, 23020]
+  },
+  {
+    "version": "2.0",
+    "sources": [
+      "https://www.taptap.cn/moment/503640458732243276"
+    ],
+    "characters": [1306, 1307, 1312],
+    "light_cones": [21035, 21036, 21037, 21038, 21039, 21040, 21041, 21042, 23021, 23022]
+  },
+  {
+    "version": "2.1",
+    "sources": [
+      "https://www.taptap.cn/moment/521740748278729807"
+    ],
+    "characters": [1301, 1304, 1308],
+    "light_cones": [21043, 23023, 23024]
+  },
+  {
+    "version": "2.2",
+    "sources": [
+      "https://www.taptap.cn/moment/537013984667109472",
+      "https://www.taptap.cn/moment/538300839953960546"
+    ],
+    "characters": [1309, 1315, 8005, 8006],
+    "light_cones": [21044, 22002, 23026, 23027]
+  },
+  {
+    "version": "2.3",
+    "sources": [
+      "https://www.taptap.cn/moment/552225576492992399"
+    ],
+    "characters": [1310, 1314],
+    "light_cones": [21045, 23025, 23028, 24004]
+  },
+  {
+    "version": "2.4",
+    "sources": [
+      "https://www.taptap.cn/moment/567398048817220369"
+    ],
+    "characters": [1218, 1221, 1224],
+    "light_cones": [21046, 23029, 23030]
+  },
+  {
+    "version": "2.5",
+    "sources": [
+      "https://www.taptap.cn/moment/582264291952953757"
+    ],
+    "characters": [1220, 1222, 1223],
+    "light_cones": [21047, 23031, 23032]
+  },
+  {
+    "version": "2.6",
+    "sources": [
+      "https://www.taptap.cn/moment/597809976823515220"
+    ],
+    "characters": [1317],
+    "light_cones": [21048, 22003, 23033]
+  },
+  {
+    "version": "2.7",
+    "sources": [
+      "https://www.taptap.cn/moment/613040295637944646"
+    ],
+    "characters": [1225, 1313],
+    "light_cones": [23034, 23035]
+  },
+  {
+    "version": "3.0",
+    "sources": [
+      "https://www.taptap.cn/moment/628277701429430958"
+    ],
+    "characters": [1401, 1402, 8007, 8008],
+    "light_cones": [20021, 20022, 21050, 21051, 21052, 23036, 23037]
+  },
+  {
+    "version": "3.1",
+    "sources": [
+      "https://www.taptap.cn/moment/643510187197465497"
+    ],
+    "characters": [1403, 1404],
+    "light_cones": [23038, 23039, 24005]
+  },
+  {
+    "version": "3.2",
+    "sources": [
+      "https://www.taptap.cn/moment/658729077057783995"
+    ],
+    "characters": [1405, 1407],
+    "light_cones": [22004, 23040, 23041]
+  },
+  {
+    "version": "3.3",
+    "sources": [
+      "https://www.taptap.cn/moment/673935074864923245"
+    ],
+    "characters": [1406, 1409],
+    "light_cones": [23042, 23043]
+  },
+  {
+    "version": "3.4",
+    "sources": [
+      "https://www.taptap.cn/moment/689155990993503084"
+    ],
+    "characters": [1014, 1015, 1408],
+    "light_cones": [21053, 21054, 21055, 21056, 21057, 21058, 21060, 21061, 21062, 23044, 23045, 23046]
+  },
+  {
+    "version": "3.5",
+    "sources": [
+      "https://www.taptap.cn/moment/704370773585824504"
+    ],
+    "characters": [1410, 1412],
+    "light_cones": [22005, 23047, 23048]
+  },
+  {
+    "version": "3.6",
+    "sources": [
+      "https://www.taptap.cn/moment/719574943691441370"
+    ],
+    "characters": [1413, 1414],
+    "light_cones": [23049, 23051]
+  },
+  {
+    "version": "3.7",
+    "sources": [
+      "https://www.taptap.cn/moment/734838404713287497"
+    ],
+    "characters": [1415],
+    "light_cones": [22006, 23052]
+  },
+  {
+    "version": "3.8",
+    "sources": [
+      "https://www.taptap.cn/moment/750051971741781158"
+    ],
+    "characters": [1321],
+    "light_cones": [23050]
+  },
+  {
+    "version": "4.0",
+    "sources": [
+      "https://www.taptap.cn/moment/771104579252129123?group_id=311675"
+    ],
+    "characters": [1501, 1502],
+    "light_cones": [20023, 20024, 21064, 21065, 23053, 23054]
+  },
+  {
+    "version": "4.1",
+    "sources": [
+      "https://www.taptap.cn/moment/785593471455987981"
+    ],
+    "characters": [1504],
+    "light_cones": [23056, 24006]
+  },
+  {
+    "version": "4.2",
+    "sources": [
+      "https://www.taptap.cn/moment/795739048386760193"
+    ],
+    "characters": [1505, 1506, 8009, 8010],
+    "light_cones": [22007, 23057, 23058]
+  },
+  {
+    "version": "4.3",
+    "sources": [
+      "https://www.taptap.cn/moment/809481781068696810"
+    ],
+    "characters": [1507],
+    "light_cones": [23059]
+  },
+  {
+    "version": "4.4",
+    "sources": [
+      "https://www.taptap.cn/moment/826153808978511995"
+    ],
+    "characters": [1508, 1509, 1510],
+    "light_cones": [23060, 23061, 23062]
+  },
+  {
+    "version": "4.5",
+    "sources": [
+      "https://www.taptap.cn/moment/841375445998898274"
+    ],
+    "characters": [1512, 1513],
+    "light_cones": [21066, 22008, 23063, 23064]
+  },
+  {
+    "version": "4.6",
+    "sources": [
+      "https://www.taptap.cn/moment/853326330178046059"
+    ],
+    "characters": [1503],
+    "light_cones": [23055]
+  },
+  {
+    "version": "4.7",
+    "sources": [
+      "https://www.taptap.cn/moment/869248465039788964?group_id=311675"
+    ],
+    "characters": [1511],
+    "light_cones": [22009, 23065]
+  },
+  {
+    "version": "4.8",
+    "sources": [
+      "https://www.taptap.cn/moment/884460813300010049?group_id=311675"
+    ],
+    "characters": [1514, 1515],
+    "light_cones": [23066, 23067]
+  }
+]

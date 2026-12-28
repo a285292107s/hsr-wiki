@@ -12,37 +12,6 @@ import {
 
 test.describe('布局验收：角色详情页', () => {
 
-  test('/character/1001：hero「动画」开关命中区不小于 44×44', async ({ page }) => {
-    const { assertNoErrors } = collectConsoleIssues(page);
-    await page.goto('/character/1001');
-    await page.waitForSelector('.nk-hero__toggle');
-    await page.locator('.nk-hero__toggle').scrollIntoViewIfNeeded();
-    await settleAnimations(page);
-    const extent = await page.locator('.nk-hero__toggle').evaluate((btn) => {
-      const b = btn.getBoundingClientRect();
-      const cx = b.x + b.width / 2;
-      const cy = b.y + b.height / 2;
-      const hit = (x: number, y: number) => {
-        const el = document.elementFromPoint(x, y);
-        return !!el && (el === btn || btn.contains(el));
-      };
-      const scan = (dx: number, dy: number) => {
-        let d = 0;
-        while (d < 120 && hit(cx + dx * (d + 1), cy + dy * (d + 1))) d++;
-        return d;
-      };
-      const l = scan(-1, 0);
-      const r = scan(1, 0);
-      const u = scan(0, -1);
-      const dn = scan(0, 1);
-      return { w: l + r + 1, h: u + dn + 1 };
-    });
-    const MIN_TARGET = 44;
-    expect(extent.w, '命中区宽度').toBeGreaterThanOrEqual(MIN_TARGET);
-    expect(extent.h, '命中区高度').toBeGreaterThanOrEqual(MIN_TARGET);
-    assertNoErrors();
-  });
-
   test('/character/1001 桌面：骨架态与就绪态 hero 面板同框且两态均不给媒体加底板', { tag: ['@visual-detail', '@viewport-pinned', '@font-calibrated'] }, async ({ page }) => {
     const { assertNoErrors } = collectConsoleIssues(page);
     await page.setViewportSize({ width: 1440, height: 900 });

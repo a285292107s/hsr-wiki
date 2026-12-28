@@ -1,6 +1,13 @@
 import { escHtml } from '../../../lib/format';
 import { labelText as t } from '../../../lib/messages';
 import { loadLocalVersion } from '../../../services/api';
+import type { CatalogItem } from '../types';
+
+const versions = new Intl.Collator('en', { numeric: true });
+
+export function byReleaseDesc(a: CatalogItem, b: CatalogItem): number {
+  return versions.compare(b.releaseVersion ?? '', a.releaseVersion ?? '');
+}
 
 export async function loadVersionLabel(): Promise<string> {
   const version = await loadLocalVersion().catch(() => null);

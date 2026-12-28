@@ -1,7 +1,12 @@
 .nk-char-page .nk-eidolon.nk-eidolon--ex {
-  background:
-    linear-gradient(155deg, color-mix(in srgb, var(--primary) 10%, transparent), transparent 58%),
-    color-mix(in srgb, var(--blk-900) 34%, transparent);
+  padding: 24px;
+  border-radius: var(--nk-char-radius-card);
+  border: 1px solid color-mix(in srgb, var(--gold-sem) 24%, transparent);
+  background: color-mix(in srgb, var(--gold-sem) 5%, var(--blk-900));
+}
+.nk-char-page .nk-eidolon--ex + .nk-eidolon { border-top: none; padding-top: 0; }
+@media (max-width: 767px) {
+  .nk-char-page .nk-eidolon.nk-eidolon--ex { padding: 16px; }
 }
 
 .nk-char-page .nk-eidolon--ex .nk-eidolon__num {
@@ -30,15 +35,10 @@
 }
 
 .nk-char-page .nk-eidolon__icon.nk-exrank__crest {
-  padding: 26px;
+  padding: calc(var(--rank-art) * 0.15);
   border-radius: 50%;
   border: 1px solid color-mix(in srgb, var(--primary) 40%, transparent);
-  background:
-    radial-gradient(circle at 34% 24%, color-mix(in srgb, var(--primary) 44%, transparent), transparent 62%),
-    color-mix(in srgb, var(--blk-950) 74%, var(--blk-850));
-  box-shadow:
-    inset 0 0 0 1px color-mix(in srgb, var(--gold) 12%, transparent),
-    0 20px 46px color-mix(in srgb, var(--blk-950) 62%, transparent);
+  background: var(--blk-950);
 }
 
 .nk-char-page .nk-exrank__tag {
@@ -58,10 +58,8 @@
   align-items: center;
   gap: 10px;
   margin-top: 16px;
-  padding: 8px 12px;
-  border: 1px solid var(--line-1);
-  border-radius: var(--nk-radius-1);
-  background: color-mix(in srgb, var(--blk-900) 40%, transparent);
+  padding-top: 12px;
+  border-top: 1px solid var(--line-1);
   font-size: var(--nk-fs-3);
   color: var(--text2);
 }

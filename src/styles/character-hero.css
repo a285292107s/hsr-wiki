@@ -21,13 +21,7 @@
   .nk-char-page { --nk-panel-pad-top: 32px; --nk-panel-pad-bottom: 48px; }
 }
 .nk-char-page .nk-panel { display: block; padding-top: var(--nk-panel-pad-top); padding-bottom: var(--nk-panel-pad-bottom); }
-.nk-char-page .nk-panel[data-panel="skills"],
-.nk-char-page .nk-panel[data-panel="eidolons"] { --nk-panel-pad-bottom: 56px; }
-@media (min-width: 768px) {
-  .nk-char-page .nk-panel[data-panel="skills"],
-  .nk-char-page .nk-panel[data-panel="eidolons"] { --nk-panel-pad-bottom: 72px; }
-}
-.nk-char-page .nk-panel--overview { padding-top: 0; }
+.nk-char-page .nk-panel--overview { padding-top: 0; padding-bottom: 16px; }
 .nk-char-page .nk-panel--overview .nk-hero { width: calc(100% + 32px); max-width: var(--nk-detail-max); margin: 0 -16px 0; }
 @media (min-width: 768px) {
   .nk-char-page .nk-panel--overview .nk-hero { width: calc(100% + 48px); max-width: var(--nk-detail-max); margin: 0 -24px 0; }
@@ -60,6 +54,8 @@
   background-size: var(--nk-hero-art-scale);
   background-position: var(--nk-hero-art-pos);
 }
+.nk-char-page .nk-hero__bg:not(.nk-dim),
+.nk-char-page .nk-hero__spine:not(.nk-ready) { transition: none; }
 @media (min-width: 1024px) and (max-width: 1439px) {
   .nk-char-page .nk-hero__bg { background-position: right 40%; }
 }
@@ -112,6 +108,16 @@
 .nk-char-page .nk-hero__head { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; min-width: 0; }
 .nk-char-page .nk-hero__meta-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
 .nk-char-page .nk-hero__stars + .nk-hero__badge { margin-left: 16px; }
+.nk-char-page .nk-hero__badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 0;
+  border: none; background: none;
+  font-size: var(--nk-fs-3); font-weight: 600; color: var(--text2);
+  letter-spacing: 0.04em; white-space: nowrap;
+  transition: color 0.2s var(--nk-ease-out);
+}
+.nk-char-page .nk-hero__badge:hover { color: var(--text-bright); }
+.nk-char-page .nk-hero__badge img { width: 18px; height: 18px; }
 .nk-char-page .nk-hero__camp { flex: none; color: var(--text2); white-space: nowrap; }
 .nk-char-page .nk-hero__camp::before { display: none; }
 .nk-char-page .nk-hero__stars {
@@ -158,11 +164,20 @@
   padding-right: 16px;
 }
 .nk-char-page .nk-title::after { background: var(--line-1); }
+.nk-char-page .nk-title__en {
+  font-family: var(--font-hud); font-size: var(--nk-fs-3); font-weight: 600;
+  letter-spacing: 0.14em; color: var(--text3);
+}
+@media (max-width: 767px) {
+  .nk-char-page .nk-title { gap: 8px; margin-bottom: 16px; letter-spacing: 0.04em; }
+  .nk-char-page .nk-title__idx { padding-right: 8px; }
+  .nk-char-page .nk-title__en { font-size: var(--nk-fs-2); letter-spacing: 0.08em; }
+}
 
 .nk-char-page .nk-stats {
   display: block;
   max-width: var(--nk-struct-max); margin: 0 auto;
-  --nk-stats-mark: 3px;
+  --nk-stats-mark: 2px;
   --nk-stats-icon: 15px;
   --nk-stats-gap: 6px;
   --nk-stats-gutter: calc(var(--nk-stats-mark) + var(--nk-stats-icon) + 2 * var(--nk-stats-gap));
@@ -170,13 +185,13 @@
   --nk-stats-panel-cols: 3;
 }
 @media (max-width: 374px) {
-  .nk-char-page .nk-stats { --nk-stats-cols: 2; --nk-stats-panel-cols: 2; }
+  .nk-char-page .nk-stats { --nk-stats-cols: 2; }
 }
 @media (min-width: 768px) {
   .nk-char-page .nk-stats { --nk-stats-cols: 5; }
 }
 @media (max-width: 767px) {
-  .nk-char-page .nk-stats { --nk-stats-gap: 4px; }
+  .nk-char-page .nk-stats { --nk-stats-gap: 3px; --nk-stats-icon: 13px; }
 }
 .nk-char-page .nk-stats__level { margin: 0 0 20px; }
 .nk-char-page .nk-stats__level-val { min-width: 8ch; font-variant-numeric: tabular-nums; }
@@ -185,7 +200,7 @@
   letter-spacing: 0.06em; color: var(--text3); white-space: nowrap; font-variant-numeric: tabular-nums;
 }
 .nk-char-page .nk-stats__tier {
-  display: grid; margin: 0; column-gap: 24px; row-gap: 16px;
+  display: grid; margin: 0; column-gap: clamp(8px, 3vw, 24px); row-gap: 16px;
 }
 .nk-char-page .nk-stats__tier--panel { grid-template-columns: repeat(var(--nk-stats-panel-cols), minmax(0, 1fr)); }
 .nk-char-page .nk-stats__tier--param {
@@ -200,7 +215,7 @@
   align-items: center; column-gap: var(--nk-stats-gap);
   font-size: var(--nk-fs-3); line-height: 1.4;
 }
-.nk-char-page .nk-stats__mark { width: var(--nk-stats-mark); height: var(--nk-stats-icon); background: var(--st-c, var(--primary)); }
+.nk-char-page .nk-stats__mark { width: var(--nk-stats-mark); height: 10px; background: var(--st-c, var(--primary)); }
 .nk-char-page .nk-stats__stat[data-prop="hp"] { --st-c: var(--prop-hp); }
 .nk-char-page .nk-stats__stat[data-prop="atk"] { --st-c: var(--prop-atk); }
 .nk-char-page .nk-stats__stat[data-prop="def"] { --st-c: var(--prop-def); }
@@ -223,7 +238,10 @@
   font-family: var(--font-hud); font-size: var(--nk-fs-4); font-weight: 700;
   line-height: 1.25; color: var(--text); white-space: nowrap;
 }
-.nk-char-page .nk-stats__tier--panel .nk-stats__val { font-size: var(--nk-fs-5); color: var(--text-bright); }
+.nk-char-page .nk-stats__tier--panel .nk-stats__val {
+  font-size: clamp(var(--nk-fs-6), 5vw, var(--nk-fs-8)); color: var(--text-bright);
+  margin-top: 6px; letter-spacing: -0.02em;
+}
 .nk-char-page .nk-stats__add {
   display: block; margin-top: 4px;
   font-family: var(--font-hud); font-size: var(--nk-fs-2); line-height: 1.4;
@@ -234,21 +252,8 @@
   margin: 20px 0 0;
   font-size: var(--nk-fs-3); line-height: 1.8; letter-spacing: 0.02em; color: var(--text3);
 }
-@media (min-width: 768px) {
-  .nk-char-page .nk-stats {
-    display: grid;
-    grid-template-columns: repeat(var(--nk-stats-cols), minmax(0, 1fr));
-    column-gap: 24px;
-  }
-  .nk-char-page .nk-panel .nk-stats > .nk-title {
-    grid-column: 1 / -1; grid-row: 1;
-    margin-left: 0; margin-right: 0;
-  }
-  .nk-char-page .nk-stats__level { grid-column: 1 / -1; grid-row: 2; }
-  .nk-char-page .nk-stats__tier--panel { grid-column: 1 / 4; grid-row: 3; }
-  .nk-char-page .nk-stats__note {
-    grid-column: 4 / 6; grid-row: 3;
-    align-self: end; margin: 0; text-align: right;
-  }
-  .nk-char-page .nk-stats__tier--param { grid-column: 1 / -1; grid-row: 4; }
+.nk-char-page .nk-stats__level input[type=range] { height: 44px; }
+@media (max-width: 767px) {
+  .nk-char-page .nk-stats__level { margin-bottom: 12px; }
+  .nk-char-page .nk-stats__add { letter-spacing: 0; }
 }

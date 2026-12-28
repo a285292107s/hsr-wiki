@@ -4,6 +4,16 @@ import { noUnknownOverflow } from './layout.shared';
 
 const VIRTUAL_PAGES = ['/monster'];
 
+for (const [route, card] of [['character', '.nk-idx-card'], ['lightcone', '.nk-lc-card']]) {
+  test(`/${route}：旧版本参数不影响默认上新顺序`, async ({ page }) => {
+    await page.goto(`/${route}?sort=asc&version=1.0`);
+    const cards = page.locator(card);
+    await expect(cards.first().locator('.nk-cat-release')).toBeVisible();
+    await expect(page.getByRole('button', { name: /上线版本|版本排序/ })).toHaveCount(0);
+    await expect(cards.last().locator('.nk-cat-release')).toHaveCount(0);
+  });
+}
+
 test.describe('布局验收：目录引擎 · 卡片渲染', () => {
 
   for (const route of VIRTUAL_PAGES) {

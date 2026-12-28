@@ -5,7 +5,7 @@ import SkillCard from './SkillCard.vue';
 import SectionIndex from './SectionIndex.vue';
 import { groupSkillsByFamily } from '../../lib/skill-family';
 import { assignAnimEntries, memoAnimKey } from '../../lib/skill-anim';
-import { SECTION_IDX } from './sections';
+import SectionTitle from './SectionTitle.vue';
 
 import type { CharacterData, Skill, SkillAnimEntry, SkillAnimationsDb } from '../../services/types';
 
@@ -74,7 +74,7 @@ const indexItems = computed(() => [
 </script>
 
 <template>
-  <h2 class="nk-title"><span class="nk-title__idx">{{ SECTION_IDX.skills }}</span>SKILLS</h2>
+  <SectionTitle section="skills" />
   <SectionIndex v-if="indexItems.length > 1" :items="indexItems" :label="t('char.skillIndex')" />
   <SkillCard
     v-for="g in skillFamilies"

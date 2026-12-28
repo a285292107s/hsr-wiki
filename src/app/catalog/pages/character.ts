@@ -5,7 +5,7 @@ import { imgHtml } from '../../../lib/image';
 import { loadLocalCharacterList } from '../../../services/api';
 import { getSavedTrailblazerGender, isTrailblazerId, trailblazerGenderOfId } from '../../../lib/trailblazer';
 import type { CatalogItem, CatalogPageConfig } from '../types';
-import { currentRelease, loadVersionLabel, releaseMark, STAR_SVG } from './shared';
+import { byReleaseDesc, currentRelease, loadVersionLabel, releaseMark, STAR_SVG } from './shared';
 
 export const characterPage: CatalogPageConfig = {
   id: 'character',
@@ -26,6 +26,7 @@ export const characterPage: CatalogPageConfig = {
       items.push({
         id,
         name: info.name,
+        releaseVersion: info.release_version?.trim(),
         currentRelease: currentRelease(info.release_version, label),
         href: `/character/${id}`,
         avatar: avatarShopIconUrl(id),
@@ -37,6 +38,8 @@ export const characterPage: CatalogPageConfig = {
       });
     }
     items.sort((a, b) => {
+      const order = byReleaseDesc(a, b);
+      if (order) return order;
       const aTrailblazer = Number(a.id) >= 8000;
       const bTrailblazer = Number(b.id) >= 8000;
       if (aTrailblazer !== bTrailblazer) return aTrailblazer ? 1 : -1;

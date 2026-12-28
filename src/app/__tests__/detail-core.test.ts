@@ -3,10 +3,19 @@ import { effectScope } from 'vue';
 import { createPinia, setActivePinia } from 'pinia';
 import { createDetailCore } from '../stores/detail-core';
 import { useLightconeStore } from '../stores/lightcone';
-import { loadLocalLightConeDetail } from '../../services/api';
-import type { LightConeDetail } from '../../services/types';
+import { useAppStore } from '../stores/app';
+import { useCharacterStore } from '../stores/character';
+import { loadLocalBuildNames, loadLocalCharacter, loadLocalLightConeDetail } from '../../services/api';
+import type { LightConeDetail, NameCache } from '../../services/types';
 
-vi.mock('../../services/api', () => ({ loadLocalLightConeDetail: vi.fn() }));
+vi.mock('../../services/api', () => ({
+  loadLocalLightConeDetail: vi.fn(),
+  loadLocalCharacter: vi.fn(),
+  loadLocalBuildNames: vi.fn(),
+  loadLocalItemDb: async () => ({}),
+  loadManifest: async () => ({}),
+  resolveVersion: () => '',
+}));
 vi.mock('../seo', () => ({ pageTitle: (name: string) => name }));
 
 afterEach(() => {
@@ -64,6 +73,26 @@ describe('详情加载生命周期', () => {
     await request;
     expect(current).toBe(false);
     expect(core.data.value).toBe('first');
+  });
+
+  it('切换角色后旧配装名称迟到不能覆盖当前名称', async () => {
+    setActivePinia(createPinia());
+    const app = useAppStore();
+    const store = useCharacterStore();
+    vi.mocked(loadLocalCharacter).mockImplementation(async (name) => ({
+      name, stats: {}, skills: {}, ranks: {}, skill_trees: {},
+      rarity: '5', damage_type: 'Ice', base_type: 'Warrior',
+    }));
+    let finish!: (names: NameCache) => void;
+    vi.mocked(loadLocalBuildNames)
+      .mockImplementationOnce(() => new Promise((resolve) => { finish = resolve; }))
+      .mockResolvedValueOnce({ '1313': 'B' });
+    const old = store.load('a');
+    await vi.waitFor(() => expect(loadLocalBuildNames).toHaveBeenCalledOnce());
+    await store.load('b');
+    finish({ '1313': 'A' });
+    await old;
+    expect(app.nameCache).toEqual({ '1313': 'B' });
   });
 
   it('过期的光锥请求不重置当前叠影等级', async () => {

@@ -1,0 +1,1 @@
+import{G as e,K as t,z as n}from"./vendor-DhQvN_gm.js";function r(r,i=150){let a=t(!1),o=null;return n(typeof r==`function`?r:()=>r.value,e=>{e?(o!==null&&clearTimeout(o),o=setTimeout(()=>{a.value=!0},i)):(o!==null&&(clearTimeout(o),o=null),a.value=!1)},{immediate:!0}),e(()=>{o!==null&&(clearTimeout(o),o=null)}),a}export{r as t};

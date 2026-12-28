@@ -173,13 +173,6 @@ function onImgLoad(): void { imgDone.value = true; }
     :data-type="typeKey"
     :id="!isChild && anchor ? anchor : undefined"
   >
-    <div v-if="!isChild" class="nk-skill__head">
-      <span class="nk-skill__type-dot" :title="typeName"></span>
-      <div class="nk-skill__slider">
-        <span class="nk-slider__val">Lv.{{ lv }}<template v-if="officialMaxLv > 1">/{{ officialMaxLv }}</template></span>
-        <input type="range" :min="maxLv <= 1 ? 0 : 1" :max="maxLv" :value="lv" :disabled="maxLv <= 1" :aria-label="t('skill.levelAria', { name: sk.name })" :style="{ '--fill': fillPct + '%' }" @input="onSlider">
-      </div>
-    </div>
     <div class="nk-skill__body">
       <div v-if="!isMobile" class="nk-skill__rail">
         <img v-if="icon" class="nk-skill__icon" v-bind="iconAttrs" alt="">
@@ -194,6 +187,10 @@ function onImgLoad(): void { imgDone.value = true; }
               <span v-if="tagLabel" class="nk-skill__tag">{{ tagLabel }}</span>
             </span>
           </div>
+          <div v-if="!isChild" class="nk-skill__slider">
+            <span class="nk-slider__val">Lv.{{ lv }}<template v-if="officialMaxLv > 1">/{{ officialMaxLv }}</template></span>
+            <input type="range" :min="maxLv <= 1 ? 0 : 1" :max="maxLv" :value="lv" :disabled="maxLv <= 1" :aria-label="t('skill.levelAria', { name: sk.name })" :style="{ '--fill': fillPct + '%' }" @input="onSlider">
+          </div>
         </div>
         <div class="nk-skill__desc" v-html="descHtml"></div>
         <div v-if="needHtml" class="nk-skill__need">
@@ -205,17 +202,45 @@ function onImgLoad(): void { imgDone.value = true; }
             <dt>{{ m.label }}</dt><dd v-html="m.html"></dd>
           </dl>
         </div>
-        <div v-if="ratedLinks.length" class="nk-skill__links">
+        <div v-if="terms.length" class="nk-skill__terms">
+          <div v-for="t in terms" :key="t.name" class="nk-term">
+            <span class="nk-term__name">{{ t.name }}</span>：{{ t.desc }}
+          </div>
+        </div>
+        <div v-if="ratedLinks.length || myAnims.length || table" class="nk-skill__actions">
           <button
+            v-if="ratedLinks.length"
             class="nk-skill__toggle"
             :class="{ open: linksOpen }"
             :aria-expanded="linksOpen"
             type="button"
             @click="toggleLinks"
           >
-            <span class="arrow">▶</span> {{ t(linksOpen ? 'skill.enhSourcesOpen' : 'skill.enhSources') }}
+            <span class="arrow" aria-hidden="true">▶</span> {{ t(linksOpen ? 'skill.enhSourcesOpen' : 'skill.enhSources') }}
           </button>
-          <div class="nk-links-clip" :class="{ open: linksOpen }">
+          <button
+            v-if="myAnims.length"
+            class="nk-skill__toggle"
+            :class="{ open: animOpen }"
+            :aria-expanded="animOpen"
+            type="button"
+            @click="toggleAnim"
+          >
+            <span class="arrow" aria-hidden="true">▶</span> {{ t(animOpen ? 'skill.animOpen' : 'skill.anim') }}
+          </button>
+          <button
+            v-if="table"
+            class="nk-skill__toggle"
+            :class="{ open: tableOpen }"
+            :aria-expanded="tableOpen"
+            type="button"
+            @click="toggleTable"
+          >
+            <span class="arrow" aria-hidden="true">▶</span> {{ t(tableOpen ? 'skill.tableOpen' : 'skill.table') }}
+          </button>
+        </div>
+        <div v-if="ratedLinks.length" class="nk-skill__links">
+          <div class="nk-links-clip" :inert="!linksOpen" :class="{ open: linksOpen }">
             <div v-if="linksEverOpened" class="nk-links-inner">
               <div
                 v-for="l in ratedLinks"
@@ -236,22 +261,8 @@ function onImgLoad(): void { imgDone.value = true; }
             </div>
           </div>
         </div>
-        <div v-if="terms.length" class="nk-skill__terms">
-          <div v-for="t in terms" :key="t.name" class="nk-term">
-            <span class="nk-term__name">{{ t.name }}</span>：{{ t.desc }}
-          </div>
-        </div>
         <div v-if="myAnims.length" class="nk-skill__anim">
-          <button
-            class="nk-skill__toggle"
-            :class="{ open: animOpen }"
-            :aria-expanded="animOpen"
-            type="button"
-            @click="toggleAnim"
-          >
-            <span class="arrow">▶</span> {{ t(animOpen ? 'skill.animOpen' : 'skill.anim') }}
-          </button>
-          <div class="nk-skill__anim-clip" :class="{ open: animOpen }">
+          <div class="nk-skill__anim-clip" :inert="!animOpen" :class="{ open: animOpen }">
             <div v-if="everOpened" class="nk-skill__anim-inner">
               <div v-if="myAnims.length > 1" class="nk-skill__anim-tabs">
                 <button
@@ -279,16 +290,7 @@ function onImgLoad(): void { imgDone.value = true; }
         </div>
       </div>
       <div v-if="table" class="nk-skill__table-wrap">
-        <button
-          class="nk-skill__toggle"
-          :class="{ open: tableOpen }"
-          :aria-expanded="tableOpen"
-          type="button"
-          @click="toggleTable"
-        >
-          <span class="arrow">▶</span> {{ t(tableOpen ? 'skill.tableOpen' : 'skill.table') }}
-        </button>
-        <div class="nk-table-clip" :class="{ open: tableOpen }">
+        <div class="nk-table-clip" :inert="!tableOpen" :class="{ open: tableOpen }">
           <div v-if="tableEverOpened" class="nk-table-inner">
             <table class="nk-table">
               <thead>

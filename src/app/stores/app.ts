@@ -53,7 +53,6 @@ export const useAppStore = defineStore('app', () => {
 
   async function ensureItems(): Promise<void> {
     if (Object.keys(itemDb.value).length) return;
-    await initManifest();
     try {
       itemDb.value = await loadLocalItemDb();
     } catch {

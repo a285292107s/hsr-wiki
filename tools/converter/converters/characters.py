@@ -3,7 +3,7 @@ import logging
 from config import EXCEL_DIR, OUTPUT_DIR, RARITY_MAP, PATH_NAME_FALLBACK
 from converters.version import read_source_version_label
 from enum_labels import trailblazer_name_ref
-from release_version import apply_release_versions, load_baseline_versions, tag_release_versions
+from release_version import apply_release_versions, load_baseline_versions, load_release_history, tag_release_versions
 from textmap import resolve_text
 from utils import load_json, save_json, map_icon_path, unwrap_value, sort_by_id
 
@@ -59,7 +59,8 @@ def convert() -> None:
 
     result = sort_by_id(result)
     versions = tag_release_versions(
-        (item["id"] for item in result), baseline, read_source_version_label()
+        (item["id"] for item in result), baseline, read_source_version_label(),
+        confirmed=load_release_history("characters"),
     )
     apply_release_versions(result, versions)
     save_json(result, OUTPUT_DIR / "characters.json")

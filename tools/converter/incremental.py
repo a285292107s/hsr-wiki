@@ -6,6 +6,7 @@ from pathlib import Path
 from typing import Any
 
 from config import CHARACTER_CONFIG_DIR, EXCEL_DIR, SOURCE_DIR, TEXTMAP_FILE, OUTPUT_DIR
+from release_version import RELEASE_HISTORY
 
 logger = logging.getLogger("converter")
 
@@ -16,7 +17,7 @@ MODULE_SOURCES: dict[str, list[str]] = {
     "elements": ["DamageType.json"],
     "properties": [],
     "items": ["ItemConfig.json", "ItemPurpose.json", "TextJoinConfig.json", "TextJoinItem.json"],
-    "characters": ["AvatarConfig.json", "AvatarConfigLD.json"],
+    "characters": ["AvatarConfig.json", "AvatarConfigLD.json", str(RELEASE_HISTORY)],
     "character_detail": [
         "AvatarConfig.json", "AvatarConfigLD.json",
         "AvatarSkillConfig.json", "AvatarSkillConfigLD.json",
@@ -31,7 +32,7 @@ MODULE_SOURCES: dict[str, list[str]] = {
         "AvatarConfigEnhanced.json", "AvatarEnhancedHintConfig.json",
         "AvatarExRankConfig.json",
     ],
-    "light_cones": ["EquipmentConfig.json", "EquipmentSkillConfig.json"],
+    "light_cones": ["EquipmentConfig.json", "EquipmentSkillConfig.json", str(RELEASE_HISTORY)],
     "light_cone_detail": ["EquipmentConfig.json", "EquipmentSkillConfig.json",
                           "EquipmentPromotionConfig.json", "ItemConfigEquipment.json",
                           "AvatarEquipRecommend.json", "AvatarEquipRecommendLD.json"],

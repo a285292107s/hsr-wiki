@@ -43,7 +43,6 @@ export function useEnhancedForm() {
   ]);
 
   const notes = computed<string[]>(() => {
-    if (mode.value === 'base') return [];
     return ((activeEnh.value && activeEnh.value.descs) || []).map((d) => gameTagsToHtml(d));
   });
 

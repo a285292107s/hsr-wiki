@@ -2,10 +2,26 @@ from __future__ import annotations
 
 import json
 import logging
+import re
 from pathlib import Path
 from typing import Iterable, Mapping, Sequence
 
 logger = logging.getLogger("converter")
+
+RELEASE_HISTORY = Path(__file__).with_name("release_history.json")
+
+def load_release_history(module: str) -> dict[str, str]:
+    versions: dict[str, str] = {}
+    for row in json.loads(RELEASE_HISTORY.read_text(encoding="utf-8")):
+        version = row["version"]
+        if not re.fullmatch(r"\d+\.\d+", version) or not row["sources"]:
+            raise ValueError(f"首发版本或公告来源无效: {version}")
+        for item_id in row[module]:
+            key = str(item_id)
+            if key in versions:
+                raise ValueError(f"{module} 首发记录重复: {key}")
+            versions[key] = version
+    return versions
 
 def load_baseline_versions(path: Path) -> dict[str, str] | None:
     if not path.exists():
@@ -29,11 +45,13 @@ def tag_release_versions(
     current_ids: Iterable[int],
     baseline: Mapping[str, str] | None,
     current_version: str,
+    *,
+    confirmed: Mapping[str, str] | None = None,
 ) -> dict[str, str]:
-    ids = [str(i) for i in current_ids]
-    if baseline is None:
-        return dict.fromkeys(ids, "")
-    return {i: baseline[i] if i in baseline else current_version for i in ids}
+    versions = dict(baseline or {})
+    versions.update(confirmed or {})
+    fallback = current_version if baseline is not None else ""
+    return {str(i): versions.get(str(i), fallback) for i in current_ids}
 
 def apply_release_versions(entries: Sequence[dict], versions: Mapping[str, str]) -> int:
     changed = 0

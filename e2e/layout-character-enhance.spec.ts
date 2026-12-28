@@ -3,6 +3,48 @@ import { collectConsoleIssues, settleAnimations } from './helpers';
 
 test.describe('布局验收：角色详情页', () => {
 
+  test('/character/1006：对比按视口并排或堆叠，标签分属两侧且等级联动', async ({ page, isMobile }) => {
+    const { assertNoErrors } = collectConsoleIssues(page);
+    await page.goto('/character/1006', { waitUntil: 'domcontentloaded' });
+    await page.locator('.nk-forms__card').last().click();
+    const ult = page.locator('.nk-skill[data-type="Ultra"]');
+    await expect(ult.locator('.nk-cmp-tag .nk-skill__tag')).toHaveText(['单攻', '群攻']);
+    await expect(ult.locator('.nk-cmp-metric dd')).toHaveText(/量子 30\s*→\s*量子 20/);
+    const slider = ult.getByRole('slider');
+    const sides = ult.locator('.nk-cmp-row .nk-skill__desc');
+    const before = await sides.allTextContents();
+    await slider.press('Home');
+    await expect(slider).toHaveValue('1');
+    for (const [i, text] of before.entries()) await expect(sides.nth(i)).not.toHaveText(text);
+
+    await settleAnimations(page);
+    const pairs = page.locator('.nk-cmp-pair');
+    const layouts = await pairs.evaluateAll(items => items.map(item => {
+      const [base, enh] = Array.from(item.children, el => el.getBoundingClientRect());
+      return {
+        stacked: base!.bottom <= enh!.top && base!.left === enh!.left,
+        parallel: base!.right <= enh!.left && base!.top === enh!.top,
+        overflow: item.scrollWidth > item.clientWidth + 1,
+      };
+    }));
+    for (const layout of layouts) {
+      expect(layout).toEqual({ stacked: isMobile, parallel: !isMobile, overflow: false });
+    }
+    assertNoErrors();
+  });
+
+  test('/character/1004：没有描述文本的行迹对比仍显示两侧的属性和数值', async ({ page }) => {
+    const { assertNoErrors } = collectConsoleIssues(page);
+    await page.goto('/character/1004', { waitUntil: 'domcontentloaded' });
+    await page.locator('.nk-forms__card').last().click();
+    const bonuses = page.locator('.nk-cmp-tree').filter({ hasText: '属性加成' });
+    await expect(bonuses).toHaveCount(5);
+    const values = ['+4%', '+4%', '+6%', '+6%', '+8%'];
+    await expect(bonuses.locator('.nk-cmp__orig')).toHaveText(values.map(v => `攻击力百分比 ${v}`));
+    await expect(bonuses.locator('.nk-cmp__enh')).toHaveText(values.map(v => `效果命中 ${v}`));
+    assertNoErrors();
+  });
+
   test('/character/1212：形态卡片组是唯一入口（三选一严格互斥），不占区块编号', { tag: '@viewport-pinned' }, async ({ page }) => {
     const { assertNoErrors } = collectConsoleIssues(page);
     await page.setViewportSize({ width: 1440, height: 900 });
@@ -51,7 +93,7 @@ test.describe('布局验收：角色详情页', () => {
 
     await cards.first().click();
     expect(await pressed(), '选原始即退出对比（严格互斥）').toEqual(['BASE原始']);
-    await expect(page.locator('.nk-secnav__btn')).toHaveCount(10);
+    await expect(page.locator('.nk-secnav__btn')).toHaveCount(9);
     await expect(page.locator('.nk-forms__notes'), '原始态不列强化摘要').toHaveCount(0);
     await expect(page.locator('[data-panel="skills"] .nk-cmp-row')).toHaveCount(0);
 
@@ -94,6 +136,23 @@ test.describe('布局验收：角色详情页', () => {
       expect(geo.overflowX, `${vp.width} 档出现横向滚动`).toBeLessThanOrEqual(0);
       expect(geo.outside, `${vp.width} 档卡片越出内容列`).toBe(0);
       expect(geo.heights.length).toBe(3);
+      expect(geo.rowHeights).toHaveLength(1);
+      if (vp.width < 768) {
+        const bar = page.locator('.nk-forms');
+        const summary = bar.locator('.nk-forms__summary');
+        const notes = bar.locator('.nk-forms__notes');
+        await expect(summary).toContainText('12 项变化');
+        await expect(notes).toBeHidden();
+        expect(await bar.evaluate(el => el.offsetHeight)).toBeLessThanOrEqual(48);
+        await summary.click();
+        await expect(summary).toHaveAttribute('aria-expanded', 'true');
+        await expect(notes).toBeVisible();
+        await expect(bar.locator('[aria-pressed="true"] .nk-forms__label')).toHaveText('强化');
+        await bar.locator('.nk-forms__card').last().click();
+        await expect(summary).toHaveAttribute('aria-expanded', 'false');
+        await expect(notes).toBeHidden();
+        await expect(page.locator('.nk-secnav__btn')).toHaveCount(3);
+      }
       for (const row of geo.rowHeights) {
         expect(new Set(row).size, `${vp.width} 档同一行卡片须等高`).toBe(1);
       }

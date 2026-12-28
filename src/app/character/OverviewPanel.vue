@@ -1,60 +1,42 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue';
+import { computed } from 'vue';
 import { extraTerms } from './utils';
-import { escHtml, fmtDesc, iconUrl } from '../../lib/format';
+import { fmtBonus } from './sections-data';
+import { elementIconUrl, fmtDesc, iconUrl, pathIconUrl } from '../../lib/format';
 import { cdnSrc, imgAttrs } from '../../lib/image';
 import { PROP_ICON } from '../../lib/constants';
-import { propLabel } from '../../lib/enum-labels';
-import { SECTION_IDX, hasBonusNodes, hasProfile, hasStories, hasTalentNodes } from './sections';
+import { elemLabel, pathLabel, propLabel } from '../../lib/enum-labels';
+import SectionTitle from './SectionTitle.vue';
+import { hasBonusNodes, hasProfile, hasTalentNodes } from './sections';
 import type { CharacterData, SkillExtra, SkillTree } from '../../services/types';
 
 import { labelText as t } from '../../lib/messages';
 
-type OverviewSection = 'profile' | 'bonuses' | 'talents' | 'stories';
+type OverviewSection = 'profile' | 'talents';
 
 const props = withDefaults(
   defineProps<{
     d: CharacterData;
     sections?: OverviewSection[];
   }>(),
-  { sections: () => ['profile', 'bonuses', 'talents', 'stories'] },
+  { sections: () => ['profile', 'talents'] },
 );
 
-interface ProfileRow { label: string; value: string }
-const profileRows = computed<ProfileRow[]>(() => {
-  const info = props.d.chara_info;
-  if (!info) return [];
-  const rows: ProfileRow[] = [];
-  const va = info.va;
-  if (va) {
-    const defs: [string, string | null | undefined][] = [
-      [t('char.cv.zh'), va.chinese], [t('char.cv.ja'), va.japanese],
-      [t('char.cv.ko'), va.korean], [t('char.cv.en'), va.english],
-    ];
-    for (const [label, v] of defs) {
-      if (v) rows.push({ label, value: v });
-    }
-  }
-  return rows;
+const rarity = computed(() => Number(props.d.rarity?.match(/\d+$/)?.[0] ?? 0));
+const cast = computed(() => {
+  const va = props.d.chara_info?.va;
+  if (!va) return [];
+  return [
+    { label: t('char.cv.zh'), value: va.chinese },
+    { label: t('char.cv.ja'), value: va.japanese },
+    { label: t('char.cv.ko'), value: va.korean },
+    { label: t('char.cv.en'), value: va.english },
+  ].map(({ label, value }) => ({
+    label,
+    credits: (value ?? '').replace(/\\n/g, '\n').replace(/\u00a0/g, ' ')
+      .split(/\s*\/\s*|\n+/).map(part => part.trim()).filter(Boolean),
+  })).filter(row => row.credits.length);
 });
-
-interface StoryEntry { key: string; idx: number; html: string }
-const storyEntries = computed<StoryEntry[]>(() => {
-  const info = props.d.chara_info;
-  if (!info || !info.stories) return [];
-  return Object.entries(info.stories)
-    .filter(([, v]) => !!v)
-    .sort(([a], [b]) => Number(a) - Number(b))
-    .map(([key, v]) => ({
-      key,
-      idx: Number(key) + 1,
-      html: escHtml(v as string).replace(/\\n/g, '<br>'),
-    }));
-});
-const openStory = ref<string | null>(null);
-function toggleStory(key: string): void {
-  openStory.value = openStory.value === key ? null : key;
-}
 
 interface AttrBonus { name: string; v: string; icon: string }
 
@@ -74,11 +56,6 @@ function aggregateBonuses(
     }
   }
   return agg;
-}
-
-function fmtBonus(type: string, sum: number): string {
-  if (type === 'SpeedDelta') return `+${Math.round(sum)}`;
-  return `+${Math.round(sum * 1000) / 10}%`;
 }
 
 const attrBonuses = computed<AttrBonus[]>(() => {
@@ -124,70 +101,79 @@ const abilities = computed<Ability[]>(() => {
 
 <template>
   <template v-if="props.sections.includes('profile') && hasProfile(props.d)">
-    <h2 class="nk-title"><span class="nk-title__idx">{{ SECTION_IDX.profile }}</span>PROFILE</h2>
+    <SectionTitle section="profile" />
     <div class="nk-profile">
-      <div v-for="p in profileRows" :key="p.label" class="nk-profile__item">
-        <span class="nk-profile__label">{{ p.label }}</span>
-        <span class="nk-profile__val">{{ p.value }}</span>
-      </div>
+      <section v-if="d.chara_info?.camp || d.base_type || d.damage_type || rarity">
+        <h3>{{ t('char.profileBasic') }}</h3>
+        <dl>
+          <div v-if="d.chara_info?.camp">
+            <dt>{{ t('catalog.filter.camp') }}</dt>
+            <dd>{{ d.chara_info.camp }}</dd>
+          </div>
+          <div v-if="d.base_type">
+            <dt>{{ t('catalog.filter.path') }}</dt>
+            <dd><img v-bind="imgAttrs(pathIconUrl(d.base_type))" alt="" loading="lazy">{{ pathLabel(d.base_type) }}</dd>
+          </div>
+          <div v-if="d.damage_type">
+            <dt>{{ t('char.combatType') }}</dt>
+            <dd><img v-bind="imgAttrs(elementIconUrl(d.damage_type))" alt="" loading="lazy">{{ elemLabel(d.damage_type) }}</dd>
+          </div>
+          <div v-if="rarity">
+            <dt>{{ t('catalog.filter.rarity') }}</dt>
+            <dd :data-rarity="rarity">
+              <span aria-hidden="true">{{ '★'.repeat(rarity) }}</span>
+              <span class="nk-sr-only">{{ rarity }}</span>
+            </dd>
+          </div>
+        </dl>
+      </section>
+      <section v-if="cast.length">
+        <h3>{{ t('char.profileCast') }}</h3>
+        <dl>
+          <div v-for="row in cast" :key="row.label">
+            <dt>{{ row.label }}</dt>
+            <dd>
+              <span v-for="(credit, i) in row.credits" :key="i" class="nk-profile__credit">{{ credit }}</span>
+            </dd>
+          </div>
+        </dl>
+      </section>
     </div>
   </template>
-  <template v-if="props.sections.includes('bonuses') && hasBonusNodes(props.d)">
-    <h2 class="nk-title"><span class="nk-title__idx">{{ SECTION_IDX.bonuses }}</span>STAT BONUSES</h2>
-    <div class="nk-bonus-grid">
-      <div v-for="b in attrBonuses" :key="b.name" class="nk-bonus">
-        <img v-if="b.icon" class="nk-bonus__icon" v-bind="imgAttrs(b.icon)" alt="" loading="lazy">
-        <span class="nk-bonus__val">{{ b.v }}</span>
-        <span class="nk-bonus__name">{{ b.name }}</span>
-      </div>
-    </div>
-  </template>
-  <template v-if="props.sections.includes('talents') && hasTalentNodes(props.d)">
-    <h2 class="nk-title"><span class="nk-title__idx">{{ SECTION_IDX.talents }}</span>TALENTS</h2>
-    <div
-      v-for="ab in abilities"
-      :key="ab.pointId ?? ab.name"
-      class="nk-ability"
-    >
-      <div class="nk-skill__title-row">
-        <img v-if="ab.icon" class="nk-skill__icon" v-bind="imgAttrs(ab.icon)" alt="">
-        <div class="nk-skill__title">
-          <span class="nk-skill__name">{{ ab.name }}</span>
-          <span class="nk-skill__tag">{{ t('char.bonusAbility', { n: ab.idx + 1 }) }}</span>
-        </div>
-      </div>
-      <div class="nk-skill__desc" v-html="ab.descHtml"></div>
-      <div v-if="ab.terms.length" class="nk-skill__terms">
-        <div v-for="t in ab.terms" :key="t.name" class="nk-term">
-          <span class="nk-term__name">{{ t.name }}</span>：{{ t.desc }}
-        </div>
-      </div>
-    </div>
-  </template>
-  <template v-if="props.sections.includes('stories') && hasStories(props.d)">
-    <h2 class="nk-title"><span class="nk-title__idx">{{ SECTION_IDX.stories }}</span>STORIES</h2>
-    <div class="nk-stories">
+  <template v-if="props.sections.includes('talents')">
+    <SectionTitle section="talents" />
+    <template v-if="hasTalentNodes(props.d)">
+      <h3 class="nk-trace-title">{{ t('char.sec.talents') }}</h3>
       <div
-        v-for="s in storyEntries"
-        :key="s.key"
-        :class="['nk-story', { 'nk-story--open': openStory === s.key }]"
+        v-for="ab in abilities"
+        :key="ab.pointId ?? ab.name"
+        class="nk-ability"
       >
-        <button
-          class="nk-story__head"
-          type="button"
-          :aria-expanded="openStory === s.key"
-          @click="toggleStory(s.key)"
-        >
-          <span class="nk-story__num">{{ String(s.idx).padStart(2, '0') }}</span>
-          <span class="nk-story__label">{{ t('char.storyLabel', { idx: s.idx }) }}</span>
-          <span class="nk-story__arrow"></span>
-        </button>
-        <div class="nk-story__clip">
-          <div class="nk-story__inner">
-            <div class="nk-story__text" v-html="s.html"></div>
+        <img v-if="ab.icon" class="nk-ability__icon" v-bind="imgAttrs(ab.icon)" alt="">
+        <h4 class="nk-ability__title">
+          {{ ab.name }}
+          <span class="nk-ability__num" aria-hidden="true">{{ String(ab.idx + 1).padStart(2, '0') }}</span>
+          <span class="nk-sr-only">{{ t('char.bonusAbility', { n: ab.idx + 1 }) }}</span>
+        </h4>
+        <div class="nk-skill__desc" v-html="ab.descHtml"></div>
+        <div v-if="ab.terms.length" class="nk-skill__terms">
+          <div v-for="t in ab.terms" :key="t.name" class="nk-term">
+            <span class="nk-term__name">{{ t.name }}</span>：{{ t.desc }}
           </div>
         </div>
       </div>
-    </div>
+    </template>
+    <template v-if="hasBonusNodes(props.d)">
+      <h3 class="nk-trace-title">{{ t('char.sec.bonuses') }}</h3>
+      <dl class="nk-bonus-grid">
+        <div v-for="b in attrBonuses" :key="b.name" class="nk-bonus">
+          <dt class="nk-bonus__name">
+            <img v-if="b.icon" class="nk-bonus__icon" v-bind="imgAttrs(b.icon)" alt="" loading="lazy">
+            {{ b.name }}
+          </dt>
+          <dd class="nk-bonus__val">{{ b.v }}</dd>
+        </div>
+      </dl>
+    </template>
   </template>
 </template>

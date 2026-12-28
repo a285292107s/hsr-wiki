@@ -131,7 +131,7 @@
 - **同版本上游会二次刷新 dump，联动角色（LD 表）的配置与技能表可能分批到齐**：4.8.0 的 `19bc5815`（build D17667796）已含 `AvatarConfigLD` / `AvatarRankConfigLD` 的 1514、1515，但 `AvatarSkillConfigLD` / `AvatarSkillTreeConfigLD` 尚无行 ⇒ 产物 `skills` / `skill_trees` 静默为空；同日后续提交 `1d1c113d`（build D17719561）才补齐。判据：`version.json` 能产出 ≠ 新角色数据完整；同步后若新角色 `skill_ids` 非空而 `skills` / `skill_trees` 为空，先重查上游是否有新提交再发版，不要直接上线「空技能」页。
 - 局部转换要按派生依赖补齐上下游，终局目录和敌人筛选必须在详情更新后重算。
 - **删数据层兜底分支前，先用全量产物量该分支是否可达**：四份产物所有期的 `floor_details` / `tierce` / `levels` 无一期全空 ⇒ 固定条与其 `v-if` 兜底永不触发，属数据层已死的分支。
-- **「重跑产物 vs 已提交产物」逐字节对比有三个恒定伪差异，先排除再下结论**：① `characters.json` / `light_cones.json` 的 `release_version` 由 `release_version.py` 读**上次产物自身**推导，临时输出目录为空时必然退化成 `''`（对比前先把这两份已提交文件预置进临时目录）；② `version.json` 的 `synced_at` / `build` 取自 vendor 的 git HEAD，本机 vendor 落后于已提交产物时会整体不同（对比时排除该文件）；③ `public/data/assets/**`（本地图标，**已移出结构层**，见 ADR 0052 修订注记）不由转换器产出，会以「已提交有、本次未产出」出现。三条排除干净后仍不一致才是真回归。
+- **重跑产物与已提交产物逐字节对比前先排除三类差异**：① [首发清单](../../tools/converter/release_history.json) 外的角色与光锥仍依赖上次产物，空目录重跑时这些条目的 `release_version` 会留空，先预置两份已提交索引；② `version.json` 的 `synced_at` / `build` 取自 vendor 的 git HEAD，本机 vendor 落后于已提交产物时会整体不同（对比时排除该文件）；③ `public/data/assets/**`（本地图标，**已移出结构层**，见 ADR 0052 修订注记）不由转换器产出，会以「已提交有、本次未产出」出现。
 
 - **S1/S2 的「主题玩法」不同构，别拿 S2 数据冒充 S1**：`GridFightChimeraInfo`（奇遇）/`GridFightSpotLight`（主角光环）是**仅 S2 有**的表（S1 冻结档也没有）；S1（零和博弈）的真实玩法是「对手阵营 / 赛季天赋 / 职级段位」。旧实现把三主题写死为「奇遇/光环/天赋」，导致 S1 主题板块空白。修法：`currency_seasons.py` 按通用—专属顺序产出 `camp → talent → division → encounter → spotlight`（缺项跳过），数据取 live dump 现有表——`GridFightCamp`+`GridFightCampSeason`（逐季阵营，S2 比 S1 多 3 家）、`GridFightSeasonTalent`、`GridFightDivisionLevelShow`。注意 `GridFightSeasonTalent` 逐季**覆盖**（冻结档是 S1=SeasonID1、live 是 S2，ID/标题同集），所以不必读冻结档。
 

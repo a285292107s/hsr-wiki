@@ -12,6 +12,31 @@
   max-width: var(--nk-detail-max); margin: 0 auto; padding: 6px 16px; min-height: 44px;
 }
 .nk-char-page .nk-secnav { -webkit-mask-image: none; mask-image: none; }
+.nk-char-page .nk-directory-toggle,
+.nk-char-page .nk-directory { display: none; }
+@media (max-width: 767px) {
+  .nk-char-page .nk-directory-toggle {
+    display: grid; place-items: center; flex: 0 0 44px; height: 44px;
+    color: var(--text2); background: transparent; border: 0; cursor: pointer;
+  }
+  .nk-char-page .nk-directory-toggle:has(+ .nk-directory:popover-open) { color: var(--metric-val); }
+  .nk-char-page .nk-directory:popover-open {
+    position: fixed; inset: calc(var(--nk-nav-bar-size) + 52px) 16px auto auto;
+    width: min(360px, 100% - 32px); max-height: calc(100dvh - var(--nk-nav-bar-size) - 68px);
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin: 0; padding: 8px; overflow-y: auto; overscroll-behavior: contain;
+    background: var(--surface); border: 1px solid var(--nk-sheet-border);
+    border-radius: var(--nk-char-radius-card); box-shadow: var(--nk-shadow-lift);
+  }
+  .nk-char-page .nk-directory button {
+    display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 12px;
+    border: 0; background: transparent; color: var(--text2); cursor: pointer;
+    font-size: var(--nk-fs-4); font-weight: 600;
+  }
+  .nk-char-page .nk-directory button[aria-current] {
+    color: var(--metric-val); background: color-mix(in srgb, var(--primary) 10%, transparent);
+  }
+}
 @media (max-width: 1023px) {
   .nk-char-page .nk-secnav,
   .nk-char-page .nk-enh-bar[data-nav-fade='start'] .nk-secnav {
@@ -102,8 +127,44 @@
   width: 4px; height: 4px; background: var(--gold-sem); opacity: 0.85;
 }
 .nk-char-page .nk-forms__nt [style*="color"] { font-weight: 700; }
+.nk-char-page .nk-forms__summary,
+.nk-char-page .nk-forms__notes--base { display: none; }
 @media (max-width: 767px) {
-  .nk-char-page .nk-forms { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .nk-char-page .nk-forms__card { min-height: 56px; padding: 10px 12px; }
-  .nk-char-page .nk-forms__label { font-size: var(--nk-fs-4); }
+  .nk-char-page .nk-panel--overview:has(+ .nk-forms-slot) { padding-bottom: 12px; }
+  .nk-char-page .nk-forms {
+    display: flex; flex-wrap: wrap; gap: 0; padding: 0; border-bottom: 1px solid var(--line-1);
+  }
+  .nk-char-page .nk-forms__card,
+  .nk-char-page .nk-forms__summary {
+    display: flex; align-items: center; justify-content: center; gap: 4px;
+    min-height: 44px; padding: 0; appearance: none; border: 0; border-radius: 0;
+    background: transparent; color: var(--text2); cursor: pointer;
+  }
+  .nk-char-page .nk-forms__card { flex: 1 0 44px; }
+  .nk-char-page .nk-forms__card--on { color: var(--text-bright); }
+  .nk-char-page .nk-forms__card--on::after {
+    inset: auto 0 0; width: 2em; margin: auto;
+  }
+  .nk-char-page .nk-forms__label { font-size: var(--nk-fs-5); font-weight: 500; }
+  .nk-char-page .nk-forms__card--on .nk-forms__label { font-weight: 700; }
+  .nk-char-page .nk-forms__note:not(.nk-forms__version),
+  .nk-char-page .nk-forms__count,
+  .nk-char-page .nk-forms__notes:not(.nk-forms__notes--open) { display: none; }
+  .nk-char-page .nk-forms__summary {
+    gap: 8px; padding: 0 6px 0 12px; font-size: var(--nk-fs-4);
+    font-variant-numeric: tabular-nums; white-space: nowrap;
+  }
+  .nk-char-page .nk-forms__summary::before {
+    content: ''; height: 1em; width: 1px; background: var(--line-2); margin-right: 4px;
+  }
+  .nk-char-page .nk-forms__summary::after {
+    content: ''; width: 6px; height: 6px; border-right: 1px solid currentColor;
+    border-bottom: 1px solid currentColor; transform: translateY(-2px) rotate(45deg);
+  }
+  .nk-char-page .nk-forms__summary[aria-expanded="true"]::after { transform: translateY(2px) rotate(225deg); }
+  .nk-char-page .nk-forms__notes {
+    display: flex; flex: 0 0 100%; flex-direction: column; margin: 0; padding: 12px 0;
+    border-top: 1px solid var(--line-1);
+  }
+  .nk-char-page .nk-forms__nt { font-size: var(--nk-fs-4); }
 }

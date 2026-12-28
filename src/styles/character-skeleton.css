@@ -39,14 +39,13 @@
 }
 @media (min-width: 768px) and (max-width: 1023px) {
   .nk-char-page { --nk-hero-panel-h: 267px; }
-  .nk-char-page .nk-eidolon__icon { width: 132px; height: 132px; }
   .nk-char-page .nk-skeleton__hero { flex-direction: row; align-items: flex-start; }
   .nk-char-page .nk-skeleton__hero-visual { flex: 0 0 46%; aspect-ratio: 4 / 5; }
   .nk-char-page .nk-skeleton__hero-panel { flex: 1 1 auto; align-self: center; padding: 0 0 0 32px; }
 }
 @media (min-width: 1024px) {
   .nk-char-page { --nk-hero-panel-h: 244px; }
-  .nk-char-page .nk-hero { min-height: clamp(560px, 76vh, 820px); overflow: clip; }
+  .nk-char-page .nk-hero { min-height: clamp(520px, 70vh, 760px); overflow: clip; }
   .nk-char-page .nk-hero__visual { position: absolute; inset: 0; aspect-ratio: auto; }
   .nk-char-page .nk-hero__visual::before { background: none; }
   .nk-char-page .nk-hero__panel {
@@ -73,10 +72,8 @@
   .nk-char-page .nk-hero__badge img { filter: none; }
   .nk-char-page .nk-hero__toggle { top: var(--nk-hero-toggle-inset); right: var(--nk-hero-toggle-inset); }
   .nk-char-page .nk-skill { padding: 24px 28px; }
-  .nk-char-page .nk-eidolon, .nk-char-page .nk-ability { padding: 24px 28px; }
-  .nk-char-page .nk-cmp-rank, .nk-char-page .nk-cmp-tree { padding: 24px 28px; }
 
-  .nk-char-page .nk-skeleton__hero { display: block; min-height: clamp(560px, 76vh, 820px); overflow: clip; }
+  .nk-char-page .nk-skeleton__hero { display: block; min-height: clamp(520px, 70vh, 760px); overflow: clip; }
   .nk-char-page .nk-skeleton__hero-visual { position: absolute; inset: 0; flex: none; min-height: 0; aspect-ratio: auto; }
   .nk-char-page .nk-skeleton__hero-panel {
     position: absolute; left: var(--nk-hero-panel-edge); bottom: var(--nk-hero-panel-edge); z-index: 1;
@@ -97,68 +94,21 @@
   .nk-char-page .nk-hero__archive { display: none; }
 }
 @media (max-width: 767px) {
+  .nk-char-page { --nk-hero-panel-h: 198px; }
+  .nk-char-page .nk-hero__visual,
+  .nk-char-page .nk-skeleton__hero-visual { max-height: 58svh; }
+  .nk-char-page .nk-hero__panel,
+  .nk-char-page .nk-skeleton__hero-panel {
+    position: relative; margin-top: max(-96px, -12svh); padding: 24px 16px 12px;
+    background: linear-gradient(transparent, var(--bg) 92px);
+  }
+  .nk-char-page .nk-hero__panel { gap: 12px; }
+  .nk-char-page .nk-hero__head { gap: 8px; }
   .nk-char-page .nk-hero__badge img { width: 17px; height: 17px; }
-  .nk-char-page .nk-eidolon__head { gap: 16px; }
-  .nk-char-page .nk-eidolon__icon { width: 104px; height: 104px; }
-  .nk-char-page .nk-eidolon__meta { gap: 12px; padding-bottom: 12px; }
-  .nk-char-page .nk-eidolon__num { font-size: var(--nk-fs-7); padding-right: 12px; }
-  .nk-char-page .nk-build__teams { gap: 16px; }
-  .nk-char-page .nk-build__team-head {
-    display: flex; align-items: baseline; gap: 8px;
-    font-family: var(--font-hud); font-size: var(--nk-fs-3); font-weight: 700;
-    letter-spacing: 0.12em; color: var(--text3);
-  }
-  .nk-char-page .nk-build__team-head__num { color: var(--primary); font-size: var(--nk-fs-4); }
-  .nk-char-page .nk-build__team-head__total { color: var(--text3); opacity: 0.75; font-weight: 500; }
-  .nk-char-page .nk-build__team {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 12px;
-    padding: 16px 12px;
-  }
-  .nk-char-page .nk-build__team-slot {
-    flex: none;
-    flex-direction: row;
-    align-items: center;
-    gap: 16px;
-    width: 100%;
-    max-width: 100%;
-  }
-  .nk-char-page .nk-build__team-slot ~ .nk-build__team-slot {
-    border-top: 1px solid var(--line-1);
-    padding-top: 12px;
-  }
-  .nk-char-page .nk-build__team-slot img { width: 44px; height: 44px; }
-  .nk-char-page .nk-build__team-slot--main img { width: 50px; height: 50px; }
-  .nk-char-page .nk-build__team-slot--main {
-    background: color-mix(in srgb, var(--primary) 8%, transparent);
-    border-radius: var(--nk-char-radius-card);
-    padding: 8px 0;
-  }
-  .nk-char-page .nk-build__team-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    min-width: 0;
-  }
-  .nk-char-page .nk-build__team-link:active img { transform: scale(0.94); }
-  .nk-char-page .nk-build__team-name {
-    display: inline;
-    font-size: var(--nk-fs-3); font-weight: 600; color: var(--text2);
-    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-    max-width: 72px; min-width: 0; flex-shrink: 1;
-  }
-  .nk-char-page .nk-build__team-slot--main .nk-build__team-name { color: var(--primary); }
-  .nk-char-page .nk-build__team-alt {
-    margin-left: auto; flex-wrap: wrap; justify-content: flex-end; gap: 8px;
-    border: 1px solid var(--line-2); border-radius: var(--nk-radius-2);
-    padding: 12px;
-  }
-  .nk-char-page .nk-build__team-alt img { width: 30px; height: 30px; }
-  .nk-char-page .nk-build__team-alt .nk-build__team-link { padding: 8px; margin: -8px; opacity: 0.8; }
-  .nk-char-page .nk-build__team-alt .nk-build__team-link:hover,
-  .nk-char-page .nk-build__team-alt .nk-build__team-link:active { opacity: 1; }
-  .nk-char-page .nk-build__team-plus { display: none; }
+}
+@media (max-width: 767px) and (max-height: 640px) and (orientation: portrait) {
+  .nk-char-page .nk-hero__visual,
+  .nk-char-page .nk-skeleton__hero-visual { max-height: 48svh; }
 }
 
 .nk-char-page .nk-enh-tab:focus-visible {
@@ -168,16 +118,7 @@
 @media (prefers-reduced-motion: reduce) {
   .nk-char-page .nk-top-btn:hover svg { transform: none; }
   .nk-char-page .nk-skill:hover .nk-skill__icon { transform: none; }
-  .nk-char-page .nk-eidolon:hover .nk-eidolon__icon { transform: none; }
-  .nk-char-page .nk-eidolon:hover,
-  .nk-char-page .nk-ability:hover,
-  .nk-char-page .nk-story:hover,
-  .nk-char-page .nk-build__team:hover,
-  .nk-char-page .nk-build__set:hover,
-  .nk-char-page .nk-relic-slot:hover,
-  .nk-char-page .nk-relic-sub:hover,
-  .nk-char-page .nk-profile__item:hover,
-  .nk-char-page .nk-bonus:hover { transform: none; box-shadow: none; }
+  .nk-char-page .nk-build__set:hover { transform: none; box-shadow: none; }
 }
 
 @media (hover: none) {
@@ -188,22 +129,11 @@
   .nk-char-page .nk-enh-tab:hover { color: var(--text3); }
   .nk-char-page .nk-enh-tab--active:hover { color: var(--primary); }
   .nk-char-page .nk-skill:hover,
-  .nk-char-page .nk-eidolon:hover,
-  .nk-char-page .nk-ability:hover,
-  .nk-char-page .nk-story:hover,
-  .nk-char-page .nk-bonus:hover,
-  .nk-char-page .nk-build__set:hover,
-  .nk-char-page .nk-profile__item:hover,
-  .nk-char-page .nk-build__team:hover,
-  .nk-char-page .nk-relic-slot:hover,
-  .nk-char-page .nk-relic-sub:hover {
+  .nk-char-page .nk-build__set:hover {
     background: color-mix(in srgb, var(--blk-900) 30%, transparent);
     transform: none; box-shadow: none;
   }
   .nk-char-page .nk-skill:hover .nk-skill__icon { transform: none; }
-  .nk-char-page .nk-eidolon:hover .nk-eidolon__icon { transform: none; }
-  .nk-char-page .nk-eidolon:hover .nk-eidolon__num { opacity: 0.85; }
-  .nk-char-page .nk-story__head:hover .nk-story__arrow { border-color: var(--text3); }
   .nk-char-page .nk-secnav__btn:hover { color: var(--text3); background: transparent; }
   .nk-char-page .nk-secnav__btn--active:hover { color: var(--metric-val); background: transparent; }
   .nk-char-page .nk-hero__badge:hover { color: var(--text2); }

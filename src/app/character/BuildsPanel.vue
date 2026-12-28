@@ -1,12 +1,13 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
+import { computed, onMounted, onUnmounted, ref, watch } from 'vue';
 import { loadLocalLightCones, loadLocalRelicSet } from '../../services/api';
-import { avatarRoundIconUrl, fmtDesc, itemName, pathIconUrl } from '../../lib/format';
+import { avatarRoundIconUrl, fmtDesc, itemIconUrl, itemName, pathIconUrl } from '../../lib/format';
 import { cdnSrc } from '../../lib/image';
 import CdnImage from '../components/CdnImage.vue';
-import { SLOT_ICONS } from '../../lib/constants';
-import { propLabel, relicSlotLabel } from '../../lib/enum-labels';
-import { SECTION_IDX, hasRelics } from './sections';
+import { PROP_ICON, SLOT_ICONS, SLOT_INDEX } from '../../lib/constants';
+import { pathLabel, propLabel, relicSlotLabel } from '../../lib/enum-labels';
+import SectionTitle from './SectionTitle.vue';
+import { hasRelics } from './sections';
 import type { CharacterData, ItemDb, NameCache, RelicSetData } from '../../services/types';
 
 import { labelText } from '../../lib/messages';
@@ -16,7 +17,6 @@ type BuildSection = 'cones' | 'teams' | 'relics';
 const props = withDefaults(
   defineProps<{
     d: CharacterData;
-    baseData: CharacterData | null;
     charId: string;
     nameCache: NameCache;
     itemDb: ItemDb;
@@ -27,6 +27,7 @@ const props = withDefaults(
 
 const lcMeta = ref<Record<string, { rarity: number; path: string }>>({});
 onMounted(() => {
+  if (!props.sections.includes('cones')) return;
   void loadLocalLightCones()
     .then((list) => {
       const map: Record<string, { rarity: number; path: string }> = {};
@@ -39,108 +40,95 @@ onMounted(() => {
 const cones = computed(() =>
   (props.d.lightcones || []).map((id, i) => {
     const meta = lcMeta.value[String(id)];
-    const rarity = meta ? meta.rarity : 5;
+    const rarity = meta?.rarity;
     const path = meta ? meta.path : '';
     return {
       id,
-      rank: i + 1,
+      rank: String(i + 1).padStart(2, '0'),
       name: itemName(id, props.nameCache, props.itemDb),
       img: cdnSrc('lightconemediumicon', `${id}.webp`),
       rarity,
-      stars: '★'.repeat(rarity),
-      path,
+      stars: '★'.repeat(rarity ?? 0),
+      path: path ? pathLabel(path) : '',
       pathImg: path ? pathIconUrl(path) : '',
       href: `/lightcone/${id}`,
     };
   }),
 );
 
-interface TeamSlot {
-  mid: number;
-  name: string;
-  img: string;
-  backups: { id: number; name: string; img: string }[];
-}
-const mainName = computed(() => props.d.name || '');
-const teams = computed<{ teamId: number; members: TeamSlot[] }[]>(() => {
-  const dd = props.d;
-  if (!dd.teams || !dd.teams.length) return [];
-  return dd.teams.map((team) => {
-    const raw = team as unknown as Record<string, unknown>;
-    const members = (team.member_list || []).map((mid, i) => {
-      const backups = (raw[`backup_list${i + 1}`] as number[] | undefined) || [];
-      return {
-        mid,
-        name: itemName(mid, props.nameCache, props.itemDb),
-        img: avatarRoundIconUrl(mid),
-        backups: backups.slice(0, 4).map((b) => ({
-          id: b,
-          name: itemName(b, props.nameCache, props.itemDb),
-          img: avatarRoundIconUrl(b),
-        })),
-      };
-    });
-    return { teamId: team.team_id, members };
-  });
-});
+const desktop = typeof window !== 'undefined' ? window.matchMedia('(min-width: 768px)') : null;
+const wide = ref(desktop?.matches ?? false);
+function updateWidth() { wide.value = !!desktop?.matches; }
+onMounted(() => desktop?.addEventListener('change', updateWidth));
+onUnmounted(() => desktop?.removeEventListener('change', updateWidth));
+const openTeams = ref<Record<number, boolean>>({});
+watch(() => props.charId, () => { openTeams.value = {}; });
+
+const teams = computed(() => (props.d.teams || []).map((team) => {
+  const lists = [team.backup_list1, team.backup_list2, team.backup_list3];
+  const members = team.member_list.map((mid, i) => ({
+    mid,
+    column: i + 2,
+    key: `${team.team_id}-${i}`,
+    name: itemName(mid, props.nameCache, props.itemDb),
+    img: avatarRoundIconUrl(mid),
+    backups: (lists[i] ?? []).map((id) => ({
+      id,
+      name: itemName(id, props.nameCache, props.itemDb),
+      img: avatarRoundIconUrl(id),
+    })),
+  }));
+  return {
+    teamId: team.team_id, members, groups: members.filter(m => m.backups.length),
+    backupCount: members.reduce((sum, member) => sum + member.backups.length, 0),
+    open: openTeams.value[team.team_id] ?? (wide.value && props.d.teams?.length === 1),
+  };
+}));
 
 const relic = computed(() => props.d.relics || null);
-const relicMainStats = computed(() => (relic.value && relic.value.property_list) || []);
-const relicSubs = computed(() =>
-  ((relic.value && relic.value.sub_affix_property_list) || []).map((p) => propLabel(p)),
-);
-const setIdList = computed<{ id: number; pc: number }[]>(() => {
-  const arr: { id: number; pc: number }[] = [];
+const relicMainStats = computed(() => {
   const r = relic.value;
-  if (r) {
-    (r.set4_id_list || []).forEach((id) => arr.push({ id, pc: 4 }));
-    (r.set2_id_list || []).forEach((id) => arr.push({ id, pc: 2 }));
-  }
-  return arr;
+  if (!r) return [];
+  const options: Record<number, string[] | undefined> = {
+    3: r.property_list3, 4: r.property_list4, 5: r.property_list5, 6: r.property_list6,
+  };
+  return (r.property_list ?? []).map(({ relic_type: type, relic_type_name, property_type }) => {
+    const choices = options[SLOT_INDEX[type] ?? 0];
+    return {
+      type,
+      label: relicSlotLabel({ type, type_name: relic_type_name }),
+      icon: SLOT_ICONS[type] ? cdnSrc('relicfigures', `${SLOT_ICONS[type]}.webp`) : '',
+      stats: (choices?.length ? choices : [property_type]).map(id => propLabel(id)),
+    };
+  });
 });
+const relicSubs = computed(() => (relic.value?.sub_affix_property_list ?? []).map(type => {
+  const icon = type === 'AttackDelta' ? PROP_ICON.AttackAddedRatio : PROP_ICON[type];
+  return { type, name: propLabel(type), icon: icon ? cdnSrc('trace', `Icon${icon}.webp`) : '' };
+}));
+const setGroups = computed(() => [
+  { pieces: 4, ids: relic.value?.set4_id_list ?? [], effects: [2, 4] },
+  { pieces: 2, ids: relic.value?.set2_id_list ?? [], effects: [2] },
+].filter(group => group.ids.length));
 const buildsEmpty = computed(() =>
   !cones.value.length && !teams.value.length && !hasRelics(props.d),
 );
 
 const relicSets = ref<Record<string, RelicSetData | null>>({});
-let relicGen = 0;
 watch(
-  () => props.baseData,
-  (data) => {
+  setGroups,
+  async (groups, _, onCleanup) => {
     if (!props.sections.includes('relics')) return;
-    const gen = ++relicGen;
+    let stale = false;
+    onCleanup(() => { stale = true; });
     relicSets.value = {};
-    const r = data && data.relics;
-    if (!r) return;
-    const ids: { id: number; pc: number }[] = [];
-    (r.set4_id_list || []).forEach((id) => ids.push({ id, pc: 4 }));
-    (r.set2_id_list || []).forEach((id) => ids.push({ id, pc: 2 }));
-    void Promise.all(
-      ids.map(async (s) => {
-        try {
-          return [String(s.id), await loadLocalRelicSet(s.id)] as const;
-        } catch {
-          return [String(s.id), null] as const;
-        }
-      }),
-    ).then((entries) => {
-      if (gen !== relicGen) return;
-      relicSets.value = Object.fromEntries(entries);
-    });
+    const ids = groups.flatMap(group => group.ids);
+    const entries = await Promise.all(ids.map(async id => [id, await loadLocalRelicSet(id)] as const));
+    if (!stale) relicSets.value = Object.fromEntries(entries);
   },
   { immediate: true },
 );
-onBeforeUnmount(() => {
-  relicGen++;
-});
 
-function setIcon(data: RelicSetData | null | undefined): string {
-  if (data && data.icon) {
-    const iconId = data.icon.split('/').pop()!.replace('.png', '');
-    return cdnSrc('itemfigures', `${iconId}.webp`);
-  }
-  return '';
-}
 function setName(id: number, data: RelicSetData | null | undefined): string {
   return (data && data.name) || itemName(id, props.nameCache, props.itemDb);
 }
@@ -158,92 +146,131 @@ function setDescHtml(pc: number, data: RelicSetData | null | undefined): string 
 
 <template>
   <template v-if="props.sections.includes('cones') && cones.length">
-    <h2 class="nk-title"><span class="nk-title__idx">{{ SECTION_IDX.cones }}</span>LIGHT CONES</h2>
+    <SectionTitle section="cones" />
     <div class="nk-build__cones">
-      <a
+      <RouterLink
         v-for="c in cones"
         :key="c.id"
         class="nk-lc-card"
-        :href="c.href"
+        :to="c.href"
         :data-rarity="c.rarity"
-        :title="c.name"
       >
         <div class="nk-lc-card__img">
-          <CdnImage class="lc-avatar" :src="c.img" :alt="c.name" loading="lazy" />
-          <span class="nk-lc-mini__rec">REC. {{ c.rank }}</span>
-          <div v-if="c.pathImg" class="nk-lc-card__badge">
-            <CdnImage :src="c.pathImg" :alt="c.path" />
-          </div>
-          <div class="nk-lc-card__info">
-            <span class="nk-lc-card__name">{{ c.name }}</span>
-            <span class="nk-lc-card__stars-row" aria-hidden="true">{{ c.stars }}</span>
-          </div>
+          <CdnImage class="lc-avatar" :src="c.img" alt="" loading="lazy" />
         </div>
-      </a>
+        <div class="nk-build__cone-info">
+          <div class="nk-build__cone-title">
+            <span class="nk-lc-card__name">{{ c.name }}</span>
+            <span class="nk-build__cone-rank" aria-hidden="true">{{ c.rank }}</span>
+          </div>
+          <span v-if="c.rarity" class="nk-lc-card__stars-row">
+            <span aria-hidden="true">{{ c.stars }}</span>
+            <span class="nk-sr-only">{{ labelText('catalog.filter.rarity') }} {{ c.rarity }}</span>
+          </span>
+          <span v-if="c.path" class="nk-build__cone-path">
+            <CdnImage :src="c.pathImg" alt="" loading="lazy" />
+            {{ c.path }}
+          </span>
+        </div>
+      </RouterLink>
     </div>
   </template>
   <template v-if="props.sections.includes('teams') && teams.length">
-    <h2 class="nk-title"><span class="nk-title__idx">{{ SECTION_IDX.teams }}</span>TEAMS</h2>
+    <SectionTitle v-if="teams.length > 1" section="teams" />
     <div class="nk-build__teams">
-      <div v-for="t in teams" :key="t.teamId" class="nk-build__team">
-        <div v-if="teams.length > 1" class="nk-build__team-head">
-          {{ labelText('build.team') }} <span class="nk-build__team-head__num">{{ String(t.teamId).padStart(2, '0') }}</span>
-          <span class="nk-build__team-head__total">/ {{ String(teams.length).padStart(2, '0') }}</span>
+      <div v-for="t in teams" :key="charId + '-' + t.teamId" class="nk-build__team">
+        <div class="nk-build__team-heading">
+          <SectionTitle v-if="teams.length === 1" section="teams" />
+          <h3 v-else class="nk-build__team-head">
+            {{ labelText('build.team') }} <span class="nk-build__team-head__num">{{ String(t.teamId).padStart(2, '0') }}</span>
+            <span class="nk-build__team-head__total">/ {{ String(teams.length).padStart(2, '0') }}</span>
+          </h3>
+          <button
+            v-if="t.groups.length" type="button" class="nk-build__team-toggle"
+            :aria-expanded="t.open" :aria-controls="`nk-backups-${t.teamId}`"
+            @click="openTeams[t.teamId] = !t.open"
+          >
+            {{ labelText('build.backups') }} <span class="nk-build__count">{{ t.backupCount }}</span>
+          </button>
         </div>
-        <div class="nk-build__team-slot nk-build__team-slot--main">
-          <RouterLink :to="`/character/${charId}`" class="nk-build__team-link" :title="labelText('build.currentChar')">
-            <CdnImage :src="avatarRoundIconUrl(charId)" :alt="labelText('build.currentChar')" />
-            <span class="nk-build__team-name">{{ mainName }}</span>
+        <div class="nk-build__lineup">
+          <div class="nk-build__team-slot nk-build__team-slot--main">
+            <CdnImage :src="avatarRoundIconUrl(charId)" alt="" loading="lazy" />
+            <span class="nk-build__team-name">{{ d.name }}</span>
+            <span class="nk-sr-only">{{ labelText('build.currentChar') }}</span>
+          </div>
+          <RouterLink
+            v-for="m in t.members" :key="m.mid"
+            :to="`/character/${m.mid}`" class="nk-build__team-slot nk-build__team-link"
+            :title="slotLabel(m.name, m.mid)"
+          >
+            <CdnImage :src="m.img" alt="" loading="lazy" />
+            <span :id="`nk-backup-for-${m.key}`" class="nk-build__team-name">{{ m.name }}</span>
           </RouterLink>
         </div>
-        <span class="nk-build__team-plus">+</span>
-        <template v-for="(m, i) in t.members" :key="m.mid">
-          <div class="nk-build__team-slot">
-            <RouterLink :to="`/character/${m.mid}`" class="nk-build__team-link" :title="slotLabel(m.name, m.mid)">
-              <CdnImage :src="m.img" alt="" />
-              <span class="nk-build__team-name">{{ m.name }}</span>
+        <div v-if="t.groups.length" v-show="t.open" :id="`nk-backups-${t.teamId}`" class="nk-build__backups">
+          <div
+            v-for="m in t.groups" :key="m.key" class="nk-build__team-alt" :style="{ gridColumn: m.column }"
+            role="group" :aria-labelledby="`nk-backup-for-${m.key}`"
+          >
+            <RouterLink
+              v-for="b in m.backups" :key="b.id"
+              :to="`/character/${b.id}`" class="nk-build__team-link" :title="slotLabel(b.name, b.id)"
+            >
+              <CdnImage :src="b.img" alt="" loading="lazy" />
+              <span>{{ b.name }}</span>
             </RouterLink>
-            <div v-if="m.backups.length" class="nk-build__team-alt">
-              <RouterLink v-for="b in m.backups" :key="b.id" :to="`/character/${b.id}`" class="nk-build__team-link" :title="slotLabel(b.name, b.id)">
-                <CdnImage :src="b.img" :alt="slotLabel(b.name, b.id)" />
-              </RouterLink>
-            </div>
           </div>
-          <span v-if="i < t.members.length - 1" class="nk-build__team-plus">+</span>
-        </template>
+        </div>
       </div>
     </div>
   </template>
   <template v-if="props.sections.includes('relics') && hasRelics(props.d)">
-    <h2 class="nk-title"><span class="nk-title__idx">{{ SECTION_IDX.relics }}</span>RELICS</h2>
+    <SectionTitle section="relics" />
     <div class="nk-build__relics">
-      <div v-if="relicMainStats.length" class="nk-relic-slots">
-        <div
-          v-for="p in relicMainStats"
-          :key="p.relic_type + p.property_type"
-          class="nk-relic-slot"
-        >
-          <CdnImage class="nk-relic-slot__icon" alt="" :src="cdnSrc('relicfigures', `${SLOT_ICONS[p.relic_type] || 'IconRelicBody'}.webp`)" />
-          <span class="nk-relic-slot__stat">{{ propLabel(p.property_type) }}</span>
-          <span class="nk-relic-slot__slot">{{ relicSlotLabel({ type: p.relic_type, type_name: p.relic_type_name }) }}</span>
-        </div>
-      </div>
-      <div v-if="relicSubs.length" class="nk-relic-sub">
-        <span class="nk-relic-sub__label">{{ labelText('build.recommendedSub') }}</span>
-        <div class="nk-relic-sub__list">
-          <span v-for="s in relicSubs" :key="s" class="nk-relic-sub__chip">{{ s }}</span>
-        </div>
-      </div>
-      <div v-if="setIdList.length" class="nk-build__sets">
-        <div v-for="s in setIdList" :key="`${s.id}-${s.pc}`" class="nk-build__set">
-          <div class="nk-build__set-head">
-            <CdnImage v-if="setIcon(relicSets[s.id])" alt="" :src="setIcon(relicSets[s.id])" />
-            <div>
-              <div class="nk-build__set-badge">{{ s.pc }}PC</div>
-              <div class="nk-build__set-name">{{ setName(s.id, relicSets[s.id]) }}</div>
+      <div v-if="relicMainStats.length || relicSubs.length" class="nk-build__affixes">
+        <div v-if="relicMainStats.length">
+          <h3 class="nk-build__relic-title">{{ labelText('relic.sec.main') }}</h3>
+          <dl class="nk-relic-slots">
+            <div v-for="slot in relicMainStats" :key="slot.type" class="nk-relic-slot">
+              <dt class="nk-relic-slot__slot">
+                <CdnImage v-if="slot.icon" class="nk-relic-slot__icon" alt="" :src="slot.icon" loading="lazy" />
+                {{ slot.label }}
+              </dt>
+              <dd v-for="stat in slot.stats" :key="stat" class="nk-relic-slot__stat">{{ stat }}</dd>
             </div>
+          </dl>
+        </div>
+        <div v-if="relicSubs.length" class="nk-relic-sub">
+          <h3 class="nk-build__relic-title">{{ labelText('build.recommendedSub') }}</h3>
+          <ul class="nk-relic-sub__list">
+            <li v-for="stat in relicSubs" :key="stat.type">
+              <CdnImage v-if="stat.icon" :src="stat.icon" alt="" loading="lazy" />
+              {{ stat.name }}
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div v-if="setGroups.length" class="nk-build__suits">
+        <div v-for="group in setGroups" :key="group.pieces" class="nk-build__set-group">
+          <h3 class="nk-build__relic-title">{{ group.pieces === 4 ? labelText('build.fourPiece') : labelText('build.twoPiece') }}</h3>
+          <div class="nk-build__sets">
+            <RouterLink
+              v-for="id in group.ids" :key="id" :to="`/relic/${id}`" class="nk-build__set"
+              :aria-labelledby="`nk-set-${group.pieces}-${id}`"
+            >
+              <div class="nk-build__set-head">
+                <CdnImage v-if="relicSets[id]?.icon" alt="" :src="itemIconUrl(relicSets[id]?.icon)" loading="lazy" />
+                <h4 :id="`nk-set-${group.pieces}-${id}`" class="nk-build__set-name">{{ setName(id, relicSets[id]) }}</h4>
+              </div>
+              <template v-for="pc in group.effects" :key="pc">
+                <p v-if="relicSets[id]?.require_num?.[pc]?.desc" class="nk-build__set-desc">
+                  <span class="nk-build__set-pieces">{{ labelText('relic.setPieces', { n: pc }) }}</span>
+                  <span v-html="setDescHtml(pc, relicSets[id])"></span>
+                </p>
+              </template>
+            </RouterLink>
           </div>
-          <div class="nk-build__set-desc" v-html="setDescHtml(s.pc, relicSets[s.id])"></div>
         </div>
       </div>
     </div>

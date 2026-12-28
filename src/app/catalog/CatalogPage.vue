@@ -30,6 +30,7 @@ const query = ref(String(route.query.q || ''));
 function routeFilters(): Record<string, string> {
   const init: Record<string, string> = {};
   for (const [k, v] of Object.entries(route.query)) {
+    if ((k === 'version' || k === 'sort') && ['character', 'lightcone'].includes(props.config.id)) continue;
     if (k !== 'q' && typeof v === 'string' && v) init[k] = v;
   }
   return init;

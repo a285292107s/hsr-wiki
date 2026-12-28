@@ -14,6 +14,11 @@ export interface SkillSourceLink {
   descHtml: string;
 }
 
+export function fmtBonus(type: string, sum: number): string {
+  if (type === 'SpeedDelta') return `+${Math.round(sum)}`;
+  return `+${Math.round(sum * 1000) / 10}%`;
+}
+
 export function skillMaxLevel(sk: Skill | null): number {
   return sk && sk.level ? Object.keys(sk.level).length : 1;
 }

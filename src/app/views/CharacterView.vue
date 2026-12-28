@@ -8,12 +8,13 @@ import { useEnhancedForm } from '../composables/use-enhanced-form';
 import CharHero from '../character/CharHero.vue';
 import StatsPanel from '../character/StatsPanel.vue';
 import OverviewPanel from '../character/OverviewPanel.vue';
+import CharacterStories from '../character/CharacterStories.vue';
 import SkillsPanel from '../character/SkillsPanel.vue';
 import EidolonsPanel from '../character/EidolonsPanel.vue';
 import BuildsPanel from '../character/BuildsPanel.vue';
 import ComparePanel from '../character/ComparePanel.vue';
 import EnhFormCards from '../character/EnhFormCards.vue';
-import { visibleSections, SECTION_IDX } from '../character/sections';
+import { visibleSections, SECTION_IDX, SECTIONS, type SectionId } from '../character/sections';
 import { loadSkillAnimations } from '../../services/api';
 import type { CharacterData, SkillAnimationsDb } from '../../services/types';
 import type { FormCard } from '../composables/use-enhanced-form';
@@ -49,30 +50,13 @@ const d = computed<CharacterData | null>(() => char.renderData);
 
 const animDb = ref<SkillAnimationsDb | null>(null);
 
-const sectionDefs = [
-  { id: 'stats', label: t('char.sec.stats') },
-  { id: 'skills', label: t('catalog.sig.skills') },
-  { id: 'talents', label: t('char.sec.talents') },
-  { id: 'eidolons', label: t('char.sec.eidolons') },
-  { id: 'bonuses', label: t('char.sec.bonuses') },
-  { id: 'cones', label: t('catalog.lightcone.title') },
-  { id: 'teams', label: t('char.sec.teams') },
-  { id: 'relics', label: t('catalog.relic.title') },
-  { id: 'stories', label: t('char.sec.stories') },
-  { id: 'profile', label: t('char.sec.profile') },
-] as const;
+const sections = computed(() => visibleSections(d.value));
+const navSections = computed(() => char.compareOn
+  ? sections.value.filter((id) => id === 'skills' || id === 'talents' || id === 'eidolons')
+  : sections.value);
+const vis = computed(() => new Set(sections.value));
+const directory = ref<HTMLElement | null>(null);
 
-const navSections = computed(() => {
-  const dd = d.value;
-  if (!dd) return [];
-  if (char.compareOn) {
-    return sectionDefs.filter((s) => s.id === 'skills' || s.id === 'talents' || s.id === 'eidolons');
-  }
-  const vis = new Set(visibleSections(dd));
-  return sectionDefs.filter((s) => vis.has(s.id));
-});
-
-const vis = computed(() => new Set(visibleSections(d.value)));
 const pageRef = ref<HTMLElement | null>(null);
 const enhBarRef = ref<HTMLElement | null>(null);
 
@@ -84,12 +68,30 @@ function collectPanels(): void {
   );
 }
 
-const { activeId, progress, showTop, jumpTo, scrollTop } = useScrollSpy(
+const { activeId: scrollId, progress, showTop, jumpTo, scrollTop, refresh } = useScrollSpy(
   pageRef,
-  () => navSections.value.map((s) => s.id),
+  () => navSections.value,
   (id) => panels.find((p) => p.dataset.panel === id) || null,
-  { offset: () => (enhBarRef.value?.offsetHeight || 0) + 12 },
+  { offset: () => (enhBarRef.value?.offsetHeight || 0) + 12, activateLastAtEnd: true },
 );
+
+const endSelection = ref<SectionId | null>(null);
+const activeId = computed(() => progress.value === 100 && endSelection.value ? endSelection.value : scrollId.value);
+watch(progress, (value, previous) => {
+  if (previous === 100 && value < 100) endSelection.value = null;
+});
+
+function selectSection(id: SectionId, fromDirectory = false): void {
+  if (fromDirectory) {
+    directory.value?.hidePopover();
+    navPanAt = 0;
+  }
+  const page = pageRef.value;
+  const panel = panels.find(p => p.dataset.panel === id);
+  endSelection.value = page && panel && page.scrollHeight - panel.offsetTop <= page.clientHeight
+    ? id : null;
+  jumpTo(id);
+}
 
 const NAV_FADE_EDGE = 28;
 const NAV_PAN_HOLD = 1200;
@@ -165,6 +167,7 @@ watch(activeId, async () => {
 
 watch([d, () => char.compareOn], async (val) => {
   if (val) {
+    endSelection.value = null;
     await nextTick();
     collectPanels();
     bindNav();
@@ -258,16 +261,28 @@ onBeforeUnmount(() => {
         <div class="nk-enh-bar__inner">
           <nav class="nk-secnav" :aria-label="t('cwRole.navAria')">
             <button
-              v-for="s in navSections"
-              :key="s.id"
+              v-for="id in navSections"
+              :key="id"
               type="button"
               class="nk-secnav__btn"
-              :class="{ 'nk-secnav__btn--active': activeId === s.id }"
-              :aria-current="activeId === s.id ? 'true' : undefined"
-              @click="jumpTo(s.id)"
+              :class="{ 'nk-secnav__btn--active': activeId === id }"
+              :aria-current="activeId === id ? 'true' : undefined"
+              @click="selectSection(id)"
             >
-              <span class="nk-secnav__idx">{{ SECTION_IDX[s.id] }}</span>
-              {{ s.label }}
+              <span class="nk-secnav__idx">{{ SECTION_IDX[id] }}</span>
+              {{ SECTIONS[id].label }}
+            </button>
+          </nav>
+          <button class="nk-directory-toggle" type="button" popovertarget="char-directory" :aria-label="t('char.directory')">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <path d="M2 4h2m3 0h11M2 10h2m3 0h11M2 16h2m3 0h11" />
+            </svg>
+          </button>
+          <nav ref="directory" id="char-directory" class="nk-directory" popover="auto" :aria-label="t('char.directory')">
+            <button v-for="id in navSections" :key="id" type="button"
+              :aria-current="activeId === id ? 'true' : undefined" @click="selectSection(id, true)">
+              <span class="nk-secnav__idx">{{ SECTION_IDX[id] }}</span>
+              {{ SECTIONS[id].label }}
             </button>
           </nav>
         </div>
@@ -291,6 +306,8 @@ onBeforeUnmount(() => {
 
         <section v-if="enhanceable" class="nk-forms-slot" :aria-label="t('char.enhForm')">
           <EnhFormCards
+            :key="char.charId"
+            :active-key="form.activeKey.value"
             :forms="formCards"
             :mode="formMode"
             :changed-count="formChanged"
@@ -339,13 +356,9 @@ onBeforeUnmount(() => {
             :item-db="app.itemDb"
           />
         </section>
-        <section v-if="vis.has('bonuses') && !char.compareOn" class="nk-panel" data-panel="bonuses">
-          <OverviewPanel :d="d" :sections="['bonuses']" />
-        </section>
         <section v-if="vis.has('cones') && !char.compareOn" class="nk-panel" data-panel="cones">
           <BuildsPanel
             :d="d"
-            :base-data="char.data"
             :char-id="char.charId"
             :name-cache="app.nameCache"
             :item-db="app.itemDb"
@@ -355,7 +368,6 @@ onBeforeUnmount(() => {
         <section v-if="vis.has('teams') && !char.compareOn" class="nk-panel" data-panel="teams">
           <BuildsPanel
             :d="d"
-            :base-data="char.data"
             :char-id="char.charId"
             :name-cache="app.nameCache"
             :item-db="app.itemDb"
@@ -365,7 +377,6 @@ onBeforeUnmount(() => {
         <section v-if="vis.has('relics') && !char.compareOn" class="nk-panel" data-panel="relics">
           <BuildsPanel
             :d="d"
-            :base-data="char.data"
             :char-id="char.charId"
             :name-cache="app.nameCache"
             :item-db="app.itemDb"
@@ -373,7 +384,7 @@ onBeforeUnmount(() => {
           />
         </section>
         <section v-if="vis.has('stories') && !char.compareOn" class="nk-panel" data-panel="stories">
-          <OverviewPanel :d="d" :sections="['stories']" />
+          <CharacterStories :key="char.charId" :stories="d.chara_info?.stories" @change="refresh" />
         </section>
         <section v-if="vis.has('profile') && !char.compareOn" class="nk-panel" data-panel="profile">
           <OverviewPanel :d="d" :sections="['profile']" />

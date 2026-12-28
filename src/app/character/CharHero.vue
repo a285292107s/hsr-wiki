@@ -30,7 +30,7 @@ const heroDesc = computed(() => escHtml(characterBlurb(props.d.chara_info?.stori
 
 const heroRef = ref<HTMLElement | null>(null);
 const heroBgRef = ref<HTMLElement | null>(null);
-const { spineReady, spineVisible, toggle, setSpineEl } = useHeroSpine(() => props.charId);
+const { spineReady, spineVisible, toggle, setSpineEl, showStatic } = useHeroSpine(() => props.charId);
 const { onMove: onHeroMove, onLeave: onHeroLeave, reset: resetParallax } = useParallax(
   heroRef, heroBgRef, { enabled: () => !spineVisible.value },
 );
@@ -51,11 +51,18 @@ function toggleSpine(): void {
         :class="{ 'nk-dim': spineVisible }"
         :style="bgStyle(heroBg)"
       ></div>
-      <div :ref="setSpineEl" class="nk-hero__spine" :class="{ 'nk-ready': spineVisible }"></div>
+      <div
+        :ref="setSpineEl"
+        class="nk-hero__spine"
+        :class="{ 'nk-ready': spineVisible }"
+        @webglcontextlost.capture="showStatic"
+      ></div>
       <button
+        v-show="spineReady"
         class="nk-hero__toggle"
         :class="{ off: !spineVisible, 'has-anim': spineReady }"
-        :title="spineReady ? undefined : t('char.noAnimation')"
+        :aria-pressed="spineVisible"
+        :aria-disabled="!spineReady"
         type="button"
         @click="toggleSpine"
       >
