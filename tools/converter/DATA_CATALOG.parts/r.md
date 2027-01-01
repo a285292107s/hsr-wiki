@@ -45,7 +45,7 @@
 }
 ```
 
-### RewardData.json (1.05 MB, 9,974 条)
+### RewardData.json (1.05 MB, 9,973 条)
 
 **字段** (27): `Count_1, Count_2, Count_3, Count_4, Count_5, Count_6, Hcoin, IsSpecial, ItemID_1, ItemID_2, ItemID_3, ItemID_4, ItemID_5, ItemID_6, Level_1, Level_2, Level_3, Level_4, Level_5, Level_6, Rank_1, Rank_2, Rank_3, Rank_4, Rank_5, Rank_6, RewardID`
 
